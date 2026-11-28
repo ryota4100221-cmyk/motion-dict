@@ -120,6 +120,7 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "fold-transition": d(() => import("./FoldTransition")),
   "zipper-transition": d(() => import("./ZipperTransition")),
   "shared-element": d(() => import("./SharedElement")),
+  "burn-away": d(() => import("./BurnAway")),
   lightbox: d(() => import("./Lightbox")),
   carousel: d(() => import("./Carousel")),
   "drag-scroll": d(() => import("./DragScroll")),

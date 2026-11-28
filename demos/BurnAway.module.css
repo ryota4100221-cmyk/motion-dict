@@ -1,0 +1,132 @@
+/* 紙面を置く机。燃え尽きた後に残る一行もここに置く */
+.desk {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-bottom: 44px;
+}
+
+/* 燃え尽きた後、紙面のあった場所に残る記録 */
+.after {
+  grid-area: 1 / 1;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: rgba(216, 212, 200, 0.5);
+  user-select: none;
+  opacity: 0;
+  transition: opacity 0.4s ease-out;
+}
+
+/* 燃えている途中は薄くなった紙越しに透けるので、燃え尽きてから出す */
+.afterOn {
+  opacity: 1;
+}
+
+/* 外枠。残り火の drop-shadow と全体の opacity はここ。
+   clip-path を持つ内側に影を付けると、影ごと切り取られて残り火が出ない */
+.frame {
+  grid-area: 1 / 1;
+  position: relative;
+  width: min(320px, 76vw);
+  aspect-ratio: 4 / 3;
+  will-change: filter, opacity;
+}
+
+/* 内側の紙。焼け際(clip-path)と焦げ(filter)はここだけを動かす */
+.paper {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 26px;
+  background: #e9e2d3;
+  color: #2a241c;
+  clip-path: polygon(0% 0%, 13% 0%, 27% 0%, 45% 0%, 60% 0%, 78% 0%, 100% 0%, 100% 100%, 0% 100%);
+  cursor: pointer;
+  user-select: none;
+  will-change: clip-path, filter;
+  outline: none;
+}
+
+.paper:focus-visible {
+  box-shadow: inset 0 0 0 2px var(--ai);
+}
+
+.folio {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: rgba(42, 36, 28, 0.6);
+}
+
+.title {
+  font-family: var(--font-display), serif;
+  font-size: clamp(26px, 6vw, 38px);
+  line-height: 1;
+  letter-spacing: 0.01em;
+}
+
+.body {
+  font-size: 12px;
+  line-height: 1.7;
+  color: rgba(42, 36, 28, 0.82);
+}
+
+/* 刷りの罫(本文の続きに見せる飾り) */
+.rule {
+  display: block;
+  height: 1px;
+  background: rgba(42, 36, 28, 0.22);
+}
+
+.short {
+  width: 58%;
+}
+
+.btn {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  color: var(--code-fg);
+  background: rgba(10, 10, 10, 0.62);
+  border: 1px solid rgba(216, 212, 200, 0.35);
+  border-radius: 2px;
+  padding: 8px 18px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+
+.btn:hover:not(:disabled) {
+  border-color: rgba(216, 212, 200, 0.7);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* 狭い画面ではヒントが2行に折れるので、ボタンをその上へ逃がす */
+@media (max-width: 600px) {
+  .btn {
+    bottom: 64px;
+  }
+
+  .desk {
+    padding-bottom: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .after {
+    transition: none;
+  }
+}

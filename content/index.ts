@@ -230,6 +230,7 @@ import { vinylSlideOut } from "./vinyl-slide-out";
 import { motionBlurLap } from "./motion-blur-lap";
 import { diceRoll } from "./dice-roll";
 import { misregistration } from "./misregistration";
+import { burnAway } from "./burn-away";
 
 // 掲載順(カテゴリ順=hover→scroll→text→transition→media→ui→loading)
 const all: MotionEntry[] = [
@@ -325,6 +326,7 @@ const all: MotionEntry[] = [
   foldTransition,
   zipperTransition,
   sharedElement,
+  burnAway,
   imageZoomHover,
   clipReveal,
   scrollUnroll,
