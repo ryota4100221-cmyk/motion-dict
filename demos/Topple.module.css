@@ -1,0 +1,160 @@
+.toppleStage {
+  touch-action: manipulation;
+}
+
+.caption {
+  position: absolute;
+  left: 24px;
+  top: 20px;
+  pointer-events: none;
+}
+
+.folio {
+  margin: 0;
+  color: rgba(233, 233, 227, 0.62);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+}
+
+.sub {
+  margin: 6px 0 0;
+  color: rgba(233, 233, 227, 0.55);
+  font-size: 12px;
+}
+
+/* 棚：本の並びは左寄り。右に倒れた本が寝る空き(本の高さ以上)を取る */
+.shelf {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 400px;
+  transform: translate(-50%, -100%);
+}
+
+.books {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  padding-left: 40px;
+}
+
+.book {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 128px;
+  border: 1px solid rgba(233, 233, 227, 0.32);
+  background: rgba(233, 233, 227, 0.07);
+  color: rgba(233, 233, 227, 0.72);
+}
+
+.book:nth-child(2) {
+  height: 146px;
+  width: 30px;
+}
+
+.book:nth-child(3) {
+  height: 118px;
+  width: 38px;
+}
+
+.book:nth-child(4) {
+  height: 138px;
+}
+
+/* 主役：右下の角が軸。倒れた先(右)は棚板の上 */
+.hero {
+  width: 40px;
+  height: 150px;
+  border-color: rgba(233, 233, 227, 0.6);
+  background: rgba(233, 233, 227, 0.14);
+  color: rgba(233, 233, 227, 0.98);
+  transform-origin: 100% 100%;
+  will-change: transform;
+}
+
+.spine {
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  white-space: nowrap;
+}
+
+/* 主役の印だけライム */
+.mark {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  border-radius: 50%;
+  background: var(--ai);
+}
+
+.board {
+  height: 2px;
+  background: rgba(233, 233, 227, 0.5);
+}
+
+.knock {
+  position: absolute;
+  left: 50%;
+  bottom: 52px;
+  transform: translateX(-50%);
+  padding: 8px 16px;
+  border: 1px solid rgba(233, 233, 227, 0.32);
+  background: rgba(10, 10, 10, 0.5);
+  color: rgba(233, 233, 227, 0.85);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.knock:hover {
+  border-color: var(--ai);
+}
+
+.knock:focus-visible {
+  outline: 2px solid var(--code-fg);
+  outline-offset: 2px;
+}
+
+@media (max-width: 560px) {
+  .shelf {
+    width: 300px;
+  }
+  .books {
+    padding-left: 8px;
+  }
+  .book {
+    width: 26px;
+    height: 104px;
+  }
+  .book:nth-child(2) {
+    width: 24px;
+    height: 116px;
+  }
+  .book:nth-child(3) {
+    width: 28px;
+    height: 96px;
+  }
+  .book:nth-child(4) {
+    height: 110px;
+  }
+  .hero {
+    width: 32px;
+    height: 120px;
+  }
+  .spine {
+    font-size: 10px;
+  }
+  .knock {
+    bottom: 76px;
+  }
+}

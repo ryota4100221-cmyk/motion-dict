@@ -206,6 +206,7 @@ import { stampIn } from "./stamp-in";
 import { notchedCorner } from "./notched-corner";
 import { slicedText } from "./sliced-text";
 import { pendulumSwing } from "./pendulum-swing";
+import { topple } from "./topple";
 import { pullCordSwitch } from "./pull-cord-switch";
 import { themeToggleTransition } from "./theme-toggle-transition";
 import { weightMorph } from "./weight-morph";
@@ -449,6 +450,7 @@ const all: MotionEntry[] = [
   eyeBlink,
   orbit,
   pendulumSwing,
+  topple,
   pullCordSwitch,
   flickerOn,
   dvdBounce,

@@ -216,6 +216,7 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "dither-dissolve": d(() => import("./DitherDissolve")),
   "stamp-in": d(() => import("./StampIn")),
   "pendulum-swing": d(() => import("./PendulumSwing")),
+  "topple": d(() => import("./Topple")),
   "pull-cord-switch": d(() => import("./PullCordSwitch")),
   "photo-develop": d(() => import("./PhotoDevelop")),
   "misregistration": d(() => import("./Misregistration")),

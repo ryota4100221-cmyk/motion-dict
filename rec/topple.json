@@ -1,0 +1,12 @@
+{
+  "note": "Knock over を押すと右端の Colophon が 0.4s こらえて後ろ→前へぐらつき、右下の角を軸に棚板の上へ横倒し。1.4s 寝てから起き上がる。始まりと終わりは立った状態",
+  "before": [
+    { "do": "wait", "ms": 300 }
+  ],
+  "steps": [
+    { "do": "move", "sel": "button:has-text('Knock over')", "dur": 200 },
+    { "do": "click", "sel": "button:has-text('Knock over')", "dur": 150 },
+    { "do": "wait", "ms": 4600 }
+  ],
+  "zoom": 1.3
+}
