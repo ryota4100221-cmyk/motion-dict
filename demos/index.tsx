@@ -97,6 +97,7 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "skeleton-shimmer": d(() => import("./SkeletonShimmer")),
   "loading-bar": d(() => import("./LoadingBar")),
   "spinner-ring": d(() => import("./SpinnerRing")),
+  "segment-spinner": d(() => import("./SegmentSpinner")),
   "dots-pulse": d(() => import("./DotsPulse")),
   "circular-progress": d(() => import("./CircularProgress")),
   "hover-preview": d(() => import("./HoverPreview")),

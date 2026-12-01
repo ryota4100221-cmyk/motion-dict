@@ -1,0 +1,168 @@
+/* 舞台全体。札の輪を上下中央に置く(下はボタンとヒントの分を空ける) */
+.desk {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding-bottom: 40px;
+  box-sizing: border-box;
+}
+
+.svg {
+  display: block;
+  flex: none;
+  width: 200px;
+  height: 200px;
+  overflow: visible;
+}
+
+/* 輪全体はゆっくり linear で回し続ける(1回転 --ss-spin)。札の灯り方とは別のレイヤー */
+.ring[data-spin] {
+  animation: ss-turn var(--ss-spin) linear infinite;
+}
+
+@keyframes ss-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.card {
+  will-change: opacity;
+}
+
+/* 紙の札。白地用の --line は暗い舞台で見えないので、紙色と墨の線を直に書く */
+.paper {
+  fill: #f2eee6;
+  stroke: #0a0a0a;
+  stroke-width: 1.5;
+}
+
+.rule {
+  stroke: #0a0a0a;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* 起点の印だけライム */
+.mark {
+  fill: var(--ai);
+  stroke: #0a0a0a;
+  stroke-width: 1;
+}
+
+.caption {
+  margin: 0;
+  color: rgba(233, 233, 227, 0.72);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+}
+
+/* 文末の3点：1.6s で step-end に1つずつ足す(観察元の loading-dot) */
+.dots span {
+  display: inline-block;
+}
+
+.dot2 {
+  animation: ss-dot2 1.6s step-end infinite;
+}
+
+.dot3 {
+  animation: ss-dot3 1.6s step-end infinite;
+}
+
+@keyframes ss-dot2 {
+  0% {
+    opacity: 0;
+  }
+  33.34%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ss-dot3 {
+  0% {
+    opacity: 0;
+  }
+  66.67%,
+  100% {
+    opacity: 1;
+  }
+}
+
+.again {
+  position: absolute;
+  right: 16px;
+  bottom: 12px;
+  z-index: 3;
+  padding: 8px 18px;
+  border: 1px solid rgba(233, 233, 227, 0.5);
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.86);
+  color: #ebebe6;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.again:focus-visible {
+  outline: 1px dashed var(--code-fg);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .again:hover {
+    background: var(--ai);
+    border-color: var(--ai);
+    color: var(--sumi);
+  }
+}
+
+@media (max-width: 520px) {
+  .svg {
+    width: 170px;
+    height: 170px;
+  }
+
+  .desk {
+    padding-bottom: 96px;
+  }
+
+  /* ヒント文と重ならないよう、ボタンはヒントの上の中央に置く */
+  .again {
+    right: 50%;
+    bottom: 44px;
+    transform: translateX(50%);
+  }
+}
+
+/* reduced-motion：輪を回さず、札を全部灯した輪と止まった3点を見せる */
+.desk[data-reduce] .ring,
+.desk[data-reduce] .dot2,
+.desk[data-reduce] .dot3 {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring[data-spin],
+  .dot2,
+  .dot3 {
+    animation: none;
+  }
+
+  .card {
+    opacity: 1 !important;
+  }
+}

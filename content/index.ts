@@ -69,6 +69,7 @@ import { skeletonShimmer } from "./skeleton-shimmer";
 import { loadingBar } from "./loading-bar";
 import { coinStack } from "./coin-stack";
 import { spinnerRing } from "./spinner-ring";
+import { segmentSpinner } from "./segment-spinner";
 import { dotsPulse } from "./dots-pulse";
 import { circularProgress } from "./circular-progress";
 
@@ -459,6 +460,7 @@ const all: MotionEntry[] = [
   skeletonShimmer,
   loadingBar,
   spinnerRing,
+  segmentSpinner,
   dotsPulse,
   circularProgress,
   staggerGrid,
