@@ -233,6 +233,7 @@ import { motionBlurLap } from "./motion-blur-lap";
 import { diceRoll } from "./dice-roll";
 import { misregistration } from "./misregistration";
 import { burnAway } from "./burn-away";
+import { channelSwitch } from "./channel-switch";
 
 // 掲載順(カテゴリ順=hover→scroll→text→transition→media→ui→loading)
 const all: MotionEntry[] = [
@@ -329,6 +330,7 @@ const all: MotionEntry[] = [
   zipperTransition,
   sharedElement,
   burnAway,
+  channelSwitch,
   imageZoomHover,
   clipReveal,
   scrollUnroll,
