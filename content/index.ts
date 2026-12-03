@@ -122,6 +122,7 @@ import { flipCard } from "./flip-card";
 import { floatingLabel } from "./floating-label";
 import { passwordStrength } from "./password-strength";
 import { notificationBadge } from "./notification-badge";
+import { phoneRing } from "./phone-ring";
 import { dropdownReveal } from "./dropdown-reveal";
 import { menuToggle } from "./menu-toggle";
 import { speedDial } from "./speed-dial";
@@ -443,6 +444,7 @@ const all: MotionEntry[] = [
   scrollCue,
   targetHighlight,
   notificationBadge,
+  phoneRing,
   pulseRing,
   mapPinDrop,
   receiptPrint,
