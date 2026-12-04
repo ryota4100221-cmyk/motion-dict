@@ -70,6 +70,7 @@ import { loadingBar } from "./loading-bar";
 import { coinStack } from "./coin-stack";
 import { spinnerRing } from "./spinner-ring";
 import { segmentSpinner } from "./segment-spinner";
+import { hourglassLoader } from "./hourglass-loader";
 import { dotsPulse } from "./dots-pulse";
 import { circularProgress } from "./circular-progress";
 
@@ -465,6 +466,7 @@ const all: MotionEntry[] = [
   loadingBar,
   spinnerRing,
   segmentSpinner,
+  hourglassLoader,
   dotsPulse,
   circularProgress,
   staggerGrid,
