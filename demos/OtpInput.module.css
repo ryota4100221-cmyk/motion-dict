@@ -1,0 +1,218 @@
+/* 観察元(Shop Pay のコード入力)の6枠を、暗いステージ向けの線の枠に置き換えて中央に置く */
+.wrap {
+  --otp-error: #e05e4a;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  width: 100%;
+  min-height: 300px;
+  /* 下はステージの操作ヒント(スマホでは2行)のぶん空ける */
+  padding: 0 0 40px;
+}
+
+.slip {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin: 0;
+  padding: 6px 12px;
+  border: 1px dashed rgba(233, 233, 227, 0.28);
+  border-radius: 6px;
+}
+
+.slipLabel {
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(233, 233, 227, 0.55);
+}
+
+.slipCode {
+  font-family: var(--font-mono), monospace;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--code-fg);
+}
+
+.field {
+  position: relative;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+}
+
+.box {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: clamp(36px, 11vw, 48px);
+  height: clamp(46px, 14vw, 58px);
+  border: 1.5px solid rgba(233, 233, 227, 0.22);
+  border-radius: 10px;
+  background: rgba(233, 233, 227, 0.04);
+  transition: border-color 0.15s;
+}
+
+/* 次に入る枠だけ縁を明るくする。入力欄にフォーカスがあるあいだはキャレットも点滅させる(＝フォーカスの印) */
+.box[data-next] {
+  border-color: rgba(233, 233, 227, 0.6);
+}
+
+.field:has(.input:focus) .box[data-next] {
+  border-color: var(--code-fg);
+}
+
+.field:has(.input:focus) .box[data-next]::after {
+  content: "";
+  width: 1.5px;
+  height: 40%;
+  background: var(--code-fg);
+  animation: otpCaret 1s step-end infinite;
+}
+
+.wrap[data-phase="error"] .box {
+  border-color: var(--otp-error);
+}
+
+/* reduced-motion では束ねないので、合否は縁の色だけで出す */
+.wrap[data-phase="success"] .box,
+.wrap[data-phase="verified"] .box {
+  border-color: var(--ai);
+}
+
+/* Verified を出すあいだ枠は隠す(reduced-motion では束ねて消さないので、ここで消す) */
+.wrap[data-phase="verified"] .row {
+  visibility: hidden;
+}
+
+.digit {
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(20px, 6vw, 26px);
+  line-height: 1;
+  color: var(--code-fg);
+  will-change: transform;
+}
+
+/* 枠全体に重ねた1本の input。字もキャレットも見せず、入力だけを受ける */
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: transparent;
+  caret-color: transparent;
+  font-size: 16px; /* iOS の自動ズームを避ける */
+  letter-spacing: 2em;
+  outline: none;
+  cursor: text;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.input::selection {
+  background: transparent;
+}
+
+.verified {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--ai);
+  pointer-events: none;
+  animation: otpVerified 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.check {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: var(--ai);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.status {
+  margin: 0;
+  min-height: 1.4em;
+  font-size: 13px;
+  color: rgba(233, 233, 227, 0.7);
+}
+
+.wrap[data-phase="error"] .status {
+  color: var(--otp-error);
+}
+
+.wrap[data-phase="success"] .status,
+.wrap[data-phase="verified"] .status {
+  color: var(--ai);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.btn {
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--code-fg);
+  background: transparent;
+  border: 1px solid rgba(233, 233, 227, 0.3);
+  border-radius: 999px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--code-fg);
+  outline-offset: 3px;
+}
+
+@keyframes otpCaret {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes otpVerified {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field:has(.input:focus) .box[data-next]::after {
+    animation: none;
+  }
+
+  .verified {
+    animation: none;
+  }
+}

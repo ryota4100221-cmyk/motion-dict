@@ -122,6 +122,7 @@ import { expandingSearch } from "./expanding-search";
 import { flipCard } from "./flip-card";
 import { floatingLabel } from "./floating-label";
 import { passwordStrength } from "./password-strength";
+import { otpInput } from "./otp-input";
 import { notificationBadge } from "./notification-badge";
 import { phoneRing } from "./phone-ring";
 import { dropdownReveal } from "./dropdown-reveal";
@@ -432,6 +433,7 @@ const all: MotionEntry[] = [
   ticketTear,
   floatingLabel,
   passwordStrength,
+  otpInput,
   expandingSearch,
   dropdownReveal,
   morphingDropdown,

@@ -158,6 +158,7 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "flip-card": d(() => import("./FlipCard")),
   "floating-label": d(() => import("./FloatingLabel")),
   "password-strength": d(() => import("./PasswordStrength")),
+  "otp-input": d(() => import("./OtpInput")),
   "notification-badge": d(() => import("./NotificationBadge")),
   "phone-ring": d(() => import("./PhoneRing")),
   "dropdown-reveal": d(() => import("./DropdownReveal")),
