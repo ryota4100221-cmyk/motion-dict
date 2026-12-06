@@ -1,0 +1,162 @@
+.sheet {
+  display: grid;
+  gap: 26px;
+  justify-items: center;
+  width: min(100% - 32px, 620px);
+  margin: 0 auto;
+  padding: 0;
+  border: 0;
+  color: var(--code-fg);
+}
+
+.question {
+  display: grid;
+  gap: 8px;
+  padding: 0;
+  text-align: center;
+  font-size: 17px;
+  letter-spacing: 0.01em;
+  color: rgba(233, 233, 227, 0.86);
+}
+
+.folio {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(233, 233, 227, 0.42);
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px 30px;
+}
+
+/* label 全体がヒット領域。丸ははみ出すので行の高さは 48px 以上取る */
+.choice {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 14px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+/* radio は見た目だけ消して残す(Tab・矢印キー・読み上げはそのまま) */
+.input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.word {
+  position: relative;
+  display: inline-block;
+  padding: 6px 4px;
+  font-size: 19px;
+  letter-spacing: 0.01em;
+  color: rgba(233, 233, 227, 0.62);
+  transition: color 0.2s;
+}
+
+.input:checked + .word {
+  color: var(--code-fg);
+}
+
+.ring {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 120ms;
+}
+
+/* 待機中は描き終えた姿のまま透明にしておく＝外すときは丸ごとフェードで消える */
+.ring path {
+  fill: none;
+  stroke: var(--ai);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+/* 下書き: ホバー(マウスのみ)・キーボードのフォーカス・自走の予告 */
+@media (hover: hover) {
+  .choice:hover .input:not(:checked) + .word .ring {
+    opacity: var(--cs-ghost);
+  }
+  .choice:hover .input:not(:checked) + .word .ring path {
+    animation: csGhost var(--cs-dur) cubic-bezier(0.34, 0.02, 0.22, 1) both;
+  }
+}
+
+.input:focus-visible:not(:checked) + .word .ring,
+.choice[data-preview] .input:not(:checked) + .word .ring {
+  opacity: var(--cs-ghost);
+}
+
+.input:focus-visible:not(:checked) + .word .ring path,
+.choice[data-preview] .input:not(:checked) + .word .ring path {
+  animation: csGhost var(--cs-dur) cubic-bezier(0.34, 0.02, 0.22, 1) both;
+}
+
+/* 選んだ: 下書きと別名の keyframes なので、下書き済みでも頭から描き直す */
+.input:checked + .word .ring {
+  opacity: 1;
+}
+
+.input:checked + .word .ring path {
+  animation: csMark var(--cs-dur) cubic-bezier(0.34, 0.02, 0.22, 1) both;
+}
+
+.input:focus-visible + .word {
+  outline: 1px dashed rgba(233, 233, 227, 0.35);
+  outline-offset: 14px;
+}
+
+@keyframes csGhost {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes csMark {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .choices {
+    gap: 10px 18px;
+  }
+  .word {
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    transition: none;
+  }
+  .ring path,
+  .choice:hover .input:not(:checked) + .word .ring path,
+  .input:focus-visible:not(:checked) + .word .ring path,
+  .input:checked + .word .ring path {
+    animation: none;
+  }
+}

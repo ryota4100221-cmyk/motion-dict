@@ -123,6 +123,7 @@ import { flipCard } from "./flip-card";
 import { floatingLabel } from "./floating-label";
 import { passwordStrength } from "./password-strength";
 import { otpInput } from "./otp-input";
+import { circleSelect } from "./circle-select";
 import { notificationBadge } from "./notification-badge";
 import { phoneRing } from "./phone-ring";
 import { dropdownReveal } from "./dropdown-reveal";
@@ -434,6 +435,7 @@ const all: MotionEntry[] = [
   floatingLabel,
   passwordStrength,
   otpInput,
+  circleSelect,
   expandingSearch,
   dropdownReveal,
   morphingDropdown,
