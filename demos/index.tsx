@@ -262,4 +262,5 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "countdown-timer": d(() => import("./CountdownTimer")),
   "jello-wobble": d(() => import("./JelloWobble")),
   "blossom-bloom": d(() => import("./BlossomBloom")),
+  "clock-hand-sweep": d(() => import("./ClockHandSweep")),
 };

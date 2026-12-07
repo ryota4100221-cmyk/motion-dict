@@ -1,0 +1,119 @@
+.list {
+  display: grid;
+  gap: 10px;
+  width: min(100% - 32px, 520px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 6px 12px 4px;
+  border-bottom: 1px solid rgba(233, 233, 227, 0.24);
+}
+
+.text {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.folio {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(233, 233, 227, 0.42);
+}
+
+.title {
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  color: var(--code-fg);
+}
+
+/* ヒット領域は 44px 以上。文字はアイコンの横に添える */
+.btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 6px 14px 6px 8px;
+  border: 1px solid rgba(233, 233, 227, 0.24);
+  border-radius: 999px;
+  background: transparent;
+  color: rgba(233, 233, 227, 0.62);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 250ms ease-in-out, border-color 250ms ease-in-out;
+}
+
+.btn:hover,
+.btn[data-saved] {
+  color: var(--code-fg);
+  border-color: rgba(233, 233, 227, 0.45);
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--code-fg);
+  outline-offset: 3px;
+}
+
+.icon {
+  display: block;
+  width: 30px;
+  height: 30px;
+  overflow: visible;
+  transform-origin: center;
+}
+
+.face {
+  fill: transparent;
+  stroke: var(--code-fg);
+  transition: fill 250ms ease-in-out, stroke 250ms ease-in-out;
+}
+
+/* 針の軸は文字盤の中心(viewBox の 12,12) */
+.hand {
+  stroke: var(--code-fg);
+  transform-box: view-box;
+  transform-origin: 12px 12px;
+  transition: stroke 250ms ease-in-out;
+}
+
+/* 保存中: 円をアクセントで塗り、針を地の色に */
+.btn[data-saved] .face {
+  fill: var(--ai);
+  stroke: var(--ai);
+}
+
+.btn[data-saved] .hand {
+  stroke: var(--sumi);
+}
+
+.label {
+  min-width: 7.5em;
+  text-align: left;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 16px;
+  }
+
+  .label {
+    display: none;
+  }
+
+  .btn {
+    padding: 8px;
+  }
+}
