@@ -1,0 +1,220 @@
+.wrap {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  width: min(100% - 32px, 480px);
+  margin: 0 auto;
+}
+
+/* 選んだタブの中身(動きの主役はタブバーなので、ここは静かに差し替えるだけ) */
+.screen {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  text-align: center;
+}
+
+.folio {
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(233, 233, 227, 0.55);
+}
+
+.title {
+  font-size: 22px;
+  letter-spacing: 0.01em;
+  color: var(--code-fg);
+}
+
+.bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  padding: 8px;
+  border: 1px solid rgba(233, 233, 227, 0.24);
+  border-radius: 26px;
+  background: rgba(233, 233, 227, 0.05);
+}
+
+/* ヒット領域は 44px 以上 */
+.tab {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 64px;
+  padding: 8px 4px 12px;
+  border: 0;
+  border-radius: 18px;
+  background: transparent;
+  color: rgba(233, 233, 227, 0.55);
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 200ms ease-out;
+}
+
+.tab[aria-selected="true"] {
+  color: var(--code-fg);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--code-fg);
+  outline-offset: 2px;
+}
+
+.icon {
+  display: block;
+  width: 36px;
+  height: 36px;
+  overflow: visible;
+}
+
+.label {
+  line-height: 1;
+}
+
+/* 選択中の印(アクセントは印だけ) */
+.dot {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--ai);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.tab[aria-selected="true"] .dot {
+  opacity: 1;
+}
+
+/* ── 部品ごとの動き。選ばれた瞬間に1回だけ(観察元 kate.fm の pr-ico-*) ── */
+.gustA,
+.gustB,
+.squeeze,
+.drip,
+.petals,
+.heart,
+.tap {
+  transform-box: fill-box;
+}
+
+.squeeze {
+  transform-origin: 50% 100%;
+}
+
+.petals,
+.heart,
+.tap {
+  transform-origin: 50% 50%;
+}
+
+.tab[aria-selected="true"] .gustA,
+.tab[aria-selected="true"] .gustB {
+  animation: gust var(--tbi-dur) cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+.tab[aria-selected="true"] .gustB {
+  animation-delay: var(--tbi-lag);
+}
+
+.tab[aria-selected="true"] .squeeze {
+  animation: squeeze var(--tbi-dur) cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.tab[aria-selected="true"] .drip {
+  animation: drip var(--tbi-dur) calc(var(--tbi-lag) + 0.03s) cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.tab[aria-selected="true"] .petals {
+  animation: bloom var(--tbi-dur) cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.tab[aria-selected="true"] .heart {
+  animation: bloom var(--tbi-dur) var(--tbi-lag) cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+.tab[aria-selected="true"] .tap {
+  animation: tap var(--tbi-dur) cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes gust {
+  0% {
+    translate: 0 0;
+  }
+  40% {
+    translate: calc(1.6px * var(--tbi-amt)) 0;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+
+@keyframes squeeze {
+  0% {
+    scale: 1;
+  }
+  35% {
+    scale: calc(1 + 0.06 * var(--tbi-amt)) calc(1 - 0.1 * var(--tbi-amt));
+  }
+  100% {
+    scale: 1;
+  }
+}
+
+@keyframes drip {
+  0% {
+    translate: 0 calc(-4px * var(--tbi-amt));
+    opacity: 0;
+  }
+  100% {
+    translate: 0 0;
+    opacity: 1;
+  }
+}
+
+@keyframes bloom {
+  0% {
+    scale: calc(1 - 0.18 * var(--tbi-amt));
+    opacity: calc(1 - 0.6 * min(var(--tbi-amt), 1));
+  }
+  100% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes tap {
+  0% {
+    scale: 1;
+    translate: 0 0;
+  }
+  35% {
+    scale: calc(1 - 0.14 * var(--tbi-amt));
+    translate: 0 calc(1px * var(--tbi-amt));
+  }
+  100% {
+    scale: 1;
+    translate: 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tab[aria-selected="true"] .gustA,
+  .tab[aria-selected="true"] .gustB,
+  .tab[aria-selected="true"] .squeeze,
+  .tab[aria-selected="true"] .drip,
+  .tab[aria-selected="true"] .petals,
+  .tab[aria-selected="true"] .heart,
+  .tab[aria-selected="true"] .tap {
+    animation: none;
+  }
+}

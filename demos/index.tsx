@@ -263,4 +263,5 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "jello-wobble": d(() => import("./JelloWobble")),
   "blossom-bloom": d(() => import("./BlossomBloom")),
   "clock-hand-sweep": d(() => import("./ClockHandSweep")),
+  "tab-bar-icons": d(() => import("./TabBarIcons")),
 };

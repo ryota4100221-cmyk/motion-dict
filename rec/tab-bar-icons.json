@@ -1,0 +1,9 @@
+{
+  "note": "自走ループ1周（Index→Ink→Saved→Try→Index と1.4秒ごとに選択が送られ、選ばれたタブのアイコンだけが線の押し・ペン先の縮みと滴・花の開き・指の沈みを1回ずつ演じる）。周期5.6秒で継ぎ目を揃える",
+  "zoom": 1.6,
+  "cursor": false,
+  "keepHead": true,
+  "settle": 600,
+  "steps": [{ "do": "wait", "ms": 5400 }],
+  "tail": 200
+}

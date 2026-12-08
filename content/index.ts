@@ -239,6 +239,7 @@ import { misregistration } from "./misregistration";
 import { burnAway } from "./burn-away";
 import { channelSwitch } from "./channel-switch";
 import { clockHandSweep } from "./clock-hand-sweep";
+import { tabBarIcons } from "./tab-bar-icons";
 
 // 掲載順(カテゴリ順=hover→scroll→text→transition→media→ui→loading)
 const all: MotionEntry[] = [
@@ -383,6 +384,7 @@ const all: MotionEntry[] = [
   notchedCorner,
   accordion,
   tabIndicator,
+  tabBarIcons,
   gooeyEffect,
   stepper,
   storyProgress,
