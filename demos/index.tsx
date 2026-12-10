@@ -58,6 +58,7 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "scroll-unroll": d(() => import("./ScrollUnroll")),
   "counter-scale": d(() => import("./CounterScale")),
   "ken-burns": d(() => import("./KenBurns")),
+  "scrolling-screenshot": d(() => import("./ScrollingScreenshot")),
   "duotone-hover": d(() => import("./DuotoneHover")),
   "border-draw": d(() => import("./BorderDraw")),
   "image-trail": d(() => import("./ImageTrail")),

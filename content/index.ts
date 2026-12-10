@@ -46,6 +46,7 @@ import { clipReveal } from "./clip-reveal";
 import { scrollUnroll } from "./scroll-unroll";
 import { counterScale } from "./counter-scale";
 import { kenBurns } from "./ken-burns";
+import { scrollingScreenshot } from "./scrolling-screenshot";
 import { duotoneHover } from "./duotone-hover";
 import { imageParallaxHover } from "./image-parallax-hover";
 import { blurLoad } from "./blur-load";
@@ -343,6 +344,7 @@ const all: MotionEntry[] = [
   scrollUnroll,
   counterScale,
   kenBurns,
+  scrollingScreenshot,
   duotoneHover,
   imageParallaxHover,
   blurLoad,
