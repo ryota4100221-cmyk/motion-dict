@@ -125,6 +125,7 @@ import { floatingLabel } from "./floating-label";
 import { passwordStrength } from "./password-strength";
 import { otpInput } from "./otp-input";
 import { circleSelect } from "./circle-select";
+import { jiggleMode } from "./jiggle-mode";
 import { notificationBadge } from "./notification-badge";
 import { phoneRing } from "./phone-ring";
 import { dropdownReveal } from "./dropdown-reveal";
@@ -442,6 +443,7 @@ const all: MotionEntry[] = [
   passwordStrength,
   otpInput,
   circleSelect,
+  jiggleMode,
   expandingSearch,
   dropdownReveal,
   morphingDropdown,
