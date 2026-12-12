@@ -126,6 +126,7 @@ import { passwordStrength } from "./password-strength";
 import { otpInput } from "./otp-input";
 import { circleSelect } from "./circle-select";
 import { jiggleMode } from "./jiggle-mode";
+import { longPressMenu } from "./long-press-menu";
 import { notificationBadge } from "./notification-badge";
 import { phoneRing } from "./phone-ring";
 import { dropdownReveal } from "./dropdown-reveal";
@@ -444,6 +445,7 @@ const all: MotionEntry[] = [
   otpInput,
   circleSelect,
   jiggleMode,
+  longPressMenu,
   expandingSearch,
   dropdownReveal,
   morphingDropdown,

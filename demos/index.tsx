@@ -266,4 +266,5 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "clock-hand-sweep": d(() => import("./ClockHandSweep")),
   "tab-bar-icons": d(() => import("./TabBarIcons")),
   "jiggle-mode": d(() => import("./JiggleMode")),
+  "long-press-menu": d(() => import("./LongPressMenu")),
 };

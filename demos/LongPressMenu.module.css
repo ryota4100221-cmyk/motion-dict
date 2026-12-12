@@ -1,0 +1,179 @@
+/* 観察元(pixlpin.com)の --ease-spring そのまま: 1.083 まで行き過ぎて戻るばね */
+.wrap {
+  --lpm-spring: linear(0, 0.043, 0.15, 0.291, 0.444, 0.593, 0.727, 0.84, 0.929, 0.995, 1.041, 1.068, 1.081, 1.083, 1.078, 1.068, 1.056, 1.043, 1.031, 1.02, 1.011, 1.004, 0.999, 0.996, 0.994, 0.993, 0.993, 0.994, 0.995, 0.996, 0.997, 0.998, 1);
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: min(100% - 24px, 360px);
+  margin: 0 auto 22px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.folio {
+  justify-self: start;
+  margin: 0;
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(233, 233, 227, 0.55);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: 100%;
+}
+
+.plate {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #1c1c1a;
+  cursor: pointer;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-touch-callout: none;
+}
+
+.plate img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.caption {
+  position: absolute;
+  left: 7px;
+  bottom: 5px;
+  font-family: var(--font-mono), monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: #f4f3ee;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+/* 押した1枚だけが暗幕より上に浮き、少し大きく・少し傾く */
+.plate[data-lifted] {
+  z-index: 3;
+  transform: scale(1.04) rotate(-2deg);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.45);
+  animation: lpm-lift 0.32s var(--lpm-spring);
+}
+
+@keyframes lpm-lift {
+  0% {
+    transform: none;
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+}
+
+.status {
+  justify-self: start;
+  min-height: 1.4em;
+  margin: 0;
+  font-size: 12px;
+  color: rgba(233, 233, 227, 0.6);
+}
+
+/* 暗幕: 舞台全面。押すと閉じる */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.55);
+  animation: lpm-fade 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes lpm-fade {
+  0% {
+    opacity: 0;
+  }
+}
+
+/* 押した点の印(ライムは印だけ) */
+.press {
+  position: absolute;
+  z-index: 4;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border: 2px solid var(--ai);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.action {
+  position: absolute;
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: #f4f3ee;
+  color: var(--sumi);
+  cursor: pointer;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: lpm-pop 0.32s var(--lpm-spring) calc(var(--lpm-i) * var(--lpm-stagger)) backwards;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.action svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  pointer-events: none;
+}
+
+.action[data-over] {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 2px var(--ai);
+}
+
+.action:focus-visible {
+  outline: 2px solid var(--ai);
+  outline-offset: 3px;
+}
+
+@keyframes lpm-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+/* reduced-motion: 浮き・傾き・ばねの出現を止め、暗幕とボタンはその場で出す。指している印は枠だけ */
+.wrap[data-reduce] .plate[data-lifted] {
+  transform: none;
+  animation: none;
+  outline: 2px solid var(--ai);
+  outline-offset: 2px;
+}
+
+.wrap[data-reduce] ~ .scrim,
+.wrap[data-reduce] ~ .action {
+  animation: none;
+}
+
+.wrap[data-reduce] ~ .action {
+  transition: none;
+}
+
+.wrap[data-reduce] ~ .action[data-over] {
+  transform: none;
+}
