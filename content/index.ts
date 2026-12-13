@@ -166,6 +166,7 @@ import { scrollScrub } from "./scroll-scrub";
 import { ambientFloat } from "./ambient-float";
 import { steamRise } from "./steam-rise";
 import { eyeBlink } from "./eye-blink";
+import { sleepingZzz } from "./sleeping-zzz";
 import { orbit } from "./orbit";
 import { radialCarousel } from "./radial-carousel";
 import { coverFlow } from "./cover-flow";
@@ -468,6 +469,7 @@ const all: MotionEntry[] = [
   ambientFloat,
   steamRise,
   eyeBlink,
+  sleepingZzz,
   orbit,
   pendulumSwing,
   topple,

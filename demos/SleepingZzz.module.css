@@ -1,0 +1,161 @@
+/* 観察元(42px の蜂カーソル・12〜16px の z)を、アバター 132px・z 21〜28px にして中央に置く */
+.field {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 16px;
+  width: 100%;
+  height: 280px;
+}
+
+.avatar {
+  position: relative;
+  width: 132px;
+  height: 132px;
+}
+
+.face {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: rgba(233, 233, 227, 0.86);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 60%;
+}
+
+.open circle {
+  fill: rgba(233, 233, 227, 0.86);
+  stroke: none;
+}
+
+/* 眠っている間だけ、本体がゆっくり呼吸する(観察元: scale 1.05・2.4s alternate) */
+.asleep .face {
+  animation: zzBreathe 2.4s ease-in-out infinite alternate;
+}
+
+@keyframes zzBreathe {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.05);
+  }
+}
+
+/* 在席の印: 起きている間だけライムで塗る */
+.dot {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: #141414;
+  border: 2px solid rgba(233, 233, 227, 0.45);
+}
+
+.dotOn {
+  background: var(--ai);
+  border-color: var(--ai);
+}
+
+/* Z は右上の1点に重ねて置き、時間差で同じ軌道を辿らせる */
+.zzz {
+  position: absolute;
+  top: 18px;
+  right: 2px;
+  pointer-events: none;
+  font-family: var(--font-display), serif;
+  font-style: italic;
+  line-height: 1;
+  color: rgba(233, 233, 227, 0.9);
+}
+
+.z {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  font-style: italic;
+  opacity: 0;
+  animation-name: zzRise;
+  animation-duration: var(--zz-cycle);
+  animation-timing-function: cubic-bezier(0.2, 0.7, 0.1, 1);
+  animation-iteration-count: infinite;
+}
+
+/* transform は 25% に書かない＝0%→100% を一続きで補間し、opacity だけ 25% で灯る */
+@keyframes zzRise {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--zz-dx), var(--zz-dy));
+  }
+}
+
+.status {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  min-height: 38px;
+  margin: 0;
+  color: rgba(233, 233, 227, 0.62);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+.name {
+  color: rgba(233, 233, 227, 0.86);
+}
+
+.nod {
+  padding: 10px 18px;
+  background: transparent;
+  color: rgba(233, 233, 227, 0.62);
+  border: 1px solid rgba(233, 233, 227, 0.24);
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nod:hover {
+  color: rgba(233, 233, 227, 0.86);
+  border-color: rgba(233, 233, 227, 0.45);
+}
+
+.nod:focus-visible {
+  outline: 2px solid var(--code-fg);
+  outline-offset: 3px;
+}
+
+/* reduced-motion: 呼吸とZを止め、Zを最終位置へ等間隔に斜めに並べて静止させる(眠る・起きるは残す) */
+.still .asleep .face {
+  animation: none;
+}
+
+.still .z {
+  animation: none;
+  opacity: 0.8;
+  transform: translate(calc(var(--zz-dx) * var(--zz-at)), calc(var(--zz-dy) * var(--zz-at)));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .asleep .face {
+    animation: none;
+  }
+  .z {
+    animation: none;
+    opacity: 0.8;
+    transform: translate(calc(var(--zz-dx) * var(--zz-at)), calc(var(--zz-dy) * var(--zz-at)));
+  }
+}

@@ -182,6 +182,7 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "breathing-glow": d(() => import("./BreathingGlow")),
   "heartbeat": d(() => import("./Heartbeat")),
   "eye-blink": d(() => import("./EyeBlink")),
+  "sleeping-zzz": d(() => import("./SleepingZzz")),
   "motion-path": d(() => import("./MotionPath")),
   "progressive-blur": d(() => import("./ProgressiveBlur")),
   "block-reveal": d(() => import("./BlockReveal")),
