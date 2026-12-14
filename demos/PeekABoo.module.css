@@ -1,0 +1,266 @@
+/* 観察元(panko.dk のフッター・幅 --hole の楕円の穴から顔が出る)を、穴 200px・顔 220px にして地面の線の上に置く */
+.field {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: 300px;
+  margin-inline: auto;
+}
+
+/* 地面(ページの末尾の罫)。穴はこの線の上に開いている */
+.ground {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 178px;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(233, 233, 227, 0.32);
+}
+
+.label {
+  color: rgba(233, 233, 227, 0.5);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.hole {
+  position: absolute;
+  left: 50%;
+  top: 169px;
+  width: 200px;
+  height: 18px;
+  margin-left: -100px;
+}
+
+.pit {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #050505;
+  box-shadow: 0 0 0 1px rgba(233, 233, 227, 0.32);
+}
+
+/* 顔の箱の下端＝穴の中心線。顔はこの箱の外(下)へは描かれない */
+.peek {
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  width: 220px;
+  height: 132px;
+  margin-left: -110px;
+}
+
+.head {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.face {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: translateY(100%);
+}
+
+.skull,
+.ear {
+  fill: #161616;
+  stroke: rgba(233, 233, 227, 0.86);
+  stroke-width: 2;
+}
+
+.eye {
+  fill: rgba(233, 233, 227, 0.92);
+}
+
+.mouth {
+  fill: none;
+  stroke: rgba(233, 233, 227, 0.86);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* 縁をつかむ手。顔の箱の外＝切り抜きの手前に置き、穴の縁に重ねる */
+.hands {
+  position: absolute;
+  left: 0;
+  bottom: -15px;
+  width: 220px;
+  height: 30px;
+  overflow: visible;
+  opacity: 0;
+  transform: translateY(16%);
+  transition:
+    transform 0.35s cubic-bezier(0.34, 1.4, 0.64, 1),
+    opacity 0.2s;
+}
+
+.paw ellipse {
+  fill: #161616;
+  stroke: rgba(233, 233, 227, 0.86);
+  stroke-width: 2;
+}
+
+.paw path {
+  fill: none;
+  stroke: rgba(233, 233, 227, 0.6);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+/* 出る: 下から -o% まで行き過ぎ、+0.28o → -0.28o → +0.07o と減衰して止まる(観察元 o=9) */
+.isUp .face {
+  transform: none;
+  animation: pkPop var(--pk-pop) 0.15s both;
+}
+
+/* 手は顔が出て 0.55s 後に、行き過ぎのあるカーブで縁へ掛かる */
+.isUp .hands {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.55s, 0.55s;
+}
+
+/* 引っ込む: 少し沈み → 伸び上がって(-1.22o%) → 加速して穴へ落ちる */
+.isDucked .face {
+  animation: pkDuck 0.75s 0.05s both;
+}
+
+.isDucked .hands {
+  opacity: 0;
+  transform: translateY(-6%);
+  transition:
+    transform 0.2s ease-out,
+    opacity 0.15s 0.05s;
+}
+
+@keyframes pkPop {
+  0% {
+    transform: translateY(100%);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  45% {
+    transform: translateY(calc(var(--pk-o) * -1%));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.4);
+  }
+  63% {
+    transform: translateY(calc(var(--pk-o) * 0.278%));
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1);
+  }
+  78% {
+    transform: translateY(calc(var(--pk-o) * -0.278%));
+    animation-timing-function: cubic-bezier(0.5, 0, 0.7, 0.4);
+  }
+  90% {
+    transform: translateY(calc(var(--pk-o) * 0.067%));
+    animation-timing-function: ease-out;
+  }
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes pkDuck {
+  0% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1);
+  }
+  12% {
+    transform: translateY(calc(var(--pk-o) * 0.167%));
+    animation-timing-function: cubic-bezier(0.2, 0.7, 0.4, 1);
+  }
+  42% {
+    transform: translateY(calc(var(--pk-o) * -1.222%));
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.35);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+.status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 224px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: rgba(233, 233, 227, 0.62);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+/* 顔を出している間だけライムで塗る印 */
+.mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(233, 233, 227, 0.45);
+}
+
+.markOn {
+  background: var(--ai);
+  border-color: var(--ai);
+}
+
+.replay {
+  position: absolute;
+  left: 50%;
+  top: 252px;
+  transform: translateX(-50%);
+  padding: 9px 18px;
+  background: transparent;
+  color: rgba(233, 233, 227, 0.62);
+  border: 1px solid rgba(233, 233, 227, 0.24);
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.replay:hover {
+  color: rgba(233, 233, 227, 0.86);
+  border-color: rgba(233, 233, 227, 0.45);
+}
+
+.replay:focus-visible {
+  outline: 2px solid var(--code-fg);
+  outline-offset: 3px;
+}
+
+/* reduced-motion: 出る・引っ込むの動きを止め、顔と手を出したまま静止させる(観察元と同じ) */
+.still .face {
+  animation: none !important;
+}
+
+.still .isUp .face,
+.still .isDucked .face {
+  transform: none;
+}
+
+.still .hands {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face {
+    animation: none !important;
+  }
+  .isUp .face,
+  .isDucked .face {
+    transform: none;
+  }
+  .hands {
+    transition: none;
+  }
+}
