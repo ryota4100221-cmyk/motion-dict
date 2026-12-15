@@ -1,0 +1,144 @@
+/* 観察元(catcafe.juliaartstudio.com のマーキー帯の下・幅96pxの猫が帯の下端を往復)を、幅72pxのキャラにして帯の下端に置く */
+.field {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  height: 250px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+
+/* 帯の上に流れる柱(観察元はマーキー)。ここは止めておき、主役の往復だけを見せる */
+.running {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 4px 12px;
+  border-top: 1px solid rgba(233, 233, 227, 0.24);
+  color: rgba(233, 233, 227, 0.62);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(233, 233, 227, 0.32);
+}
+
+/* キャラが住む帯。下端の線が地面。横にはみ出さないよう切る */
+.band {
+  position: relative;
+  height: 118px;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(233, 233, 227, 0.45);
+}
+
+/* 振り向く場所の印(ライムは印だけ)。キャラの中心＝両端から幅の半分の位置 */
+.turnMark {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  height: 8px;
+  margin-left: -1px;
+  background: var(--ai);
+}
+
+.turnStart {
+  left: calc(var(--pw-walker) / 2);
+}
+
+.turnEnd {
+  left: calc(100% - var(--pw-walker) / 2);
+}
+
+/* 歩く箱: 横移動と向き(scaleX)だけ。WAAPI で transform を掛ける。中心を軸に裏返る */
+.walker {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--pw-walker);
+  height: var(--pw-walker);
+  will-change: transform;
+}
+
+/* 弾む絵: 足元を支点に、2歩で1周(2歩目は0.75倍) */
+.body {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  animation: pwStep var(--pw-step) ease-in-out infinite;
+}
+
+@keyframes pwStep {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg);
+  }
+  25% {
+    transform: translateY(calc(var(--pw-lift) * -1)) rotate(1.5deg);
+  }
+  50% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  75% {
+    transform: translateY(calc(var(--pw-lift) * -0.75)) rotate(2deg);
+  }
+}
+
+.ink {
+  fill: #161616;
+  stroke: rgba(233, 233, 227, 0.86);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.tail,
+.leg {
+  fill: none;
+  stroke: rgba(233, 233, 227, 0.86);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.eye {
+  fill: rgba(233, 233, 227, 0.92);
+}
+
+.whisker {
+  fill: none;
+  stroke: rgba(233, 233, 227, 0.5);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+.caption {
+  margin: 16px 0 0;
+  color: rgba(233, 233, 227, 0.86);
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+
+.sub {
+  color: rgba(233, 233, 227, 0.55);
+  font-size: 12px;
+}
+
+/* reduced-motion: 弾みを止め、左端で右向きのまま静止(観察元は animation: none) */
+.still .body {
+  animation: none;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body {
+    animation: none;
+    transform: none;
+  }
+}

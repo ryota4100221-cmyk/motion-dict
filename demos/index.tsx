@@ -184,6 +184,7 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "eye-blink": d(() => import("./EyeBlink")),
   "sleeping-zzz": d(() => import("./SleepingZzz")),
   "peek-a-boo": d(() => import("./PeekABoo")),
+  "patrol-walk": d(() => import("./PatrolWalk")),
   "motion-path": d(() => import("./MotionPath")),
   "progressive-blur": d(() => import("./ProgressiveBlur")),
   "block-reveal": d(() => import("./BlockReveal")),
