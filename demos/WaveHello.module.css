@@ -1,0 +1,117 @@
+/* 観察元(siman.li ヒーローの渡し守)の細い線の人物を、高さ 230px の人物にして床の罫の上に立たせる */
+.field {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  height: 320px;
+  margin-inline: auto;
+}
+
+.figure {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 240px;
+  height: 230px;
+  margin-left: -120px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 24px;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.figure svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.figure:focus-visible {
+  outline: 2px dashed rgba(233, 233, 227, 0.5);
+  outline-offset: 4px;
+}
+
+.limb {
+  fill: none;
+  stroke: rgba(233, 233, 227, 0.86);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.body,
+.head,
+.hand {
+  fill: #161616;
+  stroke: rgba(233, 233, 227, 0.86);
+  stroke-width: 2.4;
+}
+
+.eye {
+  fill: rgba(233, 233, 227, 0.92);
+}
+
+.mouth {
+  fill: none;
+  stroke: rgba(233, 233, 227, 0.86);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* 原点(肩)を軸に回す。SVG の部品は transform-box: view-box で、0 0 が translate 後の肩になる */
+.arm {
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* 床(ページの罫)。人物の足元に引く */
+.ground {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 212px;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(233, 233, 227, 0.32);
+  pointer-events: none;
+}
+
+.label {
+  color: rgba(233, 233, 227, 0.5);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 262px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: rgba(233, 233, 227, 0.62);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+/* 挨拶している間だけライムで塗る印 */
+.mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(233, 233, 227, 0.45);
+}
+
+.markOn {
+  background: var(--ai);
+  border-color: var(--ai);
+}

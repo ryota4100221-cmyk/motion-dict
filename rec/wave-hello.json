@@ -1,0 +1,13 @@
+{
+  "note": "撮影開始と同時に人物をクリック → 腕を肩から118°まで振り上げ、146°↔112°と2回振って下ろす(1.6s) → もう一度クリックしてもう1回 → 腕を下ろした状態(始まりと同じ)で終える",
+  "zoom": 1.3,
+  "before": [
+    { "do": "wait", "ms": 2200 }
+  ],
+  "steps": [
+    { "do": "click", "sel": "button[aria-label='Say hello to the figure']", "dur": 150 },
+    { "do": "wait", "ms": 1900 },
+    { "do": "click", "sel": "button[aria-label='Say hello to the figure']", "dur": 150 },
+    { "do": "wait", "ms": 1900 }
+  ]
+}

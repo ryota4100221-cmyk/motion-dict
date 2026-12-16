@@ -169,6 +169,7 @@ import { eyeBlink } from "./eye-blink";
 import { sleepingZzz } from "./sleeping-zzz";
 import { peekABoo } from "./peek-a-boo";
 import { patrolWalk } from "./patrol-walk";
+import { waveHello } from "./wave-hello";
 import { orbit } from "./orbit";
 import { radialCarousel } from "./radial-carousel";
 import { coverFlow } from "./cover-flow";
@@ -474,6 +475,7 @@ const all: MotionEntry[] = [
   sleepingZzz,
   peekABoo,
   patrolWalk,
+  waveHello,
   orbit,
   pendulumSwing,
   topple,
