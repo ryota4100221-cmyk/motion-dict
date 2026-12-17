@@ -1,0 +1,155 @@
+/* 観察元(siman.li ヒーローの空)の細い線の鳥を、幅 32px の鳥にして暗い舞台の空に飛ばす */
+.field {
+  position: relative;
+  width: 100%;
+  max-width: 760px;
+  height: 340px;
+  margin-inline: auto;
+}
+
+/* 空＝押せる面。群れはこの中で生まれ、外へ出たら見えなくなる */
+.sky {
+  position: absolute;
+  inset: 0 0 72px 0;
+  display: block;
+  width: 100%;
+  padding: 0;
+  overflow: hidden;
+  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  cursor: crosshair;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.sky:focus-visible {
+  outline: 2px dashed rgba(233, 233, 227, 0.5);
+  outline-offset: 4px;
+}
+
+/* 群れ1つ。先頭の鳥が (0,0)。左上へ一続きで飛び去る */
+.flock {
+  display: block;
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  animation: bird-flock-fly var(--bird-flock-flight) cubic-bezier(0.35, 0.1, 0.6, 1) forwards;
+  will-change: transform, opacity;
+}
+
+/* transform は 0% と 100% だけに書く＝7s 全体に1本のカーブ。opacity は出だし8%で現れ、82%から溶ける */
+@keyframes bird-flock-fly {
+  0% {
+    transform: translate(0, 0);
+    opacity: 0;
+  }
+  8%,
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-780px, -180px);
+    opacity: 0;
+  }
+}
+
+.bird {
+  position: absolute;
+  width: 32px;
+  height: 13px;
+  overflow: visible;
+}
+
+/* 翼の弧を、根元の線(下端)を軸に上下へ裏返す。scaleY 1 → -0.55 を往復 */
+.wing {
+  fill: none;
+  stroke: rgba(233, 233, 227, 0.88);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: bird-flock-flap var(--bird-flock-flap) ease-in-out infinite alternate;
+}
+
+@keyframes bird-flock-flap {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(-0.55);
+  }
+}
+
+/* reduced-motion: 飛ばさず羽ばたかず、押した地点に V 字のまま 1.6s 出して opacity だけで消す */
+.reduce .flock {
+  animation: bird-flock-still 1.6s ease forwards;
+}
+
+.reduce .wing {
+  animation: none;
+}
+
+@keyframes bird-flock-still {
+  0% {
+    opacity: 0;
+  }
+  20%,
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* 地平線(ページの罫)。空の下に引く */
+.horizon {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 44px;
+  display: flex;
+  justify-content: space-between;
+  padding-top: 12px;
+  border-top: 1px solid rgba(233, 233, 227, 0.32);
+  pointer-events: none;
+}
+
+.label {
+  color: rgba(233, 233, 227, 0.5);
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+}
+
+.status {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: rgba(233, 233, 227, 0.62);
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+}
+
+/* 空に群れがいる間だけライムで塗る印 */
+.mark {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(233, 233, 227, 0.45);
+}
+
+.markOn {
+  background: var(--ai);
+  border-color: var(--ai);
+}
