@@ -1,0 +1,16 @@
+{
+  "note": "空の6枠から「Try a wrong code」で違うコードを1桁ずつ入れ、列が首を振って数字がぐらつき空に戻る → 入力欄に正しいコード 418072 をキーで打つと、枠が灯ってから中央へ束ねられて消え Verified が出て、また空の6枠（始まりと同じ）に戻って終える",
+  "zoom": 1.5,
+  "before": [
+    { "do": "wait", "ms": 200 }
+  ],
+  "steps": [
+    { "do": "move", "sel": "button:has-text('Try a wrong code')", "dur": 250 },
+    { "do": "click", "sel": "button:has-text('Try a wrong code')", "dur": 150 },
+    { "do": "wait", "ms": 2000 },
+    { "do": "move", "sel": "input", "dur": 300 },
+    { "do": "type", "sel": "input", "text": "418072", "delay": 110 },
+    { "do": "wait", "ms": 2400 },
+    { "do": "leave", "dur": 300 }
+  ]
+}
