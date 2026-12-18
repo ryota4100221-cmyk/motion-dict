@@ -1,0 +1,13 @@
+{
+  "note": "起きている(在席のライム)ところから Nod off now を押すと、目が閉じて本体が呼吸し、右上から z が1つずつ斜め上へ浮かんで溶ける → 動かさずに Zzz を約3.4s 見せ → アバターの上へマウスを動かすと即座に起きて Zが消え、起きた状態(始まりと同じ)で終える",
+  "zoom": 1.15,
+  "before": [{ "do": "wait", "ms": 200 }],
+  "steps": [
+    { "do": "wait", "ms": 400 },
+    { "do": "click", "sel": "button:has-text('Nod off now')", "dur": 350 },
+    { "do": "wait", "ms": 3400 },
+    { "do": "move", "sel": "svg", "dur": 450 },
+    { "do": "wait", "ms": 700 },
+    { "do": "leave", "dur": 300 }
+  ]
+}
