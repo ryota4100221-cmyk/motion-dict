@@ -1,0 +1,20 @@
+{
+  "note": "置いておくだけで電話が 0.3s×4 回ブルッと震え左右の弧が内→外へ灯る。Ring again で鳴らし、鳴っている途中で電話を押して出る（その場で止まる）→ もう一度 Ring again で鳴らして、鳴り終わりの静かな状態（始まりと同じ）で終える",
+  "zoom": 1.5,
+  "before": [
+    { "do": "wait", "ms": 200 }
+  ],
+  "steps": [
+    { "do": "wait", "ms": 1700 },
+    { "do": "move", "sel": "button:has-text('Ring again')", "dur": 250 },
+    { "do": "click", "sel": "button:has-text('Ring again')", "dur": 150 },
+    { "do": "wait", "ms": 450 },
+    { "do": "move", "sel": "button >> nth=0", "dur": 200 },
+    { "do": "click", "sel": "button >> nth=0", "dur": 150 },
+    { "do": "wait", "ms": 800 },
+    { "do": "move", "sel": "button:has-text('Ring again')", "dur": 250 },
+    { "do": "click", "sel": "button:has-text('Ring again')", "dur": 150 },
+    { "do": "wait", "ms": 1600 },
+    { "do": "leave", "dur": 300 }
+  ]
+}
