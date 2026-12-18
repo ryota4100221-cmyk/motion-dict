@@ -1,0 +1,16 @@
+{
+  "note": "Glossary のタイルを長押し(750ms・動かさない)すると8枚が逆向き・ずれた拍で震え出す → 震えたまま Glossary を Plate の位置へドラッグして並びが滑って詰まる → Folio の位置へ戻して元の並びにする → Escape で揺れが止まり、始まりと同じ静かな並びで終える",
+  "zoom": 1.35,
+  "before": [{ "do": "wait", "ms": 200 }],
+  "steps": [
+    { "do": "drag", "fromSel": "img >> nth=1", "toSel": "img >> nth=1", "pre": 300, "dur": 750 },
+    { "do": "wait", "ms": 900 },
+    { "do": "drag", "fromSel": "img >> nth=1", "toSel": "img >> nth=3", "pre": 200, "dur": 900 },
+    { "do": "wait", "ms": 700 },
+    { "do": "drag", "fromSel": "img >> nth=1", "toSel": "img >> nth=2", "pre": 200, "dur": 800 },
+    { "do": "wait", "ms": 700 },
+    { "do": "key", "key": "Escape" },
+    { "do": "wait", "ms": 500 },
+    { "do": "leave", "dur": 300 }
+  ]
+}
