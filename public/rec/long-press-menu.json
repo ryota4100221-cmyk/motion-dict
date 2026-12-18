@@ -1,0 +1,16 @@
+{
+  "note": "Plate 02 を押したまま動かさずに待つ(700ms)と、暗幕が敷かれて図版だけが浮いて傾き、押した点のまわりに丸いボタン3つが扇にぽんぽんと開く → 離してもメニューは残るので Copy link・Open entry を順に指して膨らませ → Save to Folio を押して確定し、閉じて元の並びに戻ったところで終える",
+  "zoom": 1.3,
+  "before": [{ "do": "wait", "ms": 200 }],
+  "steps": [
+    { "do": "drag", "fromSel": "img >> nth=1", "toSel": "img >> nth=1", "pre": 300, "dur": 700 },
+    { "do": "wait", "ms": 350 },
+    { "do": "move", "sel": "button[data-lpm-action=share]", "dur": 350 },
+    { "do": "wait", "ms": 350 },
+    { "do": "move", "sel": "button[data-lpm-action=cite]", "dur": 300 },
+    { "do": "wait", "ms": 350 },
+    { "do": "click", "sel": "button[data-lpm-action=save]", "dur": 350 },
+    { "do": "wait", "ms": 1500 },
+    { "do": "leave", "dur": 300 }
+  ]
+}
