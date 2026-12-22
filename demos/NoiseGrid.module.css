@@ -1,0 +1,220 @@
+.stage {
+  user-select: none;
+}
+
+/* ヒントも帯に載せる。白黒が入れ替わる面に直接置くと読めない */
+.stage [data-md-hint] {
+  padding: 8px 10px;
+  background: #0a0a0a;
+  color: #f4f4f1;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+  background: #0a0a0a;
+  cursor: crosshair;
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.slab {
+  position: absolute;
+  margin: 0;
+  padding: 0.75em 0.95em;
+  background: #0a0a0a;
+  color: #f4f4f1;
+  font-family: var(--font-mono), monospace;
+  font-size: 11px;
+  line-height: 1.2;
+  white-space: nowrap;
+  animation: slab-in 0.9s cubic-bezier(0.87, 0, 0.13, 1) calc(0.35s + var(--i) * 0.05s) both;
+}
+
+.light {
+  background: #f4f4f1;
+  color: #0a0a0a;
+}
+
+@keyframes slab-in {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.name {
+  top: 3.4cqh;
+  left: 2.2cqw;
+  font-family: var(--font-display), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mark {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  background: var(--ai);
+}
+
+.kicker {
+  top: calc(3.4cqh + 48px);
+  left: 2.2cqw;
+}
+
+.kicker2 {
+  top: calc(3.4cqh + 48px);
+  left: calc(2.2cqw + 88px);
+}
+
+.lede {
+  top: 21.4cqh;
+  right: 2.2cqw;
+  width: min(330px, 36cqw);
+  box-sizing: border-box;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(12px, 1.15cqw, 17px);
+  line-height: 1.35;
+  white-space: normal;
+}
+
+.note {
+  top: calc(21.4cqh + clamp(56px, 5.9cqw, 84px));
+  right: 2.2cqw;
+  font-size: 10px;
+}
+
+.foot {
+  right: 2.2cqw;
+  bottom: 14px;
+}
+
+/* 帯ごと横に広げて、幅広の極太にする */
+.title {
+  position: absolute;
+  bottom: 11.6cqh;
+  left: 1.6cqw;
+  margin: 0;
+  color: #f4f4f1;
+  font-family: var(--font-display), sans-serif;
+  font-size: min(13.6cqw, 21.8cqh);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.line {
+  display: block;
+  width: max-content;
+  height: 0.89em;
+  padding: 0 0.1em;
+  overflow: hidden;
+  background: #0a0a0a;
+  white-space: nowrap;
+  transform: scaleX(1.36);
+  transform-origin: 0 0;
+}
+
+.line + .line {
+  height: 1.1em;
+  margin: 0.1em 0 0 0.62em;
+}
+
+.char {
+  position: relative;
+  top: -0.07em;
+  display: inline-block;
+  animation: char-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s + var(--c) * 0.04s) both;
+}
+
+@keyframes char-in {
+  from {
+    transform: translateY(115%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.ghost {
+  visibility: hidden;
+}
+
+.live {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.replay {
+  position: absolute;
+  top: 3.4cqh;
+  right: 2.2cqw;
+  padding: 0.8em 1em;
+  border: 1px solid #f4f4f1;
+  background: #0a0a0a;
+  color: #f4f4f1;
+  font-family: var(--font-mono), monospace;
+  font-size: 12px;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.replay:hover {
+  background: #f4f4f1;
+  color: #0a0a0a;
+}
+
+.replay:focus-visible {
+  outline: 2px solid var(--ai);
+  outline-offset: 2px;
+}
+
+/* 狭い枠・低い枠では脇の帯を減らし、見出しと面を残す */
+@container (max-width: 700px) {
+  .lede,
+  .note,
+  .foot {
+    display: none;
+  }
+}
+
+@container (max-height: 480px) {
+  .kicker,
+  .kicker2,
+  .note {
+    display: none;
+  }
+}
+
+@container (max-height: 480px) {
+  .title {
+    bottom: 50px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slab,
+  .char {
+    animation: none;
+  }
+}

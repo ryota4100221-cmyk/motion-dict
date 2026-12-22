@@ -206,6 +206,7 @@ import { floatingReactions } from "./floating-reactions";
 import { quadtreeReveal } from "./quadtree-reveal";
 import { halftone } from "./halftone";
 import { ditherDissolve } from "./dither-dissolve";
+import { noiseGrid } from "./noise-grid";
 import { spiralReveal } from "./spiral-reveal";
 import { cubeRoll } from "./cube-roll";
 import { textOnPath } from "./text-on-path";
@@ -387,6 +388,7 @@ const all: MotionEntry[] = [
   asciiEffect,
   halftone,
   ditherDissolve,
+  noiseGrid,
   spriteSheet,
   frostedGlass,
   gradientBorder,
