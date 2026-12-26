@@ -1,0 +1,10 @@
+{
+  "note": "開ききった写真から始め、Replayで幕が下りて輪郭が描かれ、文字の窓から写真が覗き、最後に全面へ開く。始まりと終わりは同じ開いた状態",
+  "zoom": 1,
+  "settle": 5600,
+  "steps": [
+    { "do": "click", "sel": "[data-knockout-replay]", "dur": 200 },
+    { "do": "wait", "ms": 5000 }
+  ],
+  "tail": 300
+}
