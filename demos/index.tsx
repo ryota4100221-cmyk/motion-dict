@@ -205,6 +205,7 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "rack-focus": d(() => import("./RackFocus")),
   "ascii-effect": d(() => import("./AsciiEffect")),
   "noise-grid": d(() => import("./NoiseGrid")),
+  "knockout-text-reveal": d(() => import("./KnockoutTextReveal")),
   "halftone": d(() => import("./Halftone")),
   "gooey-effect": d(() => import("./GooeyEffect")),
   "dvd-bounce": d(() => import("./DvdBounce")),

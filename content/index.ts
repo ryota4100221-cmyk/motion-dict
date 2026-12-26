@@ -224,6 +224,7 @@ import { topple } from "./topple";
 import { pullCordSwitch } from "./pull-cord-switch";
 import { themeToggleTransition } from "./theme-toggle-transition";
 import { weightMorph } from "./weight-morph";
+import { knockoutTextReveal } from "./knockout-text-reveal";
 import { rulerScrubber } from "./ruler-scrubber";
 import { lineBoil } from "./line-boil";
 import { holoSheen } from "./holo-sheen";
@@ -330,6 +331,7 @@ const all: MotionEntry[] = [
   slicedText,
   weightMorph,
   misregistration,
+  knockoutTextReveal,
   curtainWipe,
   crossfade,
   coverTransition,
