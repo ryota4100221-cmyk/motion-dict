@@ -137,6 +137,7 @@ import { staggerGrid } from "./stagger-grid";
 import { liquidFill } from "./liquid-fill";
 import { bootSequence } from "./boot-sequence";
 import { rubberBand } from "./rubber-band";
+import { diagonalMaskReveal } from "./diagonal-mask-reveal";
 import { hintNudge } from "./hint-nudge";
 import { knockOnNudge } from "./knock-on-nudge";
 import { targetHighlight } from "./target-highlight";
@@ -309,6 +310,7 @@ const all: MotionEntry[] = [
   scrollMarquee,
   progressiveBlur,
   rubberBand,
+  diagonalMaskReveal,
   splitTextReveal,
   blockReveal,
   typewriter,

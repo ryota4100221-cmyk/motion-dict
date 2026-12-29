@@ -1,0 +1,273 @@
+.stage {
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.stage [data-md-hint] {
+  left: calc(clamp(20px, 5.4%, 78px) + 14px);
+  color: #f4f4f1;
+  text-shadow: 0 0 6px #0a0a0a;
+}
+
+.scroller {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  touch-action: pan-y;
+  scrollbar-width: none;
+}
+
+.scroller::-webkit-scrollbar {
+  display: none;
+}
+
+.track {
+  position: relative;
+}
+
+/* 固定される1画面。寸法はすべてこの枠の幅・高さから決める */
+.frame {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  overflow: hidden;
+  container-type: size;
+}
+
+.photos,
+.photos img,
+.photoCopy,
+.dark,
+.light,
+.contours {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.photos {
+  overflow: hidden;
+  background: #0a0a0a;
+}
+
+.photos img {
+  object-fit: cover;
+  will-change: transform;
+}
+
+.photoCopy {
+  color: #f4f4f1;
+}
+
+.dark {
+  background: #0a0a0a;
+  color: #8f8f88;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.light {
+  background: #d6d6cf;
+  color: #0a0a0a;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.contours {
+  display: block;
+}
+
+/* 3枚とも同じ座標に置く。1pxでもずれると、斜辺で文字が折れて見える */
+.copy {
+  --dmr-size: min(12.4cqw, 26cqh);
+  position: absolute;
+  inset: 0;
+}
+
+.title {
+  position: absolute;
+  left: 7.2cqw;
+  top: 2.2cqh;
+  margin: 0;
+  font-family: Impact, "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  font-size: var(--dmr-size);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate3d(0, calc(var(--dmr-up, 0) * -2.45 * var(--dmr-size)), 0)
+    rotate(calc(var(--dmr-up, 0) * -2deg));
+}
+
+.line {
+  display: block;
+  height: 1.0em;
+  overflow: hidden;
+}
+
+.line > span {
+  display: block;
+  transform: translate3d(0, var(--dmr-rise, 0%), 0);
+}
+
+.arrow {
+  position: absolute;
+  left: 74.5cqw;
+  top: calc(2.2cqh + 2.2 * var(--dmr-size));
+  width: 10cqw;
+  overflow: hidden;
+  transform: translate3d(calc(var(--dmr-up, 0) * 26cqw), 0, 0);
+}
+
+.arrow svg {
+  display: block;
+  width: 100%;
+  fill: currentColor;
+  transform: translate3d(var(--dmr-arrow, 0%), 0, 0);
+}
+
+.note {
+  position: absolute;
+  left: 14.8cqw;
+  top: 74cqh;
+  transform: translate3d(var(--dmr-text, 0%), 0, 0);
+}
+
+.note p,
+.note small {
+  display: block;
+  margin: 0;
+  opacity: var(--dmr-note-o, 1);
+  transform: translate3d(0, var(--dmr-note, 0%), 0);
+}
+
+.note p {
+  font-family: "Times New Roman", Times, serif;
+  font-size: clamp(13px, 2.2cqw, 34px);
+  line-height: 1.06;
+}
+
+.note small {
+  margin-top: 2.4cqh;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(9px, 0.85cqw, 13px);
+  line-height: 1.35;
+}
+
+.folio {
+  position: absolute;
+  top: 1.6cqh;
+  right: 0.9cqw;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(8px, 0.75cqw, 12px);
+  writing-mode: vertical-rl;
+}
+
+.rail {
+  position: absolute;
+  top: 1.6cqh;
+  bottom: 1.6cqh;
+  left: 1cqw;
+  width: clamp(14px, 4.3cqw, 62px);
+  background: #2b2b28;
+  color: #f4f4f1;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(8px, 0.75cqw, 11px);
+}
+
+.rail b,
+.rail i,
+.rail span {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.rail b {
+  top: 10px;
+}
+
+.rail i {
+  top: 48%;
+  width: 34%;
+  height: 8px;
+  border-block: 2px solid var(--ai);
+}
+
+.rail span {
+  bottom: 12px;
+  writing-mode: vertical-rl;
+}
+
+.card {
+  position: absolute;
+  right: 1.2cqw;
+  bottom: 2cqh;
+  width: 23cqw;
+  padding: 1.5cqw;
+  background: #f4f4f1;
+  color: #0a0a0a;
+}
+
+.card strong {
+  display: block;
+  font-size: 1.35cqw;
+  line-height: 1.2;
+}
+
+.card p {
+  margin: 0.7cqw 0 1.1cqw;
+  font-size: max(9px, 0.85cqw);
+  line-height: 1.45;
+}
+
+.card button {
+  width: 100%;
+  padding: 0.85em;
+  border: 0;
+  background: #0a0a0a;
+  color: #f4f4f1;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(10px, 0.85cqw, 13px);
+  cursor: pointer;
+}
+
+.card button::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  background: var(--ai);
+}
+
+.card button:focus-visible {
+  outline: 2px solid var(--ai);
+  outline-offset: 2px;
+}
+
+/* 低い舞台・狭い舞台では、添え書きを畳んで窓と見出しを残す */
+@container (max-height: 520px) or (max-width: 760px) {
+  .note,
+  .folio,
+  .card strong,
+  .card p {
+    display: none;
+  }
+
+  .card {
+    width: auto;
+    padding: 0;
+  }
+}
+
+/* 横長で低い舞台では、見出しを左右の幕にまたがる大きさまで上げる */
+@container (max-height: 520px) and (min-width: 761px) {
+  .copy {
+    --dmr-size: min(12.4cqw, 38cqh);
+  }
+
+  .arrow {
+    display: none;
+  }
+}

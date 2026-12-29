@@ -274,4 +274,5 @@ export const demoRegistry: Record<string, DemoComponent> = {
   "tab-bar-icons": d(() => import("./TabBarIcons")),
   "jiggle-mode": d(() => import("./JiggleMode")),
   "long-press-menu": d(() => import("./LongPressMenu")),
+  "diagonal-mask-reveal": d(() => import("./DiagonalMaskReveal")),
 };
