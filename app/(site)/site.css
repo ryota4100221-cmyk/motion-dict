@@ -1,0 +1,80 @@
+/* 辞典サイトの骨組み。寸法は Framer 公開版（2026-12-31 実測）と同じ。
+   PC ≥1200／タブレット 810〜1199／スマホ <810 */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0a0a0a;--paper:#f4f4f1;--muted:#6b6b66;--accent:#a5e02e;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--jp:"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif}
+html{background:var(--paper)}
+body{background:var(--paper);color:var(--ink);font-family:var(--jp);font-size:12px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+input,button,select,textarea{font-family:sans-serif;font-size:12px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+.s-top{display:flex;justify-content:space-between;align-items:center;padding:22px 40px;border-bottom:1px solid var(--ink);font:500 13px/1.2 var(--mono);letter-spacing:.08em}
+.s-top a{text-decoration:none;height:16px}
+.s-top a:last-child{color:var(--muted)}
+
+/* 一覧のFV */
+.s-hero{display:flex;flex-direction:column;gap:28px;padding:56px 40px 52px}
+.s-kick{font:500 13px/1.2 var(--mono);letter-spacing:.1em;color:var(--muted);height:16px}
+.s-row{display:flex;gap:48px;align-items:flex-end}
+.s-left{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:28px}
+.s-lead{max-width:520px;font-size:15px;line-height:1.95;letter-spacing:.01em;color:#333}
+.s-lead .sp{display:none}
+.s-made{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;line-height:15.6px}
+.s-made span{color:var(--muted);letter-spacing:.01em}
+.s-made a{text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:4px}
+.s-count{display:flex;align-items:flex-end;gap:14px}
+.s-num{position:relative;font:600 88px/1 var(--mono);letter-spacing:-.02em;isolation:isolate}
+.s-num::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:10px;height:30px;background:var(--accent)}
+.s-unit{display:flex;flex-direction:column;gap:3px;font:500 12px/1.2 var(--mono);letter-spacing:.06em;color:var(--muted)}
+.s-console{flex:0 0 640px;width:640px}
+.s-tick{height:45px;border-top:1px solid var(--ink);padding:14px 0;overflow:hidden}
+.s-tick ul{display:flex;width:max-content;list-style:none;font:500 13px/1.2 var(--mono);letter-spacing:.04em;white-space:pre;animation:s-tick 111s linear infinite}
+.s-tick li{height:16px}
+@keyframes s-tick{to{transform:translateX(-50%)}}
+
+/* 詳細 */
+.e-main{max-width:1440px;margin:0 auto;padding:56px 40px 104px;display:flex;flex-direction:column;gap:80px}
+.e-head{max-width:895px;padding-right:115px;display:flex;flex-direction:column;align-items:flex-start;gap:22px}
+.e-head>*{max-width:100%}
+.e-cat{background:var(--accent);padding:5px 14px;border-radius:100px;font-weight:700;font-size:12px;line-height:14.4px;letter-spacing:.08em;text-transform:uppercase}
+.e-ttl{width:100%}
+.e-lede{font-size:14px;line-height:1.7;letter-spacing:.02em;color:#333}
+.e-h2{font:400 12px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;white-space:pre-wrap}
+.e-h2 span{color:var(--muted);text-transform:none}
+.e-txt{font-size:14px;line-height:1.65;letter-spacing:.02em}
+.e-txt code{font-family:var(--mono)}
+.e-card .e-txt p+p{margin-top:20px}
+.e-voc{max-width:895px;padding-right:115px;display:flex;flex-direction:column;gap:20px}
+.e-voc ul{list-style:none}
+.e-voc li{position:relative;padding-left:2ch}
+.e-voc li::before{content:"•";position:absolute;left:0;width:1.4ch;text-align:center}
+.e-ng{display:flex;flex-direction:column;gap:20px}
+.e-pair{display:flex;gap:16px;align-items:flex-start}
+.e-card{flex:1 1 0;min-width:0;padding:24px;border-radius:10px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.16);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.e-card.ok{box-shadow:inset 0 0 0 1px var(--ink)}
+.e-tag{padding:3px 10px;border-radius:100px;box-shadow:inset 0 0 0 1px rgba(10,10,10,.2);font-weight:700;font-size:11px;line-height:13.2px;letter-spacing:.1em;color:var(--muted)}
+.e-card.ok .e-tag{background:var(--accent);box-shadow:none;color:var(--ink)}
+.s-404{min-height:60vh;padding:96px 40px;display:flex;flex-direction:column;gap:24px;font-size:15px;line-height:1.95}
+.s-404 h1{font-size:44px;line-height:1.2;letter-spacing:-.04em}
+
+@media (max-width:1199.98px){
+ .s-row{flex-direction:column;align-items:flex-start;gap:40px}
+ .s-left,.s-console{flex:none;width:100%}
+ .e-page .s-top{padding:22px 32px}
+ .e-main{padding:48px 32px 88px}
+ .e-head,.e-voc{padding-right:0;width:100%}
+ .e-lede{font-size:16px;line-height:1.85;letter-spacing:.01em;max-width:680px}
+}
+@media (max-width:809.98px){
+ .s-top{padding:16px 18px}
+ .s-hero{padding:40px 18px}
+ .s-row{gap:36px}
+ .s-lead .pc{display:none}.s-lead .sp{display:inline}
+ .s-num{font-size:60px}
+ .e-page .s-top{padding:20px 16px}
+ .e-main{padding:40px 16px 72px;gap:56px}
+ .e-pair{flex-direction:column}
+ .e-card{width:100%;flex:none}
+ .s-404{padding:64px 18px}
+}
+@media (prefers-reduced-motion:reduce){.s-tick ul{animation:none}}

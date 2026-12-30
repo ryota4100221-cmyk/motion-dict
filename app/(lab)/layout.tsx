@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Noto_Sans_JP, Zen_Kaku_Gothic_New } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
 
 // ディスプレイ用の極太ゴシック(見出し・見出し語)
 const display = Noto_Sans_JP({

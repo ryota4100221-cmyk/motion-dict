@@ -1,7 +1,7 @@
 # push(main)ごとに Next を静的エクスポート → GitHub Pages へ公開。
 # Framer移行に伴い Netlify から GitHub Pages へ切替（2026-07-22）。
-# 公開物は /demo/[slug]（裸のライブデモ）と /videos/*.mp4（録画）。
-# 辞典の front-end は Framer CMS 側。ここはデモ/動画のホストに徹する。
+# 公開物は辞典の画面（/・/entries/[slug]）と、裸のデモ（/demo・/stage）・録画（/videos・/v2）。
+# 2026-12-31：画面も Framer からここへ移した（切り替えまでは noindex のプレビュー）。
 name: Deploy to GitHub Pages
 
 on:
@@ -38,10 +38,10 @@ jobs:
         run: npm run validate
 
       - name: Build (static export)
-        run: npm run build
-
-      - name: Add .nojekyll (serve _next assets)
-        run: touch out/.nojekyll
+        # リポジトリ変数 SITE_LIVE=1 で独自ドメイン版（検索に出す）に切り替わる。無ければ /motion-dict のプレビュー（noindex）
+        env:
+          SITE_LIVE: ${{ vars.SITE_LIVE }}
+        run: bash scripts/build-site.sh
 
       - uses: actions/configure-pages@v5
 

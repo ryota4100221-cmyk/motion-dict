@@ -1,5 +1,6 @@
 "use client";
 
+import { BASE } from "@/lib/site";
 import { useEffect, useRef, useState } from "react";
 import { demoRegistry } from "@/demos";
 import type { ParamValues } from "@/lib/types";
@@ -29,7 +30,7 @@ export default function StageBare({
   const player = useRef<{ abort: () => void } | null>(null);
   const pendingPlay = useRef(false);
   useEffect(() => {
-    fetch(`/motion-dict/rec/${slug}.json`).then((r) => (r.ok ? r.json() : null)).then(setSpec).catch(() => {});
+    fetch(`${BASE}/rec/${slug}.json`).then((r) => (r.ok ? r.json() : null)).then(setSpec).catch(() => {});
   }, [slug]);
   // 作り直し（gen）の直後に台本を流す
   useEffect(() => {

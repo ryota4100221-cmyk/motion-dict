@@ -1,13 +1,27 @@
 # motion-dict v2 ブラッシュアップ（2026-10-24〜）— 再開はここから
 
 <!-- checkpoint:begin -->
-- 状態: 公開済
-- 更新: 2026-10-26
-- いまここ: Awwwardsループ8周で独立レビュー2人とも D・U・C ≥7.0（7.34/7.40）→本番反映済。新項目もデータ（titleAct・aliases・下地自動生成）で同じルールに。コンタクトエリアは営業CTAをやめ「この辞典について／編者／版／写真」の静かな形に変えて本番反映済。
-- 次の一手: 翌朝7:30の自動追加後、本番の新項目ページを開き、見出しが自分の動きを演じる・擬音で引ける・一覧に下地が出るかを見る（validate で止まっていないかも GH Actions で確認）
-- 所要: 15分
-- 待ち: 翌朝の毎朝ルーティン（anime-demo）の実行
+- 状態: 進行中
+- 更新: 2026-12-31
+- いまここ: Framer を抜けて自分のドメインへ移す（Ryota「Bで進めたい」）。画面を Next に移植し、プレビューを https://ryota4100221-cmyk.github.io/motion-dict/ に公開（noindex）。Framer 本番は無変更。
+- 次の一手: Ryota がプレビューを見て OK なら、下の「切り替えの手順」
+- 所要: 60分
+- 待ち: Ryota の確認
 <!-- checkpoint:end -->
+
+## 2026-12-31 Framer を抜ける（作業場所＝~/projects/motion-dict-site・ブランチ own-site → main へ push）
+- 画面＝app/(site)・部品＝components/site（framer/*.tsx の移植。Framer の口は framer-shim.tsx）・骨組みの寸法＝site.css（公開版の実測）・データ＝lib/siteData.ts
+- 直したこと：251項目のリンクが最初から HTML に入る（Framer 版は1件）／html lang=ja／構造化データ／下地の定数97KBを廃止／バッジなし
+- 切り替えの手順（順番が大事）
+  1. 毎朝の同期 scripts/sync-to-framer.mts を「push → 公開URLが200」だけの形に変える（Framer への upsert/publish を外す・GH の定数を新ドメインに）
+  2. リポジトリ変数 SITE_LIVE=1（gh variable set SITE_LIVE --body 1）
+  3. Netlify の motion-dict-monaka から motion-dict.monakadesign.com を外し、DNS を CNAME → ryota4100221-cmyk.github.io に
+  4. GitHub Pages の custom domain に motion-dict.monakadesign.com → 証明書を待って https 強制 → デプロイ
+  5. 🔴 すぐ Framer 側の head に転送コードを入れて publish（framer-api の setCustomCode）。/entries/<slug> → 新URL。
+     custom domain を付けると github.io は 301 になり、その 301 には CORS ヘッダが無い（middle.lab で実測）＝Framer 版の一覧は読めなくなるため、転送とセットで行う
+  6. Search Console に新ドメインを登録し sitemap を送る（Ryota のログインが要る）
+- 旧URL /motion/<slug>/ は meta refresh で /entries/ へ送る（GitHub Pages は 301 を返せない）
+
 
 ## 2026-10-26 本番反映とその後
 - 本番（PnTJSNS3Yi1gInF6kBFb）に r8 を反映・publish（詳細は下の「Awwwards ループ → 本番反映」節）。
