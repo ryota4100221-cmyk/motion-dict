@@ -3,6 +3,12 @@
   "zoom": 1.6,
   "cursor": false,
   "keepHead": true,
-  "steps": [{ "do": "wait", "ms": 4710 }],
-  "tail": 0
+  "steps": [
+    {
+      "do": "wait",
+      "ms": 4710
+    }
+  ],
+  "tail": 0,
+  "posterAt": 2.2
 }
