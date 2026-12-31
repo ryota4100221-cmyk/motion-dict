@@ -34,7 +34,7 @@ const WAVE_SPEED = 0.9; // px/ms
 const WAVE_LIFE = 2200; // ms
 const WAVE_GAP = 400; // ms
 
-const LINES = ["motion", "Glossary"];
+const LINES = ["ざわざわ", "うごめく"];
 
 // 0〜255 の並べ替え表。種を固定して、毎回同じ地形から始める
 const PERM = (() => {
@@ -270,33 +270,7 @@ export default function NoiseGrid({ params }: { params: ParamValues }) {
         <canvas className={styles.canvas} ref={canvasRef} data-noise-grid="" aria-hidden />
 
         <div className={styles.overlay} key={`overlay-${run}`}>
-          <span className={`${styles.slab} ${styles.name}`} style={{ "--i": 0 } as CSSProperties}>
-            <i className={styles.mark} />
-            Noise grid
-          </span>
-          <span className={`${styles.kicker} ${styles.slab}`} style={{ "--i": 1 } as CSSProperties}>
-            Folio 0110
-          </span>
-          <span
-            className={`${styles.kicker2} ${styles.slab} ${styles.light}`}
-            style={{ "--i": 2 } as CSSProperties}
-          >
-            Perlin noise
-          </span>
-          <p className={`${styles.lede} ${styles.slab}`} style={{ "--i": 3 } as CSSProperties}>
-            One threshold, two states. The coastline never settles.
-          </p>
-          <span
-            className={`${styles.note} ${styles.slab} ${styles.light}`}
-            style={{ "--i": 4 } as CSSProperties}
-          >
-            Press the field to flip a ring of cells
-          </span>
-          <span className={`${styles.foot} ${styles.slab}`} style={{ "--i": 5 } as CSSProperties}>
-            Plate 28 — neighbours stay together
-          </span>
-
-          <p className={styles.title} role="img" aria-label="motion Glossary">
+          <p className={styles.title} role="img" aria-label="ざわざわ うごめく">
             {LINES.map((line, l) => (
               <span className={styles.line} key={line} aria-hidden>
                 {line.split("").map((ch, c) => {
@@ -324,7 +298,7 @@ export default function NoiseGrid({ params }: { params: ParamValues }) {
         </div>
 
         <button type="button" className={styles.replay} onClick={() => setRun((n) => n + 1)}>
-          Replay zoom
+          もう一度見る
         </button>
       </div>
     </DemoStage>

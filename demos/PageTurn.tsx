@@ -22,13 +22,18 @@ function useReducedMotion(): boolean {
 
 // 1枚のリーフ=表裏2ページ。0ページ目(見返し)と最後(裏表紙)は動かない台紙
 const LEAVES = 4;
-const PAGES = ["Contents", "01 Hover", "02 Scroll", "03 Text", "04 Transition", "05 Media", "06 UI", "07 Loading", "08 Index", "Colophon"];
-// 本文の行の長さ(%)。ページごとに少しずつ変えて、めくったことが中身で分かるようにする
-const LINES = [
-  [88, 72, 94, 60],
-  [70, 92, 84, 48],
-  [94, 66, 78, 86],
-  [62, 90, 74, 80],
+// 絵本の見開き。ページごとに写真と題を変えて、めくったことが中身で分かるようにする
+const PAGES = [
+  { title: "はじまり", photo: "18" },
+  { title: "山", photo: "15" },
+  { title: "はな", photo: "16" },
+  { title: "くだもの", photo: "02" },
+  { title: "のりもの", photo: "06" },
+  { title: "みず", photo: "10" },
+  { title: "うみ", photo: "08" },
+  { title: "あそび", photo: "03" },
+  { title: "まち", photo: "09" },
+  { title: "おしまい", photo: "07" },
 ];
 
 // 自走時、めくり終えてから次の1枚までの間(ms)
@@ -50,14 +55,14 @@ function turn(b: Book, dir: 1 | -1): Book {
 }
 
 function Page({ index }: { index: number }) {
-  const lines = LINES[index % LINES.length];
+  const { title, photo } = PAGES[index];
   return (
     <div className={styles.content}>
-      <span className={styles.title}>{PAGES[index]}</span>
-      {lines.map((w, i) => (
-        <span key={i} className={styles.line} style={{ width: `${w}%` }} />
-      ))}
-      <span className={styles.folio}>{index}</span>
+      <span
+        className={styles.photo}
+        style={{ backgroundImage: `url("/motion-dict/demo/photo-${photo}.jpg")` }}
+      />
+      <span className={styles.title}>{title}</span>
     </div>
   );
 }
@@ -155,13 +160,10 @@ export default function PageTurn({ params }: { params: ParamValues }) {
 
         <div className={styles.controls}>
           <button type="button" className={styles.btn} onClick={() => go(-1)} disabled={turned === 0}>
-            ← Prev
+            ← 前へ
           </button>
-          <span className={styles.caption}>
-            {turned} / {LEAVES} leaves
-          </span>
           <button type="button" className={styles.btn} onClick={() => go(1)} disabled={turned === LEAVES}>
-            Next →
+            次へ →
           </button>
         </div>
       </div>

@@ -103,7 +103,7 @@ export default function BounceIn({ params }: { params: ParamValues }) {
             }
           }}
         >
-          NEW
+          新着あり
         </div>
         {/* 接地面。ここに落ちてくることが分かると跳ねが読みやすい */}
         <div className={styles.ground} aria-hidden="true" />

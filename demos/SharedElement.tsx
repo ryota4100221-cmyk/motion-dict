@@ -18,6 +18,12 @@ const EASINGS = [
   "cubic-bezier(0.34, 1.56, 0.64, 1)", // overshoot
 ] as const;
 
+// 一覧の2行目以降(動かない。主役は1行目の写真)
+const REST = [
+  { name: "花のポスター", src: "/motion-dict/demo/photo-17.jpg" },
+  { name: "海のポスター", src: "/motion-dict/demo/photo-18.jpg" },
+];
+
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
 function useReducedMotion(): boolean {
@@ -98,11 +104,19 @@ export default function SharedElement({ params }: { params: ParamValues }) {
             className={styles.img}
           />
         </div>
-        <div className={styles.bars} aria-hidden>
-          <span />
-          <span />
-          <span />
-        </div>
+        <p className={styles.info}>
+          葉のポスター<b>¥2,400</b>
+        </p>
+        {view === "list" &&
+          REST.map((item, i) => (
+            <div className={styles.rest} style={{ top: `${14 + 75 * (i + 1)}px` }} key={item.name}>
+              <img src={item.src} alt="" draggable={false} />
+              <p className={styles.info}>
+                {item.name}
+                <b>¥2,400</b>
+              </p>
+            </div>
+          ))}
       </div>
     </DemoStage>
   );

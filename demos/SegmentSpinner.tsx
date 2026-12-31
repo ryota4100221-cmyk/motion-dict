@@ -81,7 +81,7 @@ export default function SegmentSpinner({ params }: { params: ParamValues }) {
   return (
     <DemoStage hint="PC/スマホ: 表示で札が1枚ずつ灯る／ボタンで最初から">
       <div className={styles.desk} style={vars} data-reduce={reduce ? "" : undefined}>
-        <svg className={styles.svg} viewBox="-100 -100 200 200" role="img" aria-label="loading">
+        <svg className={styles.svg} viewBox="-80 -80 160 160" role="img" aria-label="読み込み中">
           <g
             ref={ringRef}
             className={styles.ring}
@@ -104,17 +104,15 @@ export default function SegmentSpinner({ params }: { params: ParamValues }) {
                   rx={3.5}
                   className={styles.paper}
                 />
-                {/* 札の上の刷り(2行の罫)。起点の札だけライムの印 */}
-                <line x1={-8} x2={8} y1={-cardH * 0.16} y2={-cardH * 0.16} className={styles.rule} />
-                <line x1={-8} x2={3} y1={cardH * 0.16} y2={cardH * 0.16} className={styles.rule} />
-                {k === 0 && !trail && <circle cx={10} cy={0} r={2.6} className={styles.mark} />}
+                {/* 起点の札だけライムの印 */}
+                {k === 0 && !trail && <circle cx={0} cy={0} r={5} className={styles.mark} />}
               </g>
             ))}
           </g>
         </svg>
 
         <p className={styles.caption}>
-          Loading the index
+          読み込み中
           <span className={styles.dots} aria-hidden>
             <span>.</span>
             <span className={styles.dot2}>.</span>
@@ -123,7 +121,7 @@ export default function SegmentSpinner({ params }: { params: ParamValues }) {
         </p>
 
         <button type="button" className={styles.again} onClick={() => setRun((r) => r + 1)}>
-          Load again
+          もう一度
         </button>
       </div>
     </DemoStage>

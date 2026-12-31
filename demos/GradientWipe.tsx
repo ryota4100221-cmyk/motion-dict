@@ -68,7 +68,7 @@ export default function GradientWipe({ params }: { params: ParamValues }) {
       return;
     }
     // 進捗は「今の向きで何割掃いたか」。掃き切ったらHOLDだけ静止して向きを反転する。
-    // Switchは初手の向きを変える = その場から逆向きに掃き直す
+    // 切り替えるボタンは初手の向きを変える = その場から逆向きに掃き直す
     const st = { p: 0, reveal: shown, hold: 0, last: 0 };
     apply(0, st.reveal); // 初回tickまでの1フレーム、マスク無しで出てしまうのを防ぐ
     return addTick((time) => {
@@ -94,17 +94,13 @@ export default function GradientWipe({ params }: { params: ParamValues }) {
   }, [reduce, shown, apply]);
 
   return (
-    <DemoStage hint="自動でループ再生 / Switch: 手動で切り替え(タップも可)">
+    <DemoStage hint="自動でループ再生 / 「切り替える」で手動(タップも可)">
       <div data-md-bleed="" className={styles.frame}>
-        <div className={`${styles.layer} ${styles.imgB}`}>
-          <span className={`${styles.tag} ${styles.tagB}`}>02</span>
-        </div>
-        <div className={`${styles.layer} ${styles.imgA}`} ref={layerRef}>
-          <span className={`${styles.tag} ${styles.tagA}`}>01</span>
-        </div>
+        <div className={`${styles.layer} ${styles.imgB}`} />
+        <div className={`${styles.layer} ${styles.imgA}`} ref={layerRef} />
       </div>
       <button className={styles.playBtn} onClick={() => setShown((s) => !s)}>
-        Switch
+        切り替える
       </button>
     </DemoStage>
   );

@@ -53,19 +53,16 @@ export default function ScrollZoom({ params }: { params: ParamValues }) {
     <DemoStage hint="ステージ内をスクロール" className={styles.scrollStage}>
       <div className={styles.scroller} ref={scrollerRef}>
         <div className={styles.content}>
-          <div className={styles.card}>
-            <span className={styles.cardLabel}>Hero section</span>
-            <span className={styles.cardLine} />
-          </div>
+          <p className={styles.title}>
+            週末は、
+            <br />
+            海のそばへ。
+          </p>
           {/* overflow: clip のフレーム。拡縮は内側の面にかけ、はみ出しはここで断つ */}
           <div className={styles.frame} ref={frameRef}>
             <div className={styles.image} ref={imageRef} aria-hidden />
-            <span className={styles.frameLabel}>Plate 01</span>
           </div>
-          <div className={styles.card}>
-            <span className={styles.cardLabel}>Next section</span>
-            <span className={styles.cardLine} />
-          </div>
+          <p className={styles.title}>島まで、船で20分。</p>
         </div>
       </div>
     </DemoStage>

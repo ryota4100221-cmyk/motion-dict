@@ -1,8 +1,7 @@
 .svg {
-  width: min(580px, 94%);
-  height: auto;
+  width: min(660px, 98%);
+  height: 97%;
   display: block;
-  margin-bottom: 24px;
   user-select: none;
   touch-action: manipulation;
 }
@@ -10,8 +9,8 @@
 /* 接続線そのもの。動かさず、ビームの下敷きとして常に見えている */
 .base {
   fill: none;
-  stroke: rgba(232, 232, 232, 0.2);
-  stroke-width: 1;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1.5;
 }
 
 /* 発光はグループにまとめて掛ける(パスごとのfilterより安い) */
@@ -23,7 +22,7 @@
 .beam {
   fill: none;
   stroke: var(--ai);
-  stroke-width: 1.8;
+  stroke-width: 3.6;
   /* roundにすると長さ0の瞬間も始点に点が残る */
   stroke-linecap: butt;
   stroke-dasharray: 0 2;
@@ -32,8 +31,8 @@
 }
 
 .node {
-  fill: #0d0d0d;
-  stroke: rgba(232, 232, 232, 0.45);
+  fill: #2a2a2a;
+  stroke: #2a2a2a;
   stroke-width: 1;
   cursor: pointer;
   transition:
@@ -49,9 +48,30 @@
 }
 
 .hub {
-  fill: var(--ai);
-  stroke: rgba(232, 232, 232, 0.6);
-  stroke-width: 1;
+  fill: #fff;
+}
+
+.name,
+.hubName {
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.name {
+  font-size: 10px;
+  fill: #fff;
+  /* 灯った丸(ライム)の上でも読めるよう、字の外側を暗く縁取る */
+  paint-order: stroke;
+  stroke: rgba(10, 10, 10, 0.75);
+  stroke-width: 2px;
+}
+
+.hubName {
+  font-size: 13px;
+  fill: #0a0a0a;
 }
 
 /* reduced-motion: 光は走らせず、線を少し明るい静止線にする */

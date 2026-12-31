@@ -6,7 +6,11 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./FooterReveal.module.css";
 
-const SECTIONS = ["Section 01", "Section 02", "Section 03", "Section 04"];
+const SECTIONS = [
+  { label: "春の庭がひらきました", photo: "photo-16" },
+  { label: "山の宿の冬じたく", photo: "photo-15" },
+  { label: "島めぐりの船が出ます", photo: "photo-18" },
+];
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -59,16 +63,15 @@ export default function FooterReveal({ params }: { params: ParamValues }) {
     <DemoStage hint="ステージ内を最後までスクロール" className={styles.scrollStage}>
       {/* 本文(z-index: 1)の下に固定。本文が捲れると現れる */}
       <div className={styles.footer} style={footerStyle}>
-        <span className={styles.footerTitle}>Footer</span>
-        <span className={styles.footerNote}>Fixed behind the body</span>
+        <span className={styles.footerTitle}>お問い合わせ</span>
         <div className={styles.scrim} style={scrimStyle} aria-hidden />
       </div>
       <div className={styles.scroller} ref={scrollerRef}>
         <div className={styles.body}>
-          {SECTIONS.map((label) => (
-            <div className={styles.card} key={label}>
-              <span className={styles.cardLabel}>{label}</span>
-              <span className={styles.cardLine} />
+          {SECTIONS.map((s) => (
+            <div className={styles.card} key={s.label}>
+              <img className={styles.cardPhoto} src={`/motion-dict/demo/${s.photo}.jpg`} alt="" draggable={false} />
+              <span className={styles.cardLabel}>{s.label}</span>
             </div>
           ))}
         </div>

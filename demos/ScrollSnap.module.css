@@ -8,45 +8,32 @@
   inset: 0;
   overflow-y: auto;
   touch-action: pan-y;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 
 /* 吸着位置(scroll-snap-align)はJS側からインラインで指定する。
    高さをステージより少し低くして start / center の差が見えるようにしている */
 .section {
   height: 78%;
-  margin: 16px 24px;
-  border: 1px solid rgba(212, 212, 212, 0.22);
-  border-radius: 4px;
-  background: rgba(212, 212, 212, 0.05);
-  padding: 18px 20px;
+  margin: 16px 3.333vw;
+  padding: 3.333vw 3.889vw;
+  border-radius: 2.778vw;
+  background: #1c1c1c center / cover;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-end;
 }
 
 .sectionLabel {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: 6.111vw;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
 }
 
-.sectionLabel::before {
+
+/* 最後の1枚も上端まで吸着できるだけの余白 */
+.scroller::after {
   content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ai);
-  margin-right: 10px;
-  vertical-align: 1px;
-}
-
-.sectionLine {
   display: block;
-  height: 6px;
-  width: 56%;
-  border-radius: 3px;
-  background: rgba(212, 212, 212, 0.14);
+  height: 18%;
 }

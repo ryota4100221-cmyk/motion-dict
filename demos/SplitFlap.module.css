@@ -1,23 +1,22 @@
 .board {
   display: flex;
   gap: 3px;
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(38px, 9vw, 60px);
+  font-size: 8.056vw;
+  font-weight: 800;
   /* 桁のめくり中に幅がガタつかないよう等幅で描く */
   font-variant-numeric: tabular-nums;
-  color: var(--code-fg);
+  color: #fff;
   user-select: none;
   cursor: pointer;
 }
 
 .cell {
   position: relative;
-  width: 0.72em;
-  height: 1em;
-  border-radius: 4px;
-  /* ステージ(--sumi)より一段明るい機械式タイル */
-  background: #16161b;
-  box-shadow: inset 0 0 0 1px rgba(232, 232, 232, 0.05);
+  width: 0.92em;
+  height: 1.4em;
+  border-radius: 0.972vw;
+  /* ステージ(--sumi)より明るい機械式タイル */
+  background: #2a2a2a;
   overflow: hidden;
   /* フラップのrotateXを奥行きつきで見せる */
   perspective: 600px;
@@ -47,9 +46,9 @@
   left: 0;
   right: 0;
   top: 50%;
-  height: 1px;
-  margin-top: -0.5px;
-  background: rgba(0, 0, 0, 0.55);
+  height: 1.5px;
+  margin-top: -0.75px;
+  background: #0a0a0a;
   z-index: 3;
 }
 
@@ -61,7 +60,7 @@
   width: 100%;
   height: 50%;
   overflow: hidden;
-  background: #16161b;
+  background: #3a3a3a;
   transform-origin: center bottom;
   transform: rotateX(0deg);
   backface-visibility: hidden;

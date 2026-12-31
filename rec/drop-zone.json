@@ -1,10 +1,15 @@
 {
   "note": "左のカードを掴んで右の枠へ運ぶと、近づいた瞬間に受け皿の縁とリングが「ここで受け取る」と名乗り、落とすと収まって手元へ戻る",
-  "before": [{ "do": "click", "sel": "text=REF", "dur": 1 }, { "do": "leave", "dur": 1 }, { "do": "wait", "ms": 300 }],
+  "before": [
+    {"do": "click", "sel": "text=海の写真", "dur": 1},
+    {"do": "leave", "dur": 1},
+    {"do": "wait", "ms": 300}
+  ],
   "steps": [
-    { "do": "drag", "fromSel": "text=REF", "toSel": "text=drop here", "dur": 1300 },
-    { "do": "wait", "ms": 250 },
-    { "do": "leave", "dur": 450 },
-    { "do": "wait", "ms": 1100 }
-  ]
+    {"do": "drag", "fromSel": "text=海の写真", "toSel": "text=ここに入れる", "dur": 1300},
+    {"do": "wait", "ms": 250},
+    {"do": "leave", "dur": 450},
+    {"do": "wait", "ms": 1100}
+  ],
+  "zoom": 1.45
 }

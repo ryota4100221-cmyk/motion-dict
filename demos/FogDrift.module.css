@@ -4,8 +4,8 @@
   user-select: none;
 }
 
-/* 書架の奥の想定。霧が「何かの前を流れている」と読めるよう、静止した写真(/demo/photo-02.jpg)を奥に置く。
-   白い霧が乗る余地を残すため、写真は夜寄りに暗く沈めておく */
+/* 山あいの朝。霧が「何かの前を流れている」と読めるよう、静止した写真(/demo/photo-15.jpg)を奥に置く。
+   白い霧が乗る余地を残すため、写真は少しだけ暗く沈めておく */
 .frame {
   position: relative;
   width: min(360px, 82vw);
@@ -14,8 +14,8 @@
   isolation: isolate;
   border-radius: var(--radius);
   background:
-    linear-gradient(180deg, rgba(22, 22, 29, 0.55) 0%, rgba(17, 17, 22, 0.72) 100%),
-    url("/motion-dict/demo/photo-02.jpg") center / cover,
+    linear-gradient(180deg, rgba(22, 22, 29, 0.1) 0%, rgba(17, 17, 22, 0.35) 100%),
+    url("/motion-dict/demo/photo-15.jpg") center / cover,
     #16161d;
 }
 
@@ -91,12 +91,13 @@
 
 .title {
   position: absolute;
-  left: 16px;
-  top: 14px;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.86);
+  left: min(34px, 5vw);
+  top: min(28px, 4vw);
+  font-family: var(--font-sans), sans-serif;
+  font-size: min(64px, 11vw);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
 }
 
 /* 流れだけ止め、静止した霧の層としては残す */
@@ -107,13 +108,6 @@
   }
 }
 
-.caption {
-  margin-top: 10px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
-}
 
 /* r7（2026-10-25）：写真が主役のデモは舞台いっぱいに敷く。
    旧版は写真が舞台の約2〜4割しかなく、黒い舞台の中の小さな切手に見えていた（独立レビュー）。
@@ -129,14 +123,4 @@
   aspect-ratio: auto;
   border-radius: 0;
   margin: 0;
-}
-.caption {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  margin: 0;
-  z-index: 2;
-  text-align: right;
-  color: rgba(238, 238, 238, 0.86);
-  text-shadow: 0 1px 2px rgba(10, 10, 10, 0.6);
 }

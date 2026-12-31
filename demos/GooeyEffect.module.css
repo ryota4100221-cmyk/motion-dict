@@ -1,6 +1,6 @@
 .wrap {
   position: relative;
-  width: min(340px, 92%);
+  width: min(350px, 92%);
 }
 
 .svg {
@@ -17,7 +17,6 @@
 
 .stop {
   fill: var(--ai);
-  opacity: 0.5;
 }
 
 .blob,

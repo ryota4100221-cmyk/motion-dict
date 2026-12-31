@@ -48,7 +48,7 @@ export default function ConicSweep({ params }: { params: ParamValues }) {
       >
         <div className={styles.track} />
         <div className={arcClass} />
-        <span className={styles.label}>{mode}</span>
+        <span className={styles.label}>読み込み中</span>
       </div>
     </DemoStage>
   );

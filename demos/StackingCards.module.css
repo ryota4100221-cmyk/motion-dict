@@ -21,64 +21,31 @@
   position: sticky;
   top: 24px; /* 実際の値はJSが top + 順番 × peek で上書きする */
   flex: none;
-  height: 190px;
-  border: 1px solid rgba(212, 212, 212, 0.22);
-  border-radius: 4px;
+  height: 250px;
+  border-radius: 18px;
   /* 積層するので背景は不透明に(半透明だと奥のカードが透けて汚れる)。
      写真はJSがinlineでbackground-imageに敷く(暗幕グラデーション+写真) */
   background-color: var(--sumi);
   background-size: cover;
   background-position: center;
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  padding: 22px 26px;
   transform-origin: center top;
   will-change: transform;
 }
 
 .card + .card {
-  margin-top: 140px;
+  margin-top: 80px;
 }
 
 .cardLabel {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-}
-
-.cardLabel::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ai);
-  margin-right: 10px;
-  vertical-align: 1px;
-}
-
-.cardLine {
-  display: block;
-  height: 6px;
-  width: 56%;
-  border-radius: 3px;
-  background: rgba(232, 232, 232, 0.32);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
 }
 
 .tail {
   flex: none;
-  height: 220px;
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding-bottom: 48px;
-}
-
-.tailLabel {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.45);
+  height: 160px;
 }

@@ -58,9 +58,8 @@ export default function GradientBorder({ params }: { params: ParamValues }) {
         <div className={styles.glow} aria-hidden />
         <div className={styles.card}>
           <div className={styles.inner}>
-            <span className={styles.kicker}>PRO</span>
-            <span className={styles.title}>Gradient border</span>
-            <span className={styles.sub}>conic border glow</span>
+            <span className={styles.title}>プレミアム</span>
+            <span className={styles.sub}>月額 980円</span>
           </div>
         </div>
       </div>

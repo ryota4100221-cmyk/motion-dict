@@ -20,11 +20,11 @@ function useReducedMotion(): boolean {
   );
 }
 
-// ジャケット3枚。写真は紙と活字のモノクロ(photo-0x)。ラベルにも同じ写真を丸く抜いて使う
+// ジャケット3枚。ラベルにも同じ写真を丸く抜いて使う
 const SLEEVES = [
-  { photo: "photo-04", side: "Side A", title: "Glossary" },
-  { photo: "photo-06", side: "Side B", title: "Folio" },
-  { photo: "photo-16", side: "Side C", title: "Colophon" },
+  { photo: "photo-04", title: "白い花" },
+  { photo: "photo-06", title: "海までドライブ" },
+  { photo: "photo-16", title: "春の庭" },
 ] as const;
 
 // 出典(alexandracapitanescu.com /music)と同じ ease-out-expo
@@ -60,7 +60,7 @@ export default function VinylSlideOut({ params }: { params: ParamValues }) {
                 data-on={on ? "true" : "false"}
                 tabIndex={0}
                 role="button"
-                aria-label={`${s.side} ${s.title}`}
+                aria-label={s.title}
                 onMouseEnter={() => setActive(i)}
                 onMouseLeave={() => setActive((a) => (a === i ? null : a))}
                 onFocus={() => setActive(i)}
@@ -95,10 +95,9 @@ export default function VinylSlideOut({ params }: { params: ParamValues }) {
                   transition: reduce ? "none" : `transform 0.6s ${EASE}`,
                 }}
               >
-                <span className={styles.side} data-on={on ? "true" : "false"}>
-                  {s.side}
+                <span className={styles.title} data-on={on ? "true" : "false"}>
+                  {s.title}
                 </span>
-                <span className={styles.title}>{s.title}</span>
               </span>
             </li>
           );

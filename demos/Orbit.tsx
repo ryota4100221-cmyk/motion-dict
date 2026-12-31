@@ -66,7 +66,7 @@ export default function Orbit({ params }: { params: ParamValues }) {
           <span className={styles.icon}>
             <Dots />
           </span>
-          <span className={styles.label}>Enter with sound</span>
+          <span className={styles.label}>音を出して入る</span>
         </button>
       </div>
     </DemoStage>

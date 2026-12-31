@@ -30,7 +30,7 @@ const REST = 0.7;
 
 type Leaf = { x: number; y: number; w: number; h: number; fill: string };
 
-// 写真(public/demo/photo-04.jpg・同一オリジンなのでgetImageDataでcanvasを汚染しない)が読めるまでの代わりの絵。
+// 写真(public/demo/photo-03.jpg・同一オリジンなのでgetImageDataでcanvasを汚染しない)が読めるまでの代わりの絵。
 // なだらかな空 + くっきりした稜線、という組み合わせが分割の粗密の差を一番よく見せる。
 function drawSource(ctx: CanvasRenderingContext2D, w: number, h: number) {
   const sky = ctx.createLinearGradient(0, 0, 0, h);
@@ -165,7 +165,6 @@ function easeInOut(t: number): number {
 
 export default function QuadtreeReveal({ params }: { params: ParamValues }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
   const paramsRef = useRef(params);
   const restartRef = useRef(false);
   const reduce = useReducedMotion();
@@ -176,8 +175,7 @@ export default function QuadtreeReveal({ params }: { params: ParamValues }) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const label = labelRef.current;
-    if (!canvas || !label) return;
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -205,7 +203,7 @@ export default function QuadtreeReveal({ params }: { params: ParamValues }) {
       data = sctx.getImageData(0, 0, SRC_W, SRC_H).data;
       leafSig = "";
     };
-    photo.src = "/motion-dict/demo/photo-04.jpg";
+    photo.src = "/motion-dict/demo/photo-03.jpg";
 
     let width = 0;
     let height = 0;
@@ -219,7 +217,6 @@ export default function QuadtreeReveal({ params }: { params: ParamValues }) {
       if (sig === leafSig) return;
       leafSig = sig;
       leaves = buildLeaves(data, depth, threshold);
-      label.textContent = `${leaves.length} leaves — depth ${depth} / threshold ${threshold}`;
       stillDrawn = false;
     };
 
@@ -329,9 +326,6 @@ export default function QuadtreeReveal({ params }: { params: ParamValues }) {
         <div className={styles.frame}>
           <canvas className={styles.canvas} ref={canvasRef} aria-hidden />
         </div>
-        <figcaption className={styles.caption}>
-          <span ref={labelRef}>quadtree</span>
-        </figcaption>
       </figure>
     </DemoStage>
   );

@@ -36,6 +36,7 @@ function grainUri(baseFrequency: number): string {
 
 export default function GrainOverlay({ params }: { params: ParamValues }) {
   const grainRef = useRef<HTMLDivElement>(null);
+  const loupeRef = useRef<HTMLDivElement>(null);
   const [off, setOff] = useState(false);
   const paramsRef = useRef(params);
   const reduce = useReducedMotion();
@@ -61,6 +62,7 @@ export default function GrainOverlay({ params }: { params: ParamValues }) {
       const x = (Math.random() * 24 - 12).toFixed(1);
       const y = (Math.random() * 24 - 12).toFixed(1);
       el.style.transform = `translate(${x}%, ${y}%)`;
+      if (loupeRef.current) loupeRef.current.style.transform = el.style.transform;
     });
     return removeTick;
   }, [reduce]);
@@ -74,7 +76,6 @@ export default function GrainOverlay({ params }: { params: ParamValues }) {
         onTouchStart={() => setOff((v) => !v)}
       >
         <div className={styles.frame}>
-          <span className={styles.title}>Proof sheet</span>
           <div
             ref={grainRef}
             className={styles.grain}
@@ -84,10 +85,21 @@ export default function GrainOverlay({ params }: { params: ParamValues }) {
             }}
             aria-hidden
           />
+          {/* 既定の濃さは気づかれないほど薄いので、同じ粒を拡大鏡で濃く見せる */}
+          <div className={styles.loupe} aria-hidden>
+            <div
+              ref={loupeRef}
+              className={styles.grain}
+              style={{
+                backgroundImage: `url("${uri}")`,
+                backgroundSize: "660px",
+                filter: "contrast(2.2)",
+                opacity: off ? 0 : Math.min(1, params.opacity * 12),
+              }}
+            />
+          </div>
+          <figcaption className={styles.caption}>{off ? "粒子なし" : "粒子あり"}</figcaption>
         </div>
-        <figcaption className={styles.caption}>
-          {off ? "Grain off" : "Grain on"} — opacity {params.opacity.toFixed(2)}
-        </figcaption>
       </figure>
     </DemoStage>
   );

@@ -15,12 +15,12 @@
   align-items: center;
   justify-content: center;
   background-color: var(--code-bg);
-  background-image: url("/motion-dict/demo/photo-01.jpg");
+  background-image: url("/motion-dict/demo/photo-18.jpg");
   background-size: cover;
   background-position: center;
 }
 
-/* 写真(A=photo-01.jpg / B=photo-09.jpg) */
+/* 写真(A=photo-18.jpg / B=photo-09.jpg) */
 .faceB {
   background-image: url("/motion-dict/demo/photo-09.jpg");
 }
@@ -32,16 +32,14 @@
   pointer-events: none;
 }
 
-/* 写真の上でも読めるよう、薄い暗幕を敷いたラベル。字間ぶん右の余白を詰めて中央に見せる */
+/* ページの見出し。明るい写真の上なので墨で大きく置く */
 .label,
 .labelB {
-  padding: 6px 8px 6px 12px;
-  border-radius: 2px;
-  background: rgba(10, 10, 10, 0.42);
-  font-family: var(--font-mono), monospace;
-  font-size: 17px;
-  letter-spacing: 0.02em;
-  color: rgba(238, 238, 238, 0.92);
+  font-family: var(--font-sans), sans-serif;
+  font-size: min(72px, 12vw);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #0a0a0a;
   user-select: none;
 }
 

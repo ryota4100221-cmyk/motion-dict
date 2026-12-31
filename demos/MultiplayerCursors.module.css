@@ -3,6 +3,8 @@
   position: absolute;
   inset: 0;
   overflow: hidden;
+  /* 絵と文字の大きさは舞台の幅(cqw)に合わせる。漂う幅はpxのまま */
+  container-type: inline-size;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   user-select: none;
@@ -26,24 +28,24 @@
   align-items: center;
   gap: 6px;
   margin: 0;
-  padding: 6px 10px;
-  border-radius: 6px;
-  background: rgba(10, 10, 10, 0.72);
-  color: rgba(232, 232, 232, 0.86);
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  padding: 0.5em 1em;
+  border-radius: 999px;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: clamp(12px, 2.6cqw, 28px);
+  font-weight: 700;
 }
 
 .dotAi,
 .dotPaper {
-  width: 8px;
-  height: 8px;
+  width: 0.7em;
+  height: 0.7em;
   border-radius: 50%;
   background: var(--ai);
 }
 
 .dotPaper {
-  margin-left: -9px;
+  margin-left: -0.75em;
   background: rgba(232, 232, 232, 0.9);
   box-shadow: 0 0 0 1.5px rgba(10, 10, 10, 0.72);
 }
@@ -58,9 +60,9 @@
 
 .tool {
   display: block;
-  width: 20px;
-  height: 20px;
-  transform-origin: 3px 3px;
+  width: clamp(24px, 6cqw, 64px);
+  height: clamp(24px, 6cqw, 64px);
+  transform-origin: 15% 15%;
   animation: mc-tool-pick var(--mc-pop) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -98,15 +100,14 @@
 }
 
 .name {
-  margin: 1px 0 0 14px;
-  padding: 4px 7px;
-  border-radius: 4px;
+  margin: 0 0 0 clamp(16px, 4.2cqw, 45px);
+  padding: 0.35em 0.8em;
+  border-radius: 999px;
   background: var(--ai);
   color: var(--sumi);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  line-height: 1;
+  font-size: clamp(12px, 2.6cqw, 28px);
+  font-weight: 700;
+  line-height: 1.2;
   white-space: nowrap;
 }
 
@@ -118,12 +119,13 @@
 .bubble {
   position: absolute;
   bottom: calc(100% + 4px);
-  left: 14px;
-  padding: 7px 10px;
-  border-radius: 6px;
-  background: rgba(10, 10, 10, 0.86);
-  color: rgba(232, 232, 232, 0.94);
-  font-size: 12px;
+  left: clamp(16px, 4.2cqw, 45px);
+  padding: 0.55em 0.9em;
+  border-radius: 14px;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: clamp(14px, 3.4cqw, 36px);
+  font-weight: 700;
   line-height: 1.3;
   white-space: nowrap;
   transform-origin: 0 100%;
@@ -170,28 +172,6 @@
   100% {
     opacity: 0;
     transform: translateY(-4px);
-  }
-}
-
-/* 録画・PCの広い舞台では写真に対して小さすぎるので、絵と文字だけ大きくする(漂う幅は変えない) */
-@media (min-width: 900px) {
-  .tool {
-    width: 28px;
-    height: 28px;
-    transform-origin: 4px 4px;
-  }
-  .name {
-    margin: 2px 0 0 20px;
-    padding: 5px 9px;
-    font-size: 13px;
-  }
-  .bubble {
-    left: 20px;
-    padding: 9px 13px;
-    font-size: 15px;
-  }
-  .presence {
-    font-size: 13px;
   }
 }
 

@@ -2,11 +2,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: min(320px, 78vw);
-  height: 150px;
-  border: 1px solid rgba(212, 212, 212, 0.16);
-  border-radius: 6px;
-  background: radial-gradient(120% 100% at 50% 50%, #0d1210 0%, #050706 72%);
+  width: min(345px, 80%);
+  height: 180px;
+  border-radius: 18px;
+  background: #1c1c1c;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -20,12 +19,12 @@
 /* ネオン管。白の芯 + 発光色の滲み + その倍の広い滲み の3枚重ねで「光っている」に見せる。
    点灯はこの要素のopacityだけで表現する(box-shadowのぼかし半径を動かすと再描画が重い) */
 .sign {
-  font-family: var(--font-mono), monospace;
-  font-size: 40px;
-  letter-spacing: 0.02em;
-  /* letter-spacingは最後の1字の後ろにも入る。その分だけ左へ戻して中央に見せる */
-  margin-right: -0.24em;
-  color: #f4fff8;
+  font-family: var(--font-sans), sans-serif;
+  font-size: min(84px, 15vw);
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #fff;
   opacity: 0;
   text-shadow:
     0 0 calc(var(--glow, 18px) * 0.25) #ffffff,

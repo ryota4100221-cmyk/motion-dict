@@ -1,7 +1,7 @@
 /* 巻物の置き場。下にボタンの余白を残して中央に吊るす */
 .center {
   position: absolute;
-  inset: 7% 0 21%;
+  inset: 6% 0 22%;
   display: flex;
   justify-content: center;
 }
@@ -9,7 +9,7 @@
 .scroll {
   position: relative;
   height: 100%;
-  aspect-ratio: 1.32;
+  aspect-ratio: 1.72;
   max-width: 88%;
   display: flex;
   flex-direction: column;
@@ -20,10 +20,10 @@
   position: relative;
   z-index: 3;
   flex: 0 0 auto;
-  height: 18px;
+  height: 26px;
   margin: 0 -3%;
-  border-radius: 9px;
-  background: linear-gradient(180deg, #494949 0%, #232323 48%, #0f0f0f 100%);
+  border-radius: 13px;
+  background: linear-gradient(180deg, #8a8a8a 0%, #4a4a4a 48%, #2a2a2a 100%);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
 }
 
@@ -32,7 +32,7 @@
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 3px;
+  width: 6px;
   background: var(--ai);
 }
 
@@ -48,11 +48,11 @@
 .cap {
   position: absolute;
   top: -1px;
-  right: -9px;
-  width: 22px;
-  height: 20px;
-  border-radius: 5px 10px 10px 5px;
-  background: linear-gradient(180deg, #545454 0%, #1a1a1a 100%);
+  right: -12px;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px 14px 14px 6px;
+  background: linear-gradient(180deg, #a0a0a0 0%, #3c3c3c 100%);
 }
 
 .capOff {
@@ -125,19 +125,6 @@
   user-select: none;
 }
 
-.folio {
-  position: absolute;
-  left: 14px;
-  bottom: 12px;
-  padding: 4px 8px;
-  border-radius: 2px;
-  background: rgba(10, 10, 10, 0.5);
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(238, 238, 238, 0.9);
-}
-
 .track {
   position: absolute;
   inset: 0;
@@ -154,7 +141,7 @@
   width: 102%;
   border-radius: 999px;
   transform: translateY(-50%);
-  background: linear-gradient(180deg, #f7f7f7 0%, #dcdcdc 52%, #b9ad92 100%);
+  background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 52%, #a8a8a8 100%);
   box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
 }
 
@@ -166,18 +153,19 @@
   margin-inline: auto;
   width: max-content;
   z-index: 4;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: rgba(10, 10, 10, 0.62);
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 18px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 18px;
+  letter-spacing: 0;
+  color: var(--sumi);
+  background: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 28px;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: background-color 0.2s;
+  font-weight: 700;
 }
 
 .btn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
+  background: var(--ai);
 }

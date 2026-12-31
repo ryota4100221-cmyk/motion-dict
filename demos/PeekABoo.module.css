@@ -3,7 +3,7 @@
   position: relative;
   width: 100%;
   max-width: 520px;
-  height: 300px;
+  height: 208px;
   margin-inline: auto;
 }
 
@@ -12,24 +12,14 @@
   position: absolute;
   left: 16px;
   right: 16px;
-  top: 178px;
-  display: flex;
-  justify-content: space-between;
-  padding-top: 12px;
-  border-top: 1px solid rgba(232, 232, 232, 0.32);
-}
-
-.label {
-  color: rgba(232, 232, 232, 0.5);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  top: 155px;
+  border-top: 2px solid rgba(255, 255, 255, 0.55);
 }
 
 .hole {
   position: absolute;
   left: 50%;
-  top: 169px;
+  top: 147px;
   width: 200px;
   height: 18px;
   margin-left: -100px;
@@ -40,7 +30,7 @@
   inset: 0;
   border-radius: 50%;
   background: #050505;
-  box-shadow: 0 0 0 1px rgba(232, 232, 232, 0.32);
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
 }
 
 /* 顔の箱の下端＝穴の中心線。顔はこの箱の外(下)へは描かれない */
@@ -61,6 +51,8 @@
 
 .face {
   display: block;
+  /* 行き過ぎて伸び上がったときも、体の下が切れて見えないように続きを描く */
+  overflow: visible;
   width: 100%;
   height: 100%;
   transform: translateY(100%);
@@ -68,19 +60,19 @@
 
 .skull,
 .ear {
-  fill: #161616;
-  stroke: rgba(232, 232, 232, 0.86);
+  fill: #fff;
+  stroke: #0a0a0a;
   stroke-width: 2;
 }
 
 .eye {
-  fill: rgba(232, 232, 232, 0.92);
+  fill: #0a0a0a;
 }
 
 .mouth {
   fill: none;
-  stroke: rgba(232, 232, 232, 0.86);
-  stroke-width: 2;
+  stroke: #0a0a0a;
+  stroke-width: 3;
   stroke-linecap: round;
 }
 
@@ -100,14 +92,14 @@
 }
 
 .paw ellipse {
-  fill: #161616;
-  stroke: rgba(232, 232, 232, 0.86);
+  fill: #fff;
+  stroke: #0a0a0a;
   stroke-width: 2;
 }
 
 .paw path {
   fill: none;
-  stroke: rgba(232, 232, 232, 0.6);
+  stroke: #0a0a0a;
   stroke-width: 1.6;
   stroke-linecap: round;
 }
@@ -182,55 +174,23 @@
   }
 }
 
-.status {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 224px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-  margin: 0;
-  color: rgba(232, 232, 232, 0.62);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-}
-
-/* 顔を出している間だけライムで塗る印 */
-.mark {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(232, 232, 232, 0.45);
-}
-
-.markOn {
-  background: var(--ai);
-  border-color: var(--ai);
-}
-
 .replay {
   position: absolute;
   left: 50%;
-  top: 252px;
+  top: 178px;
   transform: translateX(-50%);
-  padding: 9px 18px;
-  background: transparent;
-  color: rgba(232, 232, 232, 0.62);
-  border: 1px solid rgba(232, 232, 232, 0.24);
+  padding: 5px 16px;
+  border: 0;
   border-radius: 999px;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  background: #2a2a2a;
+  color: #fff;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.4;
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-}
-
-.replay:hover {
-  color: rgba(232, 232, 232, 0.86);
-  border-color: rgba(232, 232, 232, 0.45);
 }
 
 .replay:focus-visible {

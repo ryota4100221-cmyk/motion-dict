@@ -1,7 +1,7 @@
 .scene {
   position: relative;
-  width: min(440px, 84vw);
-  height: 244px;
+  width: min(480px, 88%);
+  height: 262px;
 }
 
 /* 被写体は重ねて置く。手前は大きく下、奥は小さく上——この配置差が奥行きの手掛かり。
@@ -20,25 +20,25 @@
 .near {
   left: 0;
   bottom: 0;
-  width: 232px;
-  max-width: 58%;
+  width: 292px;
+  max-width: 61%;
   z-index: 2;
 }
 
 .far {
   right: 0;
   top: 0;
-  width: 168px;
-  max-width: 42%;
+  width: 206px;
+  max-width: 43%;
   z-index: 1;
 }
 
 /* 被写体の枠。overflow: hiddenでボケてにじんだ縁を枠の外へ出さない */
 .plate {
   position: relative;
-  background: #0f110d;
-  border: 1px solid rgba(212, 212, 212, 0.18);
+  background: #1c1c1c;
   overflow: hidden;
+  border-radius: 16px;
 }
 
 .near .plate {
@@ -50,7 +50,7 @@
 }
 
 /* 被写体の写真。枠いっぱいに cover で敷く。
-   細部(手前は湯気とガラスの縁、奥は稜線と雪の肌理)の多い写真ほど、ボケ量の差がそのまま見た目に出る */
+   細部(手前は水滴と葉脈、奥は稜線)の多い写真ほど、ボケ量の差がそのまま見た目に出る */
 .photo {
   position: absolute;
   inset: 0;
@@ -59,12 +59,12 @@
 }
 
 .near .photo {
-  background-image: url("/motion-dict/demo/photo-03.jpg");
+  background-image: url("/motion-dict/demo/photo-10.jpg");
 }
 
 /* 奥は遠景。わずかに彩度とコントラストを落として空気遠近を足す */
 .far .photo {
-  background-image: url("/motion-dict/demo/photo-02.jpg");
+  background-image: url("/motion-dict/demo/photo-15.jpg");
   filter: saturate(0.85) contrast(0.92);
 }
 
@@ -72,9 +72,10 @@
   display: block;
   margin-top: 8px;
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
+  font-size: 16px;
+  letter-spacing: 0;
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .in {
@@ -118,13 +119,3 @@
   }
 }
 
-.readout {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: var(--ai);
-  pointer-events: none;
-}

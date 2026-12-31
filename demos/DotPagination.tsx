@@ -104,8 +104,19 @@ export default function DotPagination({ params }: { params: ParamValues }) {
             swipeX.current = null;
           }}
         >
-          <span className={styles.num}>{String(active + 1).padStart(2, "0")}</span>
-          <span className={styles.cap}>/ {COUNT}</span>
+          {/* 前後の1枚ずつも先に読んでおく */}
+          {Array.from({ length: COUNT }, (_, i) =>
+            Math.abs(i - active) <= 1 ? (
+              <span
+                key={i}
+                className={styles.photo}
+                data-current={i === active ? "true" : undefined}
+                style={{
+                  backgroundImage: `url("/motion-dict/demo/photo-${String(i + 2).padStart(2, "0")}.jpg")`,
+                }}
+              />
+            ) : null
+          )}
         </div>
 
         <div className={styles.bar}>

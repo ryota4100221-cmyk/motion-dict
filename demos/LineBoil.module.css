@@ -2,20 +2,20 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
+  gap: 24px;
   user-select: none;
 }
 
 .doodle {
-  width: 64px;
-  height: 64px;
+  width: 92px;
+  height: 92px;
   overflow: visible;
 }
 
 .doodle path {
   fill: none;
   stroke: var(--ai);
-  stroke-width: 2.4;
+  stroke-width: 3;
   stroke-linejoin: round;
 }
 
@@ -26,7 +26,7 @@
 
 .button {
   position: relative;
-  padding: 15px 36px;
+  padding: 22px 50px;
   border: 0;
   background: none;
   color: var(--sumi);
@@ -38,19 +38,19 @@
   position: absolute;
   inset: 0;
   z-index: 0;
-  background: var(--paper);
-  border: 1.5px solid var(--sumi);
-  border-radius: var(--radius);
+  background: #fff;
+  border-radius: 999px;
 }
 
 .label {
   position: relative;
   z-index: 1;
   display: inline-block;
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 /* 板は少し遅い周期、文字は逆再生。同じ周期で回すと1枚の画像が揺れて見える */
@@ -80,13 +80,6 @@
   100% {
     transform: translate(calc(var(--amp) * -1), calc(var(--amp) * 0.5)) rotate(calc(var(--rot) * -1));
   }
-}
-
-.caption {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.6);
 }
 
 .button:focus-visible {

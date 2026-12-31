@@ -19,8 +19,8 @@ function useReducedMotion(): boolean {
   );
 }
 
-// 右端の Colophon が主役(倒れる本)
-const BOOKS = ["Index", "Glossary", "Folio", "Plate", "Colophon"];
+// 右端が主役(倒れる本)
+const BOOKS = ["パンの本", "旅の写真集", "花図鑑", "山の歩き方", "星の図鑑"];
 
 // 1周の残り：寝たまま → 起き上がり → 立ったまま
 const LIE = 1.4;
@@ -105,14 +105,9 @@ export default function Topple({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage
-      hint="自動で倒れて起き上がる / PC: Knock over をクリックで最初から / スマホ: タップ"
+      hint="自動で倒れて起き上がる / PC: 「本を倒す」をクリックで最初から / スマホ: タップ"
       className={styles.toppleStage}
     >
-      <div className={styles.caption}>
-        <p className={styles.folio}>Plate 12 · Topple</p>
-        <p className={styles.sub}>ぐらっ、バタン。底の角を軸に倒れる</p>
-      </div>
-
       <div className={styles.shelf}>
         <div className={styles.books}>
           {BOOKS.map((t, i) => {
@@ -128,7 +123,6 @@ export default function Topple({ params }: { params: ParamValues }) {
                     : undefined
                 }
               >
-                {last && <i className={styles.mark} aria-hidden />}
                 <span className={styles.spine}>{t}</span>
               </span>
             );
@@ -138,7 +132,7 @@ export default function Topple({ params }: { params: ParamValues }) {
       </div>
 
       <button type="button" className={styles.knock} onClick={onKnock}>
-        {reduce ? (down ? "Stand it up" : "Knock over") : "Knock over"}
+        {reduce ? (down ? "本を起こす" : "本を倒す") : "本を倒す"}
       </button>
     </DemoStage>
   );

@@ -28,7 +28,7 @@ export default function PressFeedback({ params }: { params: ParamValues }) {
   const btnStyle: CSSProperties = reduce
     ? {
         // reduced-motion: transformを使わず背景の即時変化のみで押下を伝える
-        background: pressed ? "rgba(232, 232, 232, 0.18)" : "transparent",
+        background: pressed ? "#c8c8c8" : "#fff",
         transition: "none",
       }
     : {
@@ -40,6 +40,7 @@ export default function PressFeedback({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage hint="PC: ボタンを押し込む / スマホ: 長押し">
+      <div className={styles.well}>
       <button
         className={styles.btn}
         style={btnStyle}
@@ -48,8 +49,9 @@ export default function PressFeedback({ params }: { params: ParamValues }) {
         onPointerLeave={() => setPressed(false)}
         onPointerCancel={() => setPressed(false)}
       >
-        Press down
+        送信する
       </button>
+      </div>
     </DemoStage>
   );
 }

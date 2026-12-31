@@ -40,9 +40,11 @@ export default function RippleTap({ params }: { params: ParamValues }) {
       return;
     }
     const rect = e.currentTarget.getBoundingClientRect();
+    // 親に zoom が掛かっていても、波紋が押した所から出るように割り戻す
+    const z = rect.width / e.currentTarget.offsetWidth || 1;
     setRipples((rs) => [
       ...rs,
-      { id, x: e.clientX - rect.left, y: e.clientY - rect.top },
+      { id, x: (e.clientX - rect.left) / z, y: (e.clientY - rect.top) / z },
     ]);
   };
 
@@ -58,7 +60,7 @@ export default function RippleTap({ params }: { params: ParamValues }) {
   return (
     <DemoStage hint="PC: パッド内をクリック / スマホ: タップ(連打で重なる)">
       <button className={styles.pad} onPointerDown={tap}>
-        <span className={styles.label}>Tap here</span>
+        <span className={styles.label}>カートに入れる</span>
         {ripples.map((r) => (
           <span
             key={r.id}

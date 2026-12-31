@@ -34,7 +34,7 @@ export default function BarberPole({ params }: { params: ParamValues }) {
       >
         {/* 用途1: 注意帯。ラベルと縞を地続きの1本の帯として並べる */}
         <div className={styles.tag}>
-          <span className={styles.label}>CAUTION</span>
+          <span className={styles.label}>工事中</span>
           <span className={styles.stripes}>
             <span className={styles.track} aria-hidden />
           </span>
@@ -44,9 +44,7 @@ export default function BarberPole({ params }: { params: ParamValues }) {
         <div className={styles.bar}>
           <span className={styles.track} aria-hidden />
         </div>
-        <span className={styles.caption}>
-          lean {lean}° / pitch {params.pitch}px / {reverse ? "◀ reverse" : "forward ▶"}
-        </span>
+        <span className={styles.caption}>写真を送信しています</span>
       </div>
     </DemoStage>
   );

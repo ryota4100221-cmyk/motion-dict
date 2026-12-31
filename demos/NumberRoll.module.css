@@ -3,12 +3,13 @@
   align-items: flex-end;
   gap: 0.06em;
   font-family: var(--font-mono), monospace;
-  font-size: clamp(40px, 10vw, 64px);
-  color: var(--code-fg);
+  font-size: clamp(40px, 12vw, 88px);
+  color: #ffffff;
   /* 回転中に桁幅がガタつかないよう数字を等幅で描画する */
   font-variant-numeric: tabular-nums;
   cursor: default;
   user-select: none;
+  font-weight: 800;
 }
 
 /* 桁の窓。1行分だけ見せる */
@@ -36,4 +37,16 @@
   height: 1em;
   line-height: 1;
   color: var(--ai);
+}
+
+.wrap {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+}
+
+.label {
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
 }

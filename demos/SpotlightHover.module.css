@@ -1,24 +1,36 @@
 .content {
+  /* 720px 幅の舞台で 1px。狭い舞台では比例して縮む */
+  --u: min(1px, calc(100vw / 720));
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: calc(14 * var(--u));
+  color: rgba(255, 255, 255, 0.2);
   pointer-events: none;
   user-select: none;
 }
 
+/* 光が当たった所だけ見える、明るい文字の層 */
+.lit {
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
 .big {
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(24px, 6vw, 38px);
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.22);
+  font-size: calc(104 * var(--u));
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .small {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.28);
+  font-size: calc(28 * var(--u));
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .light {

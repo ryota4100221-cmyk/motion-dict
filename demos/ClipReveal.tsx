@@ -74,10 +74,10 @@ export default function ClipReveal({ params }: { params: ParamValues }) {
   };
 
   return (
-    <DemoStage hint="Play: リビールを再生">
+    <DemoStage hint="ボタンを押すと写真が開く">
       <div data-md-bleed="" className={styles.frame}>
         <img
-          src="/motion-dict/demo/photo-01.jpg"
+          src="/motion-dict/demo/photo-03.jpg"
           alt=""
           draggable={false}
           className={styles.img}
@@ -85,7 +85,7 @@ export default function ClipReveal({ params }: { params: ParamValues }) {
         />
       </div>
       <button className={styles.playBtn} onClick={play}>
-        {revealed ? "Replay" : "Play"}
+        {revealed ? "もう一度見る" : "写真を見る"}
       </button>
     </DemoStage>
   );

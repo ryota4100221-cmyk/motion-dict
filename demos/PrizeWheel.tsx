@@ -23,7 +23,9 @@ function useReducedMotion(): boolean {
 
 // atomato.co の spin-to-win と同じ減速カーブ(序盤で一気に回り、終盤を長く引く)
 const EASE = "cubic-bezier(0.12, 0.7, 0.18, 1)";
-const LABELS = ["10%", "FREE", "15%", "5%", "20%", "GIFT", "10%", "5%", "30%", "FREE", "25%", "GIFT"];
+const LABELS = ["10%", "無料", "15%", "5%", "20%", "景品", "10%", "5%", "30%", "無料", "25%", "景品"];
+// 結果に出す言い方
+const prize = (l: string) => (l === "無料" ? "送料無料" : l === "景品" ? "景品" : `${l}引き`);
 // 当たりは回す前に決める。デモでは固定の順で引く(Math.random は lint の purity で落ちる)
 const ORDER = [1, 5, 2, 7, 4, 0, 6, 3, 9, 11, 8, 10];
 const IDLE_WAIT = 1800; // 止まってからこの時間押されなければ自走で回す
@@ -167,7 +169,7 @@ export default function PrizeWheel({ params }: { params: ParamValues }) {
           </svg>
         </div>
         <div className={styles.side}>
-          <p className={styles.head}>SPIN TO WIN</p>
+          <p className={styles.head}>春の抽選会</p>
           <button
             type="button"
             className={styles.btn}
@@ -177,7 +179,7 @@ export default function PrizeWheel({ params }: { params: ParamValues }) {
             回す
           </button>
           <p className={styles.result} aria-live="polite">
-            {spinning ? "抽選中…" : winner !== null && winner < n ? `${LABELS[winner % LABELS.length]} が当たり` : " "}
+            {spinning ? "抽選しています" : winner !== null && winner < n ? `${prize(LABELS[winner % LABELS.length])}が当たり！` : " "}
           </p>
         </div>
       </div>

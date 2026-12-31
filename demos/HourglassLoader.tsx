@@ -89,7 +89,7 @@ export default function HourglassLoader({ params }: { params: ParamValues }) {
       <div className={styles.desk} data-reduce={reduce ? "" : undefined}>
         {/* 接頭辞付きの key で、やり直すたびに砂時計を作り直して砂が上に満ちた状態から流す */}
         <div key={`hg-${run}`} ref={glassRef} className={styles.glass}>
-          <svg className={styles.svg} viewBox="0 0 24 24" role="img" aria-label="loading">
+          <svg className={styles.svg} viewBox="0 0 24 24" role="img" aria-label="読み込み中">
             <line x1={12} y1={11.4} x2={12} y2={20} className={styles.stream} data-hg-stream="" />
             <polygon points={TOP_SAND} className={styles.sand} data-hg-top="" />
             <polygon points={PILE} className={styles.sand} data-hg-pile="" />
@@ -108,7 +108,7 @@ export default function HourglassLoader({ params }: { params: ParamValues }) {
         </div>
 
         <p className={styles.caption}>
-          Loading the index
+          読み込んでいます
           <span className={styles.dots} aria-hidden>
             <span>.</span>
             <span className={styles.dot2}>.</span>
@@ -117,7 +117,7 @@ export default function HourglassLoader({ params }: { params: ParamValues }) {
         </p>
 
         <button type="button" className={styles.again} onClick={() => setRun((r) => r + 1)}>
-          Load again
+          もう一度
         </button>
       </div>
     </DemoStage>

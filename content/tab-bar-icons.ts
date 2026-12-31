@@ -40,10 +40,10 @@ export const tabBarIcons: MotionEntry = {
 - きっかけ: タブ(role="tab" の button)の click(タップ・Enter・Space を含む)と、タブ列での ← → キーで選択を移し、選ばれたタブのアイコンだけが動きを1回再生する(既に選ばれているタブを押し直しても再生しない)。デモは1.8秒何も操作が無いと、1.4秒ごとに右隣のタブへ選択を送り、最後のタブの次は最初に戻る
 - アイコンは viewBox 0 0 24 24 の線画 SVG で、動かす部品ごとに要素を分ける。どの部品も transform-box: fill-box にして、部品自身の箱を基準に動かす
 - 動きは選択を表す属性(aria-selected="true")に CSS の animation を掛けて起こし、どれも {{duration}}s・cubic-bezier(0.32, 0.72, 0, 1)(すっと動いて長く落ち着く)・animation-fill-mode: both・1回だけ。長さは下の値に倍率 {{amount}} を掛けたもの(単位は viewBox の単位)
-- Index(一覧の3本線): 1本目と3本目の線を translate 0 → 1.6(40%の位置)→ 0 で右へ押し、2本目の線は {{lag}}s 遅れて同じ動き。この線だけ緩急を cubic-bezier(0.65, 0, 0.35, 1) にする
-- Ink(ペン先と滴): ペン先を transform-origin: 50% 100%(先端)で scale 1 → 1.06, 0.9(35%)→ 1 と横に広がりながら縦に縮め、インクの滴は {{lag}}s + 0.03s 遅れて translate 0 -4 → 0・opacity 0 → 1 で先端の下へ垂らす
-- Saved(押し花): 花びら4枚を transform-origin: 50% 50% で scale 0.82 → 1・opacity 0.4 → 1 に開き(opacity の始点は 1 − 0.6 × min({{amount}}, 1))、芯は {{lag}}s 遅れて同じ動きで開く
-- Try(指先と波紋): 全体を scale 1 → 0.86(35%)→ 1 と同時に translate 0 → 1 → 0 で下へ沈めて戻す
+- 一覧(3本線): 1本目と3本目の線を translate 0 → 1.6(40%の位置)→ 0 で右へ押し、2本目の線は {{lag}}s 遅れて同じ動き。この線だけ緩急を cubic-bezier(0.65, 0, 0.35, 1) にする
+- 下書き(ペン先と滴): ペン先を transform-origin: 50% 100%(先端)で scale 1 → 1.06, 0.9(35%)→ 1 と横に広がりながら縦に縮め、インクの滴は {{lag}}s + 0.03s 遅れて translate 0 -4 → 0・opacity 0 → 1 で先端の下へ垂らす
+- お気に入り(押し花): 花びら4枚を transform-origin: 50% 50% で scale 0.82 → 1・opacity 0.4 → 1 に開き(opacity の始点は 1 − 0.6 × min({{amount}}, 1))、芯は {{lag}}s 遅れて同じ動きで開く
+- ためす(指先と波紋): 全体を scale 1 → 0.86(35%)→ 1 と同時に translate 0 → 1 → 0 で下へ沈めて戻す
 - 選択中のタブは文字とアイコンを明るい色に、下にアクセント色の小さな点を出す。選ばれていないタブのアイコンは動かさない
 - 動かすのは scale・translate・opacity だけ(サイズや位置のプロパティは触らない)。振れ幅が小さいのが肝で、どれも元の位置・大きさに戻って終わる
 - prefers-reduced-motion 時はアイコンの動きと自動送りを止め、選択中の色と点の切り替えだけにする`,

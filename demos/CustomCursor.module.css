@@ -3,10 +3,13 @@
 }
 
 .text {
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(22px, 5vw, 34px);
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(20px, 6vw, 44px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: #ffffff;
   pointer-events: none;
   user-select: none;
 }
@@ -16,7 +19,7 @@
   top: 0;
   left: 0;
   border-radius: 50%;
-  background: var(--code-fg);
+  background: #ffffff;
   opacity: 0;
   pointer-events: none;
   will-change: transform;

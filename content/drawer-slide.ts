@@ -29,7 +29,7 @@ export const drawerSlide: MotionEntry = {
   ],
   promptTemplate: `サイドナビに drawer slide を実装してください。
 
-- きっかけ: メニューボタンのクリック/タップで開き、同じボタン(開いている間は「Close」表記)かオーバーレイのクリックで閉じる
+- きっかけ: メニューボタンのクリック/タップで開き、同じボタン(開いている間は「閉じる」表記)かオーバーレイのクリックで閉じる
 - パネルは画面の {{direction}} 側に position: fixed で配置し、transform: translateX で画面外(105%ぶん外側)から0へ {{duration}}s で滑り込ませる
 - パネルの easing は開閉とも cubic-bezier(0.22, 1, 0.36, 1)(減速の効いたease-out)
 - 背景のオーバーレイは同じ {{duration}}s で opacity 0→1 に ease でフェードさせ、クリックで閉じられるようにする

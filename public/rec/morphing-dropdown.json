@@ -1,10 +1,10 @@
 {
- "note": "Work→Studio→Journal→Workとナビをなぞり、1枚のパネルがホバー先の真下へ滑りながら幅と高さを中身に合わせて変形するのを見せる（始まりと終わりはWorkが開いた状態）",
- "zoom": 1.4,
+ "note": "商品→店舗→読みもの→商品とナビをなぞり、1枚のパネルがホバー先の真下へ滑りながら幅と高さを中身に合わせて変形するのを見せる（始まりと終わりは商品が開いた状態）",
+ "zoom": 1,
  "before": [
   {
    "do": "move",
-   "sel": "text=Work",
+   "sel": "text=商品",
    "dur": 200
   },
   {
@@ -15,7 +15,7 @@
  "steps": [
   {
    "do": "move",
-   "sel": "text=Studio",
+   "sel": "text=店舗",
    "dur": 220
   },
   {
@@ -24,7 +24,7 @@
   },
   {
    "do": "move",
-   "sel": "text=Journal",
+   "sel": "text=読みもの",
    "dur": 220
   },
   {
@@ -33,12 +33,12 @@
   },
   {
    "do": "move",
-   "sel": "text=Studio",
+   "sel": "text=店舗",
    "dur": 300
   },
   {
    "do": "move",
-   "sel": "text=Work",
+   "sel": "text=商品",
    "dur": 300
   },
   {

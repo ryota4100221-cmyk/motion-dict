@@ -1,9 +1,9 @@
-/* 観察元(catcafe.juliaartstudio.com のマーキー帯の下・幅96pxの猫が帯の下端を往復)を、幅72pxのキャラにして帯の下端に置く */
+/* 観察元(catcafe.juliaartstudio.com のマーキー帯の下・幅96pxの猫が帯の下端を往復)を、幅132pxのキャラにして帯の下端に置く */
 .field {
   position: relative;
   width: 100%;
   max-width: 560px;
-  height: 250px;
+  height: 260px;
   margin-inline: auto;
   padding-inline: 16px;
 }
@@ -14,37 +14,37 @@
   align-items: center;
   justify-content: space-between;
   gap: 10px;
-  padding: 14px 4px 12px;
-  border-top: 1px solid rgba(232, 232, 232, 0.24);
-  color: rgba(232, 232, 232, 0.62);
+  padding: 0 4px 10px;
+  color: #ffffff;
   font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  font-size: 16px;
+  letter-spacing: 0;
   white-space: nowrap;
+  font-weight: 700;
 }
 
 .dot {
   width: 4px;
   height: 4px;
   border-radius: 999px;
-  background: rgba(232, 232, 232, 0.32);
+  background: rgba(255, 255, 255, 0.5);
 }
 
 /* キャラが住む帯。下端の線が地面。横にはみ出さないよう切る */
 .band {
   position: relative;
-  height: 118px;
+  height: 164px;
   overflow: hidden;
-  border-bottom: 1px solid rgba(232, 232, 232, 0.45);
+  border-bottom: 3px solid #ffffff;
 }
 
 /* 振り向く場所の印(ライムは印だけ)。キャラの中心＝両端から幅の半分の位置 */
 .turnMark {
   position: absolute;
   bottom: 0;
-  width: 2px;
-  height: 8px;
-  margin-left: -1px;
+  width: 4px;
+  height: 12px;
+  margin-left: -2px;
   background: var(--ai);
 }
 
@@ -93,8 +93,8 @@
 }
 
 .ink {
-  fill: #161616;
-  stroke: rgba(232, 232, 232, 0.86);
+  fill: #ffffff;
+  stroke: #ffffff;
   stroke-width: 2;
   stroke-linejoin: round;
 }
@@ -102,32 +102,28 @@
 .tail,
 .leg {
   fill: none;
-  stroke: rgba(232, 232, 232, 0.86);
-  stroke-width: 3;
+  stroke: #ffffff;
+  stroke-width: 6;
   stroke-linecap: round;
 }
 
 .eye {
-  fill: rgba(232, 232, 232, 0.92);
+  fill: var(--sumi);
 }
 
 .whisker {
   fill: none;
-  stroke: rgba(232, 232, 232, 0.5);
-  stroke-width: 1.2;
+  stroke: #9a9a9a;
+  stroke-width: 1.6;
   stroke-linecap: round;
 }
 
 .caption {
-  margin: 16px 0 0;
-  color: rgba(232, 232, 232, 0.86);
-  font-size: 14px;
-  letter-spacing: 0.02em;
-}
-
-.sub {
-  color: rgba(232, 232, 232, 0.55);
-  font-size: 12px;
+  margin: 14px 0 0;
+  color: #ffffff;
+  font-size: 18px;
+  letter-spacing: 0;
+  font-weight: 700;
 }
 
 /* reduced-motion: 弾みを止め、左端で右向きのまま静止(観察元は animation: none) */

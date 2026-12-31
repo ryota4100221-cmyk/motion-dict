@@ -12,11 +12,10 @@ const DIRECTIONS = ["diagonal", "row", "column"] as const;
 const COLS = 4;
 const ROWS = 3;
 
-// カードの写真。8枚を順に割り当てる。ドットとバーが読めるよう下へ濃くなる暗幕を重ねる
-// 12枚に紙と活字の写真を重ならないよう割り振る（隣の spiral-reveal とは別の並び）
+// カードの写真。12枚を重ならないよう割り振る
 const GRID_PHOTOS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
 const photoBg = (i: number) =>
-  `linear-gradient(180deg, rgba(10,10,10,0) 35%, rgba(10,10,10,0.6) 100%), url("/motion-dict/demo/photo-${String(GRID_PHOTOS[i % GRID_PHOTOS.length]).padStart(2, "0")}.jpg")`;
+  `url("/motion-dict/demo/photo-${String(GRID_PHOTOS[i % GRID_PHOTOS.length]).padStart(2, "0")}.jpg")`;
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -89,18 +88,15 @@ export default function StaggerGrid({ params }: { params: ParamValues }) {
     }
 
     return (
-      <div key={i} className={cls} style={style}>
-        <span className={styles.dot} />
-        <span className={styles.bar} />
-      </div>
+      <div key={i} className={cls} style={style} />
     );
   });
 
   return (
-    <DemoStage hint="Play: 点灯を再生 / directionで進行方向を切替">
+    <DemoStage hint="もう一度: 点灯を再生 / directionで進行方向を切替">
       <div className={styles.grid}>{cards}</div>
       <button className={styles.playBtn} onClick={play}>
-        {on ? "Replay" : "Play"}
+        {on ? "もう一度" : "再生"}
       </button>
     </DemoStage>
   );

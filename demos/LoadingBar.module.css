@@ -1,14 +1,15 @@
 .frame {
   position: relative;
-  width: min(300px, 76%);
-  height: 160px;
-  margin-bottom: 36px;
-  border: 1px solid rgba(212, 212, 212, 0.25);
-  border-radius: 2px;
+  width: 304px;
+  height: 158px;
+  margin-bottom: 32px;
+  border: 0;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: #242424;
 }
 
 .bar {
@@ -20,36 +21,37 @@
   transform: scaleX(0);
   transform-origin: left;
   will-change: transform, opacity;
+  z-index: 1;
 }
 
 .label {
   font-family: var(--font-mono), monospace;
-  font-size: 13px;
+  font-size: 16px;
   letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.55);
+  color: #fff;
   user-select: none;
-  transition: color 0.3s;
-}
-
-.done {
-  color: var(--ai);
+  position: relative;
+  font-weight: 800;
 }
 
 .playBtn {
   position: absolute;
-  bottom: 36px;
+  bottom: 9px;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 9.053px;
   letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 22px;
+  color: #0a0a0a;
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 5.263px 12.63px;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: background-color 0.2s;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .playBtn:hover:not(:disabled) {
@@ -57,6 +59,23 @@
 }
 
 .playBtn:disabled {
-  opacity: 0.4;
+  opacity: 1;
   cursor: default;
+  background: #555;
+  color: #fff;
+}
+
+/* 読み終わったら、待っていたページの中身(写真)が出る */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+    url("/motion-dict/demo/photo-18.jpg") center / cover;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.frame[data-done]::before {
+  opacity: 1;
 }

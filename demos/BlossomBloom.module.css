@@ -22,7 +22,7 @@
 /* 枝(静止した線画) */
 .wood path {
   fill: none;
-  stroke: rgba(232, 232, 232, 0.42);
+  stroke: rgba(255, 255, 255, 0.55);
   stroke-linecap: round;
 }
 
@@ -56,7 +56,7 @@
 }
 
 .petal {
-  fill: rgba(239, 239, 239, 0.92);
+  fill: #fff;
   stroke: rgba(20, 20, 20, 0.35);
   stroke-width: 0.8;
 }
@@ -97,39 +97,26 @@
   }
 }
 
-.caption {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  margin: 0;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.62);
-}
-
-.captionJa {
-  margin-left: 8px;
-  color: var(--ai);
-}
-
 .replay {
+  --u: min(1px, calc(100vw / 720));
   position: absolute;
-  top: 12px;
-  right: 16px;
-  padding: 8px 14px;
-  border: 1px solid rgba(232, 232, 232, 0.24);
+  right: calc(28 * var(--u));
+  bottom: calc(26 * var(--u));
+  font-family: var(--font-sans), sans-serif;
+  font-size: calc(19 * var(--u));
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sumi);
+  background: var(--paper);
+  border: 0;
   border-radius: 999px;
-  background: rgba(10, 10, 10, 0.4);
-  color: rgba(232, 232, 232, 0.86);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  padding: calc(11 * var(--u)) calc(28 * var(--u));
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .replay:hover {
-  border-color: var(--ai);
+  background: #d4d4d4;
 }
 
 .replay:focus-visible {

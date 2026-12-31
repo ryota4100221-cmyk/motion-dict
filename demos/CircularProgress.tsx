@@ -77,10 +77,10 @@ export default function CircularProgress({ params }: { params: ParamValues }) {
   };
 
   return (
-    <DemoStage hint="Play: 進捗の描画を再生">
+    <DemoStage hint="「もう一度」を押すと進捗の描画を再生">
       <div className={styles.wrap}>
         {/* svgごと-90deg回転させて弧を12時始まりにする(トラックは真円なので影響なし) */}
-        <svg className={styles.svg} width="120" height="120" viewBox="0 0 120 120">
+        <svg className={styles.svg} viewBox="10 10 100 100">
           <circle className={styles.track} cx="60" cy="60" r={R} />
           <circle
             className={styles.arc}
@@ -96,7 +96,7 @@ export default function CircularProgress({ params }: { params: ParamValues }) {
         </span>
       </div>
       <button className={styles.playBtn} onClick={play}>
-        {filled ? "Replay" : "Play"}
+        {filled ? "もう一度" : "再生"}
       </button>
     </DemoStage>
   );

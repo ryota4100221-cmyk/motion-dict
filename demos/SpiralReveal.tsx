@@ -114,7 +114,7 @@ export default function SpiralReveal({ params }: { params: ParamValues }) {
   }, [play, reduce, params.duration, params.stagger]);
 
   return (
-    <DemoStage hint="自動で繰り返し再生 / Replayで撃ち直し（タップも可）">
+    <DemoStage hint="自動で繰り返し再生 / ↻で撃ち直し（タップも可）">
       <div
         className={styles.grid}
         onClick={play}
@@ -133,8 +133,8 @@ export default function SpiralReveal({ params }: { params: ParamValues }) {
           </div>
         ))}
       </div>
-      <button className={styles.playBtn} onClick={play} type="button">
-        Replay
+      <button className={styles.playBtn} onClick={play} type="button" aria-label="もう一度再生">
+        ↻
       </button>
     </DemoStage>
   );

@@ -1,8 +1,7 @@
 .wrap {
   display: grid;
   justify-items: center;
-  gap: 14px;
-  padding-bottom: 18px;
+  gap: 12px;
 }
 
 .card {
@@ -11,8 +10,6 @@
   height: 176px;
   border-radius: 14px;
   overflow: hidden;
-  outline: 1.5px dashed rgba(232, 232, 232, 0.55);
-  outline-offset: 4px;
   cursor: crosshair;
   touch-action: none;
   user-select: none;
@@ -38,23 +35,16 @@
 }
 
 .big {
-  font-size: 54px;
+  font-size: 66px;
   font-weight: 800;
-  line-height: 1;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .small {
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-}
-
-.code {
-  margin-top: 10px;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.4;
 }
 
 .foil {
@@ -87,10 +77,9 @@
 
 .meter {
   margin: 0;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.62);
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .sr {
@@ -103,17 +92,10 @@
   white-space: nowrap;
 }
 
-@media (max-width: 520px) {
-  /* 2行に折り返す操作ヒントと重ならないよう、上に寄せる */
+@media (max-width: 600px) {
   .wrap {
-    padding-bottom: 52px;
-  }
-  .card {
-    width: 230px;
-    height: 140px;
-  }
-  .big {
-    font-size: 42px;
+    /* 台本の zoom(舞台ぜんたいの拡大)を、狭い舞台では半分にする */
+    zoom: 0.8 !important;
   }
 }
 

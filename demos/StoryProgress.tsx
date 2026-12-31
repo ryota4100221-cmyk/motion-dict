@@ -7,6 +7,18 @@ import { addTick } from "@/lib/raf";
 import type { ParamValues } from "@/lib/types";
 import styles from "./StoryProgress.module.css";
 
+// 旅の写真の投稿。segments の上限(最大8枚)まで順に使う
+const STORIES = [
+  { photo: "photo-06", text: "出発の朝" },
+  { photo: "photo-18", text: "島が見えた" },
+  { photo: "photo-12", text: "みかんの木" },
+  { photo: "photo-03", text: "観覧車" },
+  { photo: "photo-08", text: "水族館" },
+  { photo: "photo-07", text: "ひと休み" },
+  { photo: "photo-16", text: "花の道" },
+  { photo: "photo-15", text: "また来よう" },
+];
+
 // 送り終わったセグメントは1、これからは0、表示中だけ進捗を入れる。
 // フィルはscaleXなのでレイアウト計算(リフロー)が走らない
 function paint(
@@ -102,8 +114,13 @@ export default function StoryProgress({ params }: { params: ParamValues }) {
             style={{ ...slideStyle, opacity: i === active ? 1 : 0 }}
             aria-hidden={i !== active}
           >
-            <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
-            <span className={styles.cap}>STORY</span>
+            <img
+              className={styles.photo}
+              src={`/motion-dict/demo/${STORIES[i % STORIES.length].photo}.jpg`}
+              alt=""
+              draggable={false}
+            />
+            <span className={styles.cap}>{STORIES[i % STORIES.length].text}</span>
           </div>
         ))}
 
@@ -131,7 +148,7 @@ export default function StoryProgress({ params }: { params: ParamValues }) {
           ))}
         </div>
 
-        {paused && !reduce ? <span className={styles.paused}>‖</span> : null}
+        {paused && !reduce ? <span className={styles.paused} aria-hidden /> : null}
       </div>
     </DemoStage>
   );

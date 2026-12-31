@@ -27,49 +27,23 @@
   display: block;
 }
 
-/* 図版の見出し札。写真には色を乗せず、紙の札を左下に置く */
+/* 紙面の見出し札。左下に置く */
 .card {
+  --u: min(1px, calc(100vw / 720));
   position: absolute;
-  left: 6%;
-  bottom: 70px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 16px 20px 18px;
-  background: #f2f2f2;
-  color: #252525;
-  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.55);
-  max-width: 70%;
-}
-
-.no {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(37, 37, 37, 0.6);
+  left: calc(36 * var(--u));
+  bottom: calc(32 * var(--u));
+  padding: calc(14 * var(--u)) calc(28 * var(--u));
+  border-radius: calc(16 * var(--u));
+  background: #fff;
+  color: var(--sumi);
 }
 
 .title {
-  font-family: var(--font-display), serif;
-  font-size: clamp(22px, 4.6vw, 42px);
-  line-height: 1;
-  letter-spacing: 0.01em;
-}
-
-.word {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: clamp(13px, 1.8vw, 16px);
-  color: rgba(37, 37, 37, 0.75);
-}
-
-/* ライムは印だけ */
-.mark {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ai);
+  display: block;
+  font-size: calc(52 * var(--u));
+  font-weight: 800;
+  line-height: 1.3;
 }
 
 /* ファスナーの描画面。去る紙面と同じ変形を受ける */
@@ -93,41 +67,32 @@
 }
 
 .btn {
+  --u: min(1px, calc(100vw / 720));
   position: absolute;
-  bottom: 18px;
-  left: 50%;
-  transform: translateX(-50%);
+  right: calc(36 * var(--u));
+  bottom: calc(32 * var(--u));
   z-index: 4;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: rgba(10, 10, 10, 0.62);
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 18px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: calc(19 * var(--u));
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sumi);
+  background: var(--ai);
+  border: 0;
+  border-radius: 999px;
+  padding: calc(11 * var(--u)) calc(28 * var(--u));
   cursor: pointer;
   white-space: nowrap;
-  transition: border-color 0.2s, opacity 0.2s;
+  transition: background 0.2s, opacity 0.2s;
 }
 
 .btn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
+  background: #fff;
 }
 
 .btn:disabled {
   opacity: 0.45;
   cursor: default;
-}
-
-/* 狭い舞台では札を小さく */
-@media (max-width: 600px) {
-  .card {
-    left: 5%;
-    bottom: 76px;
-    padding: 10px 14px 12px;
-    gap: 5px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

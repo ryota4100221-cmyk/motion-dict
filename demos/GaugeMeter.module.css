@@ -1,11 +1,10 @@
 .field {
   --gm-color: var(--ai);
-  display: grid;
-  justify-items: center;
-  gap: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7%;
   width: 100%;
-  /* 下端はステージの操作ヒント(スマホでは2行)のぶん空ける */
-  padding: 0 0 40px;
 }
 
 /* 危険域を超えたら弧と針を赤に切り替える */
@@ -15,7 +14,7 @@
 
 .meter {
   position: relative;
-  width: min(232px, 64vw);
+  width: min(400px, 56%);
 }
 
 .svg {
@@ -38,7 +37,8 @@
   stroke: var(--gm-color);
   stroke-width: 10;
   stroke-linecap: round;
-  stroke-dasharray: 100;
+  /* 間隔は全長より長く取る。0のときに弧の終わりへ点が残らない */
+  stroke-dasharray: 100 110;
   transition:
     stroke-dashoffset var(--gm-dur) var(--gm-ease),
     stroke 0.2s ease;
@@ -55,10 +55,10 @@
 }
 
 .tickLabel {
-  fill: rgba(232, 232, 232, 0.55);
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.02em;
+  fill: #d4d4d4;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11px;
+  font-weight: 700;
   text-anchor: middle;
   dominant-baseline: middle;
 }
@@ -93,25 +93,26 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 4%;
+  bottom: 0;
   display: grid;
   justify-items: center;
-  gap: 2px;
+  gap: 6px;
   pointer-events: none;
 }
 
 .value {
-  font-family: var(--font-mono), monospace;
-  font-size: 22px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(20px, 5.4vw, 40px);
+  font-weight: 800;
   line-height: 1;
   color: var(--code-fg);
   font-variant-numeric: tabular-nums;
 }
 
 .unit {
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  color: rgba(232, 232, 232, 0.62);
+  font-size: clamp(12px, 2.6vw, 19px);
+  font-weight: 700;
+  color: #d4d4d4;
 }
 
 .failing .unit {
@@ -120,31 +121,31 @@
 
 .presets {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 6px;
+  flex-direction: column;
+  gap: 8px;
 }
 
 .preset {
-  min-width: 48px;
-  min-height: 36px;
-  padding: 0 12px;
-  border: 1px solid rgba(232, 232, 232, 0.24);
+  min-width: clamp(84px, 19vw, 136px);
+  min-height: clamp(30px, 7vw, 50px);
+  padding: 0 14px;
+  border: 0;
   border-radius: 999px;
-  background: transparent;
-  color: rgba(232, 232, 232, 0.62);
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
+  background: #1c1c1c;
+  color: #fff;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(13px, 2.8vw, 20px);
+  font-weight: 700;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
     color 0.15s ease,
-    border-color 0.15s ease;
+    background-color 0.15s ease;
 }
 
 .preset[aria-pressed="true"] {
-  border-color: var(--ai);
-  color: var(--ai);
+  background: var(--ai);
+  color: #0a0a0a;
 }
 
 .preset:focus-visible {

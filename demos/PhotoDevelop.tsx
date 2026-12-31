@@ -81,13 +81,9 @@ export default function PhotoDevelop({ params }: { params: ParamValues }) {
                 const no = String(PHOTOS[i]).padStart(2, "0");
                 return (
                   <div key={c} className={styles.cell}>
-                    <span className={styles.label} aria-hidden>
-                      {String(i + 1).padStart(2, "0")}
-                      <span className={styles.arrow}> ▸{i + 1}A</span>
-                    </span>
                     <button
                       type="button"
-                      aria-label={`Develop plate ${no} again`}
+                      aria-label={`${i + 1}枚目をもう一度現像する`}
                       className={lit === i ? `${styles.frame} ${styles.lit}` : styles.frame}
                       onPointerEnter={onEnter(i)}
                       onPointerLeave={onLeave}
@@ -106,11 +102,6 @@ export default function PhotoDevelop({ params }: { params: ParamValues }) {
                         />
                       </span>
                     </button>
-                    {c % 2 === 0 && (
-                      <span className={styles.edge} aria-hidden>
-                        Folio 121
-                      </span>
-                    )}
                   </div>
                 );
               })}
@@ -120,7 +111,7 @@ export default function PhotoDevelop({ params }: { params: ParamValues }) {
       </div>
 
       <button className={styles.btn} onClick={developAll} data-develop-all="">
-        Develop again
+        もう一度現像する
       </button>
     </DemoStage>
   );

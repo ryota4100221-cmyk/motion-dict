@@ -23,8 +23,8 @@ function useReducedMotion(): boolean {
 
 const IDLE_WAIT = 2400; // この時間操作が無ければ自走に戻る
 
-// 観察元(cognichip の QuickRating)の5段階ラベル
-const LABELS = ["Poor", "Fair", "Good", "Very Good", "Excellent"];
+// 観察元(cognichip の QuickRating)の5段階ラベルを日本語にしたもの
+const LABELS = ["いまいち", "まあまあ", "よかった", "とてもよかった", "最高だった"];
 
 const STAR =
   "M10 1.5L12.39 6.92L18.18 7.46L13.83 11.41L15.09 17.08L10 14.27L4.91 17.08L6.17 11.41L1.82 7.46L7.61 6.92L10 1.5Z";
@@ -118,15 +118,15 @@ export default function StarRating({ params }: { params: ParamValues }) {
   const stars = Array.from({ length: count }, (_, i) => i + 1);
   const label =
     shown === 0
-      ? "—"
+      ? "星をえらんでください"
       : count === 5
         ? LABELS[shown - 1]
-        : `${shown} / ${count}`;
+        : `${count}点中 ${shown}点`;
 
   return (
     <DemoStage hint="PC: 星にホバーして手前まで灯す→クリックで確定(同じ星で取り消し) / スマホ: タップで確定">
       <div className={styles.field} style={vars}>
-        <p className={styles.caption}>この記事の満足度</p>
+        <p className={styles.caption}>お店はいかがでしたか？</p>
         <div className={styles.row} onPointerLeave={() => preview(null)}>
           <div className={styles.stars}>
             {stars.map((n) => {
@@ -143,7 +143,7 @@ export default function StarRating({ params }: { params: ParamValues }) {
                   type="button"
                   className={`${styles.star} ${lit ? styles.lit : ""} ${hover === n ? styles.lifted : ""}`}
                   style={{ transitionDelay: `${delay}ms` }}
-                  aria-label={`Rate ${n} out of ${count}`}
+                  aria-label={`${count}点中${n}点をつける`}
                   aria-pressed={value === n}
                   onPointerEnter={(e) => {
                     if (e.pointerType === "mouse") preview(n);
@@ -157,13 +157,10 @@ export default function StarRating({ params }: { params: ParamValues }) {
               );
             })}
           </div>
-          <span className={styles.label} aria-live="polite">
-            {label}
-          </span>
         </div>
-        <p className={styles.score}>
-          確定値 <strong>{value ?? "—"}</strong> / {count}
-        </p>
+        <span className={styles.label} aria-live="polite">
+          {label}
+        </span>
       </div>
     </DemoStage>
   );

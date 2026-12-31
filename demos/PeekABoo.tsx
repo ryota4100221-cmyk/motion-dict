@@ -101,13 +101,10 @@ export default function PeekABoo({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage
-      hint={`PC/スマホ: 穴が画面に入りきると顔を出し、${params.stay}秒で引っ込んで ${params.hide}秒後にまた覗く。「Replay peek」で頭から`}
+      hint={`PC/スマホ: 穴が画面に入りきると顔を出し、${params.stay}秒で引っ込んで ${params.hide}秒後にまた覗く。「もう一度」で頭から`}
     >
       <div className={`${styles.field} ${reduce ? styles.still : ""}`} style={vars}>
-        <div className={styles.ground}>
-          <span className={styles.label}>Colophon</span>
-          <span className={styles.label}>End of the glossary</span>
-        </div>
+        <div className={styles.ground} />
 
         <div className={`${styles.hole} ${stateClass}`}>
           <div ref={pitRef} className={styles.pit} />
@@ -135,13 +132,8 @@ export default function PeekABoo({ params }: { params: ParamValues }) {
           </div>
         </div>
 
-        <p className={styles.status} aria-live="polite">
-          <span className={`${styles.mark} ${phase === "up" ? styles.markOn : ""}`} aria-hidden />
-          {phase === "up" ? "Peeking" : phase === "ducked" ? "Ducked — back soon" : "Hidden"}
-        </p>
-
         <button type="button" className={styles.replay} onClick={onReplay}>
-          Replay peek
+          もう一度
         </button>
       </div>
     </DemoStage>

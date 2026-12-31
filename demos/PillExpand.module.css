@@ -1,10 +1,10 @@
 .tile {
   position: relative;
-  width: min(320px, 80vw);
-  height: 200px;
-  padding: 18px;
-  background: var(--sumi);
-  border-radius: var(--radius);
+  width: min(336px, 80vw);
+  height: 206px;
+  padding: 16px 20px;
+  background: #1c1c1c url("/motion-dict/demo/photo-10.jpg") center / cover;
+  border-radius: 14px;
   cursor: pointer;
   user-select: none;
   overflow: hidden;
@@ -12,10 +12,10 @@
 
 .caption {
   font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: rgba(232, 232, 232, 0.5);
+  font-size: 22px;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.4;
 }
 
 /* ピルを置く帯。ピルはこの中でabsoluteにして、幅の変化をタイルの外へ波及させない */
@@ -30,9 +30,9 @@
 /* 起点の目印(underline-revealと同じ約束でライムの点=transform-origin) */
 .dot {
   position: absolute;
-  bottom: -5px;
-  width: 5px;
-  height: 5px;
+  bottom: -9px;
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
   background: var(--ai);
 }
@@ -46,8 +46,8 @@
   justify-content: center;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(244, 244, 244, 0.14);
-  border: 0.5px solid rgba(244, 244, 244, 0.35);
+  background: rgba(255, 255, 255, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.7);
   box-shadow:
     inset 0 0.5px 1px rgba(244, 244, 244, 0.3),
     0 2px 6px rgba(10, 10, 10, 0.2);
@@ -58,8 +58,9 @@
 
 .label {
   font-family: var(--font-mono), monospace;
-  font-size: 12px;
+  font-size: 13px;
   letter-spacing: 0.02em;
   white-space: nowrap;
-  color: var(--paper);
+  color: #fff;
+  font-weight: 700;
 }

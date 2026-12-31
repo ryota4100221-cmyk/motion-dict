@@ -4,8 +4,27 @@
   align-items: center;
   gap: 10px;
   padding: 18px 24px;
-  border: 1px solid rgba(212, 212, 212, 0.18);
-  border-radius: 999px;
+  justify-self: start;
+  border-radius: 28px 28px 28px 6px;
+  background: #2a2a2a;
+}
+
+/* 自分が送った文と、相手の「入力中」の吹き出し */
+.chat {
+  display: grid;
+  gap: 12px;
+  width: 200px;
+}
+
+.message {
+  justify-self: end;
+  padding: 9px 15px;
+  border-radius: 20px 20px 5px 20px;
+  background: #fff;
+  color: #0a0a0a;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .dot,

@@ -1,10 +1,11 @@
 .text {
   font-family: var(--font-mono), monospace;
-  font-size: clamp(20px, 5vw, 30px);
+  font-size: clamp(22px, 7vw, 52px);
   letter-spacing: 0.02em;
-  color: var(--code-fg);
+  color: #ffffff;
   user-select: none;
   pointer-events: none;
+  font-weight: 800;
 }
 
 /* 画像カード */
@@ -12,9 +13,9 @@
   position: absolute;
   top: 0;
   left: 0;
-  width: 84px;
-  height: 56px;
-  border-radius: 4px;
+  width: 180px;
+  height: 120px;
+  border-radius: 14px;
   background-size: cover;
   background-position: center;
   opacity: 0;
@@ -24,9 +25,9 @@
   pointer-events: none;
 }
 
-/* 写真3種(ローテーションで使用) */
+/* 写真8枚(ローテーションで使用) */
 .v1 {
-  background-image: url("/motion-dict/demo/photo-01.jpg");
+  background-image: url("/motion-dict/demo/photo-18.jpg");
 }
 
 .v2 {
@@ -38,11 +39,11 @@
 }
 
 .v4 {
-  background-image: url("/motion-dict/demo/photo-04.jpg");
+  background-image: url("/motion-dict/demo/photo-16.jpg");
 }
 
 .v5 {
-  background-image: url("/motion-dict/demo/photo-05.jpg");
+  background-image: url("/motion-dict/demo/photo-10.jpg");
 }
 
 .v6 {
@@ -54,5 +55,5 @@
 }
 
 .v8 {
-  background-image: url("/motion-dict/demo/photo-08.jpg");
+  background-image: url("/motion-dict/demo/photo-12.jpg");
 }

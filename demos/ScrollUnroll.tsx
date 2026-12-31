@@ -98,7 +98,7 @@ export default function ScrollUnroll({ params }: { params: ParamValues }) {
   } as CSSProperties;
 
   return (
-    <DemoStage hint="Unroll / タップ: 巻物がほどける">
+    <DemoStage hint="「広げる」をクリック / タップ: 巻物がほどける">
       <div className={styles.center}>
         <div className={styles.scroll}>
           <div className={styles.rod} aria-hidden>
@@ -112,12 +112,11 @@ export default function ScrollUnroll({ params }: { params: ParamValues }) {
               <div className={styles.window} style={windowStyle}>
                 <div className={styles.paper} style={paperStyle}>
                   <img
-                    src="/motion-dict/demo/photo-13.jpg"
+                    src="/motion-dict/demo/photo-03.jpg"
                     alt=""
                     draggable={false}
                     className={styles.photo}
                   />
-                  <span className={styles.folio}>Plate 13 — くるくる</span>
                 </div>
               </div>
             </div>
@@ -129,7 +128,7 @@ export default function ScrollUnroll({ params }: { params: ParamValues }) {
       </div>
 
       <button className={styles.btn} onClick={toggle}>
-        {open ? "Roll up" : "Unroll"}
+        {open ? "巻き取る" : "広げる"}
       </button>
     </DemoStage>
   );

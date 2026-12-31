@@ -119,7 +119,7 @@ export default function StatefulButton({ params }: { params: ParamValues }) {
           {phase === "loading" ? "送信中" : phase === "success" ? "送信しました" : ""}
         </p>
         <p className={styles.caption} aria-hidden>
-          {phase === "idle" ? "idle" : phase === "loading" ? "loading" : "success"}
+          {phase === "idle" ? "3日以内にお返事します" : phase === "loading" ? "送信しています" : "送信しました"}
         </p>
       </div>
     </DemoStage>

@@ -79,9 +79,12 @@ export default function Counter({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage stageRef={stageRef} hint="PC: 数字にホバー / スマホ: タップ">
-      <span className={styles.number} ref={numRef}>
-        0
-      </span>
+      <div className={styles.box}>
+        <span className={styles.label}>今月の来場者</span>
+        <span className={styles.number} ref={numRef}>
+          0
+        </span>
+      </div>
     </DemoStage>
   );
 }

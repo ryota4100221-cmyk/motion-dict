@@ -1,30 +1,30 @@
 /* サムネ(list)⇄ヒーロー(detail)のモックページ。flexの向きで2レイアウトを切り替える */
 .pageFrame {
   position: relative;
-  width: min(280px, 72%);
-  height: 200px;
+  width: min(340px, 90%);
+  height: 244px;
   padding: 14px;
-  border: 1px solid rgba(212, 212, 212, 0.25);
-  border-radius: 2px;
-  background: var(--code-bg);
+  border-radius: 14px;
+  background: #1c1c1c;
   overflow: hidden;
   cursor: pointer;
   display: flex;
   align-items: flex-start;
-  gap: 12px;
+  gap: 16px;
 }
 
 .detail {
   flex-direction: column;
+  gap: 8px;
 }
 
 /* 共有要素。両レイアウトで同じDOMのままサイズだけ変わり、差分をFLIPで再生する */
 .figure {
   position: relative;
   z-index: 1;
-  width: 88px;
+  width: 116px;
   aspect-ratio: 16 / 9;
-  border-radius: 2px;
+  border-radius: 8px;
   overflow: hidden;
   flex-shrink: 0;
   transform-origin: top left;
@@ -42,31 +42,47 @@
   display: block;
 }
 
-/* 本文のダミー行 */
-.bars {
-  flex: 1;
-  min-width: 0;
-  width: 100%;
+.info {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  align-self: center;
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #fff;
+  white-space: nowrap;
 }
 
-.bars span {
-  display: block;
-  height: 7px;
-  border-radius: 1px;
-  background: rgba(212, 212, 212, 0.22);
+.info b {
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.75);
 }
 
-.bars span:nth-child(1) {
-  width: 90%;
+/* 1行目はサムネの高さ(116×9/16)に文字を揃える */
+.pageFrame:not(.detail) > .info {
+  height: 65px;
+  justify-content: center;
+  align-self: flex-start;
 }
 
-.bars span:nth-child(2) {
-  width: 65%;
+.detail > .info {
+  flex-direction: row;
+  justify-content: space-between;
+  align-self: stretch;
+  font-size: 18px;
 }
 
-.bars span:nth-child(3) {
-  width: 40%;
+.rest {
+  position: absolute;
+  left: 14px;
+  display: flex;
+  gap: 16px;
+}
+
+.rest img {
+  width: 116px;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  object-fit: cover;
 }

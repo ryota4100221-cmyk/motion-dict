@@ -22,10 +22,9 @@ function useReducedMotion(): boolean {
 }
 
 const ROWS = [
-  { term: "Bottom sheet", note: "ui" },
-  { term: "Drawer slide", note: "ui" },
-  { term: "Swipe to dismiss", note: "ui" },
-  { term: "Toast slide", note: "ui" },
+  { term: "大人", note: "2,400円" },
+  { term: "中高生", note: "1,200円" },
+  { term: "小学生", note: "800円" },
 ];
 
 const IDLE_WAIT = 1600; // この時間操作が無ければ自走に戻る
@@ -204,7 +203,7 @@ export default function BottomSheet({ params }: { params: ParamValues }) {
   } as CSSProperties;
 
   return (
-    <DemoStage hint="PC / スマホ: Open index で開く → 上の取っ手を下へ引いて離す(届かなければ戻る)・黒幕・× で閉じる(数秒触らなければ自動で繰り返す)">
+    <DemoStage hint="PC / スマホ: 「チケットを選ぶ」で開く → 上の取っ手を下へ引いて離す(届かなければ戻る)・黒幕・× で閉じる(数秒触らなければ自動で繰り返す)">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         data-md-bleed=""
@@ -215,7 +214,6 @@ export default function BottomSheet({ params }: { params: ParamValues }) {
       />
       <div className={`${styles.screen} ${open ? styles.open : ""}`} style={vars}>
         <div className={styles.page}>
-          <p className={styles.folio}>Plate 08 — Glossary</p>
           <button
             ref={openBtnRef}
             type="button"
@@ -224,7 +222,7 @@ export default function BottomSheet({ params }: { params: ParamValues }) {
             aria-expanded={open}
             onClick={onOpen}
           >
-            Open index
+            チケットを選ぶ
           </button>
         </div>
 
@@ -235,7 +233,7 @@ export default function BottomSheet({ params }: { params: ParamValues }) {
           className={styles.sheet}
           role="dialog"
           aria-modal="true"
-          aria-label="Index"
+          aria-label="チケット"
           aria-hidden={!open}
         >
           <div
@@ -247,27 +245,23 @@ export default function BottomSheet({ params }: { params: ParamValues }) {
           >
             <span className={styles.grabber} aria-hidden />
             <div className={styles.head}>
-              <span className={styles.title}>Index</span>
-              <span className={styles.edge} aria-hidden>
-                release past {threshold}px to close
-              </span>
+              <span className={styles.title}>チケット</span>
               <button
                 type="button"
                 className={styles.close}
-                aria-label="Close index"
+                aria-label="閉じる"
                 tabIndex={open ? 0 : -1}
                 onClick={onClose}
               >
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden>
-                  <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+                  <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
                 </svg>
               </button>
             </div>
           </div>
           <ul className={styles.list}>
-            {ROWS.map((r, i) => (
+            {ROWS.map((r) => (
               <li key={r.term} className={styles.row}>
-                <span className={styles.num}>0{i + 1}</span>
                 <span className={styles.term}>{r.term}</span>
                 <span className={styles.note}>{r.note}</span>
               </li>

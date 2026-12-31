@@ -81,7 +81,6 @@ export default function TicketTear({ params }: { params: ParamValues }) {
   };
 
   const { tearDelay, tearDuration, tearAngle, lift } = params;
-  const serial = String(207 + ticket.id).padStart(3, "0");
 
   return (
     <DemoStage hint="PC: チケットをクリック / スマホ: タップ(無操作でも3秒ごとにもぎる)">
@@ -104,31 +103,18 @@ export default function TicketTear({ params }: { params: ParamValues }) {
           className={styles.ticket}
           data-state={ticket.phase}
           data-reduce={reduce ? "" : undefined}
-          aria-label={ticket.phase === "idle" ? "Tear the stub" : "Stub torn"}
+          aria-label={ticket.phase === "idle" ? "半券をもぎる" : "もぎりました"}
           onClick={onPress}
         >
           <span className={styles.float}>
             <span className={styles.paper}>
               <span className={styles.main}>
-                <span className={styles.house}>Motion Dictionary</span>
-                <span className={styles.presents}>admits the bearer to</span>
-                <span className={styles.title}>Ticket tear</span>
-                <span className={styles.sub}>半券もぎり · パチン、ビリッ</span>
-                <span className={styles.row}>
-                  <span>
-                    <i>Plate</i> 12
-                  </span>
-                  <span>
-                    <i>Folio</i> 207
-                  </span>
-                  <span>
-                    <i>Seat</i> M7
-                  </span>
-                </span>
+                <span className={styles.house}>入場券</span>
+                <span className={styles.title}>海の水族館</span>
+                <span className={styles.date}>4月12日（日）</span>
               </span>
               <span className={styles.stub}>
-                <span className={styles.admit}>Admit one</span>
-                <span className={styles.serial}>Nº 000 {serial}</span>
+                <span className={styles.admit}>大人一名</span>
                 <span className={styles.hole} aria-hidden />
               </span>
             </span>

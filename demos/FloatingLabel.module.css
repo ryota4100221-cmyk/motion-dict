@@ -1,34 +1,41 @@
 .field {
   position: relative;
-  width: min(240px, 76%);
+  width: 236px;
+}
+
+@media (max-width: 600px) {
+  .field {
+    /* 台本の zoom(舞台ぜんたいの拡大)を、狭い舞台では半分にする */
+    zoom: 1.05 !important;
+  }
 }
 
 .input {
   width: 100%;
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  height: 48px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #fff;
   background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 14px 12px;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
+  border-radius: 12px;
+  padding: 0 16px;
   outline: none;
   transition: border-color 0.2s;
 }
 
 .input:focus {
-  border-color: rgba(212, 212, 212, 0.7);
+  border-color: #fff;
 }
 
 /* 初期状態はプレースホルダー位置。浮上はtransformのみ(リフロー禁止) */
 .label {
   position: absolute;
-  top: 15px;
-  left: 12px;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  top: 14px;
+  left: 16px;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1;
   padding: 2px 5px;
   margin-left: -5px;

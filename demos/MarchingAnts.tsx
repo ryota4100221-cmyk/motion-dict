@@ -75,19 +75,19 @@ export default function MarchingAnts({ params }: { params: ParamValues }) {
   const dash = { strokeDasharray: `${params.dash} ${params.gap}` };
 
   return (
-    <DemoStage hint="Pause: 流れを止めて破線の形を見る">
+    <DemoStage hint="「止める」: 流れを止めて破線の形を見る">
       <svg ref={svgRef} viewBox="0 0 300 150" className={styles.svg} aria-hidden>
-        <rect className={styles.node} x="12" y="58" width="64" height="34" rx="3" />
-        <rect className={styles.node} x="118" y="20" width="64" height="34" rx="3" />
-        <rect className={styles.node} x="224" y="96" width="64" height="34" rx="3" />
-        <text className={styles.label} x="44" y="79" textAnchor="middle">
-          source
+        <rect className={styles.node} x="12" y="58" width="64" height="34" rx="7" />
+        <rect className={styles.node} x="118" y="20" width="64" height="34" rx="7" />
+        <rect className={styles.node} x="224" y="96" width="64" height="34" rx="7" />
+        <text className={styles.label} x="44" y="79.5" textAnchor="middle">
+          注文
         </text>
-        <text className={styles.label} x="150" y="41" textAnchor="middle">
-          filter
+        <text className={styles.label} x="150" y="41.5" textAnchor="middle">
+          支払い
         </text>
-        <text className={styles.label} x="256" y="117" textAnchor="middle">
-          output
+        <text className={styles.label} x="256" y="117.5" textAnchor="middle">
+          発送
         </text>
 
         {/* 下に実線のベースライン、上に流れる破線を重ねる */}
@@ -117,12 +117,12 @@ export default function MarchingAnts({ params }: { params: ParamValues }) {
           y="90"
           width="76"
           height="46"
-          rx="4"
+          rx="11"
         />
       </svg>
 
       <button className={styles.playBtn} onClick={() => setPaused((v) => !v)}>
-        {paused ? "Play" : "Pause"}
+        {paused ? "動かす" : "止める"}
       </button>
     </DemoStage>
   );

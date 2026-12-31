@@ -48,11 +48,8 @@
 }
 
 .frame {
-  position: relative;
-  width: min(320px, 82%);
-  height: 196px;
-  margin-bottom: 40px;
-  border-radius: 2px;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   cursor: pointer;
   background: #0d0f08;
@@ -74,60 +71,31 @@
   transition-timing-function: ease-in-out;
 }
 
-/* 背景の上に乗る前景。背景が動いていることを読ませるための目盛りでもある */
+/* 背景の上に乗る前景。3つの場のどれでも暗い側に入る左上に置く */
 .label {
   position: absolute;
-  top: 12px;
-  left: 14px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  /* 背景が明にも暗にも振れるので、単色ではどちらかで沈む。
-     difference なら明側では黒く、暗側では白く出て前景が常に読める */
+  top: 5.556vw;
+  left: 6.111vw;
+  font-size: 7.778vw;
+  font-weight: 800;
+  line-height: 1.2;
   color: #fff;
-  mix-blend-mode: difference;
   user-select: none;
 }
 
-.dots {
-  position: absolute;
-  right: 14px;
-  bottom: 12px;
-  display: flex;
-  gap: 6px;
-}
-
-.dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
-  mix-blend-mode: difference;
-  transition: background-color 0.35s ease;
-}
-
-.dotOn {
-  background: rgba(255, 255, 255, 0.9);
-}
-
 .nextBtn {
+  font-family: inherit;
   position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 22px;
+  right: 5.556vw;
+  bottom: 5vw;
+  padding: 0 3.611vw;
+  height: 6.389vw;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0a0a0a;
+  font-size: 2.5vw;
+  font-weight: 700;
   cursor: pointer;
-  transition: border-color 0.2s;
 }
 
-.nextBtn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
-}

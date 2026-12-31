@@ -96,9 +96,9 @@ export default function PreloaderCounter({ params }: { params: ParamValues }) {
       };
 
   return (
-    <DemoStage hint="Play: プリローダーを再生">
+    <DemoStage hint="もう一度: プリローダーを再生">
       <div className={styles.frame}>
-        <span className={styles.content}>Welcome</span>
+        <span className={styles.content}>ようこそ</span>
         <div className={styles.curtain} style={curtainStyle} aria-hidden>
           <span className={styles.count}>
             <span ref={numRef}>0</span>
@@ -111,7 +111,7 @@ export default function PreloaderCounter({ params }: { params: ParamValues }) {
         onClick={() => playRef.current()}
         disabled={busy || reduce}
       >
-        Play
+        もう一度
       </button>
     </DemoStage>
   );

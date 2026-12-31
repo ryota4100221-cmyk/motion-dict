@@ -77,12 +77,8 @@ export default function LineBoil({ params }: { params: ParamValues }) {
           }}
         >
           <span className={styles.plate} aria-hidden />
-          <span className={styles.label}>Watch trailer</span>
+          <span className={styles.label}>予告編を見る</span>
         </button>
-
-        <span className={styles.caption}>
-          {params.fps}fps / {POSES} poses / hold {Math.round(1000 / params.fps)}ms
-        </span>
       </div>
     </DemoStage>
   );

@@ -42,7 +42,7 @@ function makeReaction(id: number, duration: number): Reaction {
   return {
     id,
     x: (Math.random() - 0.5) * 36,
-    size: 18 + Math.random() * 12,
+    size: 22 + Math.random() * 14,
     color: COLORS[Math.floor(Math.random() * COLORS.length)],
     star: Math.random() < 0.25,
     swayDur: duration * (0.3 + Math.random() * 0.2),
@@ -127,7 +127,7 @@ export default function FloatingReactions({ params }: { params: ParamValues }) {
         </div>
 
         <button className={styles.button} onClick={press} aria-label="いいね">
-          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>
+          <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden>
             <path d={HEART} fill="currentColor" />
           </svg>
           <span className={styles.count}>{count}</span>

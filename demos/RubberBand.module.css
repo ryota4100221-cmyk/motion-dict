@@ -1,6 +1,6 @@
 .frame {
   position: relative;
-  width: min(320px, 80%);
+  width: min(420px, 88%);
   overflow: clip;
   cursor: grab;
   /* 自前ドラッグなのでブラウザ既定のジェスチャは全部止める */
@@ -21,17 +21,12 @@
 
 .card {
   flex-shrink: 0;
-  width: 84px;
-  height: 100px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(232, 232, 232, 0.28);
-  background: rgba(232, 232, 232, 0.06);
-  color: rgba(232, 232, 232, 0.75);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  width: 132px;
+  height: 172px;
+  border-radius: 14px;
+  background-color: #1c1c1c;
+  background-size: cover;
+  background-position: center;
 }
 
 /* 可動域の左端。はみ出したときにここから離れるので抵抗が目で見える */
@@ -40,7 +35,8 @@
   left: 0;
   top: 0;
   bottom: 0;
-  width: 1px;
+  width: 4px;
+  border-radius: 2px;
   background: var(--ai);
   pointer-events: none;
 }

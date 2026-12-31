@@ -77,16 +77,14 @@ export default function ScrollCue({ params }: { params: ParamValues }) {
   return (
     <DemoStage hint="自動で再生: スライダーで距離・周期・区間の割合を変えられる">
       <div className={styles.hero} aria-hidden>
-        <span className={styles.eyebrow}>MOTION DICTIONARY</span>
-        <span className={styles.title}>First view</span>
+        <span className={styles.title}>春の新作</span>
       </div>
-      <div className={styles.fold} aria-hidden />
       {/* 実運用では次のセクションへ送る <button>。録画が押さないよう飾りの span にしている */}
       <span className={styles.cue} aria-hidden>
         <span className={styles.mouse} ref={bodyRef}>
           <span className={styles.wheel} ref={wheelRef} />
         </span>
-        <span className={styles.label}>SCROLL</span>
+        <span className={styles.label}>スクロール</span>
       </span>
     </DemoStage>
   );

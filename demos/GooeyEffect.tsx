@@ -10,7 +10,7 @@ const STOPS = [0, 1, 2, 3];
 
 // SVGのユーザー単位。ドットの並びはgapで動くのでviewBoxは固定しておく
 const VIEW_W = 320;
-const VIEW_H = 90;
+const VIEW_H = 130;
 const CY = VIEW_H / 2;
 
 const FILTER_ID = "gooeyDemoFilter";
@@ -90,10 +90,10 @@ export default function GooeyEffect({ params }: { params: ParamValues }) {
           {/* 融合させたいものは必ず同じgにまとめる。個別に掛けると繋がらない */}
           <g filter={`url(#${FILTER_ID})`} className={styles.blobs}>
             {STOPS.map((i) => (
-              <circle key={i} cx={centerX(i)} cy={CY} r={5} className={styles.stop} />
+              <circle key={i} cx={centerX(i)} cy={CY} r={13} className={styles.stop} />
             ))}
-            <circle cx={0} cy={CY} r={11} className={styles.tail} style={tailStyle} />
-            <circle cx={0} cy={CY} r={15} className={styles.blob} style={blobStyle} />
+            <circle cx={0} cy={CY} r={20} className={styles.tail} style={tailStyle} />
+            <circle cx={0} cy={CY} r={27} className={styles.blob} style={blobStyle} />
           </g>
         </svg>
 

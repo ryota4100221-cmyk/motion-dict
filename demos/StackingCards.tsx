@@ -6,7 +6,7 @@ import { addTick } from "@/lib/raf";
 import type { ParamValues } from "@/lib/types";
 import styles from "./StackingCards.module.css";
 
-const CARDS = ["Plate 01", "Plate 02", "Plate 03", "Plate 04"];
+const CARDS = ["白い花", "くらげ", "オレンジ", "チューリップ"];
 // 各カードの写真（public/demo/photo-XX.jpg）。ラベルが読めるよう上下に暗幕を重ねる
 const PHOTOS = [4, 8, 12, 16];
 const photoBg = (n: number) =>
@@ -14,8 +14,8 @@ const photoBg = (n: number) =>
 
 // CSSと合わせるレイアウト定数(.content padding-top / .card height / カード間margin)
 const PAD_TOP = 24;
-const CARD_H = 190;
-const GAP = 140;
+const CARD_H = 250;
+const GAP = 80;
 const STEP = CARD_H + GAP; // カード1枚分のスクロール量
 
 export default function StackingCards({ params }: { params: ParamValues }) {
@@ -77,12 +77,9 @@ export default function StackingCards({ params }: { params: ParamValues }) {
               style={{ backgroundImage: photoBg(PHOTOS[i]) }}
             >
               <span className={styles.cardLabel}>{label}</span>
-              <span className={styles.cardLine} />
             </div>
           ))}
-          <div className={styles.tail}>
-            <span className={styles.tailLabel}>End</span>
-          </div>
+          <div className={styles.tail} />
         </div>
       </div>
     </DemoStage>

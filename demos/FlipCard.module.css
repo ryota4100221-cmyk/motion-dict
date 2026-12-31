@@ -1,6 +1,6 @@
 .scene {
-  width: 160px;
-  height: 200px;
+  width: 220px;
+  height: 216px;
 }
 
 .inner {
@@ -18,15 +18,14 @@
 .face {
   position: absolute;
   inset: 0;
-  border-radius: 3px;
+  border-radius: 16px;
   overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
 .front {
-  background: var(--code-bg);
-  border: 1px solid rgba(212, 212, 212, 0.25);
+  background: #1c1c1c;
 }
 
 .img {
@@ -37,44 +36,32 @@
   user-select: none;
 }
 
-.frontLabel {
-  position: absolute;
-  left: 10px;
-  bottom: 8px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: rgba(10, 10, 10, 0.55);
-  padding: 2px 6px;
-  border-radius: 2px;
-  user-select: none;
-}
-
 /* 裏面はあらかじめ裏向きに重ねておく */
 .back {
-  background: var(--paper);
+  background: var(--ai);
   transform: rotateY(180deg);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 14px;
+  padding: 18px 20px;
 }
 
 .backTitle {
-  margin: 0 0 6px;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  margin: 0 0 8px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.4;
   color: var(--sumi);
 }
 
 .backText {
   margin: 0;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  line-height: 1.7;
-  letter-spacing: 0.02em;
-  color: var(--sumi-soft);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 34px;
+  font-feature-settings: "palt";
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--sumi);
 }

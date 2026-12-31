@@ -8,10 +8,10 @@ import styles from "./HeaderInvert.module.css";
 
 // dark:true のセクションだけがDOM側に目印を持つ(色はCSSに置く)
 const SECTIONS = [
-  { label: "01 / Intro", dark: false },
-  { label: "02 / Manifesto", dark: true },
-  { label: "03 / Entries", dark: false },
-  { label: "04 / Colophon", dark: true },
+  { label: "はじめに", dark: false },
+  { label: "考えていること", dark: true },
+  { label: "最近の写真", dark: false },
+  { label: "お問い合わせ", dark: true },
 ];
 
 const HEADER_HEIGHT = 56;
@@ -89,16 +89,16 @@ export default function HeaderInvert({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage
-      hint="ステージ内をスクロール(スマホは指で上下)/ ライムの線が判定ライン"
+      hint="ステージ内をスクロール(スマホは指で上下)/ 左端のライムの印が判定する高さ"
       className={styles.scrollStage}
     >
       <div className={styles.scroller} ref={scrollerRef}>
         <header className={headerClass} style={headerStyle}>
-          <span className={styles.logo}>Motion dict</span>
+          <span className={styles.logo}>写真と日記</span>
           <nav className={styles.nav}>
-            <span>Index</span>
-            <span>Glossary</span>
-            <span>Colophon</span>
+            <span>新着</span>
+            <span>一覧</span>
+            <span>連絡先</span>
           </nav>
         </header>
         <div className={styles.content}>
@@ -109,7 +109,6 @@ export default function HeaderInvert({ params }: { params: ParamValues }) {
               key={s.label}
             >
               <span className={styles.sectionLabel}>{s.label}</span>
-              <span className={styles.sectionLine} />
             </section>
           ))}
         </div>

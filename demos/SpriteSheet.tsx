@@ -32,8 +32,8 @@ function Cel({ i, n, className }: { i: number; n: number; className?: string }) 
   const lift = Math.sin(Math.PI * t); // 0→1→0(接地→頂点→接地)
   // 接地コマは潰し、頂点コマは伸ばす(スクワッシュ&ストレッチ)
   const ball: CSSProperties = {
-    left: `${(10 + t * 80).toFixed(2)}%`,
-    bottom: `${(10 + lift * 50).toFixed(2)}%`,
+    left: `${(17 + t * 66).toFixed(2)}%`,
+    bottom: `${(18 + lift * 52).toFixed(2)}%`,
     transform: `translate(-50%, 50%) scale(${(1.3 - 0.4 * lift).toFixed(3)}, ${(
       0.7 +
       0.4 * lift
@@ -42,7 +42,6 @@ function Cel({ i, n, className }: { i: number; n: number; className?: string }) 
 
   return (
     <div className={className ? `${styles.cel} ${className}` : styles.cel}>
-      <span className={styles.no}>{String(i + 1).padStart(2, "0")}</span>
       <span className={styles.ground} />
       <span className={styles.ball} style={ball} />
     </div>
@@ -126,11 +125,6 @@ export default function SpriteSheet({ params }: { params: ParamValues }) {
               ))}
             </div>
           )}
-        </div>
-
-        <div className={styles.caption}>
-          {smooth ? "linear" : `steps(${stepCount})`} · {n} frames ·{" "}
-          {params.duration.toFixed(2)}s
         </div>
 
         {/* 窓の外にある帯そのもの。1枚を横にずらして見せているだけだと分かるように */}

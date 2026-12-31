@@ -45,7 +45,7 @@ export default function MarkerLine({ params }: { params: ParamValues }) {
       // delayの「ため」を置いてから、左からスッと引く
       mark.style.transition = `background-size ${p.duration}s ease-out ${p.delay}s`;
       mark.style.backgroundSize = `100% ${p.thickness}%`;
-      btn.textContent = "Replay";
+      btn.textContent = "もう一度引く";
     };
 
     if (reduce) showInstant();
@@ -61,7 +61,7 @@ export default function MarkerLine({ params }: { params: ParamValues }) {
   }, []);
 
   return (
-    <DemoStage hint="Play: マーカーを再生(PC/スマホ共通)">
+    <DemoStage hint="「もう一度引く」: マーカーを再生(PC/スマホ共通)">
       <p className={styles.sentence}>
         デザインの質は
         <span className={styles.mark} ref={markRef}>
@@ -70,7 +70,7 @@ export default function MarkerLine({ params }: { params: ParamValues }) {
         で決まる。
       </p>
       <button className={styles.playBtn} ref={btnRef}>
-        Play
+        もう一度引く
       </button>
     </DemoStage>
   );

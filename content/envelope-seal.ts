@@ -46,7 +46,7 @@ export const envelopeSeal: MotionEntry = {
   ],
   promptTemplate: `お問い合わせフォームの送信に envelope animation(手紙を封筒にしまい、フタを閉じて封をして送る)を実装してください。
 
-- きっかけ: 「Seal and send」ボタンへの click / タップで1回再生する。再生中のクリックは無視する。封筒が飛び去って 0.9s 後に新しい手紙を 0.4s で下から戻す。戻ってから 3s 何もされなければ自動で送る(無操作でも繰り返す。最初の表示のときだけ 6s 待つ)
+- きっかけ: 「手紙を送る」ボタンへの click / タップで1回再生する。再生中のクリックは無視する。封筒が飛び去って 0.9s 後に新しい手紙を 0.4s で下から戻す。戻ってから 3s 何もされなければ自動で送る(無操作でも繰り返す。最初の表示のときだけ 6s 待つ)
 - 封筒は3枚の部品で組む: 裏(z-index 0・暗めの紙色)/ 表(z-index 20・clip-path: polygon(0 32%, 50% 66%, 100% 32%, 100% 100%, 0 100%) で上辺をV字に切った前ポケット)/ フタ(上辺を蝶番にした三角形・clip-path: polygon(0 0, 100% 0, 50% 100%)・高さは封筒の66%・transform-origin: 50% 0)。手紙は z-index 10 で裏と表の間に置く
 - 押した瞬間: 開いた状態の封筒(フタは rotateX(180deg) で上に起きて手紙の後ろ= z-index 5)を 0.15s 遅れて 0.5s ease-out で translateY(40px)・opacity 0 → 定位置へ出す
 - 同時に手紙を {{tuckDuration}}s cubic-bezier(0.65, 0, 0.35, 1) で縮めて沈める: rotate(-0.6deg) → 70% で translateY(18%) scale(0.36)・opacity 1 → 100% で translateY(34%) scale(0.32)・opacity 0(transform-origin: 50% 0)
@@ -54,8 +54,8 @@ export const envelopeSeal: MotionEntry = {
 - フタが閉じた 0.05s 後に、フタの先端(上から66%・中央)へ封蝋(丸・直径 3.6rem 程度)を 0.35s cubic-bezier(0.34, {{sealOvershoot}}, 0.64, 1) で scale(0) → scale(1) に押す
 - 封蝋が押された 0.15s 後に、封筒全体(裏・表・フタ・封蝋を同じ値で)を {{flyDuration}}s cubic-bezier(0.55, 0, 0.75, 0.2) で translate(70cqw, -55cqh) rotate(-14deg) scale(0.7)・opacity 0 へ飛ばす(舞台を container-type: size にする。fill-mode は forwards)
 - 全部 transform・opacity・z-index の切り替えだけで動かす(width / top を動かさない=リフロー禁止)
-- 飛び去りに合わせて「Sent」の小さな表示を出し、完了を言葉でも伝える
-- prefers-reduced-motion 時は縮める・フタ・封蝋・飛行・自動再生をすべて止め、押したら手紙を 0.2s の opacity だけで消して「Sent」を出す。もう一度押すと元に戻す`,
+- 飛び去りに合わせて「送信しました」の小さな表示を出し、完了を言葉でも伝える
+- prefers-reduced-motion 時は縮める・フタ・封蝋・飛行・自動再生をすべて止め、押したら手紙を 0.2s の opacity だけで消して「送信しました」を出す。もう一度押すと元に戻す`,
   ngExample: {
     say: "「送信したら手紙が封筒に入って飛んでいく感じにして」",
     why: "「封筒に入る」の中身が決まらないので、封筒のアイコンが手紙の上にフェードで重なるだけか、手紙が縮んで消えた後に閉じた封筒が出てくる実装が返る。フタが蝶番で倒れる動きと、閉じる直前の層の入れ替えが抜けて、手紙の上にフタが透けるか、そもそも「しまった」瞬間が見えない。",

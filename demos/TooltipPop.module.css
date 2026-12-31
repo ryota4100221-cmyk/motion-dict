@@ -1,11 +1,12 @@
 .target {
   position: relative;
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(18px, 4.5vw, 26px);
-  letter-spacing: 0.02em;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(32px, 9vw, 64px);
+  font-weight: 800;
+  line-height: 1.2;
   color: var(--code-fg);
   padding-bottom: 6px;
-  border-bottom: 1px dashed rgba(232, 232, 232, 0.4);
+  border-bottom: 3px dashed rgba(255, 255, 255, 0.5);
   cursor: default;
   user-select: none;
 }
@@ -17,13 +18,12 @@
   left: 50%;
   transform-origin: 50% 100%;
   white-space: nowrap;
-  padding: 8px 14px;
-  background: #1d1d1d;
-  border: 1px solid var(--ai);
-  border-radius: 6px;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  color: var(--code-fg);
+  padding: 11px 22px;
+  background: var(--ai);
+  border-radius: 999px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #0a0a0a;
   pointer-events: none;
   will-change: transform, opacity;
 }
@@ -32,12 +32,11 @@
 .tooltip::after {
   content: "";
   position: absolute;
-  bottom: -4.5px;
+  bottom: -6px;
   left: 50%;
-  width: 8px;
-  height: 8px;
-  background: #1d1d1d;
-  border-right: 1px solid var(--ai);
-  border-bottom: 1px solid var(--ai);
+  width: 16px;
+  height: 16px;
+  border-radius: 0 0 3px 0;
+  background: var(--ai);
   transform: translateX(-50%) rotate(45deg);
 }

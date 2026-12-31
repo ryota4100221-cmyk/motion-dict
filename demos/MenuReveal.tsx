@@ -6,7 +6,7 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./MenuReveal.module.css";
 
-const ITEMS = ["About", "Works", "Journal", "Contact"];
+const ITEMS = ["島めぐり", "宿をさがす", "船の時刻", "予約する"];
 
 const ITEM_DURATION = 0.5; // 各項目のスライド時間(固定)
 const EASE_OVERLAY = "cubic-bezier(0.77, 0, 0.175, 1)";
@@ -56,26 +56,26 @@ export default function MenuReveal({ params }: { params: ParamValues }) {
   });
 
   return (
-    <DemoStage hint="Menu: クリック / タップで開閉">
+    <DemoStage hint="メニュー: クリック / タップで開閉">
       <div className={styles.frame}>
         <div className={styles.header}>
-          <span className={styles.logo}>Site</span>
+          <span className={open ? `${styles.logo} ${styles.logoOpen}` : styles.logo}>
+            島の旅
+          </span>
           <button
             className={
               open ? `${styles.menuBtn} ${styles.menuBtnOpen}` : styles.menuBtn
             }
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? "Close" : "Menu"}
+            {open ? "閉じる" : "メニュー"}
           </button>
         </div>
-        <span className={styles.pageLabel}>Page</span>
         <div className={styles.overlay} style={overlayStyle} aria-hidden={!open}>
           <nav className={styles.nav}>
             {ITEMS.map((item, i) => (
               <div key={item} className={styles.mask}>
                 <span className={styles.item} style={itemStyle(i)}>
-                  <span className={styles.index}>0{i + 1}</span>
                   {item}
                 </span>
               </div>

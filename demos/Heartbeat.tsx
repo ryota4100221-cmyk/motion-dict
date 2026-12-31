@@ -39,8 +39,6 @@ export default function Heartbeat({ params }: { params: ParamValues }) {
     if (e.pointerType !== "mouse") setLoved((v) => !v);
   };
 
-  const bpm = Math.round(60 / params.duration);
-
   return (
     <DemoStage hint="大きなハートは自動で鼓動／PC: 星の列にカーソルを乗せるとハートに変わって順に打つ・スマホ: 星の列をタップで切り替え">
       <div className={styles.wrap} style={vars}>
@@ -52,7 +50,7 @@ export default function Heartbeat({ params }: { params: ParamValues }) {
         <div
           className={styles.row}
           role="group"
-          aria-label="Rate this entry"
+          aria-label="お気に入り度"
           onPointerEnter={enter}
           onPointerLeave={leave}
           onPointerUp={tap}
@@ -83,10 +81,6 @@ export default function Heartbeat({ params }: { params: ParamValues }) {
             </span>
           ))}
         </div>
-
-        <span className={styles.caption}>
-          {loved ? "Loved it" : "Rate this entry"} · {params.duration}s / {bpm} bpm
-        </span>
       </div>
     </DemoStage>
   );

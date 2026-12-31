@@ -1,6 +1,6 @@
 .list {
   display: grid;
-  gap: 10px;
+  gap: 8px;
   width: min(100% - 32px, 520px);
   margin: 0 auto;
   padding: 0;
@@ -12,8 +12,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 12px 6px 12px 4px;
-  border-bottom: 1px solid rgba(232, 232, 232, 0.24);
+  padding: 13px 16px;
+  border-bottom: 0;
+  border-radius: 14px;
+  background: #1c1c1c;
 }
 
 .text {
@@ -22,18 +24,10 @@
   min-width: 0;
 }
 
-.folio {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: rgba(232, 232, 232, 0.42);
-}
-
 .title {
-  font-size: 18px;
-  letter-spacing: 0.01em;
-  color: var(--code-fg);
+  font-size: 17px;
+  color: #fff;
+  font-weight: 700;
 }
 
 /* ヒット領域は 44px 以上。文字はアイコンの横に添える */
@@ -42,23 +36,23 @@
   flex-shrink: 0;
   align-items: center;
   gap: 10px;
-  min-height: 48px;
-  padding: 6px 14px 6px 8px;
-  border: 1px solid rgba(232, 232, 232, 0.24);
+  min-height: 54px;
+  padding: 6px 16px 6px 8px;
+  border: 0;
   border-radius: 999px;
-  background: transparent;
-  color: rgba(232, 232, 232, 0.62);
+  background: #333;
+  color: #fff;
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  transition: color 250ms ease-in-out, border-color 250ms ease-in-out;
+  transition: background-color 250ms ease-in-out;
+  font-weight: 700;
 }
 
 .btn:hover,
 .btn[data-saved] {
-  color: var(--code-fg);
-  border-color: rgba(232, 232, 232, 0.45);
+  color: #fff;
 }
 
 .btn:focus-visible {
@@ -68,8 +62,8 @@
 
 .icon {
   display: block;
-  width: 30px;
-  height: 30px;
+  width: 40px;
+  height: 40px;
   overflow: visible;
   transform-origin: center;
 }
@@ -99,7 +93,7 @@
 }
 
 .label {
-  min-width: 7.5em;
+  min-width: 5em;
   text-align: left;
   white-space: nowrap;
 }

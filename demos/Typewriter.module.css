@@ -1,10 +1,12 @@
 .line {
   position: relative;
   font-family: var(--font-mono), monospace;
-  font-size: clamp(15px, 3.6vw, 22px);
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: clamp(16px, 4.4vw, 28px);
+  letter-spacing: 0;
+  color: #ffffff;
   user-select: none;
+  font-weight: 800;
+  line-height: 1.6;
 }
 
 .ghost {

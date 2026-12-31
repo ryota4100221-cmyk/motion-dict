@@ -11,7 +11,7 @@ const SLIDES = [
   "/motion-dict/demo/photo-15.jpg",
   "/motion-dict/demo/photo-18.jpg",
   "/motion-dict/demo/photo-11.jpg",
-  "/motion-dict/demo/photo-13.jpg",
+  "/motion-dict/demo/photo-16.jpg",
 ];
 
 export default function Carousel({ params }: { params: ParamValues }) {
@@ -61,14 +61,14 @@ export default function Carousel({ params }: { params: ParamValues }) {
           <button
             className={`${styles.arrow} ${styles.prev}`}
             onClick={() => go(index - 1)}
-            aria-label="Previous slide"
+            aria-label="前の写真"
           >
             ‹
           </button>
           <button
             className={`${styles.arrow} ${styles.next}`}
             onClick={() => go(index + 1)}
-            aria-label="Next slide"
+            aria-label="次の写真"
           >
             ›
           </button>
@@ -81,7 +81,7 @@ export default function Carousel({ params }: { params: ParamValues }) {
                 i === index ? `${styles.dot} ${styles.dotActive}` : styles.dot
               }
               onClick={() => go(i)}
-              aria-label={`Slide ${i + 1}`}
+              aria-label={`${i + 1}枚目`}
             />
           ))}
         </div>

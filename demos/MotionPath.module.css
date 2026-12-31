@@ -19,14 +19,15 @@
   left: 0;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 40px;
+  height: 40px;
   /* offset-anchorの既定(center)で要素の中心が軌道に乗る。top/left/marginでの位置合わせは不要 */
-  border-radius: 10px;
+  border-radius: 12px;
   background: var(--ai);
   color: var(--sumi);
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1;
   will-change: offset-distance;
 }
 
@@ -37,11 +38,28 @@
 
 .slot {
   position: absolute;
-  left: -17px;
-  margin-top: -17px; /* topで渡す着地点(チップ中心)にスロット中心を合わせる */
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  border: 1px dashed var(--line);
-  opacity: 0.5;
+  left: -20px;
+  margin-top: -20px; /* topで渡す着地点(チップ中心)にスロット中心を合わせる */
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  border: 2px dashed rgba(255, 255, 255, 0.5);
+}
+
+.trails {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1.5;
+  stroke-dasharray: 2 6;
+  stroke-linecap: round;
+}
+
+@media (max-width: 600px) {
+  .stage {
+    /* 台本の zoom(舞台ぜんたいの拡大)を、狭い舞台では半分にする */
+    zoom: 0.8 !important;
+  }
 }

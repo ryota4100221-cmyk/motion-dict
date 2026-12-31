@@ -1,6 +1,13 @@
 .viewport {
   position: absolute;
-  inset: 0;
+  --u: min(1px, calc(100vw / 720));
+  /* お知らせの帯。舞台の幅いっぱいに敷く */
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: calc(190 * var(--u));
+  transform: translateY(-50%);
+  background: var(--ai);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -15,8 +22,10 @@
 .item {
   flex-shrink: 0;
   font-family: var(--font-mono), monospace;
-  font-size: clamp(22px, 5.5vw, 34px);
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: calc(100 * var(--u));
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--sumi);
   user-select: none;
 }

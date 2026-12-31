@@ -41,7 +41,7 @@ const NO_SHADOW = Array(4).fill(`rgba(${INK}, 0) 0em 0 0em`).join(", ");
 const shadow = (layers: Layer[], k: number) =>
   layers.map(([x, b, a]) => `rgba(${INK}, ${a}) ${(-x * k).toFixed(3)}em 0 ${(b * k).toFixed(4)}em`).join(", ");
 
-const LABELS = ["Read the entry", "Next plate", "Open glossary"];
+const LABELS = ["くわしく見る", "カートに入れる", "あとで読む"];
 
 // 無操作が続いたら、上から順に1本ずつ自動で走らせる(ms)
 const IDLE_AFTER = 1800;

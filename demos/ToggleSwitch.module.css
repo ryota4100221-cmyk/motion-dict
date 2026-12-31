@@ -1,11 +1,13 @@
-/* クリック領域はスイッチ+ラベル全体 */
+/* クリック領域は設定の1行ぶん(ラベル+スイッチ) */
 .wrap {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 12px;
-  background: transparent;
+  justify-content: space-between;
+  gap: 38px;
+  padding: 16px 18px 16px 22px;
+  background: #1c1c1c;
   border: none;
+  border-radius: 16px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -28,11 +30,11 @@
 }
 
 .label {
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  min-width: 3ch;
-  text-align: left;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
+  white-space: nowrap;
   user-select: none;
 }

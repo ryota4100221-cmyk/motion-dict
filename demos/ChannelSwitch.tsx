@@ -21,8 +21,8 @@ function useReducedMotion(): boolean {
 
 // 2枚の画面を交互に映す(始まりと終わりが同じ状態になる)
 const CHANNELS = [
-  { ch: "CH 03", src: "/motion-dict/demo/photo-03.jpg", title: "Plate 03 — Typewriter" },
-  { ch: "CH 14", src: "/motion-dict/demo/photo-14.jpg", title: "Plate 14 — Reading room" },
+  { ch: "3", src: "/motion-dict/demo/photo-03.jpg", title: "週末の遊園地" },
+  { ch: "8", src: "/motion-dict/demo/photo-08.jpg", title: "くらげの水槽" },
 ];
 const HOLD = 1800; // 次の自動切り替えまでの静止(ms)
 const STEP = "steps(1, end)"; // どの区間も補間せずコマで刻む
@@ -205,7 +205,7 @@ export default function ChannelSwitch({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage
-      hint="自動で数秒ごとに切り替わる / PC: Change channel をクリックで今すぐ / スマホ: タップ"
+      hint="自動で数秒ごとに切り替わる / PC: チャンネルを変える をクリックで今すぐ / スマホ: タップ"
       className={styles.stage}
     >
       <div className={styles.tv} data-md-bleed="">
@@ -226,13 +226,12 @@ export default function ChannelSwitch({ params }: { params: ParamValues }) {
           </div>
         ))}
         <p className={styles.osd} aria-live="polite">
-          <i className={styles.dot} aria-hidden />
           {CHANNELS[osd].ch}
         </p>
       </div>
 
       <button type="button" className={styles.button} onClick={onChange}>
-        Change channel
+        チャンネルを変える
       </button>
     </DemoStage>
   );

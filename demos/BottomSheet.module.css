@@ -10,6 +10,8 @@
 }
 
 .screen {
+  /* 720px 幅の舞台で 1px。狭い舞台では比例して縮む */
+  --u: min(1px, calc(100vw / 720));
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -25,32 +27,20 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding-bottom: 28px;
-}
-
-.folio {
-  margin: 0;
-  padding: 4px 10px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: rgba(10, 10, 10, 0.62);
-  user-select: none;
 }
 
 .openBtn {
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  font-family: var(--font-sans), sans-serif;
+  font-size: calc(28 * var(--u));
+  font-weight: 700;
+  line-height: 1.4;
   color: var(--sumi);
   background: var(--paper);
   border: 0;
   border-radius: 999px;
-  padding: 10px 20px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  padding: calc(16 * var(--u)) calc(44 * var(--u));
   cursor: pointer;
+  white-space: nowrap;
   -webkit-tap-highlight-color: transparent;
 }
 
@@ -81,14 +71,14 @@
   left: 0;
   right: 0;
   bottom: 0;
-  width: min(460px, 100%);
+  width: min(calc(560 * var(--u)), 100%);
   height: var(--bs-h);
   margin-inline: auto;
   display: flex;
   flex-direction: column;
   color: var(--sumi);
   background: var(--paper);
-  border-radius: 14px 14px 0 0;
+  border-radius: calc(24 * var(--u)) calc(24 * var(--u)) 0 0;
   box-shadow: 0 -4px 24px rgba(0, 0, 0, 0.18);
   transform: translateY(100%);
   opacity: 0;
@@ -124,11 +114,11 @@
 
 .grabber {
   display: block;
-  width: 40px;
-  height: 4px;
-  margin: 10px auto 0;
+  width: calc(64 * var(--u));
+  height: calc(6 * var(--u));
+  margin: calc(12 * var(--u)) auto 0;
   border-radius: 999px;
-  background: rgba(10, 10, 10, 0.22);
+  background: rgba(10, 10, 10, 0.3);
 }
 
 .grabbing .grabber {
@@ -138,31 +128,22 @@
 .head {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 10px 18px 12px;
+  justify-content: space-between;
+  padding: calc(6 * var(--u)) calc(30 * var(--u)) calc(10 * var(--u));
   border-bottom: 1px solid rgba(10, 10, 10, 0.12);
 }
 
 .title {
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-}
-
-.edge {
-  margin-right: auto;
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.02em;
-  color: var(--sumi-soft);
+  font-size: calc(30 * var(--u));
+  font-weight: 800;
+  line-height: 1.4;
 }
 
 .close {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
   padding: 0;
   color: inherit;
   background: none;
@@ -171,48 +152,29 @@
 }
 
 .close svg {
-  width: 18px;
-  height: 18px;
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
 }
 
 .list {
   flex: 1 1 auto;
   margin: 0;
-  padding: 0 18px;
+  padding: 0 calc(30 * var(--u));
   list-style: none;
-  overflow: auto;
+  overflow: hidden;
 }
 
 .row {
   display: flex;
   align-items: baseline;
-  gap: 12px;
-  padding: 11px 0;
-  border-bottom: 1px solid rgba(10, 10, 10, 0.1);
-  font-size: 14px;
+  justify-content: space-between;
+  padding: calc(13 * var(--u)) 0;
+  border-bottom: 1px solid rgba(10, 10, 10, 0.14);
+  font-size: calc(24 * var(--u));
+  font-weight: 700;
+  line-height: 1.4;
 }
 
-/* ライムは印だけ：先頭の行（いま開いている見出し語）の番号に置く */
-.num {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: var(--sumi-soft);
-}
-
-.row:first-child .num {
-  color: var(--sumi);
-  background: var(--ai);
-  padding: 1px 4px;
-}
-
-.term {
-  flex: 1 1 auto;
-}
-
-.note {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: var(--sumi-soft);
+.row:last-child {
+  border-bottom: 0;
 }

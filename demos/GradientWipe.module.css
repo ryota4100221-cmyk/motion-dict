@@ -33,43 +33,25 @@
   will-change: mask-image;
 }
 
-.tag {
-  position: absolute;
-  right: 8px;
-  bottom: 6px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(238, 238, 238, 0.85);
-  text-shadow: 0 1px 2px rgba(10, 10, 10, 0.45);
-  user-select: none;
-}
-
-/* 両層とも写真なので、番号の色は揃える(層の区別はクラスで残す) */
-.tagA,
-.tagB {
-  color: rgba(238, 238, 238, 0.85);
-}
-
 .playBtn {
   position: absolute;
   bottom: 36px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 22px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 15px;
+  letter-spacing: 0;
+  color: var(--sumi);
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 24px;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: background-color 0.2s;
+  font-weight: 700;
 }
 
 .playBtn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
+  background: var(--ai);
 }
 
 /* r7（2026-10-25）：写真が主役のデモは舞台いっぱいに敷く。
@@ -88,5 +70,5 @@
 .playBtn {
   z-index: 3;
   bottom: 18px;
-  background: rgba(10, 10, 10, 0.62);
+  background: #ffffff;
 }

@@ -46,7 +46,7 @@ export const misregistration: MotionEntry = {
   ],
   promptTemplate: `見出しに misregistration(版ズレ：同じ文字を2枚刷り重ね、2枚目の版がゆっくりずれる)を実装してください。
 
-- きっかけ: ページ読み込み直後から操作不要で2枚目の版が往復し続ける(無限ループ)。版の位置は rAF で毎フレーム経過時間から計算して書き込む。「Align plates」ボタン(または紙面)をクリック/タップすると見当が合う＝ずれが0へ縮み(係数 k を毎フレーム寄せる・60fpsで約0.4s)、もう一度押すと同じ速さでずれが戻って往復を再開する
+- きっかけ: ページ読み込み直後から操作不要で2枚目の版が往復し続ける(無限ループ)。版の位置は rAF で毎フレーム経過時間から計算して書き込む。「版を合わせる」ボタン(または紙面)をクリック/タップすると見当が合う＝ずれが0へ縮み(係数 k を毎フレーム寄せる・60fpsで約0.4s)、もう一度押すと同じ速さでずれが戻って往復を再開する
 - 見出しは同じ文字の要素を2つ重ねる(position: absolute で同じ位置に置く)。1枚目は墨100%で静止、2枚目は aria-hidden にして opacity {{ink}}・mix-blend-mode: multiply(白い紙の上で墨同士が重なった部分だけ濃くなる)
 - 2枚目の版は端A ↔ 端B を {{duration}}s で片道、ease-in-out(cubic-bezier(0.42, 0, 0.58, 1))で行って戻る(alternate)。端A = translate({{offset}}em, −0.7×{{offset}}em) scale(1 + {{wobble}}/100)、端B = translate(−0.6×{{offset}}em, {{offset}}em) scale(1 − {{wobble}}/200)
 - ずれの単位は em にする(見出しの文字サイズに比例させ、どの画面幅でも同じ刷りの甘さに見せる)。transform だけで動かし、top/left やレイアウトを触らない

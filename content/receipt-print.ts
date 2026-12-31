@@ -46,7 +46,7 @@ export const receiptPrint: MotionEntry = {
   ],
   promptTemplate: `料金表・注文確認・明細のカードに receipt print(レシートが刷り出される演出)を実装してください。
 
-- きっかけ: 表示した時点で並んだレシート3枚を左から順に刷り出す。「Print again」ボタンを押すと全部を消して最初から刷り直す。誰も触っていなくても、刷り終わってから2.6s置いて自動でもう一度刷り直す(ずっと繰り返す)
+- きっかけ: 表示した時点で並んだレシート3枚を左から順に刷り出す。「もう一度印刷」ボタンを押すと全部を消して最初から刷り直す。誰も触っていなくても、刷り終わってから2.6s置いて自動でもう一度刷り直す(ずっと繰り返す)
 - レシートの紙は上辺を「差し込み口」の線に揃えて吊るし、紙の要素に clip-path: inset(0 0 100% 0) を初期値として掛けて隠しておく
 - 刷り出し: @keyframes で clip-path を inset(0 0 100% 0) → inset(0) に変える。{{duration}}s・steps({{lines}}, end)・animation-fill-mode both。補間はせず、紙を {{lines}} 段に分けてカクカク送る(ease や linear にしない)
 - 3枚は {{stagger}}ms ずつ animation-delay をずらす

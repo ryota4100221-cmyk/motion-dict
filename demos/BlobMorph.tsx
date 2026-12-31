@@ -43,9 +43,6 @@ export default function BlobMorph({ params }: { params: ParamValues }) {
             <div className={styles.blob} style={blobStyle} />
           </div>
         </div>
-        <figcaption className={styles.caption}>
-          Fig.05 — organic blob study
-        </figcaption>
       </figure>
     </DemoStage>
   );

@@ -20,12 +20,12 @@ function useReducedMotion(): boolean {
   );
 }
 
-// 辞典の索引を模した項目(見出し語＋章)
+// カフェのお品書き(品名＋値段)
 const ITEMS = [
-  { title: "KEN BURNS", meta: "Media / 05" },
-  { title: "PARALLAX", meta: "Scroll / 02" },
-  { title: "SCRAMBLE", meta: "Text / 03" },
-  { title: "GLITCH", meta: "Hover / 01" },
+  { title: "カフェラテ", meta: "580円" },
+  { title: "レモネード", meta: "620円" },
+  { title: "チーズケーキ", meta: "540円" },
+  { title: "サンドイッチ", meta: "780円" },
 ];
 
 export default function FocusDim({ params }: { params: ParamValues }) {

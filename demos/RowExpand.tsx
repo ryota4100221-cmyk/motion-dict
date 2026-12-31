@@ -22,15 +22,15 @@ function useReducedMotion(): boolean {
 
 // 帯の基準高さと、キャプションが占める高さ(行間+上マージン)。
 // 「飲み込む」= 畳んだ CAP_BLOCK をそのまま帯の高さへ足すこと
-const BASE_H = 46;
-const CAP_LINE = 13;
-const CAP_GAP = 9;
+const BASE_H = 64;
+const CAP_LINE = 22;
+const CAP_GAP = 7;
 const CAP_BLOCK = CAP_LINE + CAP_GAP;
 
 const ROWS = [
-  { title: "Ease", meta: "Easing", tints: [0.92, 0.46, 0.24] },
-  { title: "Spring", meta: "Physics", tints: [0.3, 0.86, 0.5] },
-  { title: "Stagger", meta: "Sequence", tints: [0.56, 0.26, 0.9] },
+  { title: "花の写真", meta: "12枚", photos: [16, 17, 4] },
+  { title: "海と山", meta: "8枚", photos: [18, 15, 12] },
+  { title: "街の色", meta: "24枚", photos: [11, 3, 6] },
 ];
 
 export default function RowExpand({ params }: { params: ParamValues }) {
@@ -72,11 +72,11 @@ export default function RowExpand({ params }: { params: ParamValues }) {
               onTouchStart={() => setOpenIndex((cur) => (cur === i ? null : i))}
             >
               <div className={styles.strip} style={stripStyle}>
-                {row.tints.map((t, j) => (
+                {row.photos.map((n, j) => (
                   <span
                     key={j}
                     className={styles.thumb}
-                    style={{ background: `rgba(232, 232, 232, ${t})` }}
+                    style={{ backgroundImage: `url("/motion-dict/demo/photo-${String(n).padStart(2, "0")}.jpg")` }}
                     aria-hidden
                   />
                 ))}

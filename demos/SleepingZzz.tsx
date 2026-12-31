@@ -21,8 +21,8 @@ function useReducedMotion(): boolean {
   );
 }
 
-const BASE_SIZE = 21; // 1つ目のZの字の大きさ(px)。i 番目は BASE_SIZE × (1 + i/6)
-const NAP_GRACE = 600; // 「Nod off now」を押した直後の手ぶれでは起こさない(ms)・デモ用
+const BASE_SIZE = 34; // 1つ目のZの字の大きさ(px)。i 番目は BASE_SIZE × (1 + i/6)
+const NAP_GRACE = 600; // 「すぐ眠る」を押した直後の手ぶれでは起こさない(ms)・デモ用
 
 export default function SleepingZzz({ params }: { params: ParamValues }) {
   const reduce = useReducedMotion();
@@ -95,7 +95,7 @@ export default function SleepingZzz({ params }: { params: ParamValues }) {
   } as CSSProperties;
 
   return (
-    <DemoStage hint={`PC: マウスを止めて ${params.idle}秒待つと眠り、Zが浮かぶ → 動かすと起きる / スマホ: 触らずに待つ → タップで起きる。「Nod off now」ですぐ眠る`}>
+    <DemoStage hint={`PC: マウスを止めて ${params.idle}秒待つと眠り、Zが浮かぶ → 動かすと起きる / スマホ: 触らずに待つ → タップで起きる。「すぐ眠る」ですぐ眠る`}>
       <div className={`${styles.field} ${reduce ? styles.still : ""}`} style={vars}>
         <div className={`${styles.avatar} ${asleep ? styles.asleep : ""}`}>
           <svg className={styles.face} viewBox="0 0 120 120" fill="none" aria-hidden>
@@ -131,12 +131,11 @@ export default function SleepingZzz({ params }: { params: ParamValues }) {
         </div>
 
         <p className={styles.status} aria-live="polite">
-          <span className={styles.name}>Glossary desk</span>
-          {asleep ? "Dozing — move or tap to wake" : `Awake · nods off after ${params.idle}s still`}
+          {asleep ? "うとうと…" : "起きています"}
         </p>
 
         <button type="button" className={styles.nod} onClick={onNodOff}>
-          Nod off now
+          すぐ眠る
         </button>
       </div>
     </DemoStage>

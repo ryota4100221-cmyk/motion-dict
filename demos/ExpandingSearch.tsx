@@ -125,12 +125,12 @@ export default function ExpandingSearch({ params }: { params: ParamValues }) {
       <div className={styles.wrap} style={vars} onPointerDown={touch} onKeyDown={touch}>
         <div className={styles.bar} data-anchor={anchor}>
           <span className={styles.logo} aria-hidden>
-            motion
+            レシピ帳
           </span>
           <span className={styles.nav} aria-hidden>
-            <span>Work</span>
-            <span>About</span>
-            <span>Journal</span>
+            <span>新着</span>
+            <span>一覧</span>
+            <span>保存</span>
           </span>
           <button
             ref={toggleRef}
@@ -168,7 +168,7 @@ export default function ExpandingSearch({ params }: { params: ParamValues }) {
                 id="expanding-search-input"
                 className={styles.input}
                 type="search"
-                placeholder="Search motions…"
+                placeholder="料理名・食材でさがす"
                 value={query}
                 autoComplete="off"
                 onChange={(e) => setQuery(e.target.value)}
@@ -187,9 +187,6 @@ export default function ExpandingSearch({ params }: { params: ParamValues }) {
             </form>
           )}
         </div>
-        <p className={styles.caption} aria-hidden>
-          {phase}
-        </p>
       </div>
     </DemoStage>
   );

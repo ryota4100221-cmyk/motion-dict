@@ -78,10 +78,11 @@ export default function BeforeAfter({ params }: { params: ParamValues }) {
         onPointerCancel={onUp}
       >
         <div className={`${styles.img} ${styles.after}`}>
-          <span className={styles.tagAfter}>After</span>
+          <span className={styles.tagAfter}>補正後</span>
         </div>
         <div className={`${styles.img} ${styles.before}`} style={beforeStyle}>
-          <span className={styles.tagBefore}>Before</span>
+          <div className={styles.beforePhoto} />
+          <span className={styles.tagBefore}>補正前</span>
         </div>
         <div className={styles.handle} style={handleStyle} aria-hidden>
           <span className={styles.handleLine} />

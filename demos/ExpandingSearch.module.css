@@ -13,35 +13,37 @@
   display: flex;
   align-items: center;
   gap: 18px;
-  width: min(520px, 90%);
-  height: 56px;
-  padding: 0 6px 0 22px;
-  border: 1px solid rgba(232, 232, 232, 0.24);
+  width: min(500px, 90%);
+  height: 76px;
+  padding: 0 10px 0 28px;
+  border: 0;
   border-radius: 999px;
-  background: var(--code-bg);
+  background: #1c1c1c;
 }
 
 .bar[data-anchor="left"] {
-  padding: 0 22px 0 6px;
+  padding: 0 28px 0 10px;
 }
 
 .logo {
   font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.92);
+  font-size: 21px;
+  letter-spacing: 0;
+  color: #ffffff;
   user-select: none;
+  font-weight: 800;
 }
 
 .nav {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   margin-left: auto;
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.55);
+  font-size: 16px;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.85);
   user-select: none;
+  font-weight: 700;
 }
 
 /* left 固定のときは虫眼鏡を行の先頭へ、ナビを右端へ */
@@ -57,13 +59,13 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 44px;
-  height: 44px;
+  width: 56px;
+  height: 56px;
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(232, 232, 232, 0.1);
-  color: rgba(232, 232, 232, 0.92);
+  background: #ffffff;
+  color: var(--sumi);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -71,14 +73,16 @@
 }
 
 .toggle:hover {
-  background: rgba(232, 232, 232, 0.18);
+  background: var(--ai);
 }
 
 .toggle svg,
 .formIcon svg,
 .close svg {
-  width: 18px;
-  height: 18px;
+  /* 押された要素が svg になると台本の再生(el.click)が効かないため、クリックはボタンで受ける */
+  pointer-events: none;
+  width: 25px;
+  height: 25px;
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
@@ -101,9 +105,9 @@
   align-items: center;
   gap: 10px;
   width: calc(100% - 10px);
-  padding: 0 4px 0 14px;
+  padding: 0 10px 0 22px;
   border-radius: 999px;
-  background: rgb(232, 232, 232); /* 不透明にして下のナビを透かさない */
+  background: #ffffff;
   color: var(--sumi);
   overflow: hidden;
   animation: expand var(--dur) ease-out both;
@@ -136,13 +140,14 @@
   outline: none;
   background: transparent;
   font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  letter-spacing: 0.02em;
+  font-size: 19px;
+  letter-spacing: 0;
   color: var(--sumi);
+  font-weight: 700;
 }
 
 .input::placeholder {
-  color: rgba(10, 10, 10, 0.45);
+  color: rgba(10, 10, 10, 0.55);
 }
 
 .input::-webkit-search-cancel-button {
@@ -153,8 +158,8 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 36px;
-  height: 36px;
+  width: 48px;
+  height: 48px;
   padding: 0;
   border: 0;
   border-radius: 999px;
@@ -173,13 +178,6 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
-}
-
-.caption {
-  margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: rgba(232, 232, 232, 0.55);
 }
 
 @keyframes expand {

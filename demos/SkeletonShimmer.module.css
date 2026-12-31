@@ -1,7 +1,7 @@
 .card {
-  width: min(300px, 76%);
-  border: 1px solid rgba(212, 212, 212, 0.25);
-  border-radius: 2px;
+  width: min(340px, 80%);
+  border-radius: 18px;
+  background: #1c1c1c;
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -30,8 +30,8 @@
 
 /* 骨組みブロック。グラデーション(光の帯)はJS側でinline指定する */
 .bone {
-  background-color: rgba(232, 232, 232, 0.08);
-  border-radius: 3px;
+  background-color: #383838;
+  border-radius: 8px;
   background-size: 200% 100%;
   background-repeat: no-repeat;
 }
@@ -61,17 +61,17 @@
 .photo {
   display: block;
   object-fit: cover;
-  border-radius: 3px;
+  border-radius: 8px;
   animation: reveal 0.3s ease-out;
 }
 
 .text {
   display: block;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  line-height: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.88);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 16px;
+  color: #fff;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -79,7 +79,8 @@
 }
 
 .textMute {
-  color: rgba(232, 232, 232, 0.5);
+  font-weight: 400;
+  color: #b4b4b4;
 }
 
 @keyframes reveal {
@@ -99,33 +100,33 @@
 }
 
 .avatar {
-  width: 36px;
-  height: 36px;
+  width: 42px;
+  height: 42px;
   border-radius: 50%;
   flex: none;
 }
 
 .lineWide {
-  height: 10px;
+  height: 16px;
   width: 70%;
 }
 
 .lineNarrow {
-  height: 10px;
+  height: 16px;
   width: 45%;
 }
 
 .thumb {
-  height: 72px;
+  height: 76px;
   width: 100%;
 }
 
 .lineFull {
-  height: 10px;
+  height: 16px;
   width: 100%;
 }
 
 .lineHalf {
-  height: 10px;
+  height: 16px;
   width: 55%;
 }

@@ -72,14 +72,11 @@ export default function SteamRise({ params }: { params: ParamValues }) {
           <svg className={styles.cup} viewBox="0 0 200 120" aria-hidden>
             {/* 受け皿・器・取っ手。静止した線画 */}
             <path d="M18 112h164" />
-            <path d="M40 18h112v38c0 34-24 50-56 50s-56-16-56-50z" />
+            <path className={styles.cupBody} d="M40 18h112v38c0 34-24 50-56 50s-56-16-56-50z" />
             <path d="M152 32h10c14 0 20 10 20 20s-8 22-26 24" />
           </svg>
         </div>
-        <p className={styles.caption}>
-          Steam rise <span className={styles.captionJa}>ゆらゆら</span>
-        </p>
-        {paused && <p className={styles.state}>Paused — tap to resume</p>}
+        {paused && <p className={styles.state}>一時停止中</p>}
       </div>
     </DemoStage>
   );

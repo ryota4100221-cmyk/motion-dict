@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./ScrollingScreenshot.module.css";
@@ -22,15 +22,8 @@ function useReducedMotion(): boolean {
 // content/scrolling-screenshot.ts の easing の options と同じ並び
 const EASINGS = ["linear", "ease-in-out", "cubic-bezier(0.45, 0, 0.55, 1)"];
 
-// 枠の中を送られる「縦に長いページ」の中身。写真は紙と活字のモノクロ(photo-xx)。
-// 同じ章の直前(ken-burns)が photo-05 なので、それ以外を使う
-const INDEX_ROWS = [
-  ["041", "Ken Burns"],
-  ["042", "Parallax"],
-  ["043", "Rack focus"],
-  ["044", "Lightbox"],
-  ["045", "Cover flow"],
-] as const;
+// 枠の中を送られる「縦に長いページ」の中身。架空のおでかけ記事1本(写真は文と合わせる)
+const SPOTS = ["観覧車のある遊園地", "くらげの水族館", "海と島をめぐる船", "オレンジの畑"];
 
 // 1周 = 下へ送る → 下端で溜め → 上へ戻す → 上端で溜め。
 // 片道の2区間にだけ easing を書く(animate() の easing オプションは1周全体に掛かるので使わない)
@@ -53,7 +46,6 @@ export default function ScrollingScreenshot({ params }: { params: ParamValues })
   const thumbRef = useRef<HTMLDivElement>(null);
   const animsRef = useRef<Animation[]>([]);
   const pausedRef = useRef(false);
-  const [paused, setPaused] = useState(false);
 
   const duration = params.duration;
   const hold = params.hold;
@@ -111,7 +103,6 @@ export default function ScrollingScreenshot({ params }: { params: ParamValues })
 
   const setPause = (next: boolean) => {
     pausedRef.current = next;
-    setPaused(next);
     for (const a of animsRef.current) {
       if (next) a.pause();
       else a.play();
@@ -122,18 +113,11 @@ export default function ScrollingScreenshot({ params }: { params: ParamValues })
     <DemoStage hint="自動で往復 / PC: ホバー・スマホ: タップで一時停止">
       <div className={styles.room}>
         <figure className={styles.tile}>
-          <figcaption className={styles.caption}>
-            <span>Entry 214 — Folio preview</span>
-            <span className={styles.state} data-on={paused ? "true" : "false"}>
-              {paused ? "Paused" : reduce ? "Scroll to read" : "Auto"}
-            </span>
-          </figcaption>
           <div className={styles.window}>
             <div className={styles.chrome} aria-hidden="true">
               <i />
               <i />
               <i />
-              <span>folio / index</span>
             </div>
             <div
               ref={viewportRef}
@@ -161,51 +145,38 @@ export default function ScrollingScreenshot({ params }: { params: ParamValues })
             >
               <div ref={pageRef} className={styles.page}>
                 <header className={styles.nav}>
-                  <b>Glossary</b>
-                  <span>Index · Plates · Colophon</span>
+                  <b>週末のおでかけ</b>
                 </header>
                 <section className={styles.hero}>
                   <img src="/motion-dict/demo/photo-09.jpg" alt="" draggable={false} />
-                  <div className={styles.heroText}>
-                    <small>Folio 07</small>
-                    <strong>Scrolling screenshot</strong>
-                  </div>
+                  <strong className={styles.heroText}>黄色い壁の町へ</strong>
                 </section>
                 <section className={styles.text}>
-                  <h3>A whole page, one small frame</h3>
-                  <p />
-                  <p />
-                  <p className={styles.short} />
+                  <h3>バスで1時間、空の広い場所</h3>
+                  <p>丘の上は、草の香りと青い空。果物を片手に、のんびり歩けます。</p>
                 </section>
                 <section className={styles.plates}>
                   <figure>
                     <img src="/motion-dict/demo/photo-02.jpg" alt="" draggable={false} />
-                    <figcaption>Plate 12</figcaption>
+                    <figcaption>丘のパイナップル</figcaption>
                   </figure>
                   <figure>
                     <img src="/motion-dict/demo/photo-13.jpg" alt="" draggable={false} />
-                    <figcaption>Plate 13</figcaption>
+                    <figcaption>見上げた空</figcaption>
                   </figure>
                 </section>
                 <section className={styles.index}>
-                  <h3>Index</h3>
+                  <h3>あわせて行きたい</h3>
                   <ol>
-                    {INDEX_ROWS.map(([n, name]) => (
-                      <li key={n}>
-                        <span>{n}</span>
-                        <span>{name}</span>
-                        <i />
-                      </li>
+                    {SPOTS.map((name) => (
+                      <li key={name}>{name}</li>
                     ))}
                   </ol>
                 </section>
                 <section className={styles.strip}>
                   <img src="/motion-dict/demo/photo-17.jpg" alt="" draggable={false} />
                 </section>
-                <footer className={styles.colophon}>
-                  <i className={styles.mark} />
-                  <span>Colophon — end of folio</span>
-                </footer>
+                <footer className={styles.colophon}>また、来週。</footer>
               </div>
             </div>
             <div ref={trackRef} className={styles.track} aria-hidden="true">

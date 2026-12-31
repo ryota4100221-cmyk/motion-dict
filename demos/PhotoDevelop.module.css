@@ -1,19 +1,19 @@
-/* 暗室の机(舞台いっぱい)にコンタクトシートを1枚置く。
-   シートは「3段のフィルム帯×5コマ」の比率を保ったまま舞台に収め、
+/* 暗い机(舞台いっぱい)に写真の一覧を1枚置く。
+   一覧は「3段×5コマ」の比率を保ったまま舞台に収め、
    中の寸法はシート幅に対する割合(cqw)で決める＝小さい舞台でも全画面でも同じ構図 */
 .table {
   position: absolute;
   inset: 0;
-  background: #0b0b0b;
+  background: #0a0a0a;
   container-type: size;
 }
 
 .sheet {
   position: absolute;
-  top: calc((100cqh - 48px) / 2);
+  top: calc((100cqh - 60px) / 2);
   left: 50%;
-  width: min(100cqw - 24px, (100cqh - 72px) * 1.84);
-  aspect-ratio: 1.84;
+  width: min(100cqw - 32px, (100cqh - 92px) * 2.06);
+  aspect-ratio: 2.06;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -21,76 +21,15 @@
   container-type: inline-size;
 }
 
-/* 1段のフィルム帯。上下の縁に送り穴を並べる */
+/* 1段=5コマ */
 .strip {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 1.1cqw;
-  padding: 3.2cqw 1.1cqw;
-  background: linear-gradient(to bottom, #121212 0%, #181818 50%, #121212 100%);
-  box-shadow: 0 1.6cqw 3.6cqw rgba(0, 0, 0, 0.35);
-}
-
-.strip::before,
-.strip::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 1.3cqw;
-  background-image: radial-gradient(
-    closest-side,
-    rgba(232, 232, 232, 0.16) 70%,
-    transparent 100%
-  );
-  background-size: 2.4cqw 1.3cqw;
-  background-repeat: repeat-x;
-}
-
-.strip::before {
-  top: 0.55cqw;
-}
-
-.strip::after {
-  bottom: 0.55cqw;
+  gap: 1.3cqw;
 }
 
 .cell {
   position: relative;
-}
-
-/* コマ番号(上の縁)と帯の刻印(下の縁) */
-.label,
-.edge {
-  position: absolute;
-  font-family: var(--font-mono), monospace;
-  font-size: max(6px, 1.05cqw);
-  line-height: 1;
-  white-space: nowrap;
-  pointer-events: none;
-}
-
-.label {
-  left: 3%;
-  bottom: calc(100% + 0.7cqw);
-  letter-spacing: 0.12em;
-  color: rgba(232, 232, 232, 0.55);
-}
-
-.edge {
-  left: 55%;
-  top: calc(100% + 0.7cqw);
-  letter-spacing: 0.3em;
-  color: rgba(232, 232, 232, 0.4);
-}
-
-/* 狭い舞台では番号だけ残す */
-@container (max-width: 420px) {
-  .arrow,
-  .edge {
-    display: none;
-  }
 }
 
 /* コマの窓。現像前は暗い印画紙の色 */
@@ -98,12 +37,12 @@
   position: relative;
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 1.26;
   padding: 0;
   border: 0;
-  border-radius: 3px;
+  border-radius: 12px;
   overflow: hidden;
-  background: #0c0c0c;
+  background: #1c1c1c;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -146,8 +85,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.8;
-  filter: brightness(0.82);
+  opacity: 0.94;
+  filter: brightness(0.9);
   transition: filter 0.5s ease-out, opacity 0.5s ease-out, transform 0.5s ease-out;
   pointer-events: none;
 }
@@ -172,21 +111,24 @@
 
 .btn {
   position: absolute;
-  right: 16px;
-  bottom: 10px;
-  padding: 6px 14px;
-  border: 1px solid rgba(212, 212, 212, 0.4);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--code-fg);
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  left: 50%;
+  bottom: 14px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0a0a0a;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
   cursor: pointer;
+  transform: translateX(-50%);
   transition: background 0.2s;
 }
 
 .btn:hover {
-  background: rgba(212, 212, 212, 0.1);
+  background: var(--ai);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -5,7 +5,7 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./TrackingIn.module.css";
 
-const TEXT = "Tracking";
+const TEXT = "おはよう";
 // 収束後の字間(em)
 const FINAL_SPREAD = 0.02;
 
@@ -62,7 +62,7 @@ export default function TrackingIn({ params }: { params: ParamValues }) {
       word.style.transition = `letter-spacing ${p.duration}s ${ease}, margin-right ${p.duration}s ${ease}, opacity ${p.duration}s ease`;
       applySpread(word, FINAL_SPREAD);
       word.style.opacity = "1";
-      btn.textContent = "Replay";
+      btn.textContent = "もう一度";
     };
 
     if (reduce) showInstant();
@@ -78,12 +78,12 @@ export default function TrackingIn({ params }: { params: ParamValues }) {
   }, []);
 
   return (
-    <DemoStage hint="Play: リビールを再生(PC/スマホ共通)">
+    <DemoStage hint="「もう一度」を押すと最初から再生(PC/スマホ共通)">
       <span className={styles.word} ref={wordRef}>
         {TEXT}
       </span>
       <button className={styles.playBtn} ref={btnRef}>
-        Play
+        再生
       </button>
     </DemoStage>
   );

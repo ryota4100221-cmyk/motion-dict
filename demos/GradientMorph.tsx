@@ -40,7 +40,7 @@ type Field = {
 
 const FIELDS: Field[] = [
   {
-    name: "hero",
+    name: "ようこそ",
     x: 50,
     y: 44,
     sx: 56,
@@ -52,7 +52,7 @@ const FIELDS: Field[] = [
     s2: 34,
   },
   {
-    name: "about",
+    name: "わたしたち",
     x: 12,
     y: 86,
     sx: 100,
@@ -64,7 +64,7 @@ const FIELDS: Field[] = [
     s2: 44,
   },
   {
-    name: "work",
+    name: "これまでの仕事",
     x: 88,
     y: 14,
     sx: 66,
@@ -139,20 +139,12 @@ export default function GradientMorph({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage hint="自動で巡回 / クリック・タップで次のセクションへ">
-      <div className={styles.frame} onClick={next}>
+      <div className={styles.frame} onClick={next} data-md-bleed="">
         <div className={styles.bg} ref={bgRef} />
         <span className={styles.label}>{FIELDS[index].name}</span>
-        <div className={styles.dots}>
-          {FIELDS.map((f, i) => (
-            <span
-              key={f.name}
-              className={i === index ? `${styles.dot} ${styles.dotOn}` : styles.dot}
-            />
-          ))}
-        </div>
       </div>
       <button className={styles.nextBtn} onClick={next}>
-        Next
+        次へ
       </button>
     </DemoStage>
   );

@@ -108,6 +108,8 @@ export function playSpec(spec: RecSpec, opts: { cursor?: boolean } = {}) {
       s = m[1];
       nth = Number(m[2]);
     }
+    const has = s.match(/^(.*?):has-text\(["'](.+?)["']\)$/);
+    if (has) return Array.from(document.querySelectorAll(has[1] || "*")).filter((e) => e.textContent?.includes(has[2]))[nth] || null;
     if (s.startsWith("text=")) {
       const t = s.slice(5).replace(/^["']|["']$/g, "");
       const all = Array.from(document.querySelectorAll("button, a, [role=button], span, div, p, li, label"));
@@ -161,7 +163,12 @@ export function playSpec(spec: RecSpec, opts: { cursor?: boolean } = {}) {
     down = false;
     const el = fire("pointerup", p);
     fire("mouseup", p);
-    if (click) (el as HTMLElement).click?.();
+    // アイコン（svg）の上を押すと、svg には click() が無くて何も起きない。押せる親を探して押す
+    if (click && el) {
+      const b = el.closest<HTMLElement>("button,a,[role=button],label,input") ?? el;
+      if (typeof (b as HTMLElement).click === "function") (b as HTMLElement).click();
+      else b.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true, clientX: p[0], clientY: p[1] }));
+    }
   };
   const scroller = (p: Pt): Element => {
     let el: Element | null = document.elementFromPoint(p[0], p[1]);

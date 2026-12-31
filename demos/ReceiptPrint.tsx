@@ -20,37 +20,31 @@ function useReducedMotion(): boolean {
   );
 }
 
-// 辞典の「伝票」3枚。行は等幅で右に値を寄せる
+// 商店街のレシート3枚。右に金額を寄せる
 const RECEIPTS = [
   {
-    title: "Folio",
-    no: "No. 217",
+    title: "パン屋",
     rows: [
-      ["Receipt print", "1"],
-      ["steps()", "30"],
-      ["clip-path", "inset"],
+      ["食パン", "¥320"],
+      ["あんぱん", "¥180"],
     ],
-    total: ["Lines", "30"],
+    total: ["合計", "¥500"],
   },
   {
-    title: "Glossary",
-    no: "No. 218",
+    title: "花屋",
     rows: [
-      ["ジジジ", "1"],
-      ["Zigzag edge", "7px"],
-      ["Thermal feed", "1.5s"],
+      ["チューリップ", "¥480"],
+      ["花びん", "¥900"],
     ],
-    total: ["Terms", "3"],
+    total: ["合計", "¥1,380"],
   },
   {
-    title: "Colophon",
-    no: "No. 219",
+    title: "喫茶店",
     rows: [
-      ["Index", "A–Z"],
-      ["Plate", "07"],
-      ["Entry", "219"],
+      ["コーヒー", "¥450"],
+      ["プリン", "¥380"],
     ],
-    total: ["Folios", "12"],
+    total: ["合計", "¥830"],
   },
 ];
 
@@ -88,11 +82,7 @@ export default function ReceiptPrint({ params }: { params: ParamValues }) {
               style={{ "--rp-delay": `${i * params.stagger}ms` } as CSSProperties}
             >
               <header className={styles.head}>
-                <span className={styles.mark} aria-hidden>
-                  ✳
-                </span>
                 <span className={styles.title}>{r.title}</span>
-                <span className={styles.meta}>{r.no}</span>
               </header>
               <span className={styles.rule} aria-hidden />
               <ul className={styles.items}>
@@ -109,13 +99,13 @@ export default function ReceiptPrint({ params }: { params: ParamValues }) {
                 <span>{r.total[1]}</span>
               </p>
               <span className={styles.bars} aria-hidden />
-              <p className={styles.bye}>Thank you for reading</p>
+              <p className={styles.bye}>またどうぞ</p>
             </article>
           ))}
         </div>
 
         <button type="button" className={styles.again} onClick={() => setRun((r) => r + 1)}>
-          Print again
+          もう一度印刷
         </button>
       </div>
     </DemoStage>

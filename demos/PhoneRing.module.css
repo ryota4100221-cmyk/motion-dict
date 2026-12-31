@@ -3,15 +3,15 @@
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 18px;
+  gap: 8px;
   width: 100%;
   height: 260px;
 }
 
 .phone {
   position: relative;
-  width: 192px;
-  height: 120px;
+  width: 260px;
+  height: 162px;
   padding: 0;
   background: transparent;
   border: 0;
@@ -36,22 +36,20 @@
 }
 
 .icon {
-  stroke: rgba(232, 232, 232, 0.86);
-  stroke-width: 1.6;
   stroke-linecap: round;
   stroke-linejoin: round;
   transform-origin: 50% 50%;
 }
 
 .key {
-  stroke: var(--ai);
+  stroke: #0a0a0a;
   stroke-width: 2;
 }
 
 /* 音の弧: 普段は消えていて、鳴っているあいだだけ灯る */
 .wave {
   stroke: var(--ai);
-  stroke-width: 2;
+  stroke-width: 2.6;
   stroke-linecap: round;
   opacity: 0;
 }
@@ -115,17 +113,19 @@
   gap: 10px;
   min-height: 20px;
   margin: 0;
-  color: rgba(232, 232, 232, 0.62);
+  color: #fff;
   font-family: var(--font-mono), monospace;
-  font-size: 12px;
+  font-size: 16px;
   letter-spacing: 0.02em;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .mark {
-  width: 7px;
-  height: 7px;
+  width: 10px;
+  height: 10px;
   border-radius: 999px;
-  background: rgba(232, 232, 232, 0.24);
+  background: rgba(255, 255, 255, 0.4);
 }
 
 .markOn {
@@ -133,20 +133,22 @@
 }
 
 .again {
-  padding: 10px 18px;
-  background: transparent;
-  color: rgba(232, 232, 232, 0.62);
-  border: 1px solid rgba(232, 232, 232, 0.24);
+  padding: 6px 16px;
+  background: #fff;
+  color: #0a0a0a;
+  border: 0;
   border-radius: 999px;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  font-size: 11.47px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.4;
+  transition: background-color 0.2s;
 }
 
 .again:hover {
-  color: rgba(232, 232, 232, 0.86);
-  border-color: rgba(232, 232, 232, 0.45);
+  background: var(--ai);
 }
 
 /* reduced-motion: 震えを止め、鳴っているあいだ弧を灯したまま静止させる */
@@ -167,4 +169,12 @@
   .ringing .wave {
     opacity: 1;
   }
+}
+
+.shell {
+  fill: #fff;
+}
+
+.screen {
+  fill: #0a0a0a;
 }

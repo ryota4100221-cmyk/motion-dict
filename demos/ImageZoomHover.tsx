@@ -48,7 +48,7 @@ export default function ImageZoomHover({ params }: { params: ParamValues }) {
           />
         </div>
         <figcaption className={styles.caption}>
-          Fig.01 — zoom study
+          古いバンで、旅に出る
         </figcaption>
       </figure>
     </DemoStage>

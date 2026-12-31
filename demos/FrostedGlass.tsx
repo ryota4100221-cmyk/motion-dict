@@ -30,7 +30,10 @@ export default function FrostedGlass({ params }: { params: ParamValues }) {
   } as CSSProperties;
 
   // reduced-motion時はtransformを使わずopacityの遷移のみにする(centerのtranslateX(-50%)は常に維持)
+  const glass = `blur(${params.blur}px) saturate(160%)`;
   const panelStyle: CSSProperties = {
+    backdropFilter: glass,
+    WebkitBackdropFilter: glass,
     opacity: shown ? 1 : 0,
     transform:
       reduce || shown
@@ -49,14 +52,14 @@ export default function FrostedGlass({ params }: { params: ParamValues }) {
         onTouchStart={() => setShown((s) => !s)}
       >
         <img
-          src="/motion-dict/demo/photo-01.jpg"
+          src="/motion-dict/demo/photo-06.jpg"
           alt=""
           draggable={false}
           className={styles.img}
         />
         <div className={styles.panel} style={panelStyle}>
-          <span className={styles.panelTitle}>Intentional</span>
-          <span className={styles.panelSub}>frosted glass panel</span>
+          <span className={styles.panelTitle}>水色のワゴン</span>
+          <span className={styles.panelSub}>1日 8,000円から</span>
         </div>
       </figure>
     </DemoStage>

@@ -20,9 +20,9 @@ function useReducedMotion(): boolean {
   );
 }
 
-// 「今週よく引かれた見出し語」。最後の行(自分＝Rank climb)が下から追い抜いていく
-const ROWS = ["Split text reveal", "Magnetic hover", "Scroll fade-in", "Marquee"];
-const MINE = "Rank climb";
+// 「今週の人気のパン」。最後の行(塩パン)が下から追い抜いていく
+const ROWS = ["クロワッサン", "メロンパン", "カレーパン", "あんパン"];
+const MINE = "塩パン";
 const N = ROWS.length + 1; // 5行。自分は最下段(#5)から
 
 // 1行の高さ＋行間(px)。CSS の .row の height 36px ＋ 6px と揃える
@@ -104,19 +104,19 @@ export default function RankClimb({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage
-      hint="自動で繰り返す / PC: Replay climb をクリック / スマホ: タップ"
+      hint="自動で繰り返す / PC: 「もう一度」をクリック / スマホ: タップ"
       className={styles.rankStage}
     >
       <div className={styles.board} ref={boardRef}>
         <div className={styles.head}>
-          <p className={styles.label}>Index · most looked-up this week</p>
+          <p className={styles.label}>今週の人気のパン</p>
           <button
             type="button"
             className={styles.replay}
             onClick={() => setReplays((n) => n + 1)}
             disabled={reduce}
           >
-            Replay climb
+            もう一度
           </button>
         </div>
         <div className={styles.list}>
@@ -131,7 +131,6 @@ export default function RankClimb({ params }: { params: ParamValues }) {
               >
                 <i className={styles.fav} aria-hidden />
                 <span className={styles.name}>{name}</span>
-                <span className={styles.bar} style={{ width: `${64 - i * 9}px` }} aria-hidden />
               </div>
             );
           })}

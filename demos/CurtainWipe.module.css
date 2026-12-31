@@ -9,28 +9,28 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  /* 写真(A=photo-05.jpg / B=photo-13.jpg) */
+  /* 写真(A=photo-16.jpg / B=photo-15.jpg) */
   background-color: var(--code-bg);
-  background-image: url("/motion-dict/demo/photo-05.jpg");
+  background-image: url("/motion-dict/demo/photo-16.jpg");
   background-size: cover;
   background-position: center;
 }
 
 .frameB {
-  background-image: url("/motion-dict/demo/photo-13.jpg");
+  background-image: url("/motion-dict/demo/photo-15.jpg");
 }
 
-/* 写真の上でも読めるよう、薄い暗幕を敷いたラベル。字間ぶん右の余白を詰めて中央に見せる */
 .labelA,
 .labelB {
-  padding: 6px 8px 6px 12px;
-  border-radius: 2px;
-  background: rgba(10, 10, 10, 0.42);
   font-family: var(--font-mono), monospace;
-  font-size: 17px;
+  font-size: 68px;
   letter-spacing: 0.02em;
-  color: rgba(238, 238, 238, 0.92);
+  color: #fff;
   user-select: none;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
+  margin-bottom: 24px;
 }
 
 .panels {
@@ -42,7 +42,7 @@
 
 .panel {
   flex: 1;
-  background: var(--paper);
+  background: var(--ai);
   transform: scaleX(0);
   will-change: transform;
 }
@@ -53,15 +53,18 @@
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 18px;
   letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 22px;
+  color: #0a0a0a;
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 24px;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: background-color 0.2s;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .playBtn:hover:not(:disabled) {
@@ -69,7 +72,7 @@
 }
 
 .playBtn:disabled {
-  opacity: 0.4;
+  opacity: 1;
   cursor: default;
 }
 
@@ -88,6 +91,5 @@
 }
 .playBtn {
   z-index: 3;
-  bottom: 18px;
-  background: rgba(10, 10, 10, 0.62);
+  bottom: 32px;
 }

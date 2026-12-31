@@ -5,6 +5,13 @@
   cursor: pointer;
 }
 
+@media (max-width: 600px) {
+  .scene {
+    /* 台本の zoom(舞台ぜんたいの拡大)を、狭い舞台では半分にする */
+    zoom: 1.1 !important;
+  }
+}
+
 /* translateZ(-d/2)で回転の中心を箱の中心に合わせる。
    これが無いと手前の面を軸に振り回され「ころがり」に見えない */
 .cube {
@@ -38,7 +45,7 @@
 }
 
 .back {
-  background: var(--code-fg);
+  background: #fff;
   transform: translate(-50%, -50%) rotateY(180deg) translateZ(calc(var(--d) / 2));
 }
 
@@ -77,8 +84,8 @@
 
 .label {
   font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  font-size: 21px;
+  font-weight: 800;
   color: var(--sumi);
   user-select: none;
   white-space: nowrap;

@@ -5,7 +5,7 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./BlockReveal.module.css";
 
-const WORDS = ["Design", "in", "motion"];
+const WORDS = ["あたらしい", "朝が、", "はじまる。"];
 
 export default function BlockReveal({ params }: { params: ParamValues }) {
   const stageRef = useRef<HTMLDivElement>(null);

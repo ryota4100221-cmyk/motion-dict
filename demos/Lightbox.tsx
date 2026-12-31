@@ -144,7 +144,7 @@ export default function Lightbox({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage hint="クリック: 拡大 / 背景・Esc・×: 閉じる">
-      <div className={styles.scene}>
+      <div data-md-bleed="" className={styles.scene}>
         <div className={styles.thumbs}>
           {THUMBS.map((src, i) => (
             <button
@@ -154,7 +154,7 @@ export default function Lightbox({ params }: { params: ParamValues }) {
               }}
               className={styles.thumb}
               onClick={() => open(i)}
-              aria-label={`Open image ${i + 1}`}
+              aria-label={`${i + 1}枚目の写真を開く`}
             >
               <img src={src} alt="" draggable={false} className={styles.img} />
             </button>
@@ -179,7 +179,7 @@ export default function Lightbox({ params }: { params: ParamValues }) {
               <button
                 className={styles.close}
                 onClick={close}
-                aria-label="Close"
+                aria-label="閉じる"
               >
                 ×
               </button>

@@ -20,9 +20,7 @@ function useReducedMotion(): boolean {
   );
 }
 
-const WORD = "0250".split("");
-const CAPTION = "entry · plate & glossary".split("");
-const FONT = '"Times New Roman", Times, serif';
+const WORD = "山の朝".split("");
 const COVER = "#0a0a0a";
 const PAPER = "#f4f4f4";
 
@@ -123,24 +121,21 @@ type Layout = {
   size: number;
   xs: number[];
   y: number;
-  capSize: number;
-  capXs: number[];
-  capY: number;
 };
 
 // 文字は枠の幅いっぱい近くまで散らす。1文字ずつ窓として読めるように間を空ける
-function layout(c: CanvasRenderingContext2D, w: number, h: number): Layout {
+function layout(c: CanvasRenderingContext2D, w: number, h: number, font: string): Layout {
   const narrow = w < 760;
   const low = h < 480;
-  const room = w * (narrow ? 0.8 : 0.588);
-  c.font = `700 100px ${FONT}`;
-  const m = c.measureText("0250");
+  const room = w * (narrow ? 0.84 : 0.66);
+  c.font = `800 100px ${font}`;
+  const m = c.measureText(WORD.join(""));
   const unit = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-  const wantH = h * (low ? 0.34 : narrow ? 0.16 : 0.1845);
+  const wantH = h * (low ? 0.5 : narrow ? 0.24 : 0.28);
   const natural = WORD.reduce((sum, ch) => sum + c.measureText(ch).width, 0) / 100;
-  const size = Math.min((wantH / unit) * 100, (room * 0.86) / natural);
+  const size = Math.min((wantH / unit) * 100, (room * 0.92) / natural);
   const k = size / 100;
-  const y = h * (low ? 0.56 : 0.72) + ((m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2) * k;
+  const y = h * (low ? 0.54 : 0.66) + ((m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2) * k;
   const gap = (room - natural * size) / (WORD.length - 1);
   let x = (w - room) / 2;
   const xs = WORD.map((ch) => {
@@ -149,17 +144,7 @@ function layout(c: CanvasRenderingContext2D, w: number, h: number): Layout {
     return at;
   });
 
-  const capSize = Math.max(11, Math.min(20, h * 0.0225));
-  c.font = `${capSize}px ${FONT}`;
-  const track = capSize * 0.42;
-  const widths = CAPTION.map((ch) => c.measureText(ch).width + track);
-  let cx = (w - widths.reduce((a, b) => a + b, -track)) / 2;
-  const capXs = widths.map((cw) => {
-    const at = cx;
-    cx += cw;
-    return at;
-  });
-  return { size, xs, y, capSize, capXs, capY: y + capSize * 3 };
+  return { size, xs, y };
 }
 
 export default function KnockoutTextReveal({ params }: { params: ParamValues }) {
@@ -181,6 +166,7 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
     const veilCtx = veil.getContext("2d");
     if (!canvas || !ctx || !veilCtx) return;
 
+    const font = getComputedStyle(canvas).fontFamily;
     let w = 1;
     let h = 1;
     let lay: Layout | null = null;
@@ -200,12 +186,12 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
       // 線は淡いので等倍で足りる
       veil.width = w;
       veil.height = h;
-      lay = layout(ctx, w, h);
+      lay = layout(ctx, w, h, font);
       frame = 0;
     };
 
     const letters = (draw: (ch: string, x: number, y: number, i: number) => void, l: Layout) => {
-      ctx.font = `700 ${l.size}px ${FONT}`;
+      ctx.font = `800 ${l.size}px ${font}`;
       WORD.forEach((ch, i) => draw(ch, l.xs[i], l.y, i));
     };
 
@@ -220,7 +206,6 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
       const clearP = smooth(clamp01((e - clearStart) / clear));
       const openP = smooth(clamp01((e - openStart) / open));
       const fillP = smooth(clamp01((e - openStart) / FILL));
-      const capP = smooth(clamp01((e - clearStart - clear * 0.7) / 0.8));
 
       ctx.clearRect(0, 0, w, h);
 
@@ -257,7 +242,7 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
       if (drawP > 0) {
         ctx.globalAlpha = 0.85 * fadeIn;
         ctx.strokeStyle = PAPER;
-        ctx.lineWidth = 0.8;
+        ctx.lineWidth = 1.6;
         ctx.lineJoin = "round";
         const span = 1 - LETTER_STAGGER * (WORD.length - 1);
         letters((ch, x, y, i) => {
@@ -269,20 +254,15 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
         ctx.setLineDash([]);
       }
 
-      if (capP > 0) {
-        ctx.globalAlpha = capP * fadeIn;
-        ctx.fillStyle = PAPER;
-        ctx.shadowColor = "rgba(10, 10, 10, 0.7)";
-        ctx.shadowBlur = l.capSize * 0.5 * (canvas.width / w);
-        ctx.font = `${l.capSize}px ${FONT}`;
-        CAPTION.forEach((ch, i) => ctx.fillText(ch, l.capXs[i], l.capY));
-        ctx.shadowColor = "transparent";
-        ctx.shadowBlur = 0;
-      }
       ctx.globalAlpha = 1;
     };
 
     resize();
+    // 書体が届いたら、その字幅で並べ直す
+    let alive = true;
+    document.fonts.load(`800 100px ${font}`, WORD.join("")).then(() => {
+      if (alive) resize();
+    });
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
@@ -316,6 +296,7 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
     });
 
     return () => {
+      alive = false;
       ro.disconnect();
       removeTick();
     };
@@ -340,7 +321,7 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
         className={styles.canvas}
         ref={canvasRef}
         role="img"
-        aria-label="0250 — entry, plate & glossary"
+        aria-label="山の朝"
         data-knockout-text=""
       />
       <button
@@ -351,8 +332,7 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
           restartRef.current = true;
         }}
       >
-        <i className={styles.mark} />
-        Replay reveal
+        もう一度見る
       </button>
     </DemoStage>
   );

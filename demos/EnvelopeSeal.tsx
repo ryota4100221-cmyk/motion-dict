@@ -89,11 +89,10 @@ export default function EnvelopeSeal({ params }: { params: ParamValues }) {
 
   const { tuckDuration, flapDuration, sealOvershoot, flyDuration } = params;
   const t = timeline(params);
-  const folio = 318 + letter.id;
   const sending = letter.phase === "sending";
 
   return (
-    <DemoStage hint="PC: Seal and send をクリック / スマホ: タップ(無操作でも3秒ごとに送る)">
+    <DemoStage hint="PC: 「手紙を送る」をクリック / スマホ: タップ(無操作でも3秒ごとに送る)">
       <div
         className={styles.board}
         data-reduce={reduce ? "" : undefined}
@@ -117,24 +116,19 @@ export default function EnvelopeSeal({ params }: { params: ParamValues }) {
           <span className={`${styles.piece} ${styles.back}`} aria-hidden />
           <span className={`${styles.piece} ${styles.flapBox}`} aria-hidden>
             <span className={styles.flap} />
-            <span className={styles.seal}>§</span>
+            <span className={styles.seal}>封</span>
           </span>
           <span className={`${styles.piece} ${styles.front}`} aria-hidden />
           <div className={styles.sheet} aria-hidden={sending}>
-            <span className={styles.folio}>Folio {folio}</span>
-            <span className={styles.dear}>To the editor,</span>
-            <span className={styles.body}>
-              A new entry for the glossary: envelope seal — 手紙をしまって、パタンと閉じて、ぽんと封。
-            </span>
+            <span className={styles.dear}>ありがとう</span>
             <span className={styles.rules} aria-hidden />
-            <span className={styles.sign}>— Plate 14</span>
           </div>
           <span className={styles.sent} aria-live="polite">
-            {sending ? "Sent" : ""}
+            {sending ? "送信しました" : ""}
           </span>
         </div>
         <button type="button" className={styles.send} onClick={onSend} aria-disabled={sending && !reduce}>
-          <span>{reduce && sending ? "Write again" : "Seal and send"}</span>
+          <span>{reduce && sending ? "もう一度書く" : "手紙を送る"}</span>
         </button>
       </div>
     </DemoStage>

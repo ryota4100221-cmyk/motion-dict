@@ -8,8 +8,8 @@
   inset: 0;
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 84px 0 24px;
+  gap: 14px;
+  padding: 0 130px 0 24px;
   overflow-x: auto;
   overflow-y: hidden;
   touch-action: pan-x;
@@ -22,17 +22,35 @@
 
 .card {
   flex-shrink: 0;
-  width: 96px;
-  height: 124px;
+  width: clamp(150px, 34vw, 246px);
+  height: 74%;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(232, 232, 232, 0.28);
-  background: rgba(232, 232, 232, 0.06);
-  color: rgba(232, 232, 232, 0.75);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  align-items: flex-end;
+  padding: 14px;
+  border-radius: 18px;
+  background-size: cover;
+  background-position: center;
+}
+
+.name {
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--sumi);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffffff;
+}
+
+.arrow {
+  width: 50px;
+  height: 50px;
+  fill: none;
+  stroke: var(--sumi);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 /* 右端をぼかして「まだ続く」ことを静的にも示す(動きに頼りきらない) */
@@ -41,19 +59,22 @@
   right: 0;
   top: 0;
   bottom: 0;
-  width: 96px;
+  width: 150px;
   background: linear-gradient(90deg, rgba(10, 10, 10, 0), var(--sumi));
   pointer-events: none;
 }
 
 .cue {
   position: absolute;
-  right: 24px;
+  right: 28px;
   top: 50%;
-  margin-top: -12px;
-  font-size: 20px;
-  line-height: 24px;
-  color: var(--ai);
+  width: 84px;
+  height: 84px;
+  margin-top: -42px;
+  border-radius: 50%;
+  background: var(--ai);
+  display: grid;
+  place-items: center;
   pointer-events: none;
   will-change: transform;
 }

@@ -78,11 +78,10 @@ export default function PaperPlaneSend({ params }: { params: ParamValues }) {
   };
 
   const { foldDuration, launchDelay, flightDuration, climb } = params;
-  const folio = 211 + letter.id;
   const sending = letter.phase === "sending";
 
   return (
-    <DemoStage hint="PC: Send letter をクリック / スマホ: タップ(無操作でも3秒ごとに送る)">
+    <DemoStage hint="PC: 「手紙を送る」をクリック / スマホ: タップ(無操作でも3秒ごとに送る)">
       <div
         className={styles.board}
         data-reduce={reduce ? "" : undefined}
@@ -98,21 +97,17 @@ export default function PaperPlaneSend({ params }: { params: ParamValues }) {
       >
         <div key={`letter-${letter.id}`} className={styles.scene} data-state={letter.phase}>
           <div className={styles.sheet} aria-hidden={sending}>
-            <span className={styles.folio}>Folio {folio}</span>
-            <span className={styles.dear}>To the editor,</span>
-            <span className={styles.body}>
-              A new entry for the glossary: paper plane send — 紙を折って、スーッと飛ばす。
-            </span>
+            <span className={styles.dear}>お元気ですか</span>
             <span className={styles.rules} aria-hidden />
-            <span className={styles.sign}>— Plate 12</span>
+            <span className={styles.sign}>花より</span>
           </div>
           <span className={styles.plane} aria-hidden />
           <span className={styles.sent} aria-live="polite">
-            {sending ? "Sent" : ""}
+            {sending ? "送信しました" : ""}
           </span>
         </div>
         <button type="button" className={styles.send} onClick={onSend} aria-disabled={sending && !reduce}>
-          <span>{reduce && sending ? "Write again" : "Send letter"}</span>
+          <span>{reduce && sending ? "もう一度書く" : "手紙を送る"}</span>
         </button>
       </div>
     </DemoStage>

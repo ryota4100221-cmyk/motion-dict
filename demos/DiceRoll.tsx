@@ -37,15 +37,8 @@ const PIPS: Record<number, number[]> = {
   6: [0, 2, 3, 5, 6, 8],
 };
 
-// 出た目で引く見出し語
-const ENTRIES = [
-  "Split text reveal",
-  "Ken Burns effect",
-  "Marching ants",
-  "Page turn",
-  "Stamp in",
-  "Squash and stretch",
-];
+// 出た目で決まる今日のおやつ
+const ENTRIES = ["プリン", "どら焼き", "たい焼き", "いちご大福", "シュークリーム", "クッキー"];
 
 const power1Out = (t: number) => 1 - (1 - t) ** 2;
 const power2Out = (t: number) => 1 - (1 - t) ** 3;
@@ -102,7 +95,7 @@ export default function DiceRoll({ params }: { params: ParamValues }) {
     setFace(f);
   };
 
-  // reduced-motion: 動かさず目と見出し語だけ切り替える
+  // reduced-motion: 動かさず目とおやつだけ切り替える
   const rollStill = () => {
     const f = otherFace(faceRef.current, resultRef.current + 1);
     resultRef.current = f - 1;
@@ -204,7 +197,7 @@ export default function DiceRoll({ params }: { params: ParamValues }) {
           showFace(otherFace(faceRef.current));
         }
         if (t >= D && cur.shown <= n) {
-          // 着地の瞬間に最終の目を確定し、見出し語を引く
+          // 着地の瞬間に最終の目を確定し、おやつを引く
           cur.shown = n + 1;
           const f = otherFace(faceRef.current, resultRef.current + 1);
           resultRef.current = f - 1;
@@ -237,11 +230,11 @@ export default function DiceRoll({ params }: { params: ParamValues }) {
   return (
     <DemoStage hint="PC: サイコロを押して離す(押している間は縮んで溜める) / スマホ: タップ">
       <div className={styles.field}>
-        <p className={styles.kicker}>Random entry</p>
+        <p className={styles.kicker}>今日のおやつは？</p>
         <button
           type="button"
           className={styles.roll}
-          aria-label="Roll the dice"
+          aria-label="サイコロを振る"
           aria-busy={rolling}
           onPointerDown={(e) => {
             if (e.button !== 0) return;
@@ -264,10 +257,9 @@ export default function DiceRoll({ params }: { params: ParamValues }) {
               </span>
             </span>
           </span>
-          <span className={styles.label}>Roll the dice</span>
+          <span className={styles.label}>サイコロを振る</span>
         </button>
         <p className={styles.result} aria-live="polite">
-          <span className={styles.num}>Entry 0{result + 1}</span>
           <span className={`${styles.name} ${rolling ? styles.dim : ""}`}>
             {ENTRIES[result]}
           </span>

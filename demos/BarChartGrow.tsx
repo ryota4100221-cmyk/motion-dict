@@ -8,13 +8,13 @@ import styles from "./BarChartGrow.module.css";
 
 // 7日分の値(最大値に対する%)。最終日を「今日」として強調する
 const DATA = [
-  { day: "Mon", value: 36 },
-  { day: "Tue", value: 55 },
-  { day: "Wed", value: 45 },
-  { day: "Thu", value: 74 },
-  { day: "Fri", value: 66 },
-  { day: "Sat", value: 94 },
-  { day: "Sun", value: 84 },
+  { day: "月", value: 36 },
+  { day: "火", value: 55 },
+  { day: "水", value: 45 },
+  { day: "木", value: 74 },
+  { day: "金", value: 66 },
+  { day: "土", value: 94 },
+  { day: "日", value: 84 },
 ];
 
 const EASINGS = [
@@ -71,19 +71,19 @@ export default function BarChartGrow({ params }: { params: ParamValues }) {
     .join(" ");
 
   return (
-    <DemoStage hint="PC: Replayをクリックで再生し直し / スマホ: Replayをタップ(数秒ごとに自動再生)">
+    <DemoStage hint="PC: もう一度をクリックで再生し直し / スマホ: もう一度をタップ(数秒ごとに自動再生)">
       <div className={styles.card} style={chartStyle}>
         <div className={styles.head}>
-          <span className={styles.eyebrow}>Revenue</span>
+          <span className={styles.eyebrow}>今週の歩数</span>
           <button
             type="button"
             className={styles.replay}
             onClick={() => setRun((r) => r + 1)}
           >
-            Replay
+            もう一度
           </button>
         </div>
-        <div className={styles.value}>$1,047</div>
+        <div className={styles.value}>45,400歩</div>
         {/* key を付け替えてアニメーションを最初から再生し直す */}
         <ul key={`run-${run}`} className={barsClass}>
           {DATA.map((d, i) => (

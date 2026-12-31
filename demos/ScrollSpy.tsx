@@ -5,10 +5,12 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./ScrollSpy.module.css";
 
-const SECTIONS = ["Intro", "About", "Works", "Flow", "Contact"];
+// おでかけガイドの章。写真は章の行き先と合わせる
+const SECTIONS = ["遊園地", "水族館", "山歩き", "花畑", "島めぐり"];
+const PHOTOS = ["03", "08", "15", "16", "18"];
 
 // CSSの .navItem の高さと合わせる(インジケーターの移動量)
-const ITEM_H = 26;
+const ITEM_H = 46;
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -59,9 +61,15 @@ export default function ScrollSpy({ params }: { params: ParamValues }) {
       <div className={styles.scroller} ref={scrollerRef}>
         <div className={styles.content}>
           {SECTIONS.map((label, i) => (
-            <div className={styles.section} data-index={i} key={label}>
+            <div
+              className={styles.section}
+              data-index={i}
+              key={label}
+              style={{
+                backgroundImage: `linear-gradient(180deg, rgba(10,10,10,0.5), rgba(10,10,10,0) 60%), url("/motion-dict/demo/photo-${PHOTOS[i]}.jpg")`,
+              }}
+            >
               <span className={styles.sectionLabel}>{label}</span>
-              <span className={styles.sectionLine} />
             </div>
           ))}
         </div>

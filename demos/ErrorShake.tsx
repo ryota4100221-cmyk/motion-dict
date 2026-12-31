@@ -50,8 +50,9 @@ export default function ErrorShake({ params }: { params: ParamValues }) {
   };
 
   return (
-    <DemoStage hint="PC: Submitをクリック / スマホ: タップ(入力し直すと解除)">
+    <DemoStage hint="PC: 「登録する」をクリック / スマホ: タップ(入力し直すと解除)">
       <div className={styles.form}>
+        <p className={styles.title}>お知らせを受け取る</p>
         <div
           ref={fieldRef}
           className={error ? `${styles.field} ${styles.fieldError}` : styles.field}
@@ -59,7 +60,8 @@ export default function ErrorShake({ params }: { params: ParamValues }) {
           <input
             className={styles.input}
             type="text"
-            placeholder="Email"
+            placeholder="メールアドレス"
+            aria-label="メールアドレス"
             value={value}
             aria-invalid={error}
             onChange={(e) => {
@@ -68,7 +70,7 @@ export default function ErrorShake({ params }: { params: ParamValues }) {
             }}
           />
           <button className={styles.submit} onClick={submit}>
-            Submit
+            登録する
           </button>
         </div>
         <span
@@ -76,7 +78,7 @@ export default function ErrorShake({ params }: { params: ParamValues }) {
           style={{ opacity: error ? 1 : 0 }}
           role="alert"
         >
-          Enter a valid email address
+          メールアドレスを入力してください
         </span>
       </div>
     </DemoStage>

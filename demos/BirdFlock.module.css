@@ -1,31 +1,28 @@
-/* 観察元(siman.li ヒーローの空)の細い線の鳥を、幅 32px の鳥にして暗い舞台の空に飛ばす */
+/* 観察元(siman.li ヒーローの空)の線の鳥を、山並みの写真の空に飛ばす */
 .field {
-  position: relative;
-  width: 100%;
-  max-width: 760px;
-  height: 340px;
-  margin-inline: auto;
+  position: absolute;
+  inset: 0;
+  background: url("/motion-dict/demo/photo-15.jpg") center 30% / cover;
 }
 
 /* 空＝押せる面。群れはこの中で生まれ、外へ出たら見えなくなる */
 .sky {
   position: absolute;
-  inset: 0 0 72px 0;
+  inset: 0;
   display: block;
   width: 100%;
   padding: 0;
   overflow: hidden;
   background: transparent;
   border: 0;
-  border-radius: 12px;
   cursor: crosshair;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 }
 
 .sky:focus-visible {
-  outline: 2px dashed rgba(232, 232, 232, 0.5);
-  outline-offset: 4px;
+  outline: 2px dashed #fff;
+  outline-offset: -6px;
 }
 
 /* 群れ1つ。先頭の鳥が (0,0)。左上へ一続きで飛び去る */
@@ -57,16 +54,16 @@
 
 .bird {
   position: absolute;
-  width: 32px;
-  height: 13px;
+  width: 38px;
+  height: 15px;
   overflow: visible;
 }
 
 /* 翼の弧を、根元の線(下端)を軸に上下へ裏返す。scaleY 1 → -0.55 を往復 */
 .wing {
   fill: none;
-  stroke: rgba(232, 232, 232, 0.88);
-  stroke-width: 1.1;
+  stroke: var(--sumi);
+  stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
   transform-box: fill-box;
@@ -105,51 +102,20 @@
   }
 }
 
-/* 地平線(ページの罫)。空の下に引く */
-.horizon {
-  position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 44px;
-  display: flex;
-  justify-content: space-between;
-  padding-top: 12px;
-  border-top: 1px solid rgba(232, 232, 232, 0.32);
-  pointer-events: none;
-}
-
-.label {
-  color: rgba(232, 232, 232, 0.5);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-}
-
+/* 読み上げ用。画面には出さない */
 .status {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
+  width: 1px;
+  height: 1px;
   margin: 0;
-  color: rgba(232, 232, 232, 0.62);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-/* 空に群れがいる間だけライムで塗る印 */
-.mark {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(232, 232, 232, 0.45);
-}
-
-.markOn {
-  background: var(--ai);
-  border-color: var(--ai);
+@media (max-width: 600px) {
+  .field {
+    /* 台本の zoom(舞台ぜんたいの拡大)を、狭い舞台では半分にする */
+    zoom: 0.9 !important;
+  }
 }

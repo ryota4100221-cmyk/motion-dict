@@ -7,9 +7,9 @@ import styles from "./BreathingGlow.module.css";
 
 // 並べたステータスの点。呼吸の開始を周期の割合でずらし、一斉に明滅させない
 const STATUSES = [
-  { label: "Online", phase: 0 },
-  { label: "Syncing", phase: 0.33 },
-  { label: "Listening", phase: 0.66 },
+  { label: "オンライン", phase: 0 },
+  { label: "同期中", phase: 0.33 },
+  { label: "録音中", phase: 0.66 },
 ];
 
 // 大きな面は伸縮させると文字が揺れるので、カードの膨らみは点の1/5に抑える
@@ -41,14 +41,10 @@ export default function BreathingGlow({ params }: { params: ParamValues }) {
 
         {/* おすすめプラン: 光彩は ::before が持ち、その opacity だけを呼吸させる */}
         <div className={`${styles.card} ${styles.breatheCard}`}>
-          <span className={styles.badge}>Recommended</span>
-          <span className={styles.plan}>Pro</span>
-          <span className={styles.price}>$24 / mo</span>
+          <span className={styles.badge}>おすすめ</span>
+          <span className={styles.plan}>月額プラン</span>
+          <span className={styles.price}>1か月 1,200円</span>
         </div>
-
-        <span className={styles.caption}>
-          {params.period}s / {(60 / params.period).toFixed(1)} breaths per min
-        </span>
       </div>
     </DemoStage>
   );

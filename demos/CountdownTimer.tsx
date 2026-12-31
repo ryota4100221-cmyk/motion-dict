@@ -23,15 +23,15 @@ function useReducedMotion(): boolean {
 // 観察元(enigmascult.com の auction.js)と同じく、1秒ごとに残り秒を数え直して
 // 「残り closingAt 秒以下」「残り finalAt 秒以下」でクラスを付け替えるだけ。数字そのものは動かさない
 const TICK_MS = 1000;
-const ENDED_HOLD = 2; // 「Ended」を見せてから数え直すまでの秒
+const ENDED_HOLD = 2; // 「終了」を見せてから数え直すまでの秒
 
 type Lot = { name: string; photo: number };
 
-// 写真は紙と活字のモノクロ(public/demo/photo-NN.jpg)。品名もその絵柄に合わせる
+// 品名は写真(public/demo/photo-NN.jpg)に写っている物に合わせる
 const LOTS: Lot[] = [
-  { name: "Plate 03 — Type specimen", photo: 4 },
-  { name: "Plate 07 — Folio, first state", photo: 9 },
-  { name: "Plate 12 — Drafting sheet", photo: 13 },
+  { name: "デイジーの花束", photo: 4 },
+  { name: "チューリップの鉢", photo: 16 },
+  { name: "パイナップル1玉", photo: 2 },
 ];
 
 // 3つの札を「まだ余裕がある / もうすぐ最後の1分 / もうすぐ最後の10秒」の手前から始め、
@@ -42,7 +42,7 @@ function startLeft(i: number, closingAt: number, finalAt: number): number {
   return finalAt + 4;
 }
 
-// 札ごとの折り返し点。ここまで減ったら開始値へ戻す(0 なら Ended を挟む)
+// 札ごとの折り返し点。ここまで減ったら開始値へ戻す(0 なら「終了」を挟む)
 function loopFloor(i: number, closingAt: number, finalAt: number): number {
   if (i === 0) return 2 * 3600;
   if (i === 1) return Math.max(finalAt + 2, closingAt - 14);
@@ -52,16 +52,16 @@ function loopFloor(i: number, closingAt: number, finalAt: number): number {
 const pad2 = (n: number) => String(n).padStart(2, "0");
 
 function Segments({ left }: { left: number }) {
-  if (left <= 0) return <span className={styles.ended}>Ended</span>;
+  if (left <= 0) return <span className={styles.ended}>終了</span>;
   const h = Math.floor(left / 3600);
   const m = Math.floor((left % 3600) / 60);
   const s = left % 60;
   return (
     <>
       {[
-        [pad2(h), "H"],
-        [pad2(m), "M"],
-        [pad2(s), "S"],
+        [pad2(h), "時"],
+        [pad2(m), "分"],
+        [pad2(s), "秒"],
       ].map(([n, unit]) => (
         <span className={styles.seg} key={unit}>
           <b className={styles.num}>{n}</b>
@@ -97,9 +97,9 @@ function Board({ closingAt, finalAt, reduce, vars }: BoardProps) {
   return (
     <div className={styles.panel} style={vars} data-reduce={reduce || undefined}>
       <div className={styles.head}>
-        <span className={styles.title}>Closing lots</span>
+        <span className={styles.title}>本日のセール</span>
         <button type="button" className={styles.restart} onClick={restart}>
-          Restart countdown
+          最初から
         </button>
       </div>
       <ul className={styles.list}>
@@ -121,12 +121,12 @@ function Board({ closingAt, finalAt, reduce, vars }: BoardProps) {
                 <span className={styles.name}>{lot.name}</span>
                 <span className={styles.state} data-state={state}>
                   {state === "final"
-                    ? "Final seconds"
+                    ? "あとわずか"
                     : state === "closing"
-                      ? "Closing"
+                      ? "まもなく終了"
                       : state === "ended"
-                        ? "Sold"
-                        : "Open"}
+                        ? "受付終了"
+                        : "受付中"}
                 </span>
               </span>
               <span

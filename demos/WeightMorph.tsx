@@ -1,21 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { Inter } from "next/font/google";
 import DemoStage from "@/components/motion/DemoStage";
 import { addTick } from "@/lib/raf";
 import type { ParamValues } from "@/lib/types";
 import styles from "./WeightMorph.module.css";
 
-// wght軸を100〜900で連続に持つ可変フォント。
-// 🔴 weight を指定すると静的ウェイトが落ちてきて太さが段で飛ぶ。
-// 可変軸を丸ごと受け取るために weight は「書かない」のが正解
-// (このNextでは "100 900" のようなレンジ指定は通らない)。
-// next/font はビルド時に自前ホストするので basePath 配下でも確実に出る。
-const variable = Inter({
-  subsets: ["latin"],
-  display: "swap",
-});
+// wght軸を100〜900で連続に持つ可変フォント。使う字だけに絞って読む(数KB)。
+// 🔴 太さを1つずつ指定すると静的ウェイトが落ちてきて太さが段で飛ぶ。
+// 100..900 の範囲で頼むと、可変軸を丸ごと受け取れる。
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -31,8 +24,9 @@ function useReducedMotion(): boolean {
   );
 }
 
-const WORD = "VARIABLE";
+const WORD = "ふとくほそく";
 const LETTERS = [...WORD];
+const FONT_URL = `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@100..900&text=${encodeURIComponent(WORD)}&display=swap`;
 
 export default function WeightMorph({ params }: { params: ParamValues }) {
   const letterRefs = useRef<(HTMLSpanElement | null)[]>([]);
@@ -99,8 +93,10 @@ export default function WeightMorph({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage hint="PC: 文字をクリックで一時停止 / スマホ: タップで一時停止">
+      {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+      <link rel="stylesheet" href={FONT_URL} precedence="default" />
       <div
-        className={`${styles.wrap} ${variable.className}`}
+        className={styles.wrap}
         onPointerDown={() => setPaused((p) => !p)}
         role="presentation"
       >
@@ -118,7 +114,7 @@ export default function WeightMorph({ params }: { params: ParamValues }) {
           ))}
         </p>
         <span className={styles.axis} aria-hidden>
-          wght {Math.round(lo)} – {Math.round(hi)}
+          太さ {Math.round(lo)} 〜 {Math.round(hi)}
         </span>
       </div>
     </DemoStage>

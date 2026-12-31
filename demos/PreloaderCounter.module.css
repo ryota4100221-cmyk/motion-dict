@@ -1,22 +1,25 @@
 .frame {
   position: relative;
-  width: min(300px, 76%);
-  height: 170px;
-  margin-bottom: 36px;
-  border: 1px solid rgba(212, 212, 212, 0.25);
-  border-radius: 2px;
+  width: min(480px, 90%);
+  height: 232px;
+  margin-bottom: 58px;
+  border-radius: 16px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background: #1c1c1c url("/motion-dict/demo/photo-06.jpg") center / cover;
 }
 
 .content {
   font-family: var(--font-mono), monospace;
-  font-size: 18px;
-  letter-spacing: 0.02em;
-  color: var(--ai);
+  font-size: 52px;
+  letter-spacing: 0;
+  color: #fff;
   user-select: none;
+  font-weight: 800;
+  line-height: 1.3;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
 }
 
 .curtain {
@@ -28,43 +31,48 @@
 
 .count {
   position: absolute;
-  right: 14px;
-  bottom: 8px;
+  right: 22px;
+  bottom: 10px;
   font-family: var(--font-mono), monospace;
-  font-size: 30px;
-  letter-spacing: 0.02em;
+  font-size: 104px;
+  letter-spacing: -0.02em;
   color: var(--sumi);
   font-variant-numeric: tabular-nums;
   user-select: none;
+  font-weight: 800;
+  line-height: 1.1;
 }
 
 .unit {
-  font-size: 15px;
-  margin-left: 2px;
+  font-size: 44px;
+  margin-left: 4px;
 }
 
 .playBtn {
   position: absolute;
-  bottom: 36px;
+  bottom: 16px;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 22px;
+  font-size: 15px;
+  letter-spacing: 0;
+  color: #fff;
+  background: #2a2a2a;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 22px;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: background 0.2s;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .playBtn:hover:not(:disabled) {
-  border-color: rgba(212, 212, 212, 0.7);
+  background: #3a3a3a;
 }
 
 .playBtn:disabled {
-  opacity: 0.4;
+  opacity: 0.6;
   cursor: default;
 }

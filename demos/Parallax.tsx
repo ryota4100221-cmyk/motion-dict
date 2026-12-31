@@ -6,12 +6,12 @@ import { addTick } from "@/lib/raf";
 import type { ParamValues } from "@/lib/types";
 import styles from "./Parallax.module.css";
 
-const BG_WORDS = ["Para", "Llax", "Depth", "Layer", "Speed", "Field"];
-const FG_CARDS = ["Foreground 01", "Foreground 02", "Foreground 03"];
-// 前景カードの写真（public/demo/photo-XX.jpg）。ラベルが読めるよう上下に暗幕を重ねる
-const PHOTOS = [2, 9, 5];
-const photoBg = (n: number) =>
-  `linear-gradient(180deg, rgba(10,10,10,0.6) 0%, rgba(10,10,10,0.1) 45%, rgba(10,10,10,0.55) 100%), url("/motion-dict/demo/photo-${String(n).padStart(2, "0")}.jpg")`;
+// 前景のカード。背景は山並みの写真1枚（舞台より縦に大きく敷く）
+const FG_CARDS = [
+  { title: "山へ、行こう。", note: "" },
+  { title: "3月の山歩き", note: "14日（土）朝7時 駅前に集合" },
+  { title: "持ちもの", note: "水筒・雨具・おやつ" },
+];
 
 export default function Parallax({ params }: { params: ParamValues }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -45,26 +45,13 @@ export default function Parallax({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage hint="ステージ内をスクロール" className={styles.scrollStage}>
-      <div className={styles.bg} ref={bgRef} aria-hidden>
-        {BG_WORDS.map((word, i) => (
-          <span
-            className={i === 2 ? `${styles.bgWord} ${styles.bgWordAccent}` : styles.bgWord}
-            key={word}
-          >
-            {word}
-          </span>
-        ))}
-      </div>
+      <div className={styles.bg} ref={bgRef} aria-hidden />
       <div className={styles.scroller} ref={scrollerRef}>
         <div className={styles.content}>
-          {FG_CARDS.map((label, i) => (
-            <div
-              className={styles.card}
-              key={label}
-              style={{ backgroundImage: photoBg(PHOTOS[i]) }}
-            >
-              <span className={styles.cardLabel}>{label}</span>
-              <span className={styles.cardLine} />
+          {FG_CARDS.map((c, i) => (
+            <div className={i === 0 ? styles.hero : styles.card} key={c.title}>
+              <span className={styles.title}>{c.title}</span>
+              {c.note && <span className={styles.note}>{c.note}</span>}
             </div>
           ))}
         </div>

@@ -22,6 +22,7 @@ function useReducedMotion(): boolean {
 }
 
 // 出だしが速く終わりが長い曲線。2枚が同じ曲線を共有することがこの遷移の肝
+const NAMES = { A: "沖の島へ", B: "まちを歩く" } as const;
 const EASE = "cubic-bezier(0.11, 0.82, 0.39, 1)";
 // 覆われる側が奥へ引く距離(枠高に対する%)と、そこまで落とす不透明度
 const RECEDE_SHIFT = -6;
@@ -143,7 +144,7 @@ export default function CoverTransition({ params }: { params: ParamValues }) {
           }
         >
           <span className={page === "B" ? styles.labelB : styles.label}>
-            Folio {page}
+            {NAMES[page]}
           </span>
         </div>
         <div
@@ -156,7 +157,7 @@ export default function CoverTransition({ params }: { params: ParamValues }) {
           aria-hidden
         >
           <span className={next === "B" ? styles.labelB : styles.label}>
-            Folio {next}
+            {NAMES[next]}
           </span>
         </div>
       </div>

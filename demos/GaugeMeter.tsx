@@ -29,19 +29,19 @@ const EASINGS = [
 
 // 観察元(townhouse.dev の Pressure gauge)と同じ想定ユーザー数のプリセット
 const PRESETS = [
-  { users: 1e3, label: "1k" },
-  { users: 1e4, label: "10k" },
-  { users: 1e5, label: "100k" },
-  { users: 1e6, label: "1M" },
-  { users: 1e8, label: "100M" },
+  { users: 1e3, label: "千人" },
+  { users: 1e4, label: "1万人" },
+  { users: 1e5, label: "10万人" },
+  { users: 1e6, label: "100万人" },
+  { users: 1e8, label: "1億人" },
 ];
 const MIN = 1e3;
 const MAX = 1e8;
 const FAILS_AT = 2e6; // 危険域の始まり(赤い目盛り)
 
 // 目盛りの数字。log は1桁ごと、linear は等分
-const LOG_TICKS = ["1k", "10k", "100k", "1M", "10M", "100M"];
-const LIN_TICKS = ["0", "20M", "40M", "60M", "80M", "100M"];
+const LOG_TICKS = ["千", "1万", "10万", "100万", "1千万", "1億"];
+const LIN_TICKS = ["0", "2千万", "4千万", "6千万", "8千万", "1億"];
 
 const COUNT_MS = 800; // 数値のカウントアップ(観察元 useCountUp(…, 800))
 const IDLE_WAIT = 2400; // この時間操作が無ければ自走に戻る
@@ -148,7 +148,7 @@ export default function GaugeMeter({ params }: { params: ParamValues }) {
 
   const ticks = (log ? LOG_TICKS : LIN_TICKS).map((label, i, all) => {
     const deg = start + (sweep * i) / (all.length - 1);
-    return { label, deg, a: pt(deg, R - 10), b: pt(deg, R - 4), t: pt(deg, R + 17) };
+    return { label, deg, a: pt(deg, R - 10), b: pt(deg, R - 4), t: pt(deg, R + 23) };
   });
 
   const vars = {
@@ -169,7 +169,7 @@ export default function GaugeMeter({ params }: { params: ParamValues }) {
           aria-valuemin={log ? MIN : 0}
           aria-valuemax={MAX}
           aria-valuenow={users}
-          aria-valuetext={`${users.toLocaleString("en-US")} users${failing ? "(上限超過)" : ""}`}
+          aria-valuetext={`${users.toLocaleString("en-US")}人${failing ? "(上限超過)" : ""}`}
         >
           <svg className={styles.svg} viewBox="0 0 240 200" aria-hidden>
             <path className={styles.track} d={arc(start, end, R)} />
@@ -198,7 +198,7 @@ export default function GaugeMeter({ params }: { params: ParamValues }) {
           </svg>
           <div className={styles.readout}>
             <span className={styles.value}>{shown.toLocaleString("en-US")}</span>
-            <span className={styles.unit}>{failing ? "users — 上限超過" : "users"}</span>
+            <span className={styles.unit}>{failing ? "上限をこえました" : "人が接続中"}</span>
           </div>
         </div>
         <div className={styles.presets}>

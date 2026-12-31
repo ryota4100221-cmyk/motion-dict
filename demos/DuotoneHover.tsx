@@ -41,16 +41,13 @@ export default function DuotoneHover({ params }: { params: ParamValues }) {
       >
         <div className={styles.frame}>
           <img
-            src="/motion-dict/demo/photo-14.jpg"
+            src="/motion-dict/demo/photo-06.jpg"
             alt=""
             draggable={false}
             className={styles.img}
           />
           <div className={styles.overlay} />
         </div>
-        <figcaption className={styles.caption}>
-          Fig.03 — duotone study
-        </figcaption>
       </figure>
     </DemoStage>
   );

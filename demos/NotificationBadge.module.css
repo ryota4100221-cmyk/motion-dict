@@ -1,24 +1,23 @@
-/* 観察元(40px のベル・8px の点)を1.5倍にして、ステージ中央にベルと受信ボタンを縦に置く */
+/* 観察元(40px のベル・8px の点)を3倍にして、ステージ中央にベルと受信ボタンを縦に置く */
 .field {
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 36px;
+  gap: 26px;
   width: 100%;
-  height: 240px;
 }
 
 .bell {
   position: relative;
   display: grid;
   place-items: center;
-  width: 60px;
-  height: 60px;
+  width: 120px;
+  height: 120px;
   padding: 0;
-  background: transparent;
-  color: rgba(232, 232, 232, 0.82);
-  border: 1px solid rgba(232, 232, 232, 0.24);
-  border-radius: 12px;
+  background: #222;
+  color: #fff;
+  border: 0;
+  border-radius: 28px;
   cursor: pointer;
   transition: scale 0.2s cubic-bezier(0.5, 1, 0.89, 1);
   -webkit-tap-highlight-color: transparent;
@@ -35,15 +34,15 @@
 }
 
 .icon {
-  width: 27px;
-  height: 27px;
+  width: 62px;
+  height: 62px;
 }
 
-/* 角に4px(×1.5=6px)はみ出す定位置。出るときは中心側から 0.26s ease-out-quint で滑り出る */
+/* 角に4px(×2=8px)はみ出す定位置。出るときは中心側から 0.26s ease-out-quint で滑り出る */
 .badge {
   position: absolute;
-  top: -6px;
-  right: -6px;
+  top: -8px;
+  right: -8px;
   pointer-events: none;
   animation:
     nbSlide 0.26s cubic-bezier(0.22, 1, 0.36, 1) both,
@@ -123,11 +122,11 @@
 .dot {
   display: grid;
   place-items: center;
-  width: 12px;
-  height: 12px;
+  width: 28px;
+  height: 28px;
   border-radius: 999px;
   background: var(--ai);
-  box-shadow: 0 0 0 3px var(--sumi);
+  box-shadow: 0 0 0 5px var(--sumi);
   animation:
     nbPop var(--nb-dur) var(--nb-ease) both,
     nbPulse 2s cubic-bezier(0.5, 1, 0.89, 1) 1.2s infinite;
@@ -135,13 +134,13 @@
 
 .count {
   width: auto;
-  min-width: 22px;
-  height: 22px;
-  padding: 0 6px;
+  min-width: 38px;
+  height: 38px;
+  padding: 0 10px;
   color: var(--sumi);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  font-weight: 600;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 21px;
+  font-weight: 800;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -168,20 +167,20 @@
 }
 
 .send {
-  padding: 10px 18px;
-  background: transparent;
-  color: rgba(232, 232, 232, 0.62);
-  border: 1px solid rgba(232, 232, 232, 0.24);
+  padding: 12px 28px;
+  background: #fff;
+  color: #0a0a0a;
+  border: 0;
   border-radius: 999px;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
 
 .send:hover {
-  color: rgba(232, 232, 232, 0.86);
-  border-color: rgba(232, 232, 232, 0.45);
+  background: #d4d4d4;
 }
 
 @media (prefers-reduced-motion: reduce) {

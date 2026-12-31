@@ -55,22 +55,19 @@ export default function ImageSwapHover({ params }: { params: ParamValues }) {
         <div className={styles.frame}>
           {/* 2枚とも最初からDOMに置き事前読込(src差し替えはチラつく) */}
           <img
-            src="/motion-dict/demo/photo-17.jpg"
+            src="/motion-dict/demo/photo-03.jpg"
             alt=""
             draggable={false}
             className={styles.img}
           />
           <img
-            src="/motion-dict/demo/photo-18.jpg"
+            src="/motion-dict/demo/photo-09.jpg"
             alt=""
             draggable={false}
             className={`${styles.img} ${styles.imgTop}`}
             style={topStyle}
           />
         </div>
-        <figcaption className={styles.caption}>
-          Fig.02 — swap study
-        </figcaption>
       </figure>
     </DemoStage>
   );

@@ -28,7 +28,7 @@ export const menuReveal: MotionEntry = {
   ],
   promptTemplate: `ハンバーガーメニューに menu reveal を実装してください。
 
-- きっかけ: ヘッダーの Menu ボタンを click(タッチはタップ)するたび開閉をトグルする。開いている間はボタン表記を Close にする
+- きっかけ: ヘッダーの「メニュー」ボタンを click(タッチはタップ)するたび開閉をトグルする。開いている間はボタン表記を「閉じる」にする
 - オーバーレイは画面全体を覆う固定レイヤー(position: fixed、最上位のz-index)とし、transform: translateY(-101%)→0 に {{duration}}s で下ろす
 - easingは cubic-bezier(0.77, 0, 0.175, 1) のようなease-in-out系を使う
 - ナビ項目は各行を overflow: hidden のマスクで包み、内側のテキストを translateY(110%)→0 に 0.5s / cubic-bezier(0.22, 1, 0.36, 1)(出だしが速い ease-out)で滑り込ませる

@@ -2,30 +2,29 @@
   margin: 0;
   cursor: default;
   user-select: none;
+  width: min(600px, 88%);
 }
 
-/* グレインを重ねる写真(/demo/photo-11.jpg・並べた鉛筆)。overflow: clipではみ出しを切り落とす。
-   下端だけ暗く落として、タイトルを読める明るさにしておく */
+/* グレインを重ねる写真(青くかすむ山並み)。粒は平らな階調の上でいちばん見える */
 .frame {
   position: relative;
-  width: min(300px, 74vw);
-  aspect-ratio: 3 / 2;
-  border-radius: 2px;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
   overflow: clip;
-  background:
-    linear-gradient(180deg, transparent 55%, rgba(13, 13, 13, 0.6) 100%),
-    url("/motion-dict/demo/photo-11.jpg") center / cover,
-    #191919;
+  background: #1c1c1c url("/motion-dict/demo/photo-15.jpg") center / cover;
 }
 
-.title {
+.loupe {
   position: absolute;
-  left: 14px;
-  bottom: 12px;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.85);
+  right: 7%;
+  top: 50%;
+  height: 72%;
+  aspect-ratio: 1;
+  transform: translateY(-50%);
+  border: 4px solid #fff;
+  border-radius: 50%;
+  overflow: clip;
+  background: url("/motion-dict/demo/photo-15.jpg") 40% 45% / 700%;
 }
 
 /* 200%サイズ(inset: -50%)で敷き、transformで飛ばしても端が露出しないようにする */
@@ -39,9 +38,17 @@
 }
 
 .caption {
-  margin-top: 10px;
+  margin-top: 0;
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
+  font-size: 22px;
+  letter-spacing: 0;
+  color: var(--sumi);
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+  padding: 6px 20px;
+  border-radius: 999px;
+  background: #fff;
 }

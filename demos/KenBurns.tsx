@@ -36,7 +36,7 @@ export default function KenBurns({ params }: { params: ParamValues }) {
       <figure data-md-bleed="" className={styles.card}>
         <div className={styles.frame}>
           <img
-            src="/motion-dict/demo/photo-05.jpg"
+            src="/motion-dict/demo/photo-03.jpg"
             alt=""
             draggable={false}
             className={styles.img}
@@ -44,7 +44,7 @@ export default function KenBurns({ params }: { params: ParamValues }) {
           />
         </div>
         <figcaption className={styles.caption}>
-          Fig.02 — slow zoom study
+          夏の遊園地
         </figcaption>
       </figure>
     </DemoStage>

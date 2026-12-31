@@ -79,11 +79,11 @@ const paintFoil = (ctx: CanvasRenderingContext2D, w: number, h: number) => {
   g.addColorStop(1, "#dadada");
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
-  ctx.fillStyle = "#7a7a7a";
-  ctx.font = "600 11px system-ui, sans-serif";
+  ctx.fillStyle = "#4a4a4a";
+  ctx.font = '800 15px "LINE Seed JP", sans-serif';
   ctx.textAlign = "center";
-  ctx.fillText("SCRATCH TO REVEAL", w / 2, h * 0.2);
-  ctx.strokeStyle = "#a6a6a6";
+  ctx.fillText("ここをこすってください", w / 2, h * 0.2);
+  ctx.strokeStyle = "#8a8a8a";
   ctx.lineWidth = 2;
   ctx.lineCap = "round";
   ctx.beginPath();
@@ -151,7 +151,7 @@ export default function ScratchCard({ params }: { params: ParamValues }) {
       canvas.style.opacity = "0";
       canvas.style.pointerEvents = "none";
       if (cardRef.current) cardRef.current.dataset.open = "1";
-      if (resultRef.current) resultRef.current.textContent = "当たり：20% OFF（コード MOTION20）";
+      if (resultRef.current) resultRef.current.textContent = "当たり：500円引き";
     };
 
     return addTick((time) => {
@@ -270,7 +270,9 @@ export default function ScratchCard({ params }: { params: ParamValues }) {
 
   const local = (e: PointerEvent<HTMLDivElement>) => {
     const b = e.currentTarget.getBoundingClientRect();
-    return { x: e.clientX - b.left, y: e.clientY - b.top };
+    // 舞台ごと拡大されていても、カードの中の座標に直す
+    const z = b.width / e.currentTarget.offsetWidth || 1;
+    return { x: (e.clientX - b.left) / z, y: (e.clientY - b.top) / z };
   };
 
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
@@ -312,9 +314,8 @@ export default function ScratchCard({ params }: { params: ParamValues }) {
           onPointerLeave={onLeave}
         >
           <div className={styles.prize}>
-            <span className={styles.big}>20%</span>
-            <span className={styles.small}>OFF</span>
-            <span className={styles.code}>CODE · MOTION20</span>
+            <span className={styles.big}>当たり</span>
+            <span className={styles.small}>500円引き</span>
           </div>
           <canvas ref={canvasRef} className={styles.foil} aria-hidden />
           <span ref={coinRef} className={styles.coin} aria-hidden />

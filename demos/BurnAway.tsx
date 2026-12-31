@@ -147,7 +147,7 @@ export default function BurnAway({ params }: { params: ParamValues }) {
           className={phase === "burnt" ? `${styles.after} ${styles.afterOn}` : styles.after}
           aria-hidden={phase !== "burnt"}
         >
-          Folio 214 — burned
+          もう、読めません。
         </span>
 
         <div ref={frameRef} className={styles.frame}>
@@ -156,7 +156,7 @@ export default function BurnAway({ params }: { params: ParamValues }) {
             className={styles.paper}
             role="button"
             tabIndex={0}
-            aria-label="Burn this page"
+            aria-label="手紙を燃やす"
             onClick={press}
             onKeyDown={(e) => {
               if (e.key === "Enter" || e.key === " ") {
@@ -165,20 +165,18 @@ export default function BurnAway({ params }: { params: ParamValues }) {
               }
             }}
           >
-            <span className={styles.folio}>Folio 214 — ジリジリ</span>
-            <span className={styles.title}>Burn away</span>
+            <span className={styles.title}>ひみつの手紙</span>
             <span className={styles.body}>
-              燃え尽きる：紙の上端から焼け際が降り、焦げて暗く沈み、何も残らずに消える。
+              読み終わったら、
+              <br />
+              すぐに燃やしてください。
             </span>
-            <span className={styles.rule} />
-            <span className={styles.rule} />
-            <span className={`${styles.rule} ${styles.short}`} />
           </div>
         </div>
       </div>
 
       <button className={styles.btn} onClick={press} disabled={phase === "burning"}>
-        {phase === "idle" ? "Burn this page" : phase === "burning" ? "Burning…" : "Lay a fresh page"}
+        {phase === "idle" ? "手紙を燃やす" : phase === "burning" ? "燃えています…" : "もう一度書く"}
       </button>
     </DemoStage>
   );

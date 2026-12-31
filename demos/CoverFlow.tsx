@@ -16,15 +16,15 @@ const photo = (n: number) =>
   `linear-gradient(180deg, rgba(10,10,10,0.05) 40%, rgba(10,10,10,0.6) 100%), url("/motion-dict/demo/photo-${String(n).padStart(2, "0")}.jpg") center / cover`;
 
 const COVERS = [
-  { title: "EASE", bg: photo(1) },
-  { title: "STAGGER", bg: photo(4) },
-  { title: "SCRUB", bg: photo(6) },
-  { title: "SPRING", bg: photo(7) },
-  { title: "MORPH", bg: photo(9) },
-  { title: "REVEAL", bg: photo(14) },
-  { title: "PARALLAX", bg: photo(16) },
-  { title: "GLITCH", bg: photo(17) },
-  { title: "ORBIT", bg: photo(1) },
+  { title: "白い窓", bg: photo(1) },
+  { title: "花びら", bg: photo(4) },
+  { title: "旅するバン", bg: photo(6) },
+  { title: "コーヒー", bg: photo(7) },
+  { title: "青い海", bg: photo(18) },
+  { title: "観覧車", bg: photo(3) },
+  { title: "チューリップ", bg: photo(16) },
+  { title: "紫の花", bg: photo(17) },
+  { title: "青い山", bg: photo(15) },
 ];
 
 // 中央の隣(|o|=1)のカードまでの横距離。ここから先は spacing で重ねる
@@ -227,7 +227,6 @@ export default function CoverFlow({ params }: { params: ParamValues }) {
               onClick={() => onCardClick(i)}
             >
               <span className={styles.art}>
-                <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
                 <span className={styles.title}>{c.title}</span>
               </span>
               <span className={styles.shade} aria-hidden />

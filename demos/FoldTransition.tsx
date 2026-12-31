@@ -10,17 +10,13 @@ import styles from "./FoldTransition.module.css";
 const FOLIOS = [
   {
     src: "/motion-dict/demo/photo-02.jpg",
-    no: "Folio 02",
-    title: "Fold transition",
-    word: "パタン",
-    note: "The page folds shut along the gutter.",
+    title: "夏のくだもの",
+    note: "甘い香りが、食べごろの合図。",
   },
   {
-    src: "/motion-dict/demo/photo-14.jpg",
-    no: "Folio 14",
-    title: "Gatefold",
-    word: "ぱたっ",
-    note: "And opens again on the next spread.",
+    src: "/motion-dict/demo/photo-03.jpg",
+    title: "休日の遊園地",
+    note: "夕方の観覧車が、おすすめ。",
   },
 ];
 
@@ -51,9 +47,7 @@ function Folio({ i }: { i: number }) {
         <img src={f.src} alt="" draggable={false} className={styles.photo} />
       </div>
       <div className={styles.text}>
-        <span className={styles.no}>{f.no}</span>
         <span className={styles.title}>{f.title}</span>
-        <span className={styles.word}>{f.word}</span>
         <span className={styles.note}>{f.note}</span>
       </div>
     </div>
@@ -126,8 +120,11 @@ export default function FoldTransition({ params }: { params: ParamValues }) {
         </div>
       </div>
 
+      {/* 次のページの写真を先に読んでおく(開き始めに白く抜けないように) */}
+      <img src={FOLIOS[(page + 1) % FOLIOS.length].src} alt="" className={styles.preload} />
+
       <button className={styles.btn} onClick={turn}>
-        Turn to next folio
+        次のページ
       </button>
     </DemoStage>
   );

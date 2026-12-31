@@ -3,65 +3,54 @@
 }
 
 /* 背景はこの1枚だけで管理する。色とdurationはJS側からインラインで指定 */
+.bg {
+  position: absolute;
+  inset: 0;
+  transition-property: background-color;
+  transition-timing-function: ease;
+}
+
 .scroller {
   position: absolute;
   inset: 0;
   overflow-y: auto;
   touch-action: pan-y;
-  scrollbar-width: thin;
-  transition-property: background-color;
+  scrollbar-width: none;
+  transition-property: color;
   transition-timing-function: ease;
 }
 
 .content {
+  /* 720px 幅の舞台で 1px。狭い舞台では比例して縮む */
+  --u: min(1px, calc(100vw / 720));
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 24px 24px 64px;
+  gap: calc(24 * var(--u));
+  padding: calc(40 * var(--u)) calc(44 * var(--u)) calc(60 * var(--u));
 }
 
 /* セクション自体は透過。背景色は親1枚に任せて境目のぶつ切りを避ける */
 .card {
   flex: none;
-  min-height: 240px;
-  border: 1px solid rgba(212, 212, 212, 0.2);
-  border-radius: 4px;
-  background: rgba(212, 212, 212, 0.04);
-  padding: 18px 20px;
+  min-height: calc(320 * var(--u));
   display: flex;
-  flex-direction: column;
+  align-items: center;
   justify-content: space-between;
+  gap: calc(32 * var(--u));
 }
 
 .cardLabel {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: calc(84 * var(--u));
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
 }
 
-.cardLabel::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ai);
-  margin-right: 10px;
-  vertical-align: 1px;
-}
-
-.cardHex {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.55);
-}
-
-.cardLine {
-  display: block;
-  height: 6px;
-  width: 56%;
-  border-radius: 3px;
-  background: rgba(212, 212, 212, 0.14);
+.cardPhoto {
+  width: calc(300 * var(--u));
+  height: calc(300 * var(--u));
+  border-radius: calc(20 * var(--u));
+  background-size: cover;
+  background-position: center;
 }

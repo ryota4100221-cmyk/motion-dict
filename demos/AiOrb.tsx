@@ -25,10 +25,11 @@ type State = "idle" | "thinking" | "speaking";
 
 const ORDER: State[] = ["idle", "thinking", "speaking"];
 const LABEL: Record<State, string> = {
-  idle: "待機",
+  idle: "なんでも聞いてください",
   thinking: "考えています…",
-  speaking: "回答中",
+  speaking: "お答えします",
 };
+const BUTTON: Record<State, string> = { idle: "待機", thinking: "考え中", speaking: "回答中" };
 // 自動再生で各状態を見せておく時間(ms)。送信→思考→発話→完了の1往復を模す
 const HOLD: Record<State, number> = { idle: 2400, thinking: 2200, speaking: 3200 };
 
@@ -124,7 +125,7 @@ export default function AiOrb({ params }: { params: ParamValues }) {
               aria-pressed={state === s}
               onClick={() => pick(s)}
             >
-              {s}
+              {BUTTON[s]}
             </button>
           ))}
         </div>

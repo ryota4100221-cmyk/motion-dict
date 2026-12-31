@@ -51,7 +51,7 @@ export const clockHandSweep: MotionEntry = {
 - 分針: rotate(0) → rotate({{laps}}×360deg) を {{duration}}s、delay 0.1s、cubic-bezier(0.2, 0.9, 1, 1)(走り出しが速く、終わりに向けて減速する)。周回は整数なので終わったら transform を外しても見た目は飛ばない。解除では -{{laps}}×360deg に回す
 - 時針: 保存で rotate(0) → rotate({{hourTurn}}deg)、解除で rotate({{hourTurn}}deg) → rotate(0) を、分針と同じ {{duration}}s・delay 0.1s・同じ cubic-bezier で回し、終わった角度にとどめる(保存中は時針が進んだまま＝状態が針の位置でも読める)
 - pop: ホバーでアイコン全体を scale(1) → scale({{pop}})(10%の位置) → scale(1) へ 0.25s ease-in-out、delay 0.1s。保存・解除の回転中はホバーの pop と分針を重ねて再生しない
-- 保存状態は円の塗りで示す: 未保存は塗りなし＋線だけ、保存で円をアクセント色で塗り針を地の色にする(fill / stroke の transition 250ms ease-in-out)。aria-pressed と aria-label("Save for later" / "Saved")を切り替える
+- 保存状態は円の塗りで示す: 未保存は塗りなし＋線だけ、保存で円をアクセント色で塗り針を地の色にする(fill / stroke の transition 250ms ease-in-out)。aria-pressed と aria-label("あとで読む" / "保存済み")を切り替える
 - 動かすのは transform(rotate・scale)と fill / stroke の色だけ。回転は Web Animations API で毎回 cancel してから掛け直し、連打で角度が積み重ならないようにする
 - prefers-reduced-motion 時は回転と pop を省き、時針は保存状態に合わせて最初から {{hourTurn}}deg／0deg に置き、塗りの切り替えだけにする`,
   ngExample: {

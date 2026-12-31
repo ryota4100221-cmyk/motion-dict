@@ -27,9 +27,9 @@ const DELAY = 100; // ms
 const POP_MS = 250;
 
 const ROWS = [
-  { folio: "Plate 04", title: "Motion blur lap" },
-  { folio: "Plate 11", title: "Hourglass loader" },
-  { folio: "Plate 17", title: "Circle select" },
+  { title: "水出しコーヒーの作り方" },
+  { title: "週末の山歩き入門" },
+  { title: "花を長持ちさせるコツ" },
 ];
 
 // 無操作が続いたら、上から保存→上から解除を順に繰り返す(ms)
@@ -156,7 +156,6 @@ export default function ClockHandSweep({ params }: { params: ParamValues }) {
         {ROWS.map((row, i) => (
           <li key={row.title} className={styles.row}>
             <span className={styles.text}>
-              <span className={styles.folio}>{row.folio}</span>
               <span className={styles.title}>{row.title}</span>
             </span>
             <button
@@ -167,7 +166,7 @@ export default function ClockHandSweep({ params }: { params: ParamValues }) {
               className={styles.btn}
               data-saved={saved[i] ? "" : undefined}
               aria-pressed={saved[i]}
-              aria-label={saved[i] ? "Saved" : "Save for later"}
+              aria-label={saved[i] ? "保存済み" : "あとで読む"}
               onPointerEnter={(e) => {
                 touchedRef.current = true;
                 if (e.pointerType === "mouse") hover(i);
@@ -206,7 +205,7 @@ export default function ClockHandSweep({ params }: { params: ParamValues }) {
                 />
               </svg>
               <span className={styles.label} aria-hidden>
-                {saved[i] ? "Saved" : "Save for later"}
+                {saved[i] ? "保存済み" : "あとで読む"}
               </span>
             </button>
           </li>

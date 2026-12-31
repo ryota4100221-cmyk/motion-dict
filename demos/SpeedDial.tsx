@@ -110,6 +110,14 @@ export default function SpeedDial({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage hint="PC / スマホ: 右下の丸いボタンを押すと項目が順に立ち上がる → もう一度・外側・Esc で閉じる(数秒触らなければ自動で繰り返す)">
+      {/* 項目（電話・メール・共有）が要る場面として、お店のページに載せる */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img className={styles.photo} src="/motion-dict/demo/photo-07.jpg" alt="" draggable={false} data-md-bleed="" />
+      <p className={styles.title}>
+        駅前の
+        <br />
+        コーヒー店
+      </p>
       <div ref={rootRef} className={`${styles.dial} ${open ? styles.open : ""}`} style={vars}>
         <ul className={styles.items} id="sd-actions" aria-hidden={!open}>
           {ACTIONS.map((a, i) => {

@@ -178,12 +178,12 @@ export default function DvdBounce({ params }: { params: ParamValues }) {
           aria-hidden
         >
           <span ref={innerRef} className={styles.inner}>
-            DVD
+            <span className={styles.word}>休憩中</span>
           </span>
         </div>
       </button>
       <p className={styles.readout} aria-hidden>
-        CORNER HITS <span ref={countRef}>{0}</span>
+        角に入った回数 <span ref={countRef}>{0}</span>
       </p>
     </DemoStage>
   );

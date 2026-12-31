@@ -8,7 +8,7 @@ import styles from "./ScrollMarquee.module.css";
 
 // 1セット分のテキスト。同じものを2セット並べてシームレスにループさせる。
 // 区切りをnbsp(\u00A0)にして末尾の空白が潰れないようにする(継ぎ目対策)
-const GROUP = "Scroll-driven marquee\u00A0\u2014\u00A0".repeat(3);
+const GROUP = "焼きたてパン、できました。\u00A0".repeat(3);
 
 export default function ScrollMarquee({ params }: { params: ParamValues }) {
   const scrollerRef = useRef<HTMLDivElement>(null);

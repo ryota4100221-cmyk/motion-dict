@@ -20,7 +20,7 @@ function useReducedMotion(): boolean {
   );
 }
 
-const PHOTOS = ["05", "14", "03", "17", "11"];
+const PHOTOS = ["18", "03", "16", "09", "11"];
 const CUT = 1.25; // 窓の中の写真を切り替える間隔(s)
 const SNAP_FROM = 0.2; // ここを超えて手を離すと、最後まで吸い付く
 const SNAP_TIME = 1.5;
@@ -62,10 +62,10 @@ function Copy({ tone }: { tone: Tone }) {
     <div className={styles.copy} aria-hidden={tone === "photo" ? undefined : true}>
       <p className={styles.title}>
         <span className={styles.line}>
-          <span>Turn the</span>
+          <span>あしたは、</span>
         </span>
         <span className={styles.line}>
-          <span>glossary page?</span>
+          <span>どこへ行く？</span>
         </span>
       </p>
       {tone !== "dark" && (
@@ -78,20 +78,12 @@ function Copy({ tone }: { tone: Tone }) {
       {tone === "dark" && (
         <div className={styles.note}>
           <p>
-            Every motion has a name,
+            海でも、街でも。
             <br />
-            and every name
-            <br />
-            opens a plate.
+            気になる場所から。
           </p>
-          <small>
-            Entry 251 — from a narrow slit
-            <br />
-            to the full spread.
-          </small>
         </div>
       )}
-      {tone !== "dark" && <span className={styles.folio}>Folio 251 — Index</span>}
     </div>
   );
 }
@@ -292,13 +284,9 @@ export default function DiagonalMaskReveal({ params }: { params: ParamValues }) 
               <Copy tone="light" />
             </div>
             <div className={styles.rail} aria-hidden>
-              <b>MD</b>
               <i />
-              <span>Glossary</span>
             </div>
             <div className={styles.card}>
-              <strong>Diagonal mask</strong>
-              <p>A slanted slit opens onto the plate. Scroll and the slit takes the whole spread.</p>
               <button
                 type="button"
                 data-dmr-replay=""
@@ -306,7 +294,7 @@ export default function DiagonalMaskReveal({ params }: { params: ParamValues }) 
                   restartRef.current = true;
                 }}
               >
-                Replay opening
+                もう一度見る
               </button>
             </div>
           </div>

@@ -48,7 +48,7 @@ export default function PulseRing({ params }: { params: ParamValues }) {
             ))}
           <span className={styles.core} />
         </div>
-        <span className={styles.label}>LIVE</span>
+        <span className={styles.label}>配信中</span>
       </div>
     </DemoStage>
   );

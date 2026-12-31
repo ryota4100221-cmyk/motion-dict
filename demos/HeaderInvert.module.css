@@ -20,7 +20,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0 18px;
+  padding: 0 28px;
   --header-fg: var(--sumi);
   --header-bg: rgba(244, 244, 244, 0.86);
   color: var(--header-fg);
@@ -45,25 +45,21 @@
 .logo {
   font-family: var(--font-display), sans-serif;
   font-size: 22px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--header-fg);
   user-select: none;
+  font-weight: 800;
 }
 
 .nav {
   display: flex;
-  gap: 16px;
+  gap: 22px;
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
+  font-size: 17px;
+  letter-spacing: 0;
   color: var(--header-fg);
-  opacity: 0.72;
   user-select: none;
-}
-
-/* difference合成では半透明にすると反転が中途半端になり読めなくなる */
-.blend .nav {
-  opacity: 1;
+  font-weight: 700;
 }
 
 /* セクションは隙間なく積む(ヘッダーの下が必ずどれかのセクションになる) */
@@ -75,10 +71,10 @@
 .section {
   flex: none;
   height: 200px;
-  padding: 24px;
+  padding: 24px 28px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
   background: var(--paper);
   color: var(--sumi);
 }
@@ -96,28 +92,21 @@
 
 .sectionLabel {
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  font-size: 52px;
+  letter-spacing: 0;
   color: currentColor;
-}
-
-.sectionLine {
-  display: block;
-  height: 6px;
-  width: 60%;
-  border-radius: 3px;
-  background: currentColor;
-  opacity: 0.18;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 /* 判定ラインのガイド。ステージに固定 */
 .probe {
   position: absolute;
   left: 0;
-  right: 0;
-  height: 1px;
+  height: 4px;
   z-index: 3;
   background: var(--ai);
-  opacity: 0.7;
   pointer-events: none;
+  width: 14px;
+  margin-top: -2px;
 }

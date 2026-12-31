@@ -124,9 +124,6 @@ export default function MosaicReveal({ params }: { params: ParamValues }) {
             ))}
           </div>
         </div>
-        <figcaption className={styles.caption}>
-          Fig.03 — mosaic reveal study
-        </figcaption>
       </figure>
     </DemoStage>
   );

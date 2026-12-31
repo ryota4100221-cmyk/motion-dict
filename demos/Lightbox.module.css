@@ -1,10 +1,7 @@
 /* 疑似ビューポート。オーバーレイと拡大画像はこの中に閉じ込める */
 .scene {
-  position: relative;
-  width: min(300px, 80%);
-  height: 190px;
-  border: 1px solid rgba(212, 212, 212, 0.25);
-  border-radius: 2px;
+  position: absolute;
+  inset: 0;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -13,15 +10,17 @@
 
 .thumbs {
   display: flex;
-  gap: 10px;
+  gap: 2.4%;
+  width: 88%;
 }
 
 .thumb {
-  width: 76px;
+  flex: 1;
+  min-width: 0;
   aspect-ratio: 16 / 9;
   padding: 0;
   border: none;
-  border-radius: 2px;
+  border-radius: 12px;
   overflow: hidden;
   background: none;
   display: block;
@@ -49,9 +48,9 @@
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 78%;
+  width: 82%;
   aspect-ratio: 16 / 9;
-  border-radius: 2px;
+  border-radius: 16px;
   overflow: hidden;
   transform-origin: top left;
   will-change: transform;
@@ -59,16 +58,16 @@
 
 .close {
   position: absolute;
-  top: 6px;
-  right: 6px;
-  width: 22px;
-  height: 22px;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgba(10, 10, 10, 0.65);
-  color: var(--code-fg);
-  font-size: 13px;
+  background: #fff;
+  color: #0a0a0a;
+  font-size: 28px;
   line-height: 1;
   display: grid;
   place-items: center;

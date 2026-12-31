@@ -2,6 +2,7 @@
   margin: 0;
   cursor: default;
   user-select: none;
+  width: min(480px, 90%);
 }
 
 /* フィルタ定義の置き場。display: noneにするとSafariで参照が切れるので、
@@ -15,10 +16,10 @@
 
 .frame {
   position: relative;
-  width: min(300px, 74vw);
-  aspect-ratio: 3 / 2;
+  aspect-ratio: 16 / 9;
   overflow: clip;
   background: var(--sumi);
+  border-radius: 14px;
 }
 
 /* 歪みは端がめくれるので、面をframeより一回り大きく敷いて切れ端を隠す */
@@ -28,31 +29,16 @@
   display: grid;
   place-items: center;
   will-change: filter;
-}
-
-.stripes {
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    var(--ai) 0 2px,
-    transparent 2px 16px
-  );
-  opacity: 0.5;
+  background: url("/motion-dict/demo/photo-08.jpg") center / cover;
 }
 
 .word {
   position: relative;
   font-family: var(--font-mono), monospace;
-  font-size: 34px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-}
-
-.caption {
-  margin-top: 10px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
+  font-size: clamp(44px, 13vw, 96px);
+  letter-spacing: 0;
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.2;
+  text-shadow: 0 2px 18px rgba(10, 40, 80, 0.35);
 }

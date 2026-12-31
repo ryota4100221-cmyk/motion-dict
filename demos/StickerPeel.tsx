@@ -29,9 +29,9 @@ const BLEED = 4; // 折り目の初期位置を上端よりこれだけ外に置
 const REDUCED_PEEL = 0.3;
 
 const STICKERS = [
-  { label: "SWEET", w: 220, h: 76, r: 6, face: "var(--ai)", ink: "var(--sumi)", back: "#d2d2d2" },
-  { label: "NEW", w: 112, h: 112, r: 56, face: "var(--paper)", ink: "var(--sumi)", back: "#b8b8b8" },
-  { label: "★ 4.9", w: 156, h: 64, r: 32, face: "#2f2f2f", ink: "var(--code-fg)", back: "#6a6a6a" },
+  { label: "おいしい！", w: 256, h: 104, r: 14, face: "var(--ai)", ink: "var(--sumi)", back: "#d2d2d2" },
+  { label: "新着", w: 136, h: 136, r: 68, face: "var(--paper)", ink: "var(--sumi)", back: "#b8b8b8" },
+  { label: "★ 4.9", w: 190, h: 80, r: 40, face: "#4a4a4a", ink: "var(--code-fg)", back: "#8a8a8a" },
 ];
 
 const easeOut = (x: number) => 1 - (1 - x) * (1 - x); // power2.out

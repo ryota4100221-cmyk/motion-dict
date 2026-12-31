@@ -1,31 +1,22 @@
+/* 写真の板。舞台の高さの7割ほどまで大きくし、四辺の傾きが一覧の大きさでも読めるようにする */
 .card {
-  width: 220px;
-  height: 150px;
-  border: 1px solid rgba(212, 212, 212, 0.5);
-  border-radius: 4px;
+  width: min(330px, 72%);
+  aspect-ratio: 33 / 20;
+  border-radius: 14px;
+  background: url("/motion-dict/demo/photo-07.jpg") center / cover;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
+  align-items: flex-end;
+  padding: 0 20px 16px;
   will-change: transform;
   transform-style: preserve-3d;
 }
 
 .cardLabel {
-  font-family: var(--font-mono), monospace;
-  font-size: 14px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-family: var(--font-sans), sans-serif;
+  font-size: min(26px, 4.4vw);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
   transform: translateZ(30px);
-  pointer-events: none;
-}
-
-.cardSub {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.45);
-  transform: translateZ(16px);
   pointer-events: none;
 }

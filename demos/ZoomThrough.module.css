@@ -1,9 +1,8 @@
 .pageFrame {
   position: relative;
-  width: min(280px, 72%);
-  height: 180px;
-  border: 1px solid rgba(212, 212, 212, 0.25);
-  border-radius: 2px;
+  width: min(400px, 88%);
+  height: 226px;
+  border-radius: 14px;
   overflow: hidden;
 }
 
@@ -31,16 +30,17 @@
   will-change: transform, opacity;
 }
 
-/* 写真の上でも読めるよう、薄い暗幕を敷いたラベル。字間ぶん右の余白を詰めて中央に見せる */
+/* 写真の上でも読めるよう、黒い札に乗せる */
 .label,
 .labelB {
-  padding: 6px 8px 6px 12px;
-  border-radius: 2px;
-  background: rgba(10, 10, 10, 0.42);
-  font-family: var(--font-mono), monospace;
-  font-size: 17px;
-  letter-spacing: 0.02em;
-  color: rgba(238, 238, 238, 0.92);
+  padding: 5px 18px;
+  border-radius: 999px;
+  background: var(--sumi);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffffff;
   user-select: none;
 }
 
@@ -51,25 +51,20 @@
 
 /* 擬似サムネイル。クリックでこの中心がtransform-originになる */
 .tile {
-  width: 56px;
-  height: 36px;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
+  width: 116px;
+  height: 74px;
+  border: 3px solid #ffffff;
+  border-radius: 12px;
   background-color: #2b2b2b;
-  background-image: linear-gradient(rgba(10, 10, 10, 0.28), rgba(10, 10, 10, 0.28)), url("/motion-dict/demo/photo-07.jpg");
+  background-image: url("/motion-dict/demo/photo-07.jpg");
   background-size: cover;
   background-position: center;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(238, 238, 238, 0.92);
-  text-shadow: 0 1px 2px rgba(10, 10, 10, 0.5);
   cursor: pointer;
   transition: border-color 0.2s;
 }
 
 .tile:hover:not(:disabled) {
-  border-color: rgba(212, 212, 212, 0.7);
+  border-color: var(--ai);
 }
 
 .tile:disabled {
@@ -78,14 +73,14 @@
 
 /* 2枚目のタイルは別の写真。01=次のページ(B)の写真で、抜けた先と絵が繋がる */
 .tile:nth-child(2) {
-  background-image: linear-gradient(rgba(10, 10, 10, 0.28), rgba(10, 10, 10, 0.28)), url("/motion-dict/demo/photo-11.jpg");
+  background-image: url("/motion-dict/demo/photo-11.jpg");
 }
 
 /* Page B側のタイル。01=抜けて戻る先(A)の写真 */
 .tileB {
-  background-image: linear-gradient(rgba(10, 10, 10, 0.28), rgba(10, 10, 10, 0.28)), url("/motion-dict/demo/photo-18.jpg");
+  background-image: url("/motion-dict/demo/photo-18.jpg");
 }
 
 .tileB:nth-child(2) {
-  background-image: linear-gradient(rgba(10, 10, 10, 0.28), rgba(10, 10, 10, 0.28)), url("/motion-dict/demo/photo-01.jpg");
+  background-image: url("/motion-dict/demo/photo-01.jpg");
 }

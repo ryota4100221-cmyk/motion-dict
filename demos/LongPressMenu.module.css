@@ -3,22 +3,12 @@
   --lpm-spring: linear(0, 0.043, 0.15, 0.291, 0.444, 0.593, 0.727, 0.84, 0.929, 0.995, 1.041, 1.068, 1.081, 1.083, 1.078, 1.068, 1.056, 1.043, 1.031, 1.02, 1.011, 1.004, 0.999, 0.996, 0.994, 0.993, 0.993, 0.994, 0.995, 0.996, 0.997, 0.998, 1);
   display: grid;
   justify-items: center;
-  gap: 10px;
-  width: min(100% - 24px, 360px);
-  margin: 0 auto 22px;
+  gap: 14px;
+  width: min(100% - 24px, 550px);
+  margin: 0 auto;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
-}
-
-.folio {
-  justify-self: start;
-  margin: 0;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: rgba(232, 232, 232, 0.55);
 }
 
 .grid {
@@ -31,7 +21,7 @@
 .plate {
   position: relative;
   aspect-ratio: 4 / 3;
-  border-radius: 10px;
+  border-radius: 16px;
   overflow: hidden;
   background: #1c1c1c;
   cursor: pointer;
@@ -45,18 +35,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  pointer-events: none;
-}
-
-.caption {
-  position: absolute;
-  left: 7px;
-  bottom: 5px;
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.02em;
-  color: #f3f3f3;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
   pointer-events: none;
 }
 
@@ -76,11 +54,17 @@
 }
 
 .status {
-  justify-self: start;
-  min-height: 1.4em;
+  position: relative;
+  z-index: 3;
+  justify-self: center;
+  min-height: 1.3em;
   margin: 0;
-  font-size: 12px;
-  color: rgba(232, 232, 232, 0.6);
+  font-family: var(--font-sans), sans-serif;
+  font-size: min(24px, 4.6vw);
+  font-weight: 800;
+  line-height: 1.3;
+  color: #fff;
+  pointer-events: none;
 }
 
 /* 暗幕: 舞台全面。押すと閉じる */
@@ -102,10 +86,10 @@
 .press {
   position: absolute;
   z-index: 4;
-  width: 14px;
-  height: 14px;
-  margin: -7px 0 0 -7px;
-  border: 2px solid var(--ai);
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  border: 3px solid var(--ai);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -115,13 +99,13 @@
   z-index: 5;
   display: grid;
   place-items: center;
-  width: 48px;
-  height: 48px;
-  margin: -24px 0 0 -24px;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: #f3f3f3;
+  background: #fff;
   color: var(--sumi);
   cursor: pointer;
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
@@ -130,8 +114,8 @@
 }
 
 .action svg {
-  width: 20px;
-  height: 20px;
+  width: 26px;
+  height: 26px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.8;
@@ -142,7 +126,7 @@
 
 .action[data-over] {
   transform: scale(1.18);
-  box-shadow: 0 0 0 2px var(--ai);
+  box-shadow: 0 0 0 4px var(--ai);
 }
 
 .action:focus-visible {

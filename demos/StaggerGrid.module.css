@@ -1,27 +1,23 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 10px;
-  width: min(320px, 78%);
+  gap: 8px;
+  width: min(424px, 92%);
   /* Playボタンと重ならないよう上に寄せる */
-  margin-bottom: 44px;
+  margin-bottom: 50px;
 }
 
 /* ダッシュボードのカードを模したタイル。点灯前はopacity 0で隠す。
    写真はJSがinlineでbackground-imageに敷く(暗幕グラデーション+写真) */
 .card {
   aspect-ratio: 4 / 3;
-  border: 1px solid rgba(212, 212, 212, 0.25);
-  border-radius: 3px;
+  border: 2px solid transparent;
+  border-radius: 10px;
   background-color: rgba(232, 232, 232, 0.05);
   background-size: cover;
   background-position: center;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  gap: 6px;
-  padding: 9px;
   opacity: 0;
+  background-origin: border-box;
 }
 
 /* reduced-motion時の即時表示用 */
@@ -60,37 +56,26 @@
   }
 }
 
-.dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--ai);
-}
-
-.bar {
-  height: 6px;
-  width: 72%;
-  border-radius: 2px;
-  background: rgba(232, 232, 232, 0.4);
-}
-
 .playBtn {
   position: absolute;
-  bottom: 36px;
+  bottom: 12px;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 22px;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: #fff;
+  background: #2a2a2a;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 22px;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: background 0.2s;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .playBtn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
+  background: #3a3a3a;
 }

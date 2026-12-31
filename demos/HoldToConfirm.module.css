@@ -6,8 +6,7 @@
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 22px;
-  min-height: 300px;
+  gap: 0;
   width: 100%;
   user-select: none;
   -webkit-user-select: none;
@@ -15,41 +14,34 @@
 
 .letter {
   position: absolute;
-  top: 50%;
+  top: 0;
   left: 50%;
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  width: min(320px, 80vw);
-  height: 200px;
-  padding: 20px 22px;
-  border: 1px solid rgba(232, 232, 232, 0.22);
-  transform: translate(-50%, -72%);
+  width: min(380px, 88%);
+  height: 220px;
+  border-radius: 16px;
+  background: #1c1c1c;
+  overflow: hidden;
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
-.folio {
-  color: rgba(232, 232, 232, 0.6);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-}
-
-.rule,
-.ruleShort {
+.flap {
   display: block;
-  height: 1px;
-  background: rgba(232, 232, 232, 0.18);
+  width: 100%;
+  height: 100%;
 }
 
-.ruleShort {
-  width: 55%;
+.flap path {
+  fill: #2a2a2a;
+  stroke: #454545;
+  stroke-width: 2;
 }
 
 .seal {
   position: relative;
-  width: 128px;
-  height: 128px;
-  margin-top: 8px;
+  width: 150px;
+  height: 150px;
+  margin: 35px 0;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -111,7 +103,7 @@
 }
 
 .waxBody {
-  fill: rgb(232, 232, 232);
+  fill: #fff;
 }
 
 .waxInner {
@@ -121,16 +113,17 @@
 }
 
 .glyph {
-  fill: rgba(10, 10, 10, 0.28);
-  font-size: 34px;
-  font-family: Georgia, "Times New Roman", serif;
+  fill: rgba(10, 10, 10, 0.6);
+  font-size: 32px;
+  font-weight: 800;
+  font-family: var(--font-sans), sans-serif;
 }
 
 /* ひびは進み具合どおりに描く。2本目以降は45%を過ぎてから */
 .crack {
   fill: none;
   stroke: var(--sumi);
-  stroke-width: 1.8;
+  stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
   stroke-dasharray: 1;
@@ -153,11 +146,11 @@
 .ringTrack,
 .ringFill {
   fill: none;
-  stroke-width: 2;
+  stroke-width: 5;
 }
 
 .ringTrack {
-  stroke: rgba(232, 232, 232, 0.14);
+  stroke: #454545;
 }
 
 .ringFill {
@@ -195,11 +188,12 @@
 }
 
 .note {
-  margin: 0;
+  margin: 16px 0 0;
   min-height: 1.4em;
-  color: rgba(232, 232, 232, 0.78);
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .wrap[data-reduce] .wax,

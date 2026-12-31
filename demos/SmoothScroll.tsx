@@ -6,7 +6,8 @@ import { addTick } from "@/lib/raf";
 import type { ParamValues } from "@/lib/types";
 import styles from "./SmoothScroll.module.css";
 
-const ITEMS = ["01", "02", "03", "04", "05", "06", "07", "08"];
+// 左右とも同じ写真を同じ順で並べる。ずれた量がそのまま「遅れ」に見える
+const ITEMS = ["12", "18", "16", "03", "15", "09", "10", "11"];
 
 export default function SmoothScroll({ params }: { params: ParamValues }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -58,24 +59,26 @@ export default function SmoothScroll({ params }: { params: ParamValues }) {
     >
       <div className={styles.visual} aria-hidden>
         <div className={styles.col}>
-          <span className={styles.colHead}>Native</span>
+          <span className={styles.colHead}>ふつう</span>
           <div className={styles.colInner} ref={nativeRef}>
             {ITEMS.map((label) => (
-              <div className={styles.card} key={label}>
-                <span className={styles.cardLabel}>{label}</span>
-                <span className={styles.cardLine} />
-              </div>
+              <div
+                className={styles.card}
+                key={label}
+                style={{ backgroundImage: `url("/motion-dict/demo/photo-${label}.jpg")` }}
+              />
             ))}
           </div>
         </div>
         <div className={`${styles.col} ${styles.colSmooth}`}>
-          <span className={styles.colHead}>Lerp</span>
+          <span className={styles.colHead}>なめらか</span>
           <div className={styles.colInner} ref={smoothRef}>
             {ITEMS.map((label) => (
-              <div className={styles.card} key={label}>
-                <span className={styles.cardLabel}>{label}</span>
-                <span className={styles.cardLine} />
-              </div>
+              <div
+                className={styles.card}
+                key={label}
+                style={{ backgroundImage: `url("/motion-dict/demo/photo-${label}.jpg")` }}
+              />
             ))}
           </div>
         </div>

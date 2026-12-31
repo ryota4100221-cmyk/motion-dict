@@ -7,10 +7,10 @@ import styles from "./SectionColorSwap.module.css";
 
 // 各セクションが持つ背景色(実務ではdata-bg属性に相当)
 const SECTIONS = [
-  { label: "Chapter 01", color: "#111114" },
-  { label: "Chapter 02", color: "#1d2810" },
-  { label: "Chapter 03", color: "#232323" },
-  { label: "Chapter 04", color: "#0f1f22" },
+  { label: "春の庭", color: "#0a0a0a", ink: "#ffffff", photo: "16" },
+  { label: "夏の島", color: "#0b63c4", ink: "#ffffff", photo: "18" },
+  { label: "秋の森", color: "#a5e02e", ink: "#0a0a0a", photo: "12" },
+  { label: "冬の山", color: "#ffffff", ink: "#0a0a0a", photo: "15" },
 ];
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
@@ -58,23 +58,27 @@ export default function SectionColorSwap({ params }: { params: ParamValues }) {
     return () => io.disconnect();
   }, [trigger]);
 
+  // reduced-motion時は補間なしの即時切替(色の切り替え自体は残す)
+  const time = reduce ? "0s" : `${params.duration}s`;
+
   return (
     <DemoStage hint="ステージ内をスクロール" className={styles.scrollStage}>
+      {/* 背景はこの1枚だけ。スクロールする面とは分け、色の切り替えを確実に描かせる */}
+      <div className={styles.bg} style={{ backgroundColor: bg, transitionDuration: time }} aria-hidden />
       <div
         className={styles.scroller}
         ref={scrollerRef}
-        style={{
-          backgroundColor: bg,
-          // reduced-motion時は補間なしの即時切替(色の切り替え自体は残す)
-          transitionDuration: reduce ? "0s" : `${params.duration}s`,
-        }}
+        // 文字色も一緒に切り替えて読みやすさを保つ
+        style={{ color: SECTIONS.find((s) => s.color === bg)?.ink, transitionDuration: time }}
       >
         <div className={styles.content}>
           {SECTIONS.map((s) => (
             <section className={styles.card} data-bg={s.color} key={s.label}>
               <span className={styles.cardLabel}>{s.label}</span>
-              <span className={styles.cardHex}>{s.color}</span>
-              <span className={styles.cardLine} />
+              <span
+                className={styles.cardPhoto}
+                style={{ backgroundImage: `url("/motion-dict/demo/photo-${s.photo}.jpg")` }}
+              />
             </section>
           ))}
         </div>

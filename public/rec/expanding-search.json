@@ -11,7 +11,7 @@
   "steps": [
     { "do": "click", "sel": "[aria-label=検索を開く]", "dur": 400 },
     { "do": "wait", "ms": 350 },
-    { "do": "type", "text": "spring", "delay": 90 },
+    { "do": "type", "text": "たまご", "delay": 150 },
     { "do": "wait", "ms": 500 },
     { "do": "click", "sel": "[aria-label=検索を閉じる]", "dur": 300 },
     { "do": "wait", "ms": 600 },

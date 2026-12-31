@@ -6,15 +6,8 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./PolaroidDrop.module.css";
 
-// 置く順(左上→右下)に並べた写真と添え書き。card-shuffle(06/10/18)と重ならない組
-const PHOTOS = [
-  { src: "/motion-dict/demo/photo-01.jpg", plate: "Plate 01", word: "ぱさっ" },
-  { src: "/motion-dict/demo/photo-03.jpg", plate: "Plate 03", word: "トスッ" },
-  { src: "/motion-dict/demo/photo-05.jpg", plate: "Plate 05", word: "Folio" },
-  { src: "/motion-dict/demo/photo-08.jpg", plate: "Plate 08", word: "Index" },
-  { src: "/motion-dict/demo/photo-12.jpg", plate: "Plate 12", word: "パラパラ" },
-  { src: "/motion-dict/demo/photo-15.jpg", plate: "Plate 15", word: "Colophon" },
-];
+// 置く順(左上→右下)に並べた写真
+const PHOTOS = ["photo-11", "photo-03", "photo-16", "photo-08", "photo-12", "photo-15"];
 
 // 着地角度の係数(出典 juliamoresco.com.br の -5 / 3 / -2 / 4 / -3.5 / 5 deg を最大5degで割った値)。
 // 乱数にしないので、置き直しても同じ散らばり方になる
@@ -91,11 +84,7 @@ export default function PolaroidDrop({ params }: { params: ParamValues }) {
                 onPointerLeave={onLeave}
                 onPointerDown={onDown(i)}
               >
-                <img src={p.src} alt="" draggable={false} className={styles.photo} />
-                <figcaption className={styles.caption}>
-                  {p.plate}
-                  <span className={styles.word}> — {p.word}</span>
-                </figcaption>
+                <img src={`/motion-dict/demo/${p}.jpg`} alt="" draggable={false} className={styles.photo} />
               </figure>
             </li>
           );
@@ -103,7 +92,7 @@ export default function PolaroidDrop({ params }: { params: ParamValues }) {
       </ul>
 
       <button className={styles.btn} onClick={relay}>
-        Lay out again
+        並べ直す
       </button>
     </DemoStage>
   );

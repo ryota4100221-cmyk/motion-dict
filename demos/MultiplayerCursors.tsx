@@ -54,16 +54,16 @@ type Peer = {
 
 const PEERS: Peer[] = [
   {
-    name: "Editor",
+    name: "編集",
     tools: ["arrow", "pen", "comment", "text"],
-    lines: ["Tighten this lede?", "Plate 09 reads well.", "Adding alias: ふわっと", "Check the easing value."],
-    at: { x: 56, y: 40 },
+    lines: ["この写真、いいですね", "見出しを足しますか？", "もう少し短くします", "色も確認します"],
+    at: { x: 48, y: 42 },
     tone: "ai",
   },
   {
-    name: "Proofreader",
+    name: "デザイン",
     tools: ["comment", "arrow", "text", "pen"],
-    lines: ["Typo in line 3.", "Duration says 0.45s.", "Approved for Folio 12."],
+    lines: ["紫で揃えました", "公開は3月3日です", "これで進めましょう"],
     at: { x: 22, y: 66 },
     tone: "paper",
   },
@@ -71,7 +71,7 @@ const PEERS: Peer[] = [
 
 export default function MultiplayerCursors({ params }: { params: ParamValues }) {
   const reduce = useReducedMotion();
-  // 半周期ごとに1つ進め、偶数番は Editor・奇数番は Proofreader の発言を入れ替える
+  // 半周期ごとに1つ進め、偶数番は編集・奇数番はデザインの発言を入れ替える
   const [tick, setTick] = useState(0);
   // 押したら数え直す(押した直後に次の半周期を待ち直す)
   const [kick, setKick] = useState(0);
@@ -103,15 +103,15 @@ export default function MultiplayerCursors({ params }: { params: ParamValues }) 
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.photo} src="/motion-dict/demo/photo-09.jpg" alt="" draggable={false} />
+        <img className={styles.photo} src="/motion-dict/demo/photo-17.jpg" alt="" draggable={false} />
         <p className={styles.presence} aria-hidden>
           <span className={styles.dotAi} />
           <span className={styles.dotPaper} />
-          Plate 09 — 2 editing
+          2人が編集中
         </p>
         {PEERS.map((peer, p) => {
-          // Editor は奇数番(1,3,5…)、Proofreader は偶数番(2,4,6…)で進む＝半周期ずれて交互に話す。
-          // Proofreader は最初の番が来るまで黙っている
+          // 編集は奇数番(1,3,5…)、デザインは偶数番(2,4,6…)で進む＝半周期ずれて交互に話す。
+          // デザインは最初の番が来るまで黙っている
           const count = p === 0 ? Math.floor((tick + 1) / 2) : Math.max(0, Math.floor(tick / 2) - 1);
           const speaking = reduce || p === 0 || tick >= 2;
           const line = peer.lines[count % peer.lines.length];

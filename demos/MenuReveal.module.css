@@ -1,11 +1,10 @@
 .frame {
   position: relative;
-  width: min(280px, 76%);
-  height: 200px;
-  border: 1px solid rgba(212, 212, 212, 0.25);
-  border-radius: 2px;
+  width: min(390px, 88%);
+  height: 236px;
+  border-radius: 14px;
   overflow: hidden;
-  background: var(--code-bg);
+  background: linear-gradient(180deg, rgba(10, 10, 10, 0.45), rgba(10, 10, 10, 0) 50%), url("/motion-dict/demo/photo-18.jpg") center / cover;
 }
 
 .header {
@@ -16,57 +15,44 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 12px;
+  padding: 14px 16px 14px 24px;
   z-index: 2;
 }
 
 .logo {
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: 18px;
+  letter-spacing: 0;
+  color: #fff;
   user-select: none;
+  font-weight: 800;
+  transition: color 0.3s;
+  line-height: 1.4;
+}
+
+.logoOpen {
+  color: var(--sumi);
 }
 
 .menuBtn {
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 5px 12px;
+  font-size: 14px;
+  letter-spacing: 0;
+  color: var(--sumi);
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 18px;
   cursor: pointer;
-  transition: border-color 0.2s, color 0.3s;
-}
-
-.menuBtn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
+  transition: background 0.3s, color 0.3s;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 /* 開いている間は明るいオーバーレイの上に乗るため配色を反転 */
 .menuBtnOpen {
-  color: var(--sumi);
-  border-color: rgba(27, 27, 27, 0.4);
-}
-
-.menuBtnOpen:hover {
-  border-color: rgba(27, 27, 27, 0.8);
-}
-
-.pageLabel {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-mono), monospace;
-  font-size: 17px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  user-select: none;
-  pointer-events: none;
+  color: #fff;
+  background: var(--sumi);
 }
 
 .overlay {
@@ -76,7 +62,7 @@
   background: var(--paper);
   display: flex;
   align-items: center;
-  padding: 0 22px;
+  padding: 0 24px;
   transform: translateY(-101%);
   will-change: transform;
 }
@@ -84,9 +70,9 @@
 .nav {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 3px;
   width: 100%;
-  margin-top: 14px;
+  margin-top: 44px;
 }
 
 /* 各行のマスク。項目はこの切り抜きの中から立ち上がる */
@@ -99,16 +85,12 @@
   align-items: baseline;
   gap: 8px;
   font-family: var(--font-mono), monospace;
-  font-size: 15px;
-  letter-spacing: 0.02em;
+  font-size: 27px;
+  letter-spacing: 0;
   color: var(--sumi);
   transform: translateY(110%);
   will-change: transform;
   user-select: none;
-}
-
-.index {
-  font-size: 9px;
-  letter-spacing: 0.1em;
-  color: var(--ai);
+  font-weight: 800;
+  line-height: 1.4;
 }

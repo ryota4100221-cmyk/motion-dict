@@ -82,16 +82,9 @@ export default function LiquidDistortion({ params }: { params: ParamValues }) {
         <div className={styles.frame}>
           {/* 歪ませるのはこの層だけ。フィルタは面ごと再計算されるので範囲を絞る */}
           <div className={styles.surface} style={{ filter: `url(#${filterId})` }}>
-            <div className={styles.stripes} aria-hidden />
-            <span className={styles.word}>LIQUID</span>
+            <span className={styles.word}>ゆらゆら</span>
           </div>
         </div>
-
-        <figcaption className={styles.caption}>
-          {off
-            ? "Distortion off"
-            : `scale ${params.scale}px / baseFrequency ${freq}`}
-        </figcaption>
       </figure>
     </DemoStage>
   );

@@ -8,7 +8,7 @@
 
 .scene {
   /* 手紙の高さ(300u)を基準にした単位。狭い舞台では幅で頭打ちにする */
-  --u: min(calc(52cqh / 300), calc(80cqw / 300));
+  --u: min(calc(57cqh / 300), calc(80cqw / 300));
   /* 手紙の中心線 */
   --cy: 41cqh;
   position: absolute;
@@ -30,7 +30,7 @@
   width: calc(230 * var(--u));
   height: calc(300 * var(--u));
   padding: calc(24 * var(--u)) calc(22 * var(--u));
-  background: linear-gradient(150deg, var(--paper), #d6d6d6);
+  background: #fff;
   color: var(--sumi);
   box-shadow: 0 calc(30 * var(--u)) calc(50 * var(--u)) calc(-20 * var(--u)) rgba(0, 0, 0, 0.7);
   transform: rotate(-0.6deg);
@@ -38,27 +38,10 @@
   animation: es-return 0.4s ease-out both;
 }
 
-.folio {
-  font-family: var(--font-mono), monospace;
-  font-size: calc(11 * var(--u));
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  opacity: 0.6;
-}
-
 .dear {
-  font-family: var(--font-display), serif;
-  font-size: calc(24 * var(--u));
-  font-style: italic;
-  font-weight: 600;
+  font-size: calc(36 * var(--u));
+  font-weight: 800;
   line-height: 1;
-}
-
-.body {
-  font-family: var(--font-sans), sans-serif;
-  font-size: calc(12.5 * var(--u));
-  line-height: 1.5;
 }
 
 /* 便箋の罫線(画像なし) */
@@ -67,17 +50,10 @@
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
-    transparent calc(17 * var(--u)),
-    rgba(10, 10, 10, 0.22) calc(17 * var(--u)),
-    rgba(10, 10, 10, 0.22) calc(18 * var(--u))
+    transparent calc(35 * var(--u)),
+    rgba(10, 10, 10, 0.3) calc(35 * var(--u)),
+    rgba(10, 10, 10, 0.22) calc(37 * var(--u))
   );
-}
-
-.sign {
-  align-self: flex-end;
-  font-family: var(--font-display), serif;
-  font-size: calc(14 * var(--u));
-  font-style: italic;
 }
 
 /* 封筒の3枚。300×200u、手紙の中心線より 63u 上を上辺にする */
@@ -135,10 +111,9 @@
   border-radius: 50%;
   background: var(--ai);
   color: var(--sumi);
-  font-family: var(--font-display), serif;
-  font-size: calc(20 * var(--u));
-  font-style: italic;
-  font-weight: 700;
+  font-size: calc(22 * var(--u));
+  font-weight: 800;
+  line-height: 1;
   box-shadow:
     inset 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(255, 255, 255, 0.35),
     0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.45);
@@ -152,21 +127,12 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--code-fg);
+  font-size: min(44px, 6.2cqw);
+  font-weight: 800;
+  white-space: nowrap;
+  color: #fff;
   opacity: 0;
   transform: translate(-50%, -50%);
-}
-
-.sent:not(:empty)::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--ai);
 }
 
 /* ---- 再生 ---- */
@@ -278,17 +244,20 @@
 .send {
   position: absolute;
   left: 50%;
-  bottom: max(9%, 50px);
+  bottom: 8%;
   z-index: 40;
-  padding: 9px 20px;
-  border: 1px solid rgba(232, 232, 232, 0.5);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--code-fg);
+  --u: min(1px, calc(100vw / 720));
   font-family: var(--font-sans), sans-serif;
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  font-size: calc(19 * var(--u));
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sumi);
+  background: var(--paper);
+  border: 0;
+  border-radius: 999px;
+  padding: calc(11 * var(--u)) calc(28 * var(--u));
   cursor: pointer;
+  white-space: nowrap;
   transform: translateX(-50%);
   transition:
     background 0.2s,
@@ -308,8 +277,7 @@
 
 @media (hover: hover) {
   .send:not([aria-disabled="true"]):hover {
-    background: var(--code-fg);
-    color: var(--sumi);
+    background: #d4d4d4;
   }
 }
 

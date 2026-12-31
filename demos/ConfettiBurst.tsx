@@ -21,7 +21,7 @@ function useReducedMotion(): boolean {
 }
 
 // ライム基調のブランド配色。破片ごとに1色を割り当てる
-const COLORS = ["var(--ai)", "var(--ai-pale)", "var(--code-fg)", "var(--sumi-soft)"];
+const COLORS = ["var(--ai)", "var(--ai-pale)", "#ffffff", "#bdbdbd"];
 
 type Piece = { dx: number; dy: number; rot: number; color: string; delay: number };
 type Burst = { id: number; pieces: Piece[]; duration: number };
@@ -85,7 +85,7 @@ export default function ConfettiBurst({ params }: { params: ParamValues }) {
     <DemoStage hint="PC: ボタンをクリック / スマホ: タップ(連打で重なる)">
       <div className={styles.field}>
         <button className={styles.button} onPointerDown={fire}>
-          <span className={styles.label}>Celebrate</span>
+          <span className={styles.label}>おめでとう！</span>
           {flashes.map((id) => (
             <span
               key={id}

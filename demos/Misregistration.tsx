@@ -41,7 +41,7 @@ function easeInOut(u: number): number {
   return 3 * (1 - t) * t * t + t * t * t;
 }
 
-const WORD = "Misregister";
+const WORD = "夏まつり";
 
 // 見当合わせの十字(トンボ)。版ごとに1組ずつ刷る
 function Marks() {
@@ -55,7 +55,6 @@ function Marks() {
 
 export default function Misregistration({ params }: { params: ParamValues }) {
   const plateRef = useRef<HTMLDivElement | null>(null);
-  const readoutRef = useRef<HTMLSpanElement | null>(null);
   const kRef = useRef(1);
   const [aligned, setAligned] = useState(false);
   const reduce = useReducedMotion();
@@ -80,8 +79,6 @@ export default function Misregistration({ params }: { params: ParamValues }) {
       const y = (ay + (by - ay) * e) * k;
       const s = 1 + (as + (bs - as) * e) * k;
       el.style.transform = `translate(${x.toFixed(4)}em, ${y.toFixed(4)}em) scale(${s.toFixed(4)})`;
-      const r = readoutRef.current;
-      if (r) r.textContent = `${Math.hypot(x, y).toFixed(3)}em`;
     };
 
     if (reduce) {
@@ -109,13 +106,8 @@ export default function Misregistration({ params }: { params: ParamValues }) {
   const toggle = () => setAligned((a) => !a);
 
   return (
-    <DemoStage hint="PC: Align plates ボタンか紙面をクリックで見当合わせ / スマホ: タップで切り替え">
+    <DemoStage hint="PC: 「版を合わせる」ボタンか紙面をクリックで見当合わせ / スマホ: タップで切り替え" className={styles.paper}>
       <div className={styles.sheet} onClick={toggle} role="presentation">
-        <div className={styles.head}>
-          <span>Plate 2 / 2</span>
-          <span>Glossary · Folio 07</span>
-        </div>
-
         <div className={styles.forme}>
           {/* 1枚目の版：墨100%で静止 */}
           <div className={styles.plate}>
@@ -135,10 +127,6 @@ export default function Misregistration({ params }: { params: ParamValues }) {
         </div>
 
         <div className={styles.foot}>
-          <span className={styles.readout}>
-            <span className={styles.dot} data-on={aligned ? "" : undefined} />
-            offset <span ref={readoutRef}>0.000em</span>
-          </span>
           <button
             type="button"
             className={styles.button}
@@ -147,7 +135,7 @@ export default function Misregistration({ params }: { params: ParamValues }) {
               toggle();
             }}
           >
-            {aligned ? "Release plates" : "Align plates"}
+            {aligned ? "版をずらす" : "版を合わせる"}
           </button>
         </div>
       </div>

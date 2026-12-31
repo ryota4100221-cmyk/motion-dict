@@ -37,13 +37,13 @@ export default function ToggleSwitch({ params }: { params: ParamValues }) {
 
   // ノブ移動と色遷移を同じdurationで同期させる(色はease-outのまま)
   const trackStyle: CSSProperties = {
-    background: on ? "var(--ai)" : "#2a2a2a",
+    background: on ? "var(--ai)" : "#4a4a4a",
     transition: reduce ? "none" : `background-color ${duration}s ease-out`,
   };
 
   const knobStyle: CSSProperties = {
     transform: on ? `translateX(${TRAVEL}px)` : "translateX(0)",
-    background: on ? "var(--sumi)" : "var(--code-fg)",
+    background: on ? "var(--sumi)" : "#ffffff",
     // reduced-motion: アニメーションなしで即時切り替え
     transition: reduce
       ? "none"
@@ -58,10 +58,10 @@ export default function ToggleSwitch({ params }: { params: ParamValues }) {
         aria-checked={on}
         onClick={() => setOn((o) => !o)}
       >
+        <span className={styles.label}>通知</span>
         <span className={styles.track} style={trackStyle}>
           <span className={styles.knob} style={knobStyle} />
         </span>
-        <span className={styles.label}>{on ? "On" : "Off"}</span>
       </button>
     </DemoStage>
   );

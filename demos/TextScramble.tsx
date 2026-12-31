@@ -6,7 +6,7 @@ import { addTick } from "@/lib/raf";
 import type { ParamValues } from "@/lib/types";
 import styles from "./TextScramble.module.css";
 
-const TEXT = "Scramble";
+const TEXT = "ことばが、変わる。";
 
 // content/text-scramble.ts の charset options と同順
 const CHARSETS = [
@@ -35,6 +35,13 @@ export default function TextScramble({ params }: { params: ParamValues }) {
     let startTime = 0;
     let frame = 0;
     let scrambled = TEXT;
+    // 1文字=1マス。入れ替わっても幅が動かず、未確定の文字だけ色を変えられる
+    const cells = Array.from(el.children) as HTMLElement[];
+    const render = (str: string, resolved: number) =>
+      cells.forEach((c, i) => {
+        c.textContent = str[i];
+        c.toggleAttribute("data-wait", i >= resolved);
+      });
 
     const start = () => {
       if (reduce) return; // シャッフルせず元のテキストのまま
@@ -58,7 +65,7 @@ export default function TextScramble({ params }: { params: ParamValues }) {
 
       if (resolved >= TEXT.length) {
         running = false;
-        el.textContent = TEXT;
+        render(TEXT, TEXT.length);
         return;
       }
       // 未確定文字は2フレームごとに入れ替える
@@ -72,7 +79,7 @@ export default function TextScramble({ params }: { params: ParamValues }) {
           )
           .join("");
       }
-      el.textContent = scrambled;
+      render(scrambled, resolved);
     });
 
     // 初回表示時に1度だけ自動再生してデモの内容を伝える
@@ -89,7 +96,11 @@ export default function TextScramble({ params }: { params: ParamValues }) {
   return (
     <DemoStage stageRef={stageRef} hint="PC: テキストにホバー / スマホ: タップ">
       <span className={styles.text} ref={textRef}>
-        {TEXT}
+        {TEXT.split("").map((ch, i) => (
+          <span className={styles.cell} key={i}>
+            {ch}
+          </span>
+        ))}
       </span>
     </DemoStage>
   );

@@ -170,7 +170,6 @@ export default function PencilDraw({ params }: { params: ParamValues }) {
   return (
     <DemoStage hint="操作不要: 自動で描いて消してを繰り返す / PC: 図版にホバー・スマホ: タップで描き直し">
       <div className={styles.plate} onPointerEnter={restart} onPointerDown={restart}>
-        <span className={styles.caption}>Plate 31 — Drawing hand</span>
         <svg viewBox="0 0 320 230" className={styles.svg} aria-hidden>
           <g ref={inkRef}>
             {STROKES.map((d, i) => (
@@ -194,8 +193,8 @@ export default function PencilDraw({ params }: { params: ParamValues }) {
           </g>
         </svg>
       </div>
-      <button className={styles.btn} onClick={restart}>
-        Redraw plate
+      <button className={styles.btn} onClick={restart} aria-label="もう一度描く">
+        ↻
       </button>
     </DemoStage>
   );

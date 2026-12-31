@@ -78,16 +78,14 @@ function polygonAt(c: number, stage: number, wrinkle: number): string {
 // 捨てるたびに中身が替わる2枚のレシート
 const RECEIPTS = [
   {
-    no: "0418",
-    plan: "MANAGED",
-    rows: [["Design & build", "INCL."], ["Hosting", "INCL."], ["Updates", "INCL."]],
-    total: "£150 / mo",
+    shop: "喫茶店",
+    rows: [["コーヒー", "480円"], ["トースト", "350円"], ["プリン", "420円"]],
+    total: "1,250円",
   },
   {
-    no: "0419",
-    plan: "BESPOKE",
-    rows: [["Discovery call", "INCL."], ["Full build", "INCL."], ["Handover", "INCL."]],
-    total: "£3,000",
+    shop: "花屋",
+    rows: [["チューリップ", "900円"], ["かすみ草", "400円"], ["リボン", "150円"]],
+    total: "1,450円",
   },
 ];
 
@@ -251,8 +249,7 @@ export default function PaperCrumple({ params }: { params: ParamValues }) {
             }
           }}
         >
-          <p className={styles.head}>RECEIPT #{r.no}</p>
-          <p className={styles.plan}>{r.plan}</p>
+          <p className={styles.head}>{r.shop}</p>
           <ul className={styles.rows}>
             {r.rows.map(([k, v]) => (
               <li key={k}>
@@ -263,7 +260,7 @@ export default function PaperCrumple({ params }: { params: ParamValues }) {
             ))}
           </ul>
           <p className={styles.total}>
-            <span>TOTAL</span>
+            <span>合計</span>
             <strong>{r.total}</strong>
           </p>
           {/* しわの影。紙と一緒に切り抜かれ、丸め始めに浮き上がる */}
@@ -271,7 +268,7 @@ export default function PaperCrumple({ params }: { params: ParamValues }) {
         </div>
       </div>
       <button type="button" className={styles.discard} onClick={onDiscard}>
-        破棄 / Discard
+        破棄
       </button>
     </DemoStage>
   );

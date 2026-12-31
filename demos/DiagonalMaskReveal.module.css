@@ -88,20 +88,19 @@
   left: 7.2cqw;
   top: 2.2cqh;
   margin: 0;
-  font-family: Impact, "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  font-family: var(--font-sans), sans-serif;
   font-size: var(--dmr-size);
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.012em;
-  text-transform: uppercase;
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
   white-space: nowrap;
-  transform: translate3d(0, calc(var(--dmr-up, 0) * -2.45 * var(--dmr-size)), 0)
+  transform: translate3d(0, calc(var(--dmr-up, 0) * -2.95 * var(--dmr-size)), 0)
     rotate(calc(var(--dmr-up, 0) * -2deg));
 }
 
 .line {
   display: block;
-  height: 1.0em;
+  height: 1.18em;
   overflow: hidden;
 }
 
@@ -113,7 +112,7 @@
 .arrow {
   position: absolute;
   left: 74.5cqw;
-  top: calc(2.2cqh + 2.2 * var(--dmr-size));
+  top: calc(2.2cqh + 2.65 * var(--dmr-size));
   width: 10cqw;
   overflow: hidden;
   transform: translate3d(calc(var(--dmr-up, 0) * 26cqw), 0, 0);
@@ -134,17 +133,10 @@
 }
 
 .note p,
-.note small {
-  display: block;
-  margin: 0;
-  opacity: var(--dmr-note-o, 1);
-  transform: translate3d(0, var(--dmr-note, 0%), 0);
-}
-
 .note p {
-  font-family: "Times New Roman", Times, serif;
-  font-size: clamp(13px, 2.2cqw, 34px);
-  line-height: 1.06;
+  font-size: clamp(17px, 2.2cqw, 30px);
+  line-height: 1.5;
+  font-weight: 700;
 }
 
 .note small {
@@ -154,15 +146,6 @@
   line-height: 1.35;
 }
 
-.folio {
-  position: absolute;
-  top: 1.6cqh;
-  right: 0.9cqw;
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(8px, 0.75cqw, 12px);
-  writing-mode: vertical-rl;
-}
-
 .rail {
   position: absolute;
   top: 1.6cqh;
@@ -170,75 +153,41 @@
   left: 1cqw;
   width: clamp(14px, 4.3cqw, 62px);
   background: #2b2b2b;
-  color: #f4f4f4;
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(8px, 0.75cqw, 11px);
 }
 
-.rail b,
-.rail i,
-.rail span {
+.rail i {
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
 }
 
-.rail b {
-  top: 10px;
-}
-
 .rail i {
   top: 48%;
-  width: 34%;
-  height: 8px;
-  border-block: 2px solid var(--ai);
-}
-
-.rail span {
-  bottom: 12px;
-  writing-mode: vertical-rl;
+  width: 50%;
+  height: 12px;
+  border-block: 3px solid var(--ai);
 }
 
 .card {
   position: absolute;
-  right: 1.2cqw;
-  bottom: 2cqh;
-  width: 23cqw;
-  padding: 1.5cqw;
-  background: #f4f4f4;
-  color: #0a0a0a;
-}
-
-.card strong {
-  display: block;
-  font-size: 1.35cqw;
-  line-height: 1.2;
-}
-
-.card p {
-  margin: 0.7cqw 0 1.1cqw;
-  font-size: max(9px, 0.85cqw);
-  line-height: 1.45;
+  right: 2.4cqw;
+  bottom: 4cqh;
+  width: auto;
+  padding: 0;
 }
 
 .card button {
-  width: 100%;
-  padding: 0.85em;
+  width: auto;
+  padding: 11px 24px;
   border: 0;
   background: #0a0a0a;
-  color: #f4f4f4;
+  color: #fff;
   font-family: var(--font-mono), monospace;
-  font-size: clamp(10px, 0.85cqw, 13px);
+  font-size: 17px;
   cursor: pointer;
-}
-
-.card button::before {
-  content: "";
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 8px;
-  background: var(--ai);
+  border-radius: 999px;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .card button:focus-visible {
@@ -251,11 +200,7 @@
   .note,
   .folio,
   .card strong,
-  .card p {
-    display: none;
-  }
-
-  .card {
+    .card {
     width: auto;
     padding: 0;
   }

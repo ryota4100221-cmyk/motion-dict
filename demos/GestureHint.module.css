@@ -22,17 +22,10 @@
 
 .card {
   flex-shrink: 0;
-  width: 112px;
-  height: 148px;
-  display: flex;
-  align-items: flex-end;
-  padding: 10px;
-  border: 1px solid rgba(232, 232, 232, 0.24);
-  background: rgba(232, 232, 232, 0.06);
-  color: rgba(232, 232, 232, 0.55);
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
+  width: 150px;
+  height: 200px;
+  background: #1c1c1c center / cover;
+  border-radius: 16px;
 }
 
 .target {
@@ -72,9 +65,9 @@
 
 .body {
   position: absolute;
-  width: 56px;
-  height: 56px;
-  margin: -28px 0 0 -28px;
+  width: 92px;
+  height: 92px;
+  margin: -46px 0 0 -46px;
   will-change: transform;
 }
 
@@ -177,7 +170,7 @@
 
 /* 指先(24pxボックスの x10.8/y1)を原点に合わせる */
 .tap .body {
-  margin: -2.3px 0 0 -25.2px;
+  margin: -3.8px 0 0 -41.4px;
   transform-origin: 45% 5%;
   animation: gh-tap-press var(--gh-duration) ease-in-out infinite both;
 }
@@ -265,15 +258,17 @@
 .caption {
   position: absolute;
   left: 50%;
-  top: calc(50% + 40px);
+  top: calc(50% + 56px);
   transform: translateX(-50%);
-  padding: 3px 8px;
+  padding: 6px 14px;
   background: var(--sumi);
   color: var(--code-fg);
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  font-size: 13px;
+  letter-spacing: 0;
   pointer-events: none;
+  font-weight: 700;
+  border-radius: 999px;
 }
 
 @media (prefers-reduced-motion: reduce) {

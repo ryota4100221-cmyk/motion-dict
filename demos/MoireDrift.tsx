@@ -40,8 +40,8 @@ export default function MoireDrift({ params }: { params: ParamValues }) {
         />
         <figcaption className={styles.caption}>
           {solo
-            ? `1枚だけ — ${params.pitch}px の等間隔ドット(干渉なし)`
-            : `${params.pitch}px + ${pitch2.toFixed(1)}px → 縞の間隔 ≒ ${fringe}px`}
+            ? "1枚だけ：等間隔の点"
+            : `2枚重ね：間隔 約${fringe}pxの縞`}
         </figcaption>
       </figure>
     </DemoStage>

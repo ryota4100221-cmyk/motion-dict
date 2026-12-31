@@ -1,24 +1,27 @@
 .wrap {
   position: relative;
-  margin-bottom: 36px;
+  --u: min(1px, calc(100vw / 720));
+  margin-bottom: calc(68 * var(--u));
 }
 
 /* -90degで弧の開始位置を3時→12時に */
 .svg {
   display: block;
+  width: calc(270 * var(--u));
+  height: calc(270 * var(--u));
   transform: rotate(-90deg);
 }
 
 .track {
   fill: none;
-  stroke: rgba(212, 212, 212, 0.16);
-  stroke-width: 6;
+  stroke: #2a2a2a;
+  stroke-width: 10;
 }
 
 .arc {
   fill: none;
   stroke: var(--ai);
-  stroke-width: 6;
+  stroke-width: 10;
   stroke-linecap: round;
   will-change: stroke-dashoffset;
 }
@@ -29,30 +32,32 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono), monospace;
-  font-size: 20px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: calc(68 * var(--u));
+  font-weight: 800;
+  color: #fff;
   pointer-events: none;
 }
 
 .playBtn {
+  --u: min(1px, calc(100vw / 720));
   position: absolute;
-  bottom: 36px;
+  bottom: calc(20 * var(--u));
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 22px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: calc(19 * var(--u));
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sumi);
+  background: var(--paper);
+  border: 0;
+  border-radius: 999px;
+  padding: calc(11 * var(--u)) calc(28 * var(--u));
   cursor: pointer;
-  transition: border-color 0.2s;
+  white-space: nowrap;
+  transition: background 0.2s;
 }
 
 .playBtn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
+  background: #d4d4d4;
 }

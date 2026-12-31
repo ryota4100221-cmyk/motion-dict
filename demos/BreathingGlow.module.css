@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 30px;
+  gap: 34px;
   user-select: none;
 }
 
@@ -23,8 +23,8 @@
 /* 本体の点。光彩は持たせず、::before 側に任せる */
 .dot {
   position: relative;
-  width: 10px;
-  height: 10px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
   background: var(--ai);
 }
@@ -42,11 +42,11 @@
 }
 
 .label {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: rgba(232, 232, 232, 0.62);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: #fff;
 }
 
 .card {
@@ -55,31 +55,32 @@
   flex-direction: column;
   align-items: center;
   gap: 6px;
-  width: 200px;
-  padding: 22px 0 20px;
-  border: 1px solid var(--ai);
-  border-radius: 10px;
+  width: 270px;
+  padding: 24px 0;
+  border: 2px solid var(--ai);
+  border-radius: 18px;
   background: var(--sumi);
 }
 
 .badge {
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
   color: var(--ai);
 }
 
 .plan {
-  font-size: 26px;
-  font-weight: 600;
-  color: var(--code-fg);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: #fff;
 }
 
 .price {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  color: rgba(232, 232, 232, 0.55);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
 }
 
 /* sine in-out: 両端でゆっくり切り返すので、点滅ではなく呼吸に見える */
@@ -117,13 +118,6 @@
   50% {
     opacity: 1;
   }
-}
-
-.caption {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.6);
 }
 
 /* ループを止め、光彩を中間の強さで静止させる */

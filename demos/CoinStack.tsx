@@ -94,7 +94,7 @@ export default function CoinStack({ params }: { params: ParamValues }) {
               }
             >
               <span className={styles.face}>
-                <span className={styles.glyph}>✳</span>
+                <span className={styles.glyph}>P</span>
               </span>
               <span className={styles.edge} />
             </span>
@@ -102,12 +102,11 @@ export default function CoinStack({ params }: { params: ParamValues }) {
         </div>
 
         <p className={styles.caption}>
-          <span className={styles.dot} aria-hidden />
-          Loading the glossary
+          ポイントを集めています
         </p>
 
         <button type="button" className={styles.again} onClick={restart}>
-          Drop coins again
+          もう一度
         </button>
       </div>
     </DemoStage>

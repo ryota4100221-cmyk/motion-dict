@@ -27,7 +27,6 @@ const RAMPS = [
   " .'^,;Il!i><~+_-?][}{1)(|tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$",
   " ░▒▓█",
 ];
-const RAMP_NAMES = ["standard", "dense", "blocks"];
 
 // 等幅フォントのおおよその縦横比。セル高さはこれを掛けて決める
 const CELL_RATIO = 1.8;
@@ -89,7 +88,6 @@ function drawSource(ctx: CanvasRenderingContext2D, t: number) {
 
 export default function AsciiEffect({ params }: { params: ParamValues }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const labelRef = useRef<HTMLSpanElement>(null);
   const paramsRef = useRef(params);
   const [raw, setRaw] = useState(false);
   const rawRef = useRef(raw);
@@ -105,8 +103,7 @@ export default function AsciiEffect({ params }: { params: ParamValues }) {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const label = labelRef.current;
-    if (!canvas || !label) return;
+    if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
@@ -146,7 +143,6 @@ export default function AsciiEffect({ params }: { params: ParamValues }) {
       // 比較用。フィルタを外すと元の階調がそのまま見える
       if (rawRef.current) {
         ctx.drawImage(src, 0, 0, width, height);
-        label.textContent = "SOURCE — フィルタ off";
         return;
       }
 
@@ -183,7 +179,6 @@ export default function AsciiEffect({ params }: { params: ParamValues }) {
         }
       }
 
-      label.textContent = `${cols}×${rows} cells — ${RAMP_NAMES[Math.round(p.ramp)]} ramp`;
     };
 
     const resize = () => {
@@ -233,9 +228,6 @@ export default function AsciiEffect({ params }: { params: ParamValues }) {
         <div className={styles.frame}>
           <canvas className={styles.canvas} ref={canvasRef} aria-hidden />
         </div>
-        <figcaption className={styles.caption}>
-          <span ref={labelRef}>ascii</span>
-        </figcaption>
       </figure>
     </DemoStage>
   );

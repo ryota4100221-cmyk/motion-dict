@@ -14,7 +14,7 @@
 
 .ring {
   position: relative;
-  width: min(200px, 52vw);
+  width: 24.5vw;
   aspect-ratio: 1;
   cursor: pointer;
   user-select: none;
@@ -30,7 +30,7 @@
 .track {
   position: absolute;
   inset: 0;
-  border: var(--cs-thick) solid rgba(212, 212, 212, 0.14);
+  border: var(--cs-thick) solid #3a3a3a;
   border-radius: 50%;
 }
 
@@ -103,10 +103,9 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.55);
+  font-size: 2.083vw;
+  font-weight: 800;
+  color: #fff;
   pointer-events: none;
 }
 

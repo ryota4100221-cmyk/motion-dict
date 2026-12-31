@@ -20,18 +20,9 @@
 }
 
 .footerTitle {
-  font-family: var(--font-display), sans-serif;
-  font-size: 40px;
-  line-height: 1;
-  letter-spacing: 0.02em;
-  user-select: none;
-}
-
-.footerNote {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  opacity: 0.7;
+  font-size: 6.667vw;
+  font-weight: 800;
+  line-height: 1.2;
   user-select: none;
 }
 
@@ -49,44 +40,36 @@
   z-index: 1;
   overflow-y: auto;
   touch-action: pan-y;
-  scrollbar-width: thin;
+  scrollbar-width: none;
 }
 
 /* 本文。背景が透けるとフッターが常に見えてしまうため必ず不透明にする */
 .body {
   position: relative;
-  min-height: 620px;
-  background: #161616;
-  border-bottom: 1px solid rgba(212, 212, 212, 0.22);
+  background: #1c1c1c;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  padding: 24px 24px 32px;
+  gap: 2.222vw;
+  padding: 3.333vw 3.889vw;
 }
 
 .card {
   flex: none;
-  height: 96px;
-  border: 1px solid rgba(212, 212, 212, 0.18);
-  border-radius: 4px;
-  background: rgba(212, 212, 212, 0.05);
-  padding: 18px 20px;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: center;
+  gap: 2.778vw;
 }
 
 .cardLabel {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: 2.778vw;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
 }
 
-.cardLine {
-  display: block;
-  height: 6px;
-  width: 60%;
-  border-radius: 3px;
-  background: rgba(212, 212, 212, 0.14);
+.cardPhoto {
+  width: 42%;
+  height: 13.889vw;
+  border-radius: 1.667vw;
+  object-fit: cover;
 }

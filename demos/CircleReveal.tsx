@@ -16,6 +16,9 @@ const ORIGIN_POINTS: Record<string, { x: number; y: number }> = {
   "bottom-right": { x: 100, y: 100 },
 };
 
+// 2枚のページの見出し(写真に合わせる)
+const NAMES = { A: "夜の水族館", B: "古い車の店" };
+
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
 function useReducedMotion(): boolean {
@@ -85,12 +88,12 @@ export default function CircleReveal({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage hint="クリック / タップ: その地点から円形に遷移">
-      <div className={styles.pageFrame} onClick={play}>
+      <div className={styles.pageFrame} data-md-bleed="" onClick={play}>
         <div
           className={page === "B" ? `${styles.face} ${styles.faceB}` : styles.face}
         >
           <span className={page === "B" ? styles.labelB : styles.label}>
-            Folio {page}
+            {NAMES[page]}
           </span>
         </div>
         <div
@@ -103,7 +106,7 @@ export default function CircleReveal({ params }: { params: ParamValues }) {
           aria-hidden
         >
           <span className={next === "B" ? styles.labelB : styles.label}>
-            Folio {next}
+            {NAMES[next]}
           </span>
         </div>
       </div>

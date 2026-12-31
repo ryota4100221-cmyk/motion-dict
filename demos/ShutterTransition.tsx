@@ -9,6 +9,9 @@ import styles from "./ShutterTransition.module.css";
 // content/shutter-transition.ts の orientation options と同順(スリットの向き)
 const ORIENTATIONS = ["vertical", "horizontal"] as const;
 
+// 写真（A=パイナップル / B=チューリップ）に合わせた見出し
+const LABELS = { A: "夏のくだもの", B: "春の花だん" };
+
 const SLAT_DURATION = 0.5; // 1本の帯が開き切るまでの時間(s)
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
@@ -89,13 +92,13 @@ export default function ShutterTransition({ params }: { params: ParamValues }) {
   };
 
   return (
-    <DemoStage hint="Play: ページ遷移を再生">
+    <DemoStage hint="「次の写真」を押す: ページ遷移を再生">
       <div data-md-bleed="" className={styles.pageFrame}>
         <div
           className={page === "B" ? `${styles.face} ${styles.faceB}` : styles.face}
         >
           <span className={page === "B" ? styles.labelB : styles.label}>
-            Folio {page}
+            {LABELS[page]}
           </span>
         </div>
         <div
@@ -118,12 +121,12 @@ export default function ShutterTransition({ params }: { params: ParamValues }) {
         </div>
         <div className={styles.nextLabel} style={nextLabelStyle} aria-hidden>
           <span className={next === "B" ? styles.labelB : styles.label}>
-            Folio {next}
+            {LABELS[next]}
           </span>
         </div>
       </div>
       <button className={styles.playBtn} onClick={play} disabled={busy}>
-        Play
+        次の写真
       </button>
     </DemoStage>
   );

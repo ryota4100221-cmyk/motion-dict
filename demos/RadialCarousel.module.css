@@ -25,7 +25,7 @@
   width: calc(var(--ring-r) * 2);
   height: calc(var(--ring-r) * 2);
   margin: calc(var(--ring-r) * -1) 0 0 calc(var(--ring-r) * -1);
-  border: 1px dashed rgba(212, 212, 212, 0.14);
+  border: 2px solid #333;
   border-radius: 50%;
   pointer-events: none;
 }
@@ -41,11 +41,12 @@
 .marker {
   position: absolute;
   left: 50%;
-  top: 62px;
-  width: 1px;
-  height: 22px;
+  bottom: 250px;
+  width: 4px;
+  height: 20px;
+  margin-left: -2px;
+  border-radius: 2px;
   background: var(--ai);
-  opacity: 0.55;
   pointer-events: none;
 }
 
@@ -62,39 +63,31 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 128px;
-  height: 44px;
-  margin: -22px 0 0 -64px;
+  width: 148px;
+  height: 58px;
+  margin: -29px 0 0 -74px;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
   padding: 0;
-  border: 1px solid rgba(212, 212, 212, 0.22);
-  border-radius: 22px;
-  background: transparent;
-  color: rgba(212, 212, 212, 0.8);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
+  border: 0;
+  border-radius: 999px;
+  background: #2a2a2a;
+  color: #fff;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 22px;
+  font-weight: 700;
   white-space: nowrap;
   cursor: pointer;
   will-change: transform;
 }
 
 .active {
-  border-color: var(--ai);
   background: var(--ai);
   color: var(--sumi);
 }
 
-.num {
-  opacity: 0.55;
-}
 
-.active .num {
-  opacity: 0.7;
-}
 
 @media (prefers-reduced-motion: reduce) {
   .wheel,

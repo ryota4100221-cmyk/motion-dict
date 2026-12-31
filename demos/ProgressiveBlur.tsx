@@ -23,19 +23,20 @@ function useReducedMotion(): boolean {
 // content/progressive-blur.ts の options と同順
 const EDGES = ["bottom", "top"] as const;
 
+// 喫茶店のメニュー（品名と値段）
 const LINES = [
-  "01 — anticipation",
-  "02 — follow through",
-  "03 — overlapping action",
-  "04 — slow in slow out",
-  "05 — arc",
-  "06 — secondary action",
-  "07 — timing",
-  "08 — exaggeration",
-  "09 — solid drawing",
-  "10 — appeal",
-  "11 — staging",
-  "12 — squash and stretch",
+  ["ブレンドコーヒー", "¥520"],
+  ["カフェラテ", "¥580"],
+  ["アイスティー", "¥560"],
+  ["クリームソーダ", "¥720"],
+  ["レモンスカッシュ", "¥680"],
+  ["厚切りトースト", "¥450"],
+  ["たまごサンド", "¥780"],
+  ["ナポリタン", "¥980"],
+  ["ホットケーキ", "¥850"],
+  ["チーズケーキ", "¥620"],
+  ["プリン", "¥540"],
+  ["バニラアイス", "¥480"],
 ];
 
 export default function ProgressiveBlur({ params }: { params: ParamValues }) {
@@ -98,9 +99,10 @@ export default function ProgressiveBlur({ params }: { params: ParamValues }) {
       className={styles.blurStage}
     >
       <div className={styles.scroller} ref={scrollerRef} onScroll={update}>
-        {LINES.map((label) => (
+        {LINES.map(([label, price]) => (
           <span className={styles.line} key={label}>
-            {label}
+            <span>{label}</span>
+            <span>{price}</span>
           </span>
         ))}
       </div>

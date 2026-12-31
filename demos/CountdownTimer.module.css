@@ -3,38 +3,44 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: min(420px, calc(100% - 36px));
-  transform: translate(-50%, -54%);
-  --cd-red: #e0533d;
+  width: min(500px, calc(100% - 36px));
+  transform: translate(-50%, -50%);
+  --cd-red: #ff5a45;
 }
 
 .head {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 0 2px 10px;
-  border-bottom: 1px solid rgba(232, 232, 232, 0.24);
+  padding: 0 0 10px;
+  border-bottom: 0;
 }
 
 .title {
-  color: rgba(232, 232, 232, 0.85);
+  color: #fff;
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 20px;
   letter-spacing: 0.02em;
+  font-weight: 800;
+  line-height: 1.4;
 }
 
 .restart {
   margin-left: auto;
-  padding: 6px 12px;
-  border: 1px solid rgba(232, 232, 232, 0.3);
+  padding: 6.154px 15.38px;
+  border: 0;
   border-radius: 999px;
-  background: transparent;
-  color: rgba(232, 232, 232, 0.85);
+  background: #fff;
+  color: #0a0a0a;
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 13.23px;
   letter-spacing: 0.02em;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.4;
+  transition: background-color 0.2s;
 }
 
 .restart:focus-visible {
@@ -46,45 +52,54 @@
   margin: 0;
   padding: 0;
   list-style: none;
+  display: grid;
+  gap: 7px;
 }
 
 .row {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 12px 2px;
-  border-bottom: 1px solid rgba(232, 232, 232, 0.14);
+  gap: 14px;
+  padding: 9px 16px 9px 9px;
+  border-bottom: 0;
+  border-radius: 12px;
+  background: #1c1c1c;
 }
 
 .thumb {
   flex: none;
-  width: 40px;
-  height: 40px;
+  width: 56px;
+  height: 56px;
   background-color: rgba(232, 232, 232, 0.08);
   background-size: cover;
   background-position: center;
+  border-radius: 8px;
 }
 
 .meta {
   display: grid;
-  gap: 4px;
+  gap: 0;
   flex: 1;
   min-width: 0;
 }
 
 .name {
   overflow: hidden;
-  color: rgba(232, 232, 232, 0.92);
-  font-size: 13px;
+  color: #fff;
+  font-size: 15.5px;
   white-space: nowrap;
   text-overflow: ellipsis;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 .state {
-  color: rgba(232, 232, 232, 0.45);
+  color: rgba(255, 255, 255, 0.65);
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 13.2px;
   letter-spacing: 0.02em;
+  font-weight: 700;
+  line-height: 1.5;
 }
 
 /* 状態の印。最後の1分はライム、最後の10秒は時計と同じ赤 */
@@ -99,38 +114,36 @@
 /* 残り時間。数字は等幅にして、秒が変わっても桁が揺れないようにする */
 .timer {
   display: inline-flex;
-  align-items: flex-start;
-  gap: 0.55em;
-  color: rgba(232, 232, 232, 0.92);
+  align-items: baseline;
+  gap: 0.35em;
+  color: #fff;
   font-family: var(--font-mono), monospace;
-  font-size: 22px;
+  font-size: 28px;
   line-height: 1;
   transition: color 0.2s ease;
 }
 
 .seg {
   display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4em;
+  align-items: baseline;
+  gap: 0.08em;
 }
 
 .num {
-  font-weight: 400;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .unit {
-  font-size: 0.42em;
+  font-size: 0.48em;
   font-style: normal;
-  letter-spacing: 0.12em;
-  opacity: 0.55;
+  font-weight: 700;
 }
 
 .ended {
-  color: rgba(232, 232, 232, 0.4);
+  color: rgba(255, 255, 255, 0.65);
   font-size: 0.7em;
-  letter-spacing: 0.12em;
+  font-weight: 700;
 }
 
 /* 最後の1分: 札全体ではなく時計だけを、明るさで呼吸させる(観察元 timer-breathe) */

@@ -12,9 +12,9 @@ const HOLD_MS = 600;
 const FINISH_MS = 800;
 
 const LABELS = {
-  idle: "Standby",
-  loading: "Loading",
-  done: "Page ready",
+  idle: "待機中",
+  loading: "読み込み中…",
+  done: "表示しました",
 } as const;
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
@@ -99,28 +99,22 @@ export default function LoadingBar({ params }: { params: ParamValues }) {
   }, [reduce]);
 
   return (
-    <DemoStage hint="Play: 読み込みを再生">
-      <div className={styles.frame}>
+    <DemoStage hint="「もう一度読み込む」: 読み込みを再生">
+      <div className={styles.frame} data-done={phase === "done" || undefined}>
         <span
           ref={barRef}
           className={styles.bar}
           style={{ height: `${Math.round(params.height)}px` }}
           aria-hidden
         />
-        <span
-          className={
-            phase === "done" ? `${styles.label} ${styles.done}` : styles.label
-          }
-        >
-          {LABELS[phase]}
-        </span>
+        <span className={styles.label}>{LABELS[phase]}</span>
       </div>
       <button
         className={styles.playBtn}
         onClick={() => playRef.current()}
         disabled={busy}
       >
-        Play
+        もう一度読み込む
       </button>
     </DemoStage>
   );

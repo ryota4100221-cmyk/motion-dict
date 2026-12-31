@@ -79,7 +79,7 @@ export default function LineDraw({ params }: { params: ParamValues }) {
   }, []);
 
   return (
-    <DemoStage hint="Replay: 描画をもう一度再生">
+    <DemoStage hint="もう一度描く: 描画をもう一度再生">
       {/* 奥の稜線 → 手前の稜線 → 太陽 の順に一筆書きされる */}
       <svg ref={svgRef} viewBox="0 0 260 120" className={styles.svg} aria-hidden>
         <path
@@ -97,7 +97,7 @@ export default function LineDraw({ params }: { params: ParamValues }) {
         onClick={play}
         disabled={busy}
       >
-        Replay
+        もう一度描く
       </button>
     </DemoStage>
   );

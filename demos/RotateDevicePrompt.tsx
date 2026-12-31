@@ -103,15 +103,13 @@ export default function RotateDevicePrompt({ params }: { params: ParamValues }) 
 
   return (
     <DemoStage
-      hint="操作不要: 自動でくるっと回る / クリック・タップ（I've turned it）: 向きを直したことにして覆いを消す"
+      hint="操作不要: 自動でくるっと回る / クリック・タップ（向きを変えました）: 向きを直したことにして覆いを消す"
       className={styles.rotateStage}
     >
       {/* 向きを直すと読める本文の絵。覆いの下に敷いておく */}
       <div className={styles.plate} data-md-bleed="" aria-hidden />
 
       <div className={turned ? `${styles.overlay} ${styles.done}` : styles.overlay}>
-        <p className={styles.badge}>Plate 07 · {toLandscape ? "Landscape only" : "Portrait only"}</p>
-
         <div className={styles.graphic} aria-hidden>
           {/* 曲がった矢印。to portrait は外側で左右反転し、揺れごと時計回りにする */}
           <span className={toLandscape ? styles.arrowWrap : `${styles.arrowWrap} ${styles.mirror}`}>
@@ -128,12 +126,9 @@ export default function RotateDevicePrompt({ params }: { params: ParamValues }) 
           </span>
         </div>
 
-        <p className={styles.title}>{toLandscape ? "Rotate to landscape" : "Rotate to portrait"}</p>
-        <p className={styles.text}>
-          {toLandscape ? "This plate is a wide spread. くるっと横に。" : "This folio reads upright. くるっと縦に。"}
-        </p>
+        <p className={styles.title}>{toLandscape ? "横向きにしてください" : "縦向きにしてください"}</p>
         <button type="button" className={styles.doneBtn} onClick={onTurned}>
-          I&apos;ve turned it
+          向きを変えました
         </button>
       </div>
     </DemoStage>

@@ -14,40 +14,47 @@
   inset: 0;
 }
 
-/* 写真(/demo/photo-09.jpg): after＝仕上げたモノクロ（黒が締まり紙が白い） */
+/* 写真(/demo/photo-09.jpg): after＝仕上げた色 */
 .after {
   background-image: url("/motion-dict/demo/photo-09.jpg");
   background-size: cover;
   background-position: center;
 }
 
-/* beforeは同じ構図の「補正前」＝眠い刷り（黒が浮き紙がくすむ）。写真がモノクロなので grayscale では差が出ない */
+/* beforeは同じ構図の「補正前」＝色が浅く眠い写真 */
 .before {
+  will-change: clip-path;
+}
+
+.beforePhoto {
+  position: absolute;
+  inset: 0;
   background-image: url("/motion-dict/demo/photo-09.jpg");
   background-size: cover;
   background-position: center;
-  filter: contrast(0.52) brightness(1.12);
-  will-change: clip-path;
+  filter: grayscale(1) contrast(0.6) brightness(0.92);
 }
 
 .tagBefore,
 .tagAfter {
   position: absolute;
-  top: 8px;
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.02em;
+  top: 3.333vw;
+  padding: 0.972vw 2.5vw;
+  border-radius: 999px;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: 2.778vw;
+  font-weight: 700;
+  line-height: 1.4;
   pointer-events: none;
 }
 
 .tagBefore {
-  left: 10px;
-  color: rgba(232, 232, 232, 0.75);
+  left: 3.333vw;
 }
 
 .tagAfter {
-  right: 10px;
-  color: var(--ai);
+  right: 3.333vw;
 }
 
 /* 全幅ラッパーをtranslateXで動かし、中央の線がハンドルになる */
@@ -63,8 +70,8 @@
   left: 50%;
   top: 0;
   bottom: 0;
-  width: 1px;
-  background: var(--paper);
+  width: 0.556vw;
+  background: #fff;
   transform: translateX(-50%);
 }
 
@@ -72,11 +79,10 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 26px;
-  height: 26px;
-  border: 1px solid var(--paper);
+  width: 8.333vw;
+  height: 8.333vw;
   border-radius: 50%;
-  background: rgba(10, 10, 10, 0.55);
+  background: #fff;
   transform: translate(-50%, -50%);
 }
 
@@ -86,17 +92,17 @@
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  border: 4px solid transparent;
+  border: 1.111vw solid transparent;
 }
 
 .knob::before {
-  left: 4px;
-  border-right-color: var(--paper);
+  left: 1.25vw;
+  border-right-color: #0a0a0a;
 }
 
 .knob::after {
-  right: 4px;
-  border-left-color: var(--paper);
+  right: 1.25vw;
+  border-left-color: #0a0a0a;
 }
 
 /* r7（2026-10-25）：写真が主役のデモは舞台いっぱいに敷く。

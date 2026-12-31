@@ -25,13 +25,6 @@
   will-change: filter, transform;
 }
 
-.caption {
-  margin-top: 10px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
-}
 
 /* r7（2026-10-25）：写真が主役のデモは舞台いっぱいに敷く。
    旧版は写真が舞台の約2〜4割しかなく、黒い舞台の中の小さな切手に見えていた（独立レビュー）。
@@ -47,14 +40,4 @@
   aspect-ratio: auto;
   border-radius: 0;
   margin: 0;
-}
-.caption {
-  position: absolute;
-  top: 14px;
-  right: 16px;
-  margin: 0;
-  z-index: 2;
-  text-align: right;
-  color: rgba(238, 238, 238, 0.86);
-  text-shadow: 0 1px 2px rgba(10, 10, 10, 0.6);
 }

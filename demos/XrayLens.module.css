@@ -1,10 +1,10 @@
 .card {
   position: absolute;
-  top: calc(50% - 14px);
+  top: 50%;
   left: 50%;
-  width: min(400px, 86vw);
+  width: min(560px, 86vw);
   transform: translate(-50%, -50%);
-  border-radius: var(--radius);
+  border-radius: 20px;
   overflow: hidden;
   cursor: crosshair;
   touch-action: none;
@@ -18,13 +18,13 @@
 .layout {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  padding: 18px 22px 18px;
+  gap: 16px;
+  padding: 24px 28px;
 }
 
 .front {
-  background: #f4f4f4;
-  color: var(--sumi);
+  background: #fff;
+  color: #0a0a0a;
 }
 
 /* 裏(設計図)。普段は半径0の円で切り抜かれて見えない */
@@ -33,63 +33,47 @@
   inset: 0;
   background-color: var(--sumi);
   background-image:
-    linear-gradient(rgba(232, 232, 232, 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(232, 232, 232, 0.07) 1px, transparent 1px);
-  background-size: 16px 16px;
+    linear-gradient(rgba(232, 232, 232, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(232, 232, 232, 0.12) 1px, transparent 1px);
+  background-size: 20px 20px;
   color: var(--code-fg);
   clip-path: circle(0 at 50% 50%);
   pointer-events: none;
 }
 
-.eyebrow {
-  position: relative;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  line-height: 1;
-}
-
 .title {
   position: relative;
-  font-size: 22px;
-  font-weight: 700;
-  line-height: 28px;
-  letter-spacing: -0.01em;
-}
-
-.body {
-  position: relative;
-  font-size: 13px;
-  line-height: 20px;
+  font-size: min(40px, 6.6vw);
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .media {
   position: relative;
-  height: 52px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #d8d8d8, #b8b8b8);
+  height: min(150px, 25vw);
+  border-radius: 14px;
+  background: url("/motion-dict/demo/photo-08.jpg") center 35% / cover;
 }
 
 .button {
   position: relative;
   align-self: flex-start;
-  height: 34px;
-  padding: 0 16px;
+  height: min(52px, 9vw);
+  padding: 0 24px;
   display: flex;
   align-items: center;
   border-radius: 999px;
-  background: var(--sumi);
-  color: #f4f4f4;
-  font-size: 13px;
+  background: #0a0a0a;
+  color: #fff;
+  font-size: min(20px, 3.6vw);
+  font-weight: 700;
 }
 
 /* 裏では各ブロックが枠線だけの設計図になり、寸法のラベルが付く */
-.back .eyebrow,
 .back .title,
-.back .body,
 .back .media,
 .back .button {
-  outline: 1px dashed rgba(232, 232, 232, 0.45);
+  outline: 1px dashed rgba(232, 232, 232, 0.8);
   outline-offset: 2px;
 }
 
@@ -98,7 +82,7 @@
   background-image: linear-gradient(
     to top right,
     transparent calc(50% - 0.5px),
-    rgba(232, 232, 232, 0.35) 50%,
+    rgba(232, 232, 232, 0.7) 50%,
     transparent calc(50% + 0.5px)
   );
 }
@@ -111,27 +95,27 @@
 
 .note {
   position: absolute;
-  top: -2px;
-  right: -2px;
-  transform: translateY(-100%);
-  padding: 2px 5px;
+  top: 6px;
+  right: 6px;
+  padding: 4px 8px;
+  border-radius: 4px;
   background: var(--ai);
-  color: var(--sumi);
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  font-weight: 500;
-  letter-spacing: 0.02em;
+  color: #0a0a0a;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 17px;
+  font-weight: 700;
   line-height: 1.2;
   white-space: nowrap;
 }
 
-.back .button .note,
-.back .eyebrow .note {
+.back .button .note {
+  top: 50%;
   right: auto;
-  left: -2px;
+  left: calc(100% + 10px);
+  transform: translateY(-50%);
 }
 
-/* レンズの縁・十字線・座標。大きさは rAF 側で半径から決める */
+/* レンズの縁・十字線。大きさは rAF 側で半径から決める */
 .ring {
   position: absolute;
   top: 0;
@@ -166,16 +150,10 @@
   width: 1px;
 }
 
-.coord {
-  position: absolute;
+/* 写真の注釈は中央に置き、なぞる途中で必ずレンズに入るようにする */
+.back .media .note {
+  top: 50%;
+  right: auto;
   left: 50%;
-  bottom: 14px;
-  transform: translateX(-50%);
-  padding: 2px 6px;
-  background: var(--sumi);
-  color: var(--code-fg);
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  white-space: pre;
-  font-variant-numeric: tabular-nums;
+  transform: translate(-50%, -50%);
 }

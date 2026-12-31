@@ -44,7 +44,7 @@ export const prizeWheel: MotionEntry = {
 - 円盤の transform: rotate() を {{duration}}s の cubic-bezier(0.12, 0.7, 0.18, 1) で目標角度へ動かす。序盤で一気に回り、終盤を長く引いて止まる強い減速カーブにする(linear や ease は使わない)
 - transitionend で結果を確定し、当たり枠を強調して文言を出す。回っている間はボタンを aria-disabled にしてクリックを無視する(二重に回させない)
 - 動かすのは円盤の transform だけ(ラベルを個別に回し直さない)
-- 結果は aria-live="polite" で「FREE が当たりました」のように読み上げる
+- 結果は aria-live="polite" で「送料無料が当たりました」のように読み上げる
 - prefers-reduced-motion 時は回転させず、円盤を当たりの角度に即時で置いて結果を表示する(抽選そのものは残す)`,
   ngExample: {
     say: "「ルーレットを回して、止まったところの景品を表示して」",

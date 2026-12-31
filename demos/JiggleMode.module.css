@@ -1,9 +1,9 @@
 .wrap {
   display: grid;
   justify-items: center;
-  gap: 14px;
+  gap: 10px;
   width: min(100% - 24px, 420px);
-  margin: 0 auto 26px;
+  margin: 0 auto;
   user-select: none;
   -webkit-user-select: none;
   -webkit-touch-callout: none;
@@ -14,32 +14,32 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: calc(4 * var(--jm-cell, 60px) + 3 * 26px);
+  width: calc(4 * var(--jm-cell, 74px) + 3 * 26px);
   max-width: 100%;
   height: 26px;
 }
 
 .folio {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: rgba(232, 232, 232, 0.55);
+  font-size: 20px;
+  font-weight: 800;
+  color: #ffffff;
 }
 
 .tip {
-  font-size: 12px;
-  color: rgba(232, 232, 232, 0.5);
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .done {
-  padding: 4px 12px;
+  padding: 3px 16px;
   border: 0;
   border-radius: 999px;
   background: var(--ai);
   color: var(--sumi);
-  font: 600 12px/1.4 inherit;
   font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.5;
   cursor: pointer;
 }
 
@@ -50,13 +50,13 @@
 
 /* タイルは絶対配置。位置は JS が transform で決める(1マスの大きさは CSS の変数が決める) */
 .grid {
-  --jm-cell: 60px;
-  --jm-label: 22px;
+  --jm-cell: 74px;
+  --jm-label: 26px;
   position: relative;
   column-gap: 26px;
-  row-gap: 16px;
+  row-gap: 12px;
   width: calc(4 * var(--jm-cell) + 3 * 26px);
-  height: calc(2 * (var(--jm-cell) + var(--jm-label)) + 16px);
+  height: calc(2 * (var(--jm-cell) + var(--jm-label)) + 12px);
   touch-action: none;
 }
 
@@ -112,7 +112,7 @@
   display: block;
   width: var(--jm-cell);
   height: var(--jm-cell);
-  border-radius: 14px;
+  border-radius: 18px;
   overflow: hidden;
   background: rgba(232, 232, 232, 0.08);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
@@ -132,20 +132,21 @@
 }
 
 .label {
-  font-size: 11px;
-  line-height: 16px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  color: #ffffff;
   white-space: nowrap;
 }
 
+/* 読み上げ用。画面では「完了」ボタンと揺れで分かるので見せない */
 .status {
-  margin: 0;
-  min-height: 16px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: var(--ai);
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 @media (max-width: 420px) {

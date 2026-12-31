@@ -7,15 +7,15 @@ import type { ParamValues } from "@/lib/types";
 import styles from "./VelocitySkew.module.css";
 
 const ROWS = [
-  "Velocity",
-  "Skew",
-  "Motion",
-  "Speed",
-  "Inertia",
-  "Scroll",
-  "Friction",
-  "Momentum",
-  "Rest",
+  "焼きたてパン",
+  "季節のスープ",
+  "いちごタルト",
+  "本日のサラダ",
+  "自家製プリン",
+  "あたたかい茶",
+  "はちみつ牛乳",
+  "朝のセット",
+  "お持ち帰り",
 ];
 
 export default function VelocitySkew({ params }: { params: ParamValues }) {

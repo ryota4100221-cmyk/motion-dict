@@ -3,23 +3,14 @@
   touch-action: manipulation;
 }
 
-/* 冬の夜空。上ほど青みを残し、雪が「何かの前を降っている」と読めるよう稜線を置く */
+/* 冬の山並み。白い雪が沈まないよう、写真を少し暗くして敷く */
 .scene {
   position: absolute;
   inset: 0;
   overflow: hidden;
+  container-type: size;
   pointer-events: none;
-  background: linear-gradient(180deg, #151a26 0%, #10131b 62%, #0b0c10 100%);
-}
-
-.ridge {
-  position: absolute;
-  inset: 62% 0 0;
-  background: #07080b;
-  clip-path: polygon(
-    0 52%, 8% 38%, 17% 46%, 29% 14%, 37% 30%, 45% 22%, 56% 44%, 68% 10%,
-    79% 34%, 90% 24%, 100% 40%, 100% 100%, 0 100%
-  );
+  background: linear-gradient(rgba(10, 10, 10, 0.42), rgba(10, 10, 10, 0.42)), url("/motion-dict/demo/photo-15.jpg") center / cover;
 }
 
 /* 出現帯は領域の上端より26px上。ステージ内で生まれると粒が点滅して見える */
@@ -51,10 +42,10 @@
   height: var(--d);
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(232, 232, 232, 0.95) 0%,
-    rgba(232, 232, 232, 0.72) 30%,
-    rgba(232, 232, 232, 0.18) 55%,
-    rgba(232, 232, 232, 0) 72%
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.72) 30%,
+    rgba(255, 255, 255, 0.18) 55%,
+    rgba(255, 255, 255, 0) 72%
   );
 }
 
@@ -77,7 +68,7 @@
     opacity: var(--op);
   }
   100% {
-    transform: translate3d(0, 356px, 0);
+    transform: translate3d(0, calc(100cqh + 36px), 0);
     opacity: 0;
   }
 }

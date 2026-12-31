@@ -21,7 +21,7 @@ function useReducedMotion(): boolean {
   );
 }
 
-const CHOICES = ["Linear", "Ease out", "Overshoot", "Steps"];
+const CHOICES = ["春", "夏", "秋", "冬"];
 
 const IDLE_WAIT = 2400; // この時間操作が無ければ自走に戻る(ms)
 const AUTO_GHOST = 600; // 自走: 次の選択肢を下書きしてから選ぶまで(ms)
@@ -146,8 +146,7 @@ export default function CircleSelect({ params }: { params: ParamValues }) {
     <DemoStage hint="PC: 選択肢にホバーで下書き・クリックで丸 / スマホ: タップで丸">
       <fieldset className={styles.sheet} style={vars}>
         <legend className={styles.question}>
-          <span className={styles.folio}>Glossary quiz · Entry 07</span>
-          Which easing settles past the mark, then back?
+          いちばん好きな季節は？
         </legend>
         <div className={styles.choices}>
           {CHOICES.map((label, i) => (

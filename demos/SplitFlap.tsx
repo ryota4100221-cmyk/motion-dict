@@ -6,9 +6,9 @@ import { addTick } from "@/lib/raf";
 import type { ParamValues } from "@/lib/types";
 import styles from "./SplitFlap.module.css";
 
-// 表示する語。全て同じ桁数になるよう空白で右埋めして固定する
+// 表示する語(駅や空港の行き先)。全て同じ桁数になるよう空白で右埋めして固定する
 const LEN = 7;
-const WORDS = ["MOTION", "DESIGN", "SOLARI", "TOKYO", "AWWWARD", "MIDDLE"].map(
+const WORDS = ["SAPPORO", "FUKUOKA", "SENDAI", "TOKYO", "NAGOYA", "OSAKA"].map(
   (w) => w.slice(0, LEN).padEnd(LEN, " ")
 );
 // ドラムの文字順(空白 + A〜Z)。この並びを1コマずつ進んで目標へ着く

@@ -7,11 +7,11 @@ import type { ParamValues } from "@/lib/types";
 import styles from "./PerspectiveReveal.module.css";
 
 const CARDS = [
-  "Section 01",
-  "Section 02",
-  "Section 03",
-  "Section 04",
-  "Section 05",
+  { label: "観覧車", photo: "03" },
+  { label: "古いくるま", photo: "11" },
+  { label: "みかん畑", photo: "12" },
+  { label: "山の朝", photo: "15" },
+  { label: "沖の島", photo: "18" },
 ];
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
@@ -79,7 +79,7 @@ export default function PerspectiveReveal({ params }: { params: ParamValues }) {
     <DemoStage hint="ステージ内をスクロール" className={styles.scrollStage}>
       <div className={styles.scroller} ref={scrollerRef}>
         <div className={styles.content} style={wrapStyle}>
-          {CARDS.map((label, i) => {
+          {CARDS.map(({ label, photo }, i) => {
             const delay = revealed[i];
             const shown = reduce || delay !== undefined;
             // transform-origin: bottom を軸に rotateX を起こす。動かすのはtransformとopacityのみ
@@ -97,12 +97,11 @@ export default function PerspectiveReveal({ params }: { params: ParamValues }) {
             return (
               <div
                 className={styles.card}
-                style={style}
+                style={{ ...style, backgroundImage: `linear-gradient(180deg, rgba(10,10,10,0) 40%, rgba(10,10,10,0.6) 100%), url("/motion-dict/demo/photo-${photo}.jpg")` }}
                 data-index={i}
                 key={label}
               >
                 <span className={styles.cardLabel}>{label}</span>
-                <span className={styles.cardLine} />
               </div>
             );
           })}

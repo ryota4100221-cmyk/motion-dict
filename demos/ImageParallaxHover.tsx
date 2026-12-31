@@ -71,9 +71,6 @@ export default function ImageParallaxHover({ params }: { params: ParamValues }) 
         <div className={styles.frame} ref={frameRef}>
           <div className={styles.img} ref={imgRef} />
         </div>
-        <figcaption className={styles.caption}>
-          Fig.03 — depth study
-        </figcaption>
       </figure>
     </DemoStage>
   );

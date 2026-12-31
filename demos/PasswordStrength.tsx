@@ -158,7 +158,7 @@ export default function PasswordStrength({ params }: { params: ParamValues }) {
     <DemoStage hint="PC / スマホ: 入力欄にパスワードを打つ(数秒触らなければ自動で打って消す)">
       <div className={styles.wrap} style={vars} data-level={level}>
         <label className={styles.caption} htmlFor="password-strength-demo">
-          Password
+          パスワード
         </label>
         <input
           id="password-strength-demo"

@@ -40,20 +40,16 @@ export default function Crossfade({ params }: { params: ParamValues }) {
   };
 
   return (
-    <DemoStage hint="Switch: 画像を切り替え">
+    <DemoStage hint="「切り替える」: 画像を切り替え">
       <div data-md-bleed="" className={styles.frame}>
-        <div className={`${styles.layer} ${styles.imgA}`} style={layerStyle(0)}>
-          <span className={styles.tag}>01</span>
-        </div>
-        <div className={`${styles.layer} ${styles.imgB}`} style={layerStyle(1)}>
-          <span className={styles.tag}>02</span>
-        </div>
+        <div className={`${styles.layer} ${styles.imgA}`} style={layerStyle(0)} />
+        <div className={`${styles.layer} ${styles.imgB}`} style={layerStyle(1)} />
       </div>
       <button
         className={styles.playBtn}
         onClick={() => setActive((a) => 1 - a)}
       >
-        Switch
+        切り替える
       </button>
     </DemoStage>
   );

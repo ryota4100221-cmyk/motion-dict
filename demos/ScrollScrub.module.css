@@ -13,24 +13,18 @@
 
 .hud {
   position: absolute;
-  top: 14px;
-  left: 16px;
-  right: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
+  top: 18px;
+  left: 28px;
   pointer-events: none;
 }
 
 .frame {
-  color: var(--code-fg);
-}
-
-.tag {
-  color: var(--ai);
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(32px, 8vw, 56px);
+  font-weight: 800;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+  color: #ffffff;
 }
 
 /* スクロール入力だけを担う層。中身は空でtrackの高さぶんだけ動く */

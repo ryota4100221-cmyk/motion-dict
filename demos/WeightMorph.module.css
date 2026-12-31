@@ -5,7 +5,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  --u: min(1px, calc(100vw / 720));
+  gap: calc(26 * var(--u));
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
@@ -15,10 +16,11 @@
   margin: 0;
   display: flex;
   /* 字幅はJS側で1字ずつ固定するので、ここでは詰めも空けもしない */
-  color: var(--code-fg);
-  font-size: clamp(30px, 8vw, 56px);
-  line-height: 1;
-  letter-spacing: 0.02em;
+  color: #fff;
+  /* 太さを連続に変えるため、ここだけ可変フォントを使う */
+  font-family: "Noto Sans JP", sans-serif;
+  font-size: calc(98 * var(--u));
+  line-height: 1.1;
 }
 
 /* 幅を width で固定するため inline-block にする。
@@ -32,7 +34,6 @@
 
 .axis {
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.5);
+  font-size: calc(22 * var(--u));
+  color: rgba(255, 255, 255, 0.7);
 }

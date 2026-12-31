@@ -3,7 +3,7 @@
   position: relative;
   width: 100%;
   max-width: 520px;
-  height: 320px;
+  height: 288px;
   margin-inline: auto;
 }
 
@@ -37,27 +37,28 @@
 
 .limb {
   fill: none;
-  stroke: rgba(232, 232, 232, 0.86);
-  stroke-width: 3;
+  stroke: #fff;
+  stroke-width: 6;
   stroke-linecap: round;
 }
 
-.body,
+.body {
+  fill: var(--ai);
+}
+
 .head,
 .hand {
-  fill: #161616;
-  stroke: rgba(232, 232, 232, 0.86);
-  stroke-width: 2.4;
+  fill: #fff;
 }
 
 .eye {
-  fill: rgba(232, 232, 232, 0.92);
+  fill: #0a0a0a;
 }
 
 .mouth {
   fill: none;
-  stroke: rgba(232, 232, 232, 0.86);
-  stroke-width: 2;
+  stroke: #0a0a0a;
+  stroke-width: 2.6;
   stroke-linecap: round;
 }
 
@@ -70,48 +71,24 @@
 /* 床(ページの罫)。人物の足元に引く */
 .ground {
   position: absolute;
-  left: 16px;
-  right: 16px;
-  top: 212px;
-  display: flex;
-  justify-content: space-between;
-  padding-top: 12px;
-  border-top: 1px solid rgba(232, 232, 232, 0.32);
+  left: 24px;
+  right: 24px;
+  top: 209px;
+  height: 3px;
+  border-radius: 999px;
+  background: #6a6a6a;
   pointer-events: none;
-}
-
-.label {
-  color: rgba(232, 232, 232, 0.5);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
 }
 
 .status {
   position: absolute;
   left: 0;
   right: 0;
-  top: 262px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
+  top: 226px;
   margin: 0;
-  color: rgba(232, 232, 232, 0.62);
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-}
-
-/* 挨拶している間だけライムで塗る印 */
-.mark {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  border: 1.5px solid rgba(232, 232, 232, 0.45);
-}
-
-.markOn {
-  background: var(--ai);
-  border-color: var(--ai);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+  text-align: center;
+  color: #fff;
 }

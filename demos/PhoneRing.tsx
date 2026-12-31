@@ -107,15 +107,15 @@ export default function PhoneRing({ params }: { params: ParamValues }) {
     "--rg-wave-delay": `${params.period / 2}s`,
   } as CSSProperties;
 
-  const status = answered ? "Answered — the line is open" : ringing ? "Incoming · Glossary desk" : "Waiting for the next ring";
+  const status = answered ? "通話中" : ringing ? "花屋さんから着信" : "待ち受け中";
 
   return (
-    <DemoStage hint={`PC / スマホ: 何もしなくても ${params.interval}秒ごとに鳴る → 電話を押す(タップ)と出て止まる。「Ring again」でもう一度鳴らす`}>
+    <DemoStage hint={`PC / スマホ: 何もしなくても ${params.interval}秒ごとに鳴る → 電話を押す(タップ)と出て止まる。「もう一度鳴らす」でもう一度鳴らす`}>
       <div className={styles.field} style={vars}>
         <button
           type="button"
           className={`${styles.phone} ${ringing ? styles.ringing : ""} ${reduce ? styles.still : ""}`}
-          aria-label="Answer the Glossary desk"
+          aria-label="電話に出る"
           onClick={onAnswer}
         >
           <svg key={`rg-waves-${seq}`} className={styles.waves} viewBox="0 0 64 40" fill="none" aria-hidden>
@@ -123,9 +123,9 @@ export default function PhoneRing({ params }: { params: ParamValues }) {
             <path className={`${styles.wave} ${styles.outer}`} d="M11 8 Q5 20 11 32 M53 8 Q59 20 53 32" />
           </svg>
           <svg key={`rg-icon-${seq}`} className={styles.icon} viewBox="0 0 64 40" fill="none" aria-hidden>
-            <rect x="24" y="3" width="16" height="34" rx="3" />
-            <path d="M24 9 H40 M24 30 H40" />
-            <path className={styles.key} d="M30.5 33.5 H33.5" />
+            <rect className={styles.shell} x="23" y="2" width="18" height="36" rx="3.4" />
+            <rect className={styles.screen} x="24.6" y="5" width="14.8" height="26.5" rx="1.2" />
+            <path className={styles.key} d="M30.2 34.7 H33.8" />
           </svg>
         </button>
         <p className={styles.status} aria-live="polite">
@@ -133,7 +133,7 @@ export default function PhoneRing({ params }: { params: ParamValues }) {
           {status}
         </p>
         <button type="button" className={styles.again} onClick={onRingAgain}>
-          Ring again
+          もう一度鳴らす
         </button>
       </div>
     </DemoStage>

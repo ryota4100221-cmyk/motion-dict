@@ -1,34 +1,38 @@
 .doc {
   position: relative;
-  width: 260px;
-  padding: 22px 24px 30px;
-  background: #141414;
-  border: 1px solid rgba(232, 232, 232, 0.24);
-  border-radius: 2px;
+  width: 290px;
+  padding: 20px 24px;
+  background: #262626;
+  border: 0;
+  border-radius: 12px;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  height: 196px;
 }
 
 .docHead {
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 17px;
   letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.62);
+  color: #fff;
+  font-weight: 800;
+  line-height: 1.4;
 }
 
 .docLines {
   display: flex;
   flex-direction: column;
-  gap: 11px;
-  margin-top: 20px;
+  gap: 22px;
+  margin-top: 26px;
 }
 
 .line {
   display: block;
-  height: 1px;
+  height: 3px;
   width: 100%;
-  background: rgba(232, 232, 232, 0.24);
+  background: rgba(255, 255, 255, 0.28);
+  border-radius: 2px;
 }
 
 .short {
@@ -42,15 +46,14 @@
   /* 位置合わせは margin で済ませ、transform は判子の動きだけに使う
      (translate を混ぜるとアニメーション側で毎回書き直す必要が出る)。
      真ん中ではなく少し右下にずらして、台紙の見出しを潰さない */
-  margin: -33px 0 0 -19px;
-  width: 94px;
-  height: 94px;
+  margin: -52px 0 0 -2px;
+  width: 128px;
+  height: 128px;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 5px;
-  border: 2px solid var(--ai);
+  border: 6px solid var(--ai);
   border-radius: 50%;
   color: var(--ai);
   pointer-events: none;
@@ -58,21 +61,7 @@
 }
 
 .sealTop {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-}
-
-.sealBar {
-  display: block;
-  width: 52px;
-  height: 1px;
-  background: var(--ai);
-}
-
-.sealDate {
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.02em;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
 }

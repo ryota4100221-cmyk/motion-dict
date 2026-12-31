@@ -1,4 +1,6 @@
 .card {
+  position: absolute;
+  inset: 0;
   margin: 0;
   cursor: default;
   user-select: none;
@@ -7,12 +9,11 @@
 /* 光を落とす舞台。夜明け前の空の想定で、上ほど明るいベースを敷く */
 .frame {
   position: relative;
-  width: min(360px, 82vw);
-  aspect-ratio: 16 / 10;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
   isolation: isolate;
-  border-radius: var(--radius);
-  background: linear-gradient(180deg, #1b1b24 0%, #121218 55%, #0b0b0e 100%);
+  background: linear-gradient(180deg, #101418 0%, #0a0a0a 70%);
 }
 
 /* 光条レイヤー。「自分の中心=光源」になる正方形をフレーム上辺の中央に置く。
@@ -31,7 +32,7 @@
   background: repeating-conic-gradient(
     from 0deg at 50% 50%,
     transparent 0deg,
-    var(--ai) var(--half),
+    #ffffff var(--half),
     transparent var(--spread),
     transparent var(--period)
   );
@@ -42,6 +43,22 @@
   mask-image: radial-gradient(closest-side, #000 18%, transparent 92%);
   animation: sweep var(--cycle) linear infinite;
   will-change: transform;
+}
+
+/* 光源。上辺の中央がどこから光っているかを示す(光条と一緒に消える) */
+.frame::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 46%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #ffffff, transparent);
+  opacity: calc(var(--glow) * 5);
+  transition: opacity 0.3s;
+  pointer-events: none;
 }
 
 /* 1周ではなく1周期ぶん。パターンが同一の位置に戻るので継ぎ目が出ず、尺も短い */
@@ -56,12 +73,16 @@
 
 .title {
   position: absolute;
-  left: 16px;
-  bottom: 14px;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.86);
+  z-index: 1;
+  inset: auto 0 14%;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(34px, 10.5vw, 76px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-align: center;
+  white-space: nowrap;
+  color: #ffffff;
 }
 
 /* 回転だけ止め、静止した光条としては残す */
@@ -69,12 +90,4 @@
   .rays {
     animation: none;
   }
-}
-
-.caption {
-  margin-top: 10px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
 }

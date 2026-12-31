@@ -25,7 +25,7 @@ const IDLE_WAIT = 2400; // この時間操作が無ければ自走に戻る
 const AUTO_STEP = 650; // 自走: 1行ずつチェックを入れる間隔
 const AUTO_HOLD = 1400; // 自走: 全部入った状態を見せる時間
 
-const ITEMS = ["ニュースレターを受け取る", "利用規約に同意する", "ログイン状態を保持する"];
+const ITEMS = ["お知らせを受け取る", "利用規約に同意する", "ログイン状態を保持する"];
 
 export default function CheckboxCheck({ params }: { params: ParamValues }) {
   const reduce = useReducedMotion();

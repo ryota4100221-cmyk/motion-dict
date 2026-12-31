@@ -46,7 +46,7 @@ export const pencilDraw: MotionEntry = {
   ],
   promptTemplate: `線画の先端に鉛筆が乗って描いていく pencil drawing(drawing hand)を実装してください。
 
-- きっかけ: 表示した時点から操作なしで「描く → 置く → {{hold}}s 見せる → 0.4s で消す → 頭から描き直す」を繰り返す。図版の箱に pointerenter(PC のホバー)・pointerdown(スマホのタップ)したとき、と「Redraw plate」ボタンを押したときは、その瞬間に頭から描き直す
+- きっかけ: 表示した時点から操作なしで「描く → 置く → {{hold}}s 見せる → 0.4s で消す → 頭から描き直す」を繰り返す。図版の箱に pointerenter(PC のホバー)・pointerdown(スマホのタップ)したとき、と「もう一度描く」（↻）ボタンを押したときは、その瞬間に頭から描き直す
 - 絵は viewBox 0 0 320 230 の SVG。枠・丸・横線2本・下の箱の5本の path(fill: none・stroke-width 4・stroke-linecap: round)を、この順に1本ずつ描く
 - 各 path の全長 L を getTotalLength() で実測し、stroke-dasharray: L (L+8)・stroke-dashoffset: L+8 で隠す(間隔を8px長くして、描く前に丸い線端が点で残らないようにする)。1本を描く時間は「全長 ÷ {{speed}}px/s」(viewBox 座標＝等倍表示の px)。描き始めたら stroke-dashoffset を L×(1−進み具合) とし、進み具合を 0→1 へ cubic-bezier(0.4, 0, 0.2, 1) で送る
 - 鉛筆は同じ SVG の中の <g>。芯の先を原点(0,0)に描き、本体は上(−y)へ伸ばす。毎フレーム(requestAnimationFrame)、描いている path の getPointAtLength(全長 × 進み具合) を取り、transform="translate(x y) rotate({{tilt}})" で芯の先をその点に置く(線の伸びと同じ進み具合・同じイージングを使い、線と芯がずれないようにする)

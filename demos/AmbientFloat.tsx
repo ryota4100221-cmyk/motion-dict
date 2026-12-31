@@ -22,13 +22,14 @@ function useReducedMotion(): boolean {
 
 // 配置と個体差。offsetは周期のずらし係数(-1〜1)、phaseは開始位相(0〜1)。
 // 乱数ではなく固定値で持つ。毎回同じ絵になったほうが辞典として比較しやすい
+// w は舞台の幅に対する%。写真はそのまま切り抜いて使う
 const ITEMS = [
-  { x: 14, y: 22, w: 74, h: 92, offset: -0.8, phase: 0.0, tone: 1 },
-  { x: 34, y: 56, w: 58, h: 58, offset: 0.5, phase: 0.35, tone: 0 },
-  { x: 50, y: 16, w: 96, h: 64, offset: -0.2, phase: 0.7, tone: 0 },
-  { x: 69, y: 52, w: 66, h: 84, offset: 0.9, phase: 0.15, tone: 1 },
-  { x: 86, y: 26, w: 46, h: 46, offset: -0.5, phase: 0.55, tone: 0 },
-  { x: 24, y: 78, w: 40, h: 40, offset: 0.3, phase: 0.85, tone: 0 },
+  { x: 16, y: 34, w: 21, ratio: 0.85, offset: -0.8, phase: 0.0, photo: "16" },
+  { x: 38, y: 71, w: 19, ratio: 1, offset: 0.5, phase: 0.35, photo: "07" },
+  { x: 48, y: 25, w: 25, ratio: 1.5, offset: -0.2, phase: 0.7, photo: "18" },
+  { x: 65, y: 71, w: 20, ratio: 1, offset: 0.9, phase: 0.15, photo: "03" },
+  { x: 87, y: 36, w: 18, ratio: 1, offset: -0.5, phase: 0.55, photo: "12" },
+  { x: 14, y: 82, w: 12, ratio: 1, offset: 0.3, phase: 0.85, photo: "10" },
 ];
 
 export default function AmbientFloat({ params }: { params: ParamValues }) {
@@ -54,8 +55,9 @@ export default function AmbientFloat({ params }: { params: ParamValues }) {
           const style = {
             left: `${item.x}%`,
             top: `${item.y}%`,
-            width: `${item.w}px`,
-            height: `${item.h}px`,
+            width: `${item.w}%`,
+            aspectRatio: item.ratio,
+            backgroundImage: `url("/motion-dict/demo/photo-${item.photo}.jpg")`,
             "--float-distance": `${params.distance}px`,
             "--float-rotate": `${params.rotate * (i % 2 === 0 ? 1 : -1)}deg`,
             animationDuration: `${duration}s`,
@@ -68,7 +70,6 @@ export default function AmbientFloat({ params }: { params: ParamValues }) {
               key={i}
               className={[
                 styles.item,
-                item.tone === 1 ? styles.itemAccent : "",
                 active ? styles.itemOn : "",
               ]
                 .filter(Boolean)

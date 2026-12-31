@@ -19,18 +19,18 @@ function useReducedMotion(): boolean {
   );
 }
 
-// 用語集の項目(右のリスト)。目次から飛べるのは INDEX の5つ
+// よくある質問(右のリスト)。目次から飛べるのは INDEX の5つ
 const ENTRIES = [
-  { id: "anticipation", term: "Anticipation", def: "動く前に一度逆へ引く予備動作。次の動きの向きを先に知らせる。" },
-  { id: "easing", term: "Easing", def: "速さの変わり方。同じ0.4sでも、出だしと止まり際で印象が決まる。" },
-  { id: "follow-through", term: "Follow-through", def: "本体が止まった後も、末端が少し遅れて揺れ残ること。" },
-  { id: "keyframe", term: "Keyframe", def: "動きの途中の要所に置く値。間はブラウザが補間する。" },
-  { id: "overshoot", term: "Overshoot", def: "目標を一度行き過ぎてから戻る。ばねらしさの正体。" },
-  { id: "reflow", term: "Reflow", def: "レイアウトの再計算。width や top を動かすと毎フレーム走る。" },
-  { id: "stagger", term: "Stagger", def: "並んだ要素の動き出しを少しずつずらすこと。" },
-  { id: "squash", term: "Squash & stretch", def: "ぶつかって潰れ、跳ねて伸びる。体積は保ったまま。" },
+  { id: "member", term: "会員登録", def: "登録は無料です。メールアドレスだけで始められます。" },
+  { id: "shipping", term: "送料", def: "全国一律600円。5,000円以上のご注文は無料です。" },
+  { id: "arrival", term: "お届け日", def: "ご注文から2〜4日でお届けします。日時の指定もできます。" },
+  { id: "payment", term: "お支払い", def: "カード、コンビニ払い、代金引換が使えます。" },
+  { id: "return", term: "返品と交換", def: "届いてから7日以内なら、未使用の品をお受けします。" },
+  { id: "gift", term: "ギフト包装", def: "1点300円で箱とリボンをおかけします。" },
+  { id: "receipt", term: "領収書", def: "購入履歴から、いつでも発行できます。" },
+  { id: "contact", term: "お問い合わせ", def: "平日10時から17時まで、メールで承ります。" },
 ];
-const INDEX = ["easing", "keyframe", "overshoot", "stagger", "squash"];
+const INDEX = ["shipping", "payment", "return", "receipt", "contact"];
 
 // 出典(paligan.com の glossary-target)の引く区間の緩急
 const EASE_OUT = "cubic-bezier(.16, 1, .3, 1)";
@@ -87,7 +87,7 @@ export default function TargetHighlight({ params }: { params: ParamValues }) {
   // 開いた直後に1回だけ見本を光らせる(操作前の画が止まらないように)
   useEffect(() => {
     if (reduce) return;
-    const t = window.setTimeout(() => jump("overshoot"), 500);
+    const t = window.setTimeout(() => jump("return"), 500);
     return () => window.clearTimeout(t);
   }, [jump, reduce]);
 
@@ -97,7 +97,6 @@ export default function TargetHighlight({ params }: { params: ParamValues }) {
       className={styles.targetStage}
     >
       <nav className={styles.index}>
-        <p className={styles.label}>Index</p>
         {INDEX.map((id) => {
           const e = ENTRIES.find((x) => x.id === id)!;
           return (
@@ -108,14 +107,13 @@ export default function TargetHighlight({ params }: { params: ParamValues }) {
               onClick={() => jump(id)}
             >
               <i className={styles.dot} aria-hidden />
-              Go to {e.term}
+              {e.term}
             </button>
           );
         })}
       </nav>
 
       <div className={styles.list} ref={listRef}>
-        <p className={styles.label}>Glossary</p>
         {ENTRIES.map((e) => (
           <article key={e.id} className={styles.entry} data-entry={e.id}>
             <h4 className={styles.term}>{e.term}</h4>

@@ -33,9 +33,9 @@ const ARROWS = {
 type ArrowKey = keyof typeof ARROWS;
 
 const ROWS: { label: string; arrow: ArrowKey }[] = [
-  { label: "Next entry", arrow: "right" },
-  { label: "Open the index", arrow: "upRight" },
-  { label: "Copy the prompt", arrow: "right" },
+  { label: "次の記事へ", arrow: "right" },
+  { label: "新しい画面で開く", arrow: "upRight" },
+  { label: "予約に進む", arrow: "right" },
 ];
 
 // 無操作が続いたら、上から順に1本ずつ自動で再生する(ms)

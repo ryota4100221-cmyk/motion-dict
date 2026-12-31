@@ -8,9 +8,9 @@ import styles from "./OpeningCrawl.module.css";
 
 // 流す本文。段落の粒度まで含めて「読ませる文章」でないと速度の是非が判断できない
 const PARAGRAPHS = [
-  "遠い昔、はるか彼方のブラウザで。",
-  "文章は奥へ倒れた面の上を等速に流れ、消失点へ吸い込まれて暗闇に溶けていく。傾きと消失点の距離だけで、同じ本文が叙事詩にも報告書にもなる。",
-  "読ませたいなら、まず速度を落とすこと。",
+  "遠い昔、はるか彼方の台所で。",
+  "ひとつのフライパンが、静かに目を覚ました。卵は割られ、パンは焼かれ、湯気は天井へのぼっていく。だれも起きてこない家で、朝の戦いが始まる。",
+  "急げ、味噌汁がさめる前に。",
 ];
 
 export default function OpeningCrawl({ params }: { params: ParamValues }) {
@@ -36,11 +36,9 @@ export default function OpeningCrawl({ params }: { params: ParamValues }) {
         {/* 消失点を持つ「宇宙」。overflow: clipで奥へ抜けた文字を切り落とす */}
         <div className={styles.space} style={vars} data-paused={paused ? "on" : "off"}>
           <div className={styles.crawl}>
-            <p className={styles.episode}>EPISODE XII</p>
+            <p className={styles.episode}>第12話</p>
             <h3 className={styles.title}>
-              THE VANISHING
-              <br />
-              POINT
+              朝ごはんの逆襲
             </h3>
             {PARAGRAPHS.map((text) => (
               <p key={text} className={styles.body}>
@@ -49,9 +47,6 @@ export default function OpeningCrawl({ params }: { params: ParamValues }) {
             ))}
           </div>
         </div>
-        <figcaption className={styles.caption}>
-          {paused ? "Paused" : "Crawling"} — tilt {params.tilt}deg / {params.duration}s
-        </figcaption>
       </figure>
     </DemoStage>
   );

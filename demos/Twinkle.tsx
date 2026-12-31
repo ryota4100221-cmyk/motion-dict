@@ -41,7 +41,7 @@ const STARS = Array.from({ length: MAX_STARS }, () => {
     x: rand() * 100,
     y: rand() * 100,
     // 小さい星を多く、大きい星を少なく。一様だと全体がのっぺりする
-    size: r < 0.55 ? 1 : r < 0.85 ? 2 : r < 0.96 ? 3 : 4,
+    size: r < 0.55 ? 2 : r < 0.85 ? 3 : r < 0.96 ? 5 : 7,
     offset: rand() * 2 - 1,
     phase: rand(),
     rest: 0.3 + rand() * 0.6,
@@ -89,7 +89,7 @@ export default function Twinkle({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage
-      hint="星空は自走 / ボタン: 周期を揃えた比較(NG)に切替"
+      hint="星空は自走 / ボタン: いっせいに光る悪い例と切替"
       className={styles.skyStage}
     >
       <div className={styles.sky} aria-hidden>
@@ -143,7 +143,7 @@ export default function Twinkle({ params }: { params: ParamValues }) {
         onClick={() => setSynced((s) => !s)}
         aria-pressed={synced}
       >
-        {synced ? "周期を揃えた(NG)" : "周期をばらした(OK)"}
+        {synced ? "いっせいに光る" : "ばらばらに光る"}
       </button>
     </DemoStage>
   );

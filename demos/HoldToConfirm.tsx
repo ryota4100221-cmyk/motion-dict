@@ -47,7 +47,7 @@ const CRACKS = ["M60 22 L56 44 L64 58 L57 76 L61 98", "M64 58 L80 52 L92 60", "M
 export default function HoldToConfirm({ params }: { params: ParamValues }) {
   const reduce = useReducedMotion();
   const [phase, setPhase] = useState<Phase>("idle");
-  const [note, setNote] = useState("Hold to unseal Folio 12");
+  const [note, setNote] = useState("長押しで、封をひらく");
   // 確定のたびに増やし、光の key に使って burst を頭から再生させる
   const [burstRun, setBurstRun] = useState(0);
 
@@ -79,7 +79,7 @@ export default function HoldToConfirm({ params }: { params: ParamValues }) {
     holdingRef.current = true;
     pressAtRef.current = nowRef.current;
     go("holding");
-    setNote("Keep holding…");
+    setNote("そのまま押して…");
   };
 
   const release = () => {
@@ -87,8 +87,8 @@ export default function HoldToConfirm({ params }: { params: ParamValues }) {
     holdingRef.current = false;
     if (phaseRef.current !== "holding") return;
     go("idle");
-    if (nowRef.current - pressAtRef.current < TAP_MS) setNote("Hold a little longer");
-    else setNote("Hold to unseal Folio 12");
+    if (nowRef.current - pressAtRef.current < TAP_MS) setNote("もう少し長く");
+    else setNote("長押しで、封をひらく");
   };
 
   useEffect(() => {
@@ -113,7 +113,7 @@ export default function HoldToConfirm({ params }: { params: ParamValues }) {
           if (n >= 1) {
             s = 0;
             go("idle");
-            setNote("Hold to unseal Folio 12");
+            setNote("長押しで、封をひらく");
             autoAtRef.current = time + IDLE_WAIT;
           }
         }
@@ -124,7 +124,7 @@ export default function HoldToConfirm({ params }: { params: ParamValues }) {
           pressAtRef.current = time;
           phaseRef.current = "holding";
           setPhase("holding");
-          setNote("Keep holding…");
+          setNote("そのまま押して…");
         }
         if (holdingRef.current) s = reduce ? 1 : Math.min(1, s + dt / (p.holdTime * 1000));
         else s = Math.max(0, s - dt / (p.drainTime * 1000));
@@ -133,7 +133,7 @@ export default function HoldToConfirm({ params }: { params: ParamValues }) {
           brokenAtRef.current = time;
           go("broken");
           setBurstRun((n) => n + 1);
-          setNote("Folio 12 unsealed");
+          setNote("ひらきました");
         }
       }
 
@@ -154,15 +154,14 @@ export default function HoldToConfirm({ params }: { params: ParamValues }) {
     <DemoStage hint="PC: 封蝋を押し続ける(Enter / Space でも可) / スマホ: 指で押したまま。途中で離すと戻る">
       <div ref={rootRef} className={styles.wrap} style={vars} data-phase={phase} data-reduce={reduce ? "" : undefined}>
         <div className={styles.letter} aria-hidden>
-          <span className={styles.folio}>Folio 12</span>
-          <span className={styles.rule} />
-          <span className={styles.rule} />
-          <span className={styles.ruleShort} />
+          <svg viewBox="0 0 380 220" className={styles.flap}>
+            <path d="M0 0 L190 122 L380 0" />
+          </svg>
         </div>
         <button
           type="button"
           className={styles.seal}
-          aria-label="Hold to unseal Folio 12"
+          aria-label="長押しで、封をひらく"
           onPointerDown={(e) => {
             if (e.button !== 0) return;
             e.currentTarget.setPointerCapture?.(e.pointerId);
@@ -190,8 +189,8 @@ export default function HoldToConfirm({ params }: { params: ParamValues }) {
           <svg className={styles.wax} viewBox="0 0 120 120" aria-hidden>
             <path className={styles.waxBody} d={WAX} />
             <circle className={styles.waxInner} cx="60" cy="60" r="33" />
-            <text className={styles.glyph} x="60" y="72" textAnchor="middle">
-              ¶
+            <text className={styles.glyph} x="60" y="71" textAnchor="middle">
+              封
             </text>
             {CRACKS.map((d, i) => (
               <path key={d} className={styles.crack} d={d} pathLength={1} data-late={i > 0 ? "" : undefined} />

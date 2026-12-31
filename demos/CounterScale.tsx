@@ -52,15 +52,11 @@ export default function CounterScale({ params }: { params: ParamValues }) {
 
           <span className={styles.window} style={vars}>
             <span className={styles.media} style={vars}>
-              {/* 画像は使わずCSSで作画する。中央の円が被写体で、縮尺の変化はこれで読む */}
-              <span className={styles.sun} />
-              <span className={styles.ridge} />
+              {/* 縮尺の変化は、写っている物の大きさで読む */}
+              <img className={styles.photo} src="/motion-dict/demo/photo-17.jpg" alt="" draggable={false} />
             </span>
           </span>
         </div>
-        <figcaption className={styles.caption}>
-          {locked ? "lock — 窓が開くだけ" : "counter — 窓は開き中身は引く"}
-        </figcaption>
       </figure>
     </DemoStage>
   );

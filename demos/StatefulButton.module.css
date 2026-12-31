@@ -11,21 +11,22 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 200px;
-  height: 52px;
+  width: 260px;
+  height: 76px;
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(232, 232, 232, 0.92);
+  background: #ffffff;
   color: var(--sumi);
   font: inherit;
-  font-size: 15px;
-  letter-spacing: 0.04em;
+  font-size: 24px;
+  letter-spacing: 0;
   cursor: pointer;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition: background-color 0.3s;
+  font-weight: 800;
 }
 
 .btn[aria-disabled="true"] {
@@ -47,8 +48,8 @@
 
 /* スピナー: 円全体を 2s で回し、弧の長さを 1.5s で伸縮させる(Wixのフォーム部品と同じ値) */
 .spinner {
-  width: 26px;
-  height: 26px;
+  width: 38px;
+  height: 38px;
   animation: rotate 2s linear infinite;
 }
 
@@ -67,11 +68,11 @@
 }
 
 .check {
-  width: 26px;
-  height: 26px;
+  width: 42px;
+  height: 42px;
   fill: none;
   stroke: var(--sumi);
-  stroke-width: 2.8;
+  stroke-width: 3.2;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
@@ -88,9 +89,10 @@
 
 .caption {
   margin: 0;
-  font-size: 12px;
-  letter-spacing: 0.12em;
-  color: rgba(232, 232, 232, 0.55);
+  font-size: 14px;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-weight: 700;
 }
 
 @keyframes fadeIn {

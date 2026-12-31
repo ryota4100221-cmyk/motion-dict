@@ -4,11 +4,8 @@
   display: grid;
   justify-items: center;
   align-content: center;
-  gap: 16px;
+  gap: 14px;
   width: 100%;
-  min-height: 300px;
-  /* 下はステージの操作ヒント(スマホでは2行)のぶん空ける */
-  padding: 0 0 40px;
 }
 
 .slip {
@@ -16,23 +13,19 @@
   align-items: baseline;
   gap: 12px;
   margin: 0;
-  padding: 6px 12px;
-  border: 1px dashed rgba(232, 232, 232, 0.28);
-  border-radius: 6px;
+  padding: 0;
 }
 
 .slipLabel {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: rgba(232, 232, 232, 0.55);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+  color: #d4d4d4;
 }
 
 .slipCode {
-  font-family: var(--font-mono), monospace;
-  font-size: 15px;
-  letter-spacing: 0.02em;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 19px;
+  font-weight: 800;
   color: var(--code-fg);
 }
 
@@ -49,11 +42,11 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: clamp(36px, 11vw, 48px);
-  height: clamp(46px, 14vw, 58px);
-  border: 1.5px solid rgba(232, 232, 232, 0.22);
-  border-radius: 10px;
-  background: rgba(232, 232, 232, 0.04);
+  width: clamp(36px, 11vw, 54px);
+  height: clamp(46px, 14vw, 66px);
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #222;
   transition: border-color 0.15s;
 }
 
@@ -90,8 +83,9 @@
 }
 
 .digit {
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(20px, 6vw, 26px);
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(22px, 7vw, 34px);
+  font-weight: 800;
   line-height: 1;
   color: var(--code-fg);
   will-change: transform;
@@ -126,16 +120,16 @@
   align-items: center;
   justify-content: center;
   gap: 8px;
-  font-size: 15px;
-  letter-spacing: 0.04em;
+  font-size: 26px;
+  font-weight: 800;
   color: var(--ai);
   pointer-events: none;
   animation: otpVerified 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
 
 .check {
-  width: 22px;
-  height: 22px;
+  width: 34px;
+  height: 34px;
   fill: none;
   stroke: var(--ai);
   stroke-width: 2.6;
@@ -146,8 +140,10 @@
 .status {
   margin: 0;
   min-height: 1.4em;
-  font-size: 13px;
-  color: rgba(232, 232, 232, 0.7);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
 }
 
 .wrap[data-phase="error"] .status {
@@ -167,13 +163,14 @@
 }
 
 .btn {
-  padding: 7px 14px;
+  padding: 9px 20px;
   font: inherit;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(232, 232, 232, 0.3);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #fff;
+  background: #333;
+  border: 0;
   border-radius: 999px;
   cursor: pointer;
   touch-action: manipulation;

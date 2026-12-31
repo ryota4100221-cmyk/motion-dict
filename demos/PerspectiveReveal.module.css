@@ -20,43 +20,23 @@
 
 .card {
   flex: none;
-  height: 112px;
+  height: 220px;
   /* 下辺を軸に「床から起き上がる」ように見せる */
   transform-origin: center bottom;
-  border: 1px solid rgba(212, 212, 212, 0.18);
-  border-radius: 4px;
-  background: rgba(212, 212, 212, 0.05);
-  padding: 18px 20px;
+  border-radius: 18px;
+  background: #1c1c1c center / cover;
+  padding: 20px 26px;
   display: flex;
-  flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-end;
   transition-property: opacity, transform;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 .cardLabel {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-}
-
-.cardLabel::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ai);
-  margin-right: 10px;
-  vertical-align: 1px;
-}
-
-.cardLine {
-  display: block;
-  height: 6px;
-  width: 60%;
-  border-radius: 3px;
-  background: rgba(212, 212, 212, 0.14);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
 }

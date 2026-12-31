@@ -25,6 +25,7 @@
   color: var(--ai);
   /* 反射ごとのhue-rotateとtranslateはJSが直接書き込む */
   will-change: transform, filter;
+  container-type: inline-size;
 }
 
 /* reduced-motion時の静止位置。JSはループを回さないのでtransformは空いている */
@@ -40,15 +41,18 @@
   justify-content: center;
   width: 100%;
   height: 100%;
-  border: 1px solid currentColor;
   border-radius: 50%;
   font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-indent: 0.24em;
-  color: currentColor;
+  font-size: 24cqw;
+  font-weight: 800;
+  letter-spacing: 0;
   transform-origin: center;
+  background: currentColor;
+}
+
+/* 塗りの上の字。色は地の黒で抜く */
+.word {
+  color: var(--sumi);
 }
 
 /* コーナーヒットの祝福。倍率はJSが --pop-scale で渡す */
@@ -68,14 +72,15 @@
 
 .readout {
   position: absolute;
-  top: 14px;
+  top: 12px;
   left: 16px;
   margin: 0;
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.45);
+  font-size: 11px;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.7);
   pointer-events: none;
+  font-weight: 700;
 }
 
 @media (prefers-reduced-motion: reduce) {

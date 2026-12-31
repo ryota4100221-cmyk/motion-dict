@@ -79,7 +79,9 @@ export default function PullCordSwitch({ params }: { params: ParamValues }) {
 
   const onPointerMove = (e: PointerEvent<HTMLButtonElement>) => {
     if (startYRef.current === null) return;
-    const d = Math.max(0, Math.min(maxPull, e.clientY - startYRef.current));
+    // 親に zoom が掛かっていても、紐が指と同じだけ動くように割り戻す
+    const z = e.currentTarget.getBoundingClientRect().width / e.currentTarget.offsetWidth || 1;
+    const d = Math.max(0, Math.min(maxPull, (e.clientY - startYRef.current) / z));
     if (d > DRAG_SLOP) draggedRef.current = true;
     setPull(d);
     if (d >= fireAt && !pulledRef.current) {
@@ -121,14 +123,13 @@ export default function PullCordSwitch({ params }: { params: ParamValues }) {
       hint="PC: 紐をつかんで下へ引く（クリック・Enterでも1回引く） / スマホ: 紐を下へスワイプ"
       className={styles.pullStage}
     >
-      {/* 照らされる卓上(photo-10)。写真は舞台いっぱい・色は付けない */}
+      {/* 照らされる卓上(photo-07)。写真は舞台いっぱい・色は付けない */}
       <div className={styles.photo} data-md-bleed="" aria-hidden />
       <div className={lit ? `${styles.shade} ${styles.off}` : styles.shade} style={reduce ? { transition: "none" } : undefined} aria-hidden />
       <div className={lit ? `${styles.glow} ${styles.on}` : styles.glow} style={reduce ? { transition: "none" } : undefined} aria-hidden />
 
       <div className={styles.caption}>
-        <p className={styles.folio}>Plate 14 · Reading lamp</p>
-        <p className={styles.state}>{lit ? "Lights on" : "Lights off"}</p>
+        <p className={styles.state}>{lit ? "点灯中" : "消灯中"}</p>
         <p className={styles.sub}>{lit ? "カチッ。もう一度引くと消える" : "紐をぐいっと引くと点く"}</p>
       </div>
 
@@ -136,7 +137,7 @@ export default function PullCordSwitch({ params }: { params: ParamValues }) {
         type="button"
         role="switch"
         aria-checked={lit}
-        aria-label="Pull the cord"
+        aria-label="紐を引いて明かりをつける"
         className={cordClass}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
@@ -152,7 +153,7 @@ export default function PullCordSwitch({ params }: { params: ParamValues }) {
           </span>
         </span>
         <span className={styles.label} aria-hidden>
-          Pull the cord
+          引く
         </span>
       </button>
     </DemoStage>

@@ -1,10 +1,13 @@
 .word {
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(32px, 8vw, 56px);
+  --u: min(1px, calc(100vw / 720));
+  font-size: calc(128 * var(--u));
+  font-weight: 800;
+  line-height: 1.2;
   letter-spacing: 0.5em;
   margin-right: -0.5em;
-  margin-bottom: 36px;
-  color: var(--code-fg);
+  margin-bottom: calc(64 * var(--u));
+  color: #fff;
   opacity: 0;
   white-space: nowrap;
   cursor: default;
@@ -12,22 +15,25 @@
 }
 
 .playBtn {
+  --u: min(1px, calc(100vw / 720));
   position: absolute;
-  bottom: 36px;
+  bottom: calc(44 * var(--u));
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 22px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: calc(19 * var(--u));
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--sumi);
+  background: var(--paper);
+  border: 0;
+  border-radius: 999px;
+  padding: calc(11 * var(--u)) calc(28 * var(--u));
   cursor: pointer;
-  transition: border-color 0.2s;
+  white-space: nowrap;
+  transition: background 0.2s;
 }
 
 .playBtn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
+  background: #d4d4d4;
 }

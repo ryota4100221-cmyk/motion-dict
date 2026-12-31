@@ -25,20 +25,14 @@ const AUTO_AFTER = 2500; // 最後に押してからこの時間が経つと自�
 const SWEEP = 2600; // 自走で1行をなぞる時間(ms)。観察元の初回デモと同じ
 const REST = 1300; // なぞり終えてから次の行までレンズを閉じておく時間(ms)
 const ARC = 18; // なぞる途中で上へふくらませる量(px)
-// 自走でなぞる行(カードの高さに対する割合)。見出し→本文→画像の順に覗く
-const ROWS = [0.3, 0.5, 0.72];
+// 自走でなぞる行(カードの高さに対する割合)。見出し→写真→ボタンの順に覗く
+const ROWS = [0.3, 0.55, 0.78];
 
 // 表と裏で同じ並びを使う。裏だけが寸法のラベルを持つ
 const BLOCKS = [
-  { key: "eyebrow", text: "CASE 07", note: "label 11px / 0.14em" },
-  { key: "title", text: "見えない設計を、見る。", note: "h3 22/28px" },
-  {
-    key: "body",
-    text: "文字の大きさ、行の長さ、余白の比率。仕上がった画面の裏には、決めた数字が残っている。",
-    note: "p 13/20px · 27字/行",
-  },
-  { key: "media", text: "", note: "img 356×52 · r 6px" },
-  { key: "button", text: "詳しく見る", note: "button 34px" },
+  { key: "title", text: "くらげの水族館", note: "文字 40px・太字" },
+  { key: "media", text: "", note: "写真 角丸 14px" },
+  { key: "button", text: "チケットを買う", note: "ボタン 高さ 52px" },
 ] as const;
 
 type Pointer = {
@@ -58,7 +52,6 @@ export default function XrayLens({ params }: { params: ParamValues }) {
   const cardRef = useRef<HTMLDivElement>(null);
   const backRef = useRef<HTMLDivElement>(null);
   const ringRef = useRef<HTMLDivElement>(null);
-  const coordRef = useRef<HTMLSpanElement>(null);
   const paramsRef = useRef(params);
   // イベントでは座標と押下状態を保存するだけ。判定と描画は rAF 側で行う
   const pointerRef = useRef<Pointer>({
@@ -91,7 +84,6 @@ export default function XrayLens({ params }: { params: ParamValues }) {
       const card = cardRef.current;
       const back = backRef.current;
       const ring = ringRef.current;
-      const coord = coordRef.current;
       if (!card || !back || !ring) return;
 
       const { radius, follow, open, hold } = paramsRef.current;
@@ -156,7 +148,6 @@ export default function XrayLens({ params }: { params: ParamValues }) {
       ring.style.opacity = show ? "1" : "0";
       ring.style.width = ring.style.height = `${(r * 2).toFixed(1)}px`;
       ring.style.transform = `translate3d(${(x - r).toFixed(1)}px, ${(y - r).toFixed(1)}px, 0)`;
-      if (coord && show) coord.textContent = `x ${Math.round(x)}  y ${Math.round(y)}`;
     });
   }, [reduce]);
 
@@ -240,7 +231,6 @@ export default function XrayLens({ params }: { params: ParamValues }) {
         <div ref={ringRef} className={styles.ring} aria-hidden>
           <span className={styles.crossX} />
           <span className={styles.crossY} />
-          <span ref={coordRef} className={styles.coord} />
         </div>
       </div>
     </DemoStage>

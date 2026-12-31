@@ -24,7 +24,7 @@ function useReducedMotion(): boolean {
 // content/letter-spacing-hover.ts の ease options と同順
 const EASINGS = ["linear", "cubic-bezier(0.16, 1, 0.3, 1)", "ease-in-out"];
 
-const LINKS = ["Index", "Entries", "Glossary", "Colophon"];
+const LINKS = ["お部屋", "お料理", "温泉"];
 
 // 実ポインタが離れてからアイドル巡回を再開するまで(ms)と、開ききってから次へ送るまで(ms)
 const IDLE_AFTER = 1600;
@@ -136,16 +136,13 @@ export default function LetterSpacingHover({ params }: { params: ParamValues }) 
           })}
           {/* 行の末尾に居座る静止要素。字間が押し広げた分そのまま右へ流される */}
           <span className={styles.badge} ref={badgeRef}>
-            EN
+            予約
           </span>
         </nav>
-        {/* 静止状態の行末に引いた動かない基準線。none だと EN がここから外れる */}
+        {/* 静止状態の行末に引いた動かない基準線。none だと予約ボタンがここから外れる */}
         {restEnd !== null && (
           <span className={styles.guide} style={{ left: `${restEnd}px` }} />
         )}
-        <span className={styles.caption}>
-          {["none — 隣を押す", "trailing — 末尾だけ打ち消す", "full — 外形を固定"][mode]}
-        </span>
       </div>
     </DemoStage>
   );

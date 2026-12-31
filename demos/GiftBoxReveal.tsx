@@ -136,8 +136,7 @@ export default function GiftBoxReveal({ params }: { params: ParamValues }) {
             </svg>
           </button>
           <div className={styles.body}>
-            <p className={styles.head}>JOIN THE CLUB</p>
-            <p className={styles.sub}>特典はメンバー登録のあとで</p>
+            <p className={styles.head}>会員登録のお礼です</p>
             <span className={styles.cta} aria-hidden>
               開けてみる
             </span>

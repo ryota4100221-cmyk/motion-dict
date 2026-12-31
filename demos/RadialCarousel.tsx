@@ -8,20 +8,20 @@ import styles from "./RadialCarousel.module.css";
 
 // リング上の見出し。countの最大値ぶん用意しておき、先頭からcount個だけ使う
 const WORDS = [
-  "HOVER",
-  "SCROLL",
-  "TEXT",
-  "TRANSITION",
-  "MEDIA",
-  "UI",
-  "LOADING",
-  "EASING",
-  "TIMING",
-  "INDEX",
-  "GLOSSARY",
-  "PROMPT",
-  "NOTES",
-  "COLOPHON",
+  "いちご",
+  "みかん",
+  "ぶどう",
+  "もも",
+  "りんご",
+  "メロン",
+  "すいか",
+  "バナナ",
+  "レモン",
+  "キウイ",
+  "なし",
+  "さくらんぼ",
+  "マンゴー",
+  "ざくろ",
 ];
 
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
@@ -144,7 +144,6 @@ export default function RadialCarousel({ params }: { params: ParamValues }) {
                   }}
                   onClick={() => focus(i)}
                 >
-                  <span className={styles.num}>{String(i + 1).padStart(2, "0")}</span>
                   {word}
                 </button>
               </div>

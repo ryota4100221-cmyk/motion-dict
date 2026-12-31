@@ -1,18 +1,26 @@
+/* 高さを舞台(%)から取り、幅は16:9で決める。data-md-bleed で録画台本の zoom から外す */
 .card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 78%;
+  aspect-ratio: 16 / 9;
+  max-width: calc(100% - 32px);
   margin: 0;
+  transform: translate(-50%, -50%);
   cursor: default;
   user-select: none;
 }
 
 .frame {
   position: relative;
-  width: min(240px, 64vw);
-  aspect-ratio: 16 / 9;
-  border-radius: 2px;
+  width: 100%;
+  height: 100%;
+  border-radius: 16px;
   overflow: hidden;
 }
 
-/* 写真(/demo/photo-14.jpg・本を読む人。写真はモノクロなので、ホバーで外れるのはライムの色被せ) */
+/* 写真(photo-06.jpg・水色のワゴン車)。白黒＋ライムの色被せが、ホバーで元の色に戻る */
 .img {
   width: 100%;
   height: 100%;
@@ -39,34 +47,4 @@
 
 .cardActive .overlay {
   opacity: 0;
-}
-
-.caption {
-  margin-top: 10px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
-}
-
-/* r7（2026-10-25）：カードのまま大きく。舞台の高さの66%（旧版は幅240pxで舞台の約2割）。
-   高さを舞台(%)から取り、幅は16:9で決める。data-md-bleed で録画台本の zoom から外す */
-.card {
-  position: absolute;
-  left: 50%;
-  top: 47%;
-  height: 66%;
-  aspect-ratio: 16 / 9;
-  max-width: calc(100% - 32px);
-  transform: translate(-50%, -50%);
-}
-.frame {
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-}
-.caption {
-  position: absolute;
-  top: 100%;
-  left: 0;
 }

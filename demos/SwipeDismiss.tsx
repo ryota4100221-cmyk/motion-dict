@@ -22,14 +22,14 @@ function useReducedMotion(): boolean {
 }
 
 const CARDS = [
-  { from: "Aoi Tanaka", body: "見積もりの件、明日までに返します" },
-  { from: "Deploy Bot", body: "main へのビルドが成功しました" },
-  { from: "Ren Kobayashi", body: "ラフ2案、フォルダに入れました" },
-  { from: "Calendar", body: "15:00 からレビューが始まります" },
-  { from: "Mika Sato", body: "撮影のロケハン写真を共有します" },
+  { from: "宅配便", body: "荷物が届きました" },
+  { from: "カレンダー", body: "15時から打ち合わせ" },
+  { from: "図書館", body: "予約の本が用意できました" },
+  { from: "お母さん", body: "写真、ありがとう" },
+  { from: "天気", body: "夕方から雨が降ります" },
 ];
 
-const CARD_W = 268; // .card の width と一致させる(飛び去り距離の基準)
+const CARD_W = 460; // .card の width と一致させる(飛び去り距離の基準)
 const STACK = 3; // 同時に見せる枚数
 const TILT = 6; // しきい値ぶん引いたときの傾き(deg)
 const FADE = 0.28; // しきい値ぶん引いたときに落ちる不透明度(下の札が透けて字が重ならない範囲)
@@ -101,7 +101,7 @@ export default function SwipeDismiss({ params }: { params: ParamValues }) {
       const tag = tagRef.current;
       if (tag) {
         const armed = Math.abs(dx) >= threshold;
-        tag.textContent = armed ? "RELEASE TO DISMISS" : "KEEP DRAGGING";
+        tag.textContent = armed ? "離すと消える" : "もう少し引く";
         tag.dataset.armed = armed ? "on" : "off";
         tag.style.opacity = String(Math.min(1, over * 1.2));
       }
@@ -225,15 +225,10 @@ export default function SwipeDismiss({ params }: { params: ParamValues }) {
     <DemoStage hint="PC: カードを左右にドラッグして離す / スマホ: 横にスワイプ（放置中は自動で実演）">
       <div className={styles.field}>
         <span ref={tagRef} className={styles.tag} data-armed="off" aria-hidden>
-          KEEP DRAGGING
+          もう少し引く
         </span>
 
         <div className={styles.stack}>
-          <span
-            className={styles.guide}
-            style={{ ["--edge" as string]: `${threshold}px` }}
-            aria-hidden
-          />
           {Array.from({ length: STACK }, (_, i) => {
             const card = CARDS[(top + i) % CARDS.length];
             const front = i === 0;
@@ -252,7 +247,7 @@ export default function SwipeDismiss({ params }: { params: ParamValues }) {
                   front
                     ? undefined
                     : {
-                        transform: `translateY(${i * 13}px) scale(${1 - i * 0.055})`,
+                        transform: `translateY(${i * 24}px) scale(${1 - i * 0.055})`,
                         opacity: 1 - i * 0.42,
                         zIndex: STACK - i,
                       }

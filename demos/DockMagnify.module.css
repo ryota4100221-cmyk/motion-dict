@@ -3,32 +3,29 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  width: min(420px, 92vw);
-  padding: 56px 0 20px;
+  padding: 56px 24px 20px;
 }
 
 .dock {
   display: flex;
   align-items: flex-end;
-  gap: 8px;
-  padding: 8px 10px;
-  border: 1px solid rgba(232, 232, 232, 0.16);
-  border-radius: var(--radius);
-  background: rgba(232, 232, 232, 0.06);
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 16px;
+  background: #242424;
 }
 
 .item {
   flex: none;
-  width: 32px;
-  height: 32px;
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
-  border-radius: var(--radius);
-  background: rgba(232, 232, 232, 0.14);
-  color: rgba(232, 232, 232, 0.72);
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  line-height: 1;
+  border-radius: 10px;
+  /* 膨らんで重なったときも1枚ずつ見分けられるよう、台と同じ色で縁を取る */
+  box-shadow: 0 0 0 1.5px #242424;
+  background: #fff;
+  color: #0a0a0a;
   /* 底辺を揃えたまま上へせり出させる */
   transform-origin: bottom center;
   /* 動かすのは transform だけ。width/height を動かすと列全体にリフローが波及する */
@@ -36,10 +33,23 @@
   will-change: transform;
 }
 
+.item svg {
+  width: 62%;
+  height: 62%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.item:nth-child(4n + 1) {
+  background: var(--ai);
+}
+
 /* reduced-motion時は拡大の代わりに、指している1つをここで示す */
 .item[data-near="1"] {
-  background: rgba(232, 232, 232, 0.36);
-  color: var(--code-fg);
+  background: var(--ai);
 }
 
 @media (prefers-reduced-motion: reduce) {

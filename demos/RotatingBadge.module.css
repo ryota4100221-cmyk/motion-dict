@@ -15,19 +15,23 @@
 }
 
 .ringText {
-  font-family: var(--font-mono), monospace;
-  font-size: 8.5px;
-  letter-spacing: 0.02em;
-  fill: var(--code-fg);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 11.5px;
+  font-weight: 800;
+  fill: #fff;
 }
 
 /* 中央の静止したスクロールサイン */
-.arrow {
-  font-family: var(--font-sans), sans-serif;
-  font-size: 15px;
+.core {
   fill: var(--ai);
-  text-anchor: middle;
-  dominant-baseline: central;
+}
+
+.arrow {
+  fill: none;
+  stroke: #0a0a0a;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 @keyframes spin {

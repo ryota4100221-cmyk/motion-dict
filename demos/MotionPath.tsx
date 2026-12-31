@@ -21,22 +21,22 @@ function useReducedMotion(): boolean {
 
 // ステージ内座標(offset-pathのpath座標系=コンテナ左上原点)。
 // 全要素が同じ始点から発火し、右側へ扇状に着地する。
-const STAGE_W = 300;
-const STAGE_H = 260;
-const START = { x: 52, y: 206 };
+const STAGE_W = 400;
+const STAGE_H = 236;
+const START = { x: 34, y: 206 };
 const COUNT = 5;
-const END_X = 244;
-const END_Y0 = 52;
-const END_GAP = 30;
+const END_X = 360;
+const END_Y0 = 26;
+const END_GAP = 45;
 
 // 始点→終点の2次ベジェをpath文字列で返す。
 // 制御点は中点を垂直方向にcurveだけ持ち上げた点。curve=0なら中点が線上に乗り直線になる。
-function pathFor(endY: number, curve: number): string {
+function arcTo(endY: number, curve: number): string {
   const mx = (START.x + END_X) / 2;
   const my = (START.y + endY) / 2;
   const cx = mx;
   const cy = my - curve;
-  return `path("M ${START.x} ${START.y} Q ${cx} ${cy} ${END_X} ${endY}")`;
+  return `M ${START.x} ${START.y} Q ${cx} ${cy} ${END_X} ${endY}`;
 }
 
 export default function MotionPath({ params }: { params: ParamValues }) {
@@ -55,7 +55,7 @@ export default function MotionPath({ params }: { params: ParamValues }) {
       if (!el) return;
       const endY = END_Y0 + i * END_GAP;
       // 軌道と接線追従はスタイルで、進む位置(offset-distance)はWAAPIで動かす
-      el.style.offsetPath = pathFor(endY, params.curve);
+      el.style.offsetPath = `path("${arcTo(endY, params.curve)}")`;
       el.style.offsetRotate = rotate ? "auto" : "0deg";
 
       // reduced-motion: パス移動をやめ、終点でフェードインだけ
@@ -98,6 +98,12 @@ export default function MotionPath({ params }: { params: ParamValues }) {
           }
         }}
       >
+        {/* 通り道の点線。止まって見ても弧を描いて届くことが分かる */}
+        <svg className={styles.trails} width={STAGE_W} height={STAGE_H} aria-hidden>
+          {Array.from({ length: COUNT }, (_, i) => (
+            <path key={i} d={arcTo(END_Y0 + i * END_GAP, params.curve)} />
+          ))}
+        </svg>
         {/* 着地の目印。並ぶ先が見えると«流れ»の着地が読みやすい */}
         <div
           className={styles.targets}

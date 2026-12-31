@@ -111,7 +111,7 @@ export default function FlickerOn({ params }: { params: ParamValues }) {
           className={styles.sign}
           style={{ "--glow": `${params.glow}px` } as CSSProperties}
         >
-          OPEN
+          営業中
         </div>
       </div>
     </DemoStage>

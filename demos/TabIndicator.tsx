@@ -6,7 +6,8 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./TabIndicator.module.css";
 
-const TABS = ["Home", "Works", "About"];
+const TABS = ["おすすめ", "新着", "保存済み"];
+const PHOTOS = ["16", "03", "15"];
 
 const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -65,9 +66,16 @@ export default function TabIndicator({ params }: { params: ParamValues }) {
             />
           </span>
         </div>
-        <div className={styles.panel}>
-          <span className={styles.panelIndex}>0{active + 1}</span>
-          {TABS[active]}
+        <div className={styles.panel} aria-hidden>
+          {PHOTOS.map((n, i) => (
+            <span
+              key={n}
+              style={{
+                backgroundImage: `url("/motion-dict/demo/photo-${n}.jpg")`,
+                opacity: i === active ? 1 : 0,
+              }}
+            />
+          ))}
         </div>
       </div>
     </DemoStage>

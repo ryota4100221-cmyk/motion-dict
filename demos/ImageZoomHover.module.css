@@ -8,7 +8,7 @@
 .frame {
   width: min(240px, 64vw);
   aspect-ratio: 16 / 9;
-  border-radius: 2px;
+  border-radius: 16px;
   overflow: hidden;
 }
 
@@ -26,10 +26,11 @@
 
 .caption {
   margin-top: 10px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
 }
 
 /* r7（2026-10-25）：カードのまま大きく。舞台の高さの66%（旧版は幅240pxで舞台の約2割）。
@@ -37,8 +38,8 @@
 .card {
   position: absolute;
   left: 50%;
-  top: 47%;
-  height: 66%;
+  top: 45%;
+  height: 76%;
   aspect-ratio: 16 / 9;
   max-width: calc(100% - 32px);
   transform: translate(-50%, -50%);

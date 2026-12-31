@@ -20,7 +20,7 @@ function useReducedMotion(): boolean {
 }
 
 // 先頭が突き手、残りが順に押される側
-const TABS = ["Index", "Glossary", "Folio", "Plate", "Colophon"];
+const TABS = ["ホーム", "新着", "本", "道具", "店舗"];
 
 // 出典(stevenatallah.com の nudge-push / nudge-receive)を distance=8px で割った比。
 // 突き手：40% で身を引き(-8)、50% で前へ(+6)、70% で余韻(+2)
@@ -89,25 +89,19 @@ export default function KnockOnNudge({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage
-      hint={`${interval}秒ごとに自動で突く / PC: Knock again をクリック / スマホ: タップ`}
+      hint={`${interval}秒ごとに自動で突く / PC: 「もう一度」をクリック / スマホ: タップ`}
       className={styles.knockStage}
     >
-      <div className={styles.caption}>
-        <p className={styles.folio}>Folio 07 · Knock-on nudge</p>
-        <p className={styles.sub}>コツン。先頭の勢いが隣へ伝わる</p>
-      </div>
-
       <div className={styles.row} ref={rowRef}>
         {TABS.map((t, i) => (
           <span key={t} className={i === 0 ? `${styles.tab} ${styles.striker}` : styles.tab}>
-            {i === 0 && <i className={styles.mark} aria-hidden />}
             {t}
           </span>
         ))}
       </div>
 
       <button type="button" className={styles.again} onClick={onKnock} disabled={reduce}>
-        Knock again
+        もう一度
       </button>
     </DemoStage>
   );

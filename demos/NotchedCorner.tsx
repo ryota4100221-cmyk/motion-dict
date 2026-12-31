@@ -7,7 +7,7 @@ import { addTick } from "@/lib/raf";
 import type { ParamValues } from "@/lib/types";
 import styles from "./NotchedCorner.module.css";
 
-const CHIPS = ["Overview", "Specs", "Access"];
+const CHIPS = ["プラン", "料金", "アクセス"];
 
 const ALL_CORNERS = ["tl", "tr", "br", "bl"] as const;
 
@@ -114,7 +114,6 @@ export default function NotchedCorner({ params }: { params: ParamValues }) {
   return (
     <DemoStage hint="PC: チップにホバー / クリックで選択 / スマホ: タップ">
       <div className={styles.panel}>
-        <span className={styles.caption}>SECTOR / 07</span>
         <div className={styles.row}>
           {CHIPS.map((label, i) => {
             const on = i === active || i === hovered;

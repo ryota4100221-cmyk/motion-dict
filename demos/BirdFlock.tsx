@@ -118,10 +118,12 @@ export default function BirdFlock({ params }: { params: ParamValues }) {
     const rect = e.currentTarget.getBoundingClientRect();
     // キーボード(Enter / Space)は座標が無いので、空の右寄りの真ん中から放つ
     if (e.detail === 0) {
-      releaseAt(rect.width * 0.75, rect.height * 0.45);
+      releaseAt(e.currentTarget.clientWidth * 0.75, e.currentTarget.clientHeight * 0.45);
       return;
     }
-    releaseAt(e.clientX - rect.left, e.clientY - rect.top);
+    // 舞台ごと拡大されていても、空の中の座標に直す
+    const z = rect.width / e.currentTarget.offsetWidth || 1;
+    releaseAt((e.clientX - rect.left) / z, (e.clientY - rect.top) / z);
   };
 
   // 飛び去り終えた群れを DOM から外す(羽ばたきは infinite なので終わりは飛行の1本だけ)
@@ -139,7 +141,7 @@ export default function BirdFlock({ params }: { params: ParamValues }) {
           ref={skyRef}
           type="button"
           className={styles.sky}
-          aria-label="Release a flock of birds"
+          aria-label="空に鳥の群れを放つ"
           onClick={onClick}
         >
           {flocks.map((f) => (
@@ -175,14 +177,8 @@ export default function BirdFlock({ params }: { params: ParamValues }) {
           ))}
         </button>
 
-        <div className={styles.horizon}>
-          <span className={styles.label}>Plate 12</span>
-          <span className={styles.label}>Entry — bird flock</span>
-        </div>
-
         <p className={styles.status} aria-live="polite">
-          <span className={`${styles.mark} ${flocks.length ? styles.markOn : ""}`} aria-hidden />
-          {last ? `${last.birds.length} birds in the sky` : "Tap the sky to release a flock"}
+          {last ? `${last.birds.length}羽が飛んでいます` : ""}
         </p>
       </div>
     </DemoStage>

@@ -65,14 +65,14 @@ export default function TooltipPop({ params }: { params: ParamValues }) {
         onMouseLeave={leave}
         onTouchStart={() => setShown((s) => !s)}
       >
-        Hover intent
+        クーポン
         <span
           className={styles.tooltip}
           style={tipStyle}
           role="tooltip"
           aria-hidden={!shown}
         >
-          {delay.toFixed(2)}s 待ってから出る補足
+          今月末まで使えます
         </span>
       </span>
     </DemoStage>

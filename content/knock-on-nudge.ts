@@ -46,7 +46,7 @@ export const knockOnNudge: MotionEntry = {
   ],
   promptTemplate: `横に並んだタブ(5つ)に knock-on nudge(先頭が突いて、勢いが隣へ順に伝わる玉突き)を実装してください。
 
-- きっかけ: 操作不要。表示から0.3s後に1回目を鳴らし、以後 setInterval で {{interval}}s ごとに自動で繰り返す。「Knock again」ボタンの click(タッチはタップ)でその場で鳴らし、間隔のタイマーもそこから数え直す。鳴らすたびに前の回のアニメーションは cancel して最初から
+- きっかけ: 操作不要。表示から0.3s後に1回目を鳴らし、以後 setInterval で {{interval}}s ごとに自動で繰り返す。「もう一度」ボタンの click(タッチはタップ)でその場で鳴らし、間隔のタイマーもそこから数え直す。鳴らすたびに前の回のアニメーションは cancel して最初から
 - タブは flex で gap 10px に並べ、先頭(突き手)だけにライムの小さな点を付ける
 - 突き手のキーフレーム(長さ {{duration}}s): 0% translateX(0) → 40% translateX(−{{distance}}px) → 50% translateX({{distance}} × 0.75 px) → 70% translateX({{distance}} × 0.25 px) → 100% translateX(0)
 - 押される側のキーフレーム(長さ {{duration}}s): 0%・30% translateX(0)(止まったまま) → 50% translateX({{distance}}px) → 70% translateX({{distance}} × 0.375 px) → 100% translateX(0)

@@ -23,8 +23,8 @@ function useReducedMotion(): boolean {
 
 // 目盛は0〜120の121本。majorEveryが4〜12のどれでも端まで割り切れる長さにしてある
 const TICKS = 121;
-const MINOR_H = 9; // 短い目盛の実寸(px)。CSS側の .line の height と一致させる
-const MAJOR_H = 18; // 長い目盛の実寸(px)。針元で短い目盛が到達する高さでもある
+const MINOR_H = 24; // 短い目盛の実寸(px)。CSS側の .line の height と一致させる
+const MAJOR_H = 50; // 長い目盛の実寸(px)。針元で短い目盛が到達する高さでもある
 
 const IDLE_WAIT = 1800; // この時間ドラッグが無ければ自走スイープに戻る
 const SWEEP_PERIOD = 11000; // 自走が左端→右端→左端を1往復する時間
@@ -77,7 +77,7 @@ export default function RulerScrubber({ params }: { params: ParamValues }) {
 
       const lines = lineRefs.current;
       for (let i = 0; i < TICKS; i++) {
-        if (i % majorEvery === 0) continue; // 長い目盛は常に18pxで据え置く
+        if (i % majorEvery === 0) continue; // 長い目盛は常にMAJOR_Hで据え置く
         const line = lines[i];
         if (!line) continue;
         const d = Math.abs(i * pitch - head);

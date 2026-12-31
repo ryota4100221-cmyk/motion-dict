@@ -151,23 +151,23 @@ export default function SquashStretch({ params }: { params: ParamValues }) {
         <div className={styles.lane}>
           <div className={styles.pit}>
             <div ref={okRef} className={`${styles.chip} ${styles.ok}`}>
-              JUMP
+              OK
             </div>
           </div>
           {/* 接地面。ここに落ちてくることが分かると潰れが読みやすい */}
           <div className={styles.ground} aria-hidden="true" />
-          <span className={styles.label}>体積保存あり(scaleX = 1 / scaleY)</span>
+          <span className={styles.label}>つぶれた分だけ広がる</span>
         </div>
 
         {/* 比較用。scaleX にも同じ値を掛けた「ただの拡大縮小」 */}
         <div className={styles.lane}>
           <div className={styles.pit}>
             <div ref={ngRef} className={`${styles.chip} ${styles.ng}`}>
-              JUMP
+              NG
             </div>
           </div>
           <div className={styles.ground} aria-hidden="true" />
-          <span className={styles.label}>一様スケール(scaleX = scaleY)</span>
+          <span className={styles.label}>ただの拡大と縮小</span>
         </div>
       </div>
     </DemoStage>

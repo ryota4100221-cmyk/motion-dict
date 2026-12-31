@@ -1,10 +1,10 @@
 .button {
   position: relative;
-  padding: 14px 34px;
-  border: 1px solid var(--sumi);
-  background: var(--paper);
-  color: var(--sumi);
-  border-radius: var(--radius);
+  padding: 17px 30px;
+  border: 0;
+  background: #fff;
+  color: #0a0a0a;
+  border-radius: 999px;
   cursor: pointer;
   user-select: none;
   /* 立ち上がりの速い硬質なカーブ(観察元と同じ)。ease-outでは当たりが柔らかくなりすぎる */
@@ -28,8 +28,10 @@
 }
 
 .label {
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
+  display: block;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
 }

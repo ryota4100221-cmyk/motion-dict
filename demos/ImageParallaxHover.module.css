@@ -7,30 +7,22 @@
 /* 枠は固定・overflow: clipではみ出しを切り落とす(hiddenと違いstickyを殺さない) */
 .frame {
   position: relative;
-  width: min(280px, 70vw);
+  width: min(370px, 70vw);
   aspect-ratio: 16 / 9;
-  border-radius: 2px;
+  border-radius: 14px;
   overflow: clip;
 }
 
-/* 写真(/demo/photo-13.jpg)。
+/* 写真(/demo/photo-02.jpg)。
    最大シフト量(28px)より広い32pxのブリードを敷いておく */
 .img {
   position: absolute;
   inset: -32px;
-  background-image: url("/motion-dict/demo/photo-13.jpg");
+  background-image: url("/motion-dict/demo/photo-02.jpg");
   background-size: cover;
   background-position: center;
   transform: translate(0, 0);
   transition-property: transform;
   transition-timing-function: ease-out;
   will-change: transform;
-}
-
-.caption {
-  margin-top: 10px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
 }

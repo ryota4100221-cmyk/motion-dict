@@ -50,24 +50,14 @@ function bayer(size: number): number[] {
 const MATRICES = [bayer(2), bayer(4), bayer(8)];
 const MATRIX_SIZES = [2, 4, 8];
 
-// 素材は写真(public/demo/photo-14.jpg)。同一オリジンなので getImageData でcanvasを汚さない。
-// 明るい曇り空・中間調の草地・暗い崖が並ぶので、粒の密度で濃さを出しているのが読める。
+// 素材は写真(public/demo/photo-03.jpg)。同一オリジンなので getImageData でcanvasを汚さない。
+// 青空のなだらかな階調と、観覧車の細い骨が並ぶので、粒の密度で濃さを出しているのが読める。
 // 枠と縦横比が違う分は cover で中央を切る
 function drawPhoto(ctx: CanvasRenderingContext2D, photo: HTMLImageElement, w: number, h: number) {
   const s = Math.max(w / photo.naturalWidth, h / photo.naturalHeight);
   const dw = photo.naturalWidth * s;
   const dh = photo.naturalHeight * s;
   ctx.drawImage(photo, (w - dw) / 2, (h - dh) / 2, dw, dh);
-  drawLabel(ctx, w, h);
-}
-
-// 文字は写真の上にも残す。べたの文字は「階調のない面」の対比として効く
-function drawLabel(ctx: CanvasRenderingContext2D, w: number, h: number) {
-  ctx.fillStyle = "#f2f2f2";
-  ctx.textAlign = "left";
-  ctx.textBaseline = "alphabetic";
-  ctx.font = `700 ${Math.round(h * 0.13)}px ui-sans-serif, system-ui, sans-serif`;
-  ctx.fillText("DITHER", w * 0.06, h * 0.94);
 }
 
 // 写真が読めるまでの代わりの絵。
@@ -107,8 +97,6 @@ function drawSource(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.lineTo(w, h);
   ctx.closePath();
   ctx.fill();
-
-  drawLabel(ctx, w, h);
 }
 
 export default function DitherDissolve({ params }: { params: ParamValues }) {
@@ -157,7 +145,7 @@ export default function DitherDissolve({ params }: { params: ParamValues }) {
       photoReady = true;
       readSource();
     };
-    photo.src = "/motion-dict/demo/photo-14.jpg";
+    photo.src = "/motion-dict/demo/photo-03.jpg";
 
     const resize = () => {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -296,7 +284,6 @@ export default function DitherDissolve({ params }: { params: ParamValues }) {
         <div className={styles.frame}>
           <canvas className={styles.canvas} ref={canvasRef} aria-hidden />
         </div>
-        <figcaption className={styles.caption}>source ← threshold → 1-bit</figcaption>
       </figure>
     </DemoStage>
   );

@@ -21,7 +21,7 @@ function useReducedMotion(): boolean {
 }
 
 // キャラクターの幅(px)。歩く距離 = 帯の内幅 - これ
-const WALKER = 72;
+const WALKER = 132;
 
 export default function PatrolWalk({ params }: { params: ParamValues }) {
   const reduce = useReducedMotion();
@@ -74,13 +74,13 @@ export default function PatrolWalk({ params }: { params: ParamValues }) {
     >
       <div className={`${styles.field} ${reduce ? styles.still : ""}`} style={vars}>
         <div className={styles.running} aria-hidden>
-          <span>Index</span>
+          <span>メニュー</span>
           <span className={styles.dot} />
-          <span>Glossary</span>
+          <span>猫の紹介</span>
           <span className={styles.dot} />
-          <span>Folio 12</span>
+          <span>ご予約</span>
           <span className={styles.dot} />
-          <span>Colophon</span>
+          <span>アクセス</span>
         </div>
 
         <div ref={bandRef} className={styles.band}>
@@ -105,7 +105,7 @@ export default function PatrolWalk({ params }: { params: ParamValues }) {
         </div>
 
         <p className={styles.caption}>
-          Patrol walk <span className={styles.sub}>— 端まで歩いて、くるりと振り向く</span>
+          看板猫が、店内を見回り中です。
         </p>
       </div>
     </DemoStage>

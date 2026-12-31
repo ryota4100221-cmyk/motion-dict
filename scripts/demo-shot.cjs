@@ -4,6 +4,15 @@ const { chromium } = require(process.env.HOME + "/projects/anime-demo/node_modul
 const fs = require("fs"), path = require("path");
 (async () => {
   const [out, ...slugs] = process.argv.slice(2);
+  // 同時に撮るのは3つまで（並行作業でMacが詰まり、動きがコマ落ちして見誤るため）。席＝8861〜8863番
+  const net = require("net");
+  for (let ok = false; !ok; ) {
+    for (const port of [8861, 8862, 8863]) {
+      ok = await new Promise((r) => { const v = net.createServer().once("error", () => r(false)).listen(port, "127.0.0.1", () => { v.unref(); r(true); }); });
+      if (ok) break;
+    }
+    if (!ok) await new Promise((r) => setTimeout(r, 500 + Math.random() * 500));
+  }
   const b = await chromium.launch({ channel: "chrome", args: ["--mute-audio"] });
   const rows = new Array(slugs.length); let k = 0;
   const work = async () => {
@@ -25,7 +34,7 @@ const fs = require("fs"), path = require("path");
       await p.close();
     }
   };
-  await Promise.all([work(), work(), work()]);
+  await Promise.all([work(), work()]);
   const pg = await b.newPage({ viewport: { width: 1840, height: 100 } });
   await pg.setContent(`<body style="margin:0;background:#c00;font:14px sans-serif;color:#fff">${rows.map((f, i) => f ? `<div style="display:flex;gap:4px;margin-bottom:4px;align-items:end">${f.map((x) => `<img width=490 src="data:image/png;base64,${x.toString("base64")}">`).join("")}<div>${slugs[i]}<br><img width=331 src="data:image/png;base64,${f[1].toString("base64")}"></div></div>` : `<p>${slugs[i]} 失敗</p>`).join("")}</body>`);
   await pg.screenshot({ path: path.resolve(out), fullPage: true });

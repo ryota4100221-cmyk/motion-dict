@@ -101,11 +101,11 @@ export default function CubeRoll({ params }: { params: ParamValues }) {
       >
         <div className={styles.cube} style={cubeStyle}>
           <div className={`${styles.face} ${styles.front}`}>
-            <span className={styles.label}>View entry</span>
+            <span className={styles.label}>席を予約</span>
           </div>
           <div className={`${styles.face} ${styles.back}`}>
             <span className={styles.label} style={backContentStyle}>
-              View entry ↗
+              席を予約
             </span>
           </div>
           <div className={`${styles.face} ${styles.side} ${styles.top}`} />

@@ -1,13 +1,13 @@
 .card {
   position: relative;
-  width: 200px;
-  padding: 26px 24px 22px;
+  width: 124px;
+  padding: 0 0 10px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  background: var(--paper);
+  gap: 2px;
+  background: #fff;
   color: var(--sumi);
-  border-radius: var(--radius);
+  border-radius: 12px;
   cursor: pointer;
   user-select: none;
   transition-property: transform;
@@ -15,14 +15,13 @@
   will-change: transform;
 }
 
-/* 影レイヤー: 薄く・大きく・翳りは下方向のみ。
-   黒いステージ上では alpha 0.1 は視認できないため濃いめにしている(明るい背景では0.1前後が目安) */
+/* 影レイヤー: 大きく・翳りは下方向のみ。一覧の小ささでも見えるよう濃いめ(実装では0.1〜0.2が目安) */
 .shadow {
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  box-shadow: 0 28px 56px -8px rgba(0, 0, 0, 0.55);
+  box-shadow: 0 18px 30px -4px rgba(0, 0, 0, 0.42);
   opacity: 0;
   transition-property: opacity;
   transition-timing-function: ease-out;
@@ -31,19 +30,41 @@
 }
 
 .title {
-  font-family: var(--font-mono), monospace;
-  font-size: 15px;
+  font-size: 12.5px;
   letter-spacing: 0.02em;
-}
-
-.rule {
-  height: 1px;
-  background: var(--line);
+  font-weight: 700;
+  padding: 7px 10px 0;
+  line-height: 1.4;
 }
 
 .meta {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 0.02em;
-  color: var(--sumi-soft);
+  color: #555;
+  padding: 0 10px;
+  line-height: 1.4;
+}
+
+.stage [data-md-hint] {
+  color: #555;
+}
+
+.floor {
+  position: absolute;
+  inset: 0;
+  background: #d9d9d9;
+}
+
+.row {
+  position: relative;
+  display: flex;
+  gap: 14px;
+}
+
+.photo {
+  display: block;
+  height: 126px;
+  border-radius: 12px 12px 0 0;
+  background-size: cover;
+  background-position: center;
 }

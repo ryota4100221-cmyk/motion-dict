@@ -9,8 +9,9 @@
   position: relative;
   overflow: hidden;
   height: 110px;
-  border: 1px solid rgba(212, 212, 212, 0.28);
-  background: transparent;
+  border: 0;
+  border-radius: 14px;
+  background: #1c1c1c;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -31,15 +32,23 @@
   pointer-events: none;
 }
 
-/* テキストは塗りより上。differenceで写真の明暗に対して自動反転させる */
+/* 写真の上でも白い字が読めるよう、薄い影を1枚はさむ */
+.fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.32);
+}
+
+/* テキストは塗りより上 */
 .label {
   position: relative;
   z-index: 2;
-  font-family: var(--font-mono), monospace;
-  font-size: 15px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 24px;
+  font-weight: 800;
   letter-spacing: 0.02em;
   color: var(--code-fg);
-  mix-blend-mode: difference;
   pointer-events: none;
 }
 

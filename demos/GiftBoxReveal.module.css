@@ -9,16 +9,16 @@
 .card {
   display: flex;
   flex-direction: column;
-  width: 220px;
-  border: 1px solid rgba(232, 232, 232, 0.24);
-  border-radius: 12px;
+  width: min(330px, 92%);
+  border-radius: 16px;
   overflow: hidden;
+  background: #1c1c1c;
 }
 
 .media {
   display: grid;
   place-items: center;
-  height: 150px;
+  height: 186px;
   padding: 0;
   border: 0;
   background: radial-gradient(
@@ -38,7 +38,7 @@
 
 .gift {
   display: block;
-  width: 124px;
+  width: 176px;
   height: auto;
   overflow: visible;
 }
@@ -98,36 +98,32 @@
 .body {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 14px 16px 16px;
+  gap: 4px;
+  padding: 12px 20px 18px;
 }
 
 .head {
   margin: 0;
   font-family: var(--font-mono), monospace;
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.92);
-}
-
-.sub {
-  margin: 0;
-  font-size: 11px;
-  color: rgba(232, 232, 232, 0.55);
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 0;
+  color: #fff;
+  text-align: center;
+  line-height: 1.4;
 }
 
 .cta {
   display: grid;
   place-items: center;
-  height: 30px;
+  height: 40px;
   margin-top: 6px;
   border-radius: 999px;
   background: var(--ai);
   color: #0a0a0a;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0;
   user-select: none;
 }
 

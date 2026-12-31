@@ -9,23 +9,23 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
   width: min(360px, 100%);
 }
 
 /* ボタン自体が切り抜きの枠。走り抜けた字はここで消え、左から戻る。hidden ではなく clip */
 .btn {
-  min-width: 260px;
-  padding: 16px 30px;
-  border: 1px solid rgba(232, 232, 232, 0.24);
+  min-width: 310px;
+  padding: 15px 30px;
+  border: 2px solid transparent;
   border-radius: 999px;
-  background: transparent;
+  background: #1c1c1c;
   overflow: clip;
   font-family: var(--font-sans), sans-serif;
-  font-size: 20px;
-  font-weight: 500;
+  font-size: 25px;
+  font-weight: 700;
   letter-spacing: 0.01em;
-  color: rgba(232, 232, 232, 0.62);
+  color: rgba(255, 255, 255, 0.82);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;

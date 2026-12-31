@@ -26,10 +26,10 @@ const IDLE_AFTER = 1800;
 const AUTO_STEP = 1400;
 
 const TABS = [
-  { id: "index", label: "Index", folio: "Entry 001–248", title: "All headwords" },
-  { id: "ink", label: "Ink", folio: "Drafts · 3", title: "Notes in progress" },
-  { id: "saved", label: "Saved", folio: "Plates · 12", title: "Pressed for later" },
-  { id: "try", label: "Try", folio: "Playground", title: "Tweak a motion" },
+  { id: "index", label: "一覧", title: "すべての記事" },
+  { id: "ink", label: "下書き", title: "書きかけが3件" },
+  { id: "saved", label: "お気に入り", title: "保存した記事" },
+  { id: "try", label: "ためす", title: "新しい機能をためす" },
 ] as const;
 
 type TabId = (typeof TABS)[number]["id"];
@@ -147,10 +147,9 @@ export default function TabBarIcons({ params }: { params: ParamValues }) {
     <DemoStage hint="PC: タブをクリック(← → キーでも移動) / スマホ: タブをタップ(無操作時は自動で切り替え)">
       <div className={styles.wrap} style={vars} onPointerMove={() => (touchedRef.current = true)}>
         <div className={styles.screen} role="tabpanel" aria-label={tab.label}>
-          <span className={styles.folio}>{tab.folio}</span>
           <span className={styles.title}>{tab.title}</span>
         </div>
-        <div className={styles.bar} role="tablist" aria-label="Sections" onKeyDown={onKeyDown}>
+        <div className={styles.bar} role="tablist" aria-label="画面の切り替え" onKeyDown={onKeyDown}>
           {TABS.map((t, i) => (
             <button
               key={t.id}

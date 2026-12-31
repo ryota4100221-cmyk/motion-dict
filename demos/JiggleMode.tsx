@@ -21,17 +21,20 @@ function useReducedMotion(): boolean {
   );
 }
 
-// 辞典の「ホーム画面」。写真は部品(アイコン)なので舞台いっぱいには敷かない
+// スマホの「ホーム画面」。写真は部品(アイコン)なので舞台いっぱいには敷かない
 const TILES = [
-  { id: "index", label: "Index", photo: "photo-03" },
-  { id: "glossary", label: "Glossary", photo: "photo-07" },
-  { id: "folio", label: "Folio", photo: "photo-11" },
-  { id: "plate", label: "Plate", photo: "photo-14" },
-  { id: "colophon", label: "Colophon", photo: "photo-05" },
-  { id: "notes", label: "Notes", photo: "photo-09" },
-  { id: "saved", label: "Saved", photo: "photo-16" },
-  { id: "try", label: "Try", photo: "photo-12" },
+  { id: "index", label: "おでかけ", photo: "photo-03" },
+  { id: "glossary", label: "カフェ", photo: "photo-07" },
+  { id: "folio", label: "ドライブ", photo: "photo-11" },
+  { id: "plate", label: "建物", photo: "photo-14" },
+  { id: "colophon", label: "もよう", photo: "photo-05" },
+  { id: "notes", label: "メモ", photo: "photo-09" },
+  { id: "saved", label: "お花", photo: "photo-16" },
+  { id: "try", label: "果物", photo: "photo-12" },
 ] as const;
+
+// 親に掛かった zoom の倍率。画面のpxを要素のpxへ割り戻すのに使う
+const scaleOf = (el: HTMLElement) => el.getBoundingClientRect().width / el.offsetWidth || 1;
 
 const COLS = 4;
 const MOVE_CANCEL = 8; // 長押し中にこれ以上動いたら取り消す(px)
@@ -106,10 +109,11 @@ export default function JiggleMode({ params }: { params: ParamValues }) {
     const m = metrics;
     if (!grid || !m) return;
     const r = grid.getBoundingClientRect();
+    const z = scaleOf(grid);
     const slot = orderRef.current.indexOf(id);
     const sx = (slot % COLS) * m.pitchX;
     const sy = Math.floor(slot / COLS) * m.pitchY;
-    const d: Drag = { id, pointerId, dx: clientX - r.left - sx, dy: clientY - r.top - sy, x: sx, y: sy };
+    const d: Drag = { id, pointerId, dx: (clientX - r.left) / z - sx, dy: (clientY - r.top) / z - sy, x: sx, y: sy };
     dragRef.current = d;
     setDrag(d);
   };
@@ -144,8 +148,9 @@ export default function JiggleMode({ params }: { params: ParamValues }) {
     const m = metrics;
     if (!d || d.pointerId !== e.pointerId || !grid || !m) return;
     const r = grid.getBoundingClientRect();
-    const x = e.clientX - r.left - d.dx;
-    const y = e.clientY - r.top - d.dy;
+    const z = scaleOf(grid);
+    const x = (e.clientX - r.left) / z - d.dx;
+    const y = (e.clientY - r.top) / z - d.dy;
     const nd = { ...d, x, y };
     dragRef.current = nd;
     setDrag(nd);
@@ -253,7 +258,7 @@ export default function JiggleMode({ params }: { params: ParamValues }) {
         }}
       >
         <div className={styles.bar}>
-          <span className={styles.folio}>Home · {TILES.length} entries</span>
+          <span className={styles.folio}>ホーム</span>
           {editing ? (
             <button
               type="button"
@@ -264,10 +269,10 @@ export default function JiggleMode({ params }: { params: ParamValues }) {
                 setEdit(false);
               }}
             >
-              Done
+              完了
             </button>
           ) : (
-            <span className={styles.tip}>Long-press a tile</span>
+            <span className={styles.tip}>長押しで編集</span>
           )}
         </div>
         <div className={styles.grid} ref={gridRef}>
@@ -307,7 +312,7 @@ export default function JiggleMode({ params }: { params: ParamValues }) {
           })}
         </div>
         <p className={styles.status} aria-live="polite">
-          {editing ? "Editing — drag to rearrange" : " "}
+          {editing ? "編集中：ドラッグで並べ替え" : ""}
         </p>
       </div>
     </DemoStage>

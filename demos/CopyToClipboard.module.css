@@ -2,38 +2,39 @@
   display: grid;
   justify-items: stretch;
   align-content: center;
-  gap: 14px;
-  width: min(420px, 86vw);
+  gap: 46px;
+  width: min(470px, 92%);
   /* 上はラベルが浮くぶん、下はステージの操作ヒント(スマホでは2行)のぶん空ける */
-  padding: 36px 0 44px;
+  padding: 44px 0 8px;
 }
 
 .row {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
-  gap: 12px;
-  height: 52px;
-  padding: 0 6px 0 14px;
-  border: 1px solid rgba(232, 232, 232, 0.24);
-  border-radius: 12px;
+  gap: 16px;
+  height: 76px;
+  padding: 0 10px 0 22px;
+  border-radius: 16px;
+  background: #1c1c1c;
 }
 
 .tag {
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: rgba(232, 232, 232, 0.55);
+  font-size: 15px;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 700;
 }
 
 .code {
   overflow: hidden;
   font-family: var(--font-mono), monospace;
-  font-size: 14px;
-  color: var(--code-fg);
+  font-size: 22px;
+  color: #fff;
   white-space: nowrap;
   text-overflow: ellipsis;
+  font-weight: 800;
 }
 
 /* 幅は固定。フィードバックが出てもボタンの大きさは変えない */
@@ -41,12 +42,12 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 56px;
+  height: 56px;
   padding: 0;
-  border: 1px solid rgba(232, 232, 232, 0.24);
-  border-radius: 8px;
-  background: transparent;
+  border: 0;
+  border-radius: 12px;
+  background: #333;
   color: var(--code-fg);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -75,8 +76,8 @@
 .icons {
   position: relative;
   display: grid;
-  width: 20px;
-  height: 20px;
+  width: 28px;
+  height: 28px;
 }
 
 .icons svg {
@@ -118,14 +119,14 @@
 .label {
   --cc-x: -50%;
   position: absolute;
-  bottom: 150%;
+  bottom: calc(100% + 14px);
   left: 50%;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: rgba(232, 232, 232, 0.92);
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #fff;
   color: var(--sumi);
-  font-size: 12px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 700;
   line-height: 1.4;
   white-space: nowrap;
   transform: translateX(var(--cc-x));

@@ -33,8 +33,10 @@ export default function CustomCursor({ params }: { params: ParamValues }) {
     function pointerMove(clientX: number, clientY: number) {
       if (!stage) return;
       const r = stage.getBoundingClientRect();
-      target.x = clientX - r.left;
-      target.y = clientY - r.top;
+      // 舞台に zoom が掛かっていても、円がポインタの真下に来るように割り戻す
+      const z = dot && dot.offsetWidth ? dot.getBoundingClientRect().width / dot.offsetWidth : 1;
+      target.x = (clientX - r.left) / z;
+      target.y = (clientY - r.top) / z;
       // 初回はワープさせず、入った位置から追従を始める
       if (!entered) {
         pos.x = target.x;
@@ -93,7 +95,7 @@ export default function CustomCursor({ params }: { params: ParamValues }) {
       className={styles.noCursor}
       hint="PC: ステージ内を動かす / スマホ: ドラッグ"
     >
-      <p className={styles.text}>Move around</p>
+      <p className={styles.text}>自由に、動かす。</p>
       <div className={styles.dot} ref={dotRef} style={dotStyle} />
     </DemoStage>
   );

@@ -23,9 +23,9 @@ function useReducedMotion(): boolean {
 
 // リンクと対応するプレビュー画像(用意済みダミー)
 const ITEMS = [
-  { label: "Reading", src: "/motion-dict/demo/photo-14.jpg" },
-  { label: "Leafing", src: "/motion-dict/demo/photo-15.jpg" },
-  { label: "Printing", src: "/motion-dict/demo/photo-16.jpg" },
+  { label: "遊園地", src: "/motion-dict/demo/photo-03.jpg" },
+  { label: "水族館", src: "/motion-dict/demo/photo-08.jpg" },
+  { label: "島めぐり", src: "/motion-dict/demo/photo-18.jpg" },
 ];
 
 export default function HoverPreview({ params }: { params: ParamValues }) {

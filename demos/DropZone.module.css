@@ -1,8 +1,10 @@
 .field {
+  position: absolute;
+  inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(30px, 10vw, 86px);
+  gap: clamp(14px, 6vw, 44px);
 }
 
 .side {
@@ -15,10 +17,10 @@
 /* 手元スロット。カードが出払っても並びが崩れないよう枠だけ残す */
 .home {
   position: relative;
-  width: 128px;
-  height: 94px;
-  border-radius: 10px;
-  border: 1px dashed rgba(232, 232, 232, 0.24);
+  width: clamp(120px, 27vw, 164px);
+  height: 128px;
+  border-radius: 12px;
+  border: 2px dashed rgba(255, 255, 255, 0.4);
 }
 
 .card {
@@ -26,11 +28,10 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 8px;
-  border-radius: 10px;
-  border: 1px solid rgba(232, 232, 232, 0.24);
-  background: #141414;
+  gap: 5px;
+  padding: 8px 8px 6px;
+  border-radius: 12px;
+  background: #ffffff;
   box-shadow: 0 var(--settle) var(--settle-blur) rgba(0, 0, 0, 0.55);
   cursor: grab;
   touch-action: none;
@@ -42,34 +43,30 @@
   cursor: grabbing;
 }
 
-/* 写真は本番で404になるのでCSSだけで絵柄を作る */
+/* 運ばれる写真(photo-18.jpg) */
 .face {
   display: block;
   flex: 1;
-  border-radius: 5px;
-  background:
-    linear-gradient(135deg, rgba(165, 224, 46, 0.55), rgba(165, 224, 46, 0) 62%),
-    repeating-linear-gradient(
-      45deg,
-      rgba(232, 232, 232, 0.16) 0 4px,
-      rgba(232, 232, 232, 0.04) 4px 8px
-    );
+  border-radius: 8px;
+  background: url("/motion-dict/demo/photo-18.jpg") center / cover;
 }
 
 .tag {
-  font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.55);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-align: center;
+  color: var(--sumi);
 }
 
-.caption,
 .zoneLabel {
   margin: 0;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.45);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #ffffff;
 }
 
 /* 受け皿。待機中は影で少し浮き、受け入れ時にその浮きをリングと交換する */
@@ -79,9 +76,9 @@
   align-items: center;
   gap: 10px;
   padding: 16px 20px;
-  border-radius: 14px;
-  border: 1px solid rgba(232, 232, 232, 0.24);
-  background: #121212;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  background: #1c1c1c;
   box-shadow:
     0 0 0 0 rgba(165, 224, 46, 0),
     0 var(--settle) var(--settle-blur) rgba(0, 0, 0, 0.55);
@@ -94,7 +91,7 @@
 .ready {
   border-color: var(--ai);
   box-shadow:
-    0 0 0 var(--ring) rgba(165, 224, 46, 0.16),
+    0 0 0 var(--ring) rgba(165, 224, 46, 0.4),
     0 0 0 rgba(0, 0, 0, 0.55);
 }
 
@@ -103,36 +100,36 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 128px;
-  height: 94px;
-  border-radius: 10px;
-  border: 1px dashed rgba(232, 232, 232, 0.24);
+  width: clamp(120px, 27vw, 164px);
+  height: 128px;
+  border-radius: 12px;
+  border: 2px dashed rgba(255, 255, 255, 0.4);
   transition: border-color var(--respond) ease-out;
 }
 
 .ready .slot {
-  border-color: rgba(165, 224, 46, 0.55);
+  border-color: var(--ai);
 }
 
 .plus {
   position: relative;
-  width: 14px;
-  height: 14px;
-  opacity: 0.45;
+  width: 30px;
+  height: 30px;
 }
 
 .plus::before,
 .plus::after {
   content: "";
   position: absolute;
-  inset: 50% 0 auto;
-  height: 1px;
-  background: rgba(232, 232, 232, 0.75);
+  inset: 13.5px 0 auto;
+  height: 3px;
+  border-radius: 2px;
+  background: #ffffff;
 }
 
 .plus::after {
-  inset: 0 50% auto;
-  width: 1px;
+  inset: 0 auto auto 13.5px;
+  width: 3px;
   height: 100%;
 }
 

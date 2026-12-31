@@ -63,14 +63,13 @@ export default function FlipCard({ params }: { params: ParamValues }) {
               draggable={false}
               className={styles.img}
             />
-            <span className={styles.frontLabel}>Front</span>
           </div>
           <div className={`${styles.face} ${styles.back}`} style={backStyle}>
-            <p className={styles.backTitle}>Back</p>
+            <p className={styles.backTitle}>白い花</p>
             <p className={styles.backText}>
-              perspective {Math.round(params.perspective)}px
+              花言葉は
               <br />
-              rotateY({angle > 0 ? `+${angle}` : angle}deg)
+              「希望」
             </p>
           </div>
         </div>

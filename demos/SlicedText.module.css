@@ -2,12 +2,10 @@
 .wrap {
   position: relative;
   display: inline-block;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(34px, 9vw, 64px);
-  line-height: 1;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  color: var(--code-fg);
+  font-size: 11.667vw;
+  font-weight: 800;
+  line-height: 1.1;
+  color: #fff;
   cursor: default;
   user-select: none;
 }
@@ -31,7 +29,7 @@
   left: -12%;
   top: 50%;
   width: 124%;
-  height: 1px;
+  height: 0.278vw;
   background: linear-gradient(
     90deg,
     transparent,

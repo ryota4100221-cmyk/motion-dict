@@ -47,9 +47,6 @@ export default function BlurLoad({ params }: { params: ParamValues }) {
         <div className={styles.frame}>
           <div className={styles.img} style={imgStyle} />
         </div>
-        <figcaption className={styles.caption}>
-          Fig.04 — blur-up study {loaded ? "(loaded)" : "(loading…)"}
-        </figcaption>
       </figure>
     </DemoStage>
   );

@@ -1,27 +1,20 @@
 .nav {
   display: flex;
   align-items: center;
-  gap: 28px;
-  padding: 12px 20px;
-  border: 1px solid rgba(232, 232, 232, 0.16);
-  border-radius: 2px;
-  background: var(--code-bg);
-}
-
-.brand {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  user-select: none;
+  gap: 7.222vw;
+  height: 10.278vw;
+  /* 開いたメニューごと舞台の中央に来る高さへ上げる */
+  margin-bottom: 29.722vw;
+  padding: 0 6.389vw;
+  border-radius: 999px;
+  background: #2a2a2a;
 }
 
 .navItem {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  opacity: 0.55;
+  font-size: 3.333vw;
+  font-weight: 700;
+  white-space: nowrap;
+  color: #fff;
   user-select: none;
 }
 
@@ -31,22 +24,26 @@
 }
 
 .trigger {
+  font-family: inherit;
   display: flex;
   align-items: center;
-  gap: 6px;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
+  gap: 1.389vw;
+  padding: 2.5vw 0;
   border: none;
-  padding: 4px 0;
+  background: transparent;
+  font-size: 3.333vw;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--ai);
   cursor: pointer;
 }
 
 .chev {
-  font-size: 9px;
-  color: var(--ai);
+  width: 0;
+  height: 0;
+  border: 0.972vw solid transparent;
+  border-top: 1.25vw solid currentColor;
+  border-bottom: 0;
   transition: transform 0.2s ease-out;
 }
 
@@ -58,31 +55,31 @@
 .menu {
   position: absolute;
   top: calc(100% + 8px);
-  left: 0;
-  min-width: 150px;
+  left: -4.722vw;
+  min-width: 34.722vw;
   display: flex;
   flex-direction: column;
-  padding: 8px;
-  background: #1d1d1d;
-  border: 1px solid rgba(232, 232, 232, 0.16);
-  border-radius: 6px;
+  padding: 1.667vw;
+  background: #fff;
+  border-radius: 2.778vw;
   transform-origin: top;
   will-change: transform, opacity;
   z-index: 2;
 }
 
 .item {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  padding: 8px 10px;
-  border-radius: 4px;
+  padding: 1.528vw 3.056vw;
+  border-radius: 1.667vw;
+  font-size: 3.333vw;
+  font-weight: 700;
+  line-height: 1.4;
+  white-space: nowrap;
+  color: #0a0a0a;
   cursor: pointer;
   user-select: none;
   transition: background 0.15s;
 }
 
 .item:hover {
-  background: rgba(232, 232, 232, 0.08);
+  background: #e8e8e8;
 }

@@ -9,6 +9,9 @@ import styles from "./SplitScreen.module.css";
 // content/split-screen.ts の axis options と同順(割れる方向)
 const AXES = ["vertical", "horizontal"] as const;
 
+// 2つのページの見出し
+const NAMES = { A: "旅のはじまり", B: "春の花畑" } as const;
+
 const EASE = "cubic-bezier(0.77, 0, 0.175, 1)";
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
@@ -94,14 +97,14 @@ export default function SplitScreen({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage hint="クリック / タップ: 画面が割れて遷移">
-      <div className={styles.pageFrame} onClick={play}>
+      <div data-md-bleed="" className={styles.pageFrame} onClick={play}>
         <div
           className={
             baseLabel === "B" ? `${styles.face} ${styles.faceB}` : styles.face
           }
         >
           <span className={baseLabel === "B" ? styles.labelB : styles.label}>
-            Folio {baseLabel}
+            {NAMES[baseLabel]}
           </span>
         </div>
         {([0, 1] as const).map((i) => (
@@ -113,7 +116,7 @@ export default function SplitScreen({ params }: { params: ParamValues }) {
               style={innerGeo[i]}
             >
               <span className={page === "B" ? styles.labelB : styles.label}>
-                Folio {page}
+                {NAMES[page]}
               </span>
             </div>
           </div>

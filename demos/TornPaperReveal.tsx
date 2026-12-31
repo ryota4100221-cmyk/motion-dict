@@ -120,15 +120,14 @@ export default function TornPaperReveal({ params }: { params: ParamValues }) {
   });
 
   return (
-    <DemoStage hint="クリック / タップ: 紙が破れて下の図版が現れる">
+    <DemoStage hint="クリック / タップ: 紙が破れて下の写真が現れる">
       <div data-md-bleed="" className={styles.plate}>
         <img
-          src="/motion-dict/demo/photo-09.jpg"
+          src="/motion-dict/demo/photo-16.jpg"
           alt=""
           draggable={false}
           className={styles.photo}
         />
-        <span className={styles.caption}>Plate 09</span>
       </div>
 
       <div
@@ -140,8 +139,7 @@ export default function TornPaperReveal({ params }: { params: ParamValues }) {
           <div className={styles.fiber} style={{ clipPath: clips.topEdge }}>
             <div className={styles.body} style={{ clipPath: clips.topBody }}>
               <div className={`${styles.print} ${styles.printTop}`}>
-                <span className={styles.title}>Torn paper reveal</span>
-                <span className={styles.folio}>Folio 09 — ビリッ</span>
+                <span className={styles.title}>もうすぐ、春。</span>
               </div>
             </div>
           </div>
@@ -150,8 +148,7 @@ export default function TornPaperReveal({ params }: { params: ParamValues }) {
           <div className={styles.fiber} style={{ clipPath: clips.botEdge }}>
             <div className={styles.body} style={{ clipPath: clips.botBody }}>
               <div className={`${styles.print} ${styles.printBottom}`}>
-                <span className={styles.title}>Torn paper reveal</span>
-                <span className={styles.folio}>Folio 09 — ビリッ</span>
+                <span className={styles.title}>もうすぐ、春。</span>
               </div>
             </div>
           </div>
@@ -159,7 +156,7 @@ export default function TornPaperReveal({ params }: { params: ParamValues }) {
       </div>
 
       <button className={styles.btn} onClick={toggle}>
-        {open ? "Cover with a new sheet" : "Tear open"}
+        {open ? "紙をかぶせる" : "紙をやぶる"}
       </button>
       <div className={styles.hit} onClick={toggle} aria-hidden />
     </DemoStage>

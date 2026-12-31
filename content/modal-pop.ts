@@ -28,7 +28,7 @@ export const modalPop: MotionEntry = {
   ],
   promptTemplate: `ダイアログに modal pop(表示アニメーション)を実装してください。
 
-- きっかけ: ページ上の「Open modal」ボタンを click(タッチはタップ)で開く。パネル内の Close ボタンか、パネルの外のオーバーレイを click で閉じる(パネル内のクリックでは閉じない)
+- きっかけ: ページ上の「写真を削除」ボタンを click(タッチはタップ)で開く。パネル内の「やめる」ボタンか、パネルの外のオーバーレイを click で閉じる(パネル内のクリックでは閉じない)
 - オーバーレイ(背景の黒幕)は opacity 0→1 のフェード、パネルは opacity 0→1 と transform: scale({{scaleFrom}}→1) を同時に {{duration}}s で再生する。scale は cubic-bezier(0.22, 1, 0.36, 1)(出だしが速い ease-out)、opacity は ease
 - 閉じるときは同じ動きを逆再生(scale は {{scaleFrom}} へ戻す)し、時間は開きの 0.65 倍に短縮する
 - 動かすのは transform と opacity のみ(top / margin で位置をアニメーションしない)

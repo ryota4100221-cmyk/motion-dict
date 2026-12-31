@@ -10,54 +10,30 @@
 }
 
 .tile {
-  margin: 0 0 30px;
-  /* 見える窓(16:10)＋上のバー18px＋添え書き。舞台の高さの約2/3に収める */
-  width: min(80cqw, calc((64cqh - 18px) * 1.6));
-}
-
-.caption {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
-  white-space: nowrap;
-}
-
-.state[data-on="true"] {
-  color: var(--ai);
+  margin: 0;
+  /* 見える窓(16:10)＋上のバー24px。舞台の高さの約9割に収める */
+  width: min(86cqw, calc((90cqh - 24px) * 1.6));
 }
 
 .window {
   position: relative;
   background: #1a1a1a;
-  border: 1px solid rgba(212, 212, 212, 0.22);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  border-radius: 14px;
 }
 
 .chrome {
   display: flex;
   align-items: center;
-  gap: 5px;
-  height: 18px;
-  padding: 0 8px;
-  border-bottom: 1px solid rgba(212, 212, 212, 0.16);
+  gap: 6px;
+  height: 24px;
+  padding: 0 12px;
 }
 .chrome i {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: rgba(212, 212, 212, 0.35);
-}
-.chrome span {
-  margin-left: 8px;
-  font-family: var(--font-mono), monospace;
-  font-size: 8px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.5);
 }
 
 /* 見える窓。固定の16:10で、はみ出したページを切り落とす */
@@ -69,6 +45,7 @@
   container-type: inline-size;
   cursor: default;
   touch-action: manipulation;
+  border-radius: 0 0 14px 14px;
 }
 /* reduced-motion: 自動では動かさず、手でスクロールして読めるようにする */
 .viewport[data-reduce="true"] {
@@ -93,18 +70,15 @@
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  padding: 3cqi 4.5cqi;
+  padding: 2.6cqi 4.5cqi;
   border-bottom: 1px solid var(--line);
   font-size: 2.6cqi;
 }
 .nav b {
-  font-size: 3.4cqi;
-  letter-spacing: -0.01em;
-}
-.nav span {
-  font-family: var(--font-mono), monospace;
-  letter-spacing: 0.02em;
-  color: var(--sumi-soft);
+  font-size: 4.6cqi;
+  letter-spacing: 0;
+  font-weight: 800;
+  line-height: 1.4;
 }
 
 .hero {
@@ -115,38 +89,27 @@
   position: absolute;
   left: 4.5cqi;
   bottom: 4cqi;
-  display: flex;
-  flex-direction: column;
-  gap: 1cqi;
   color: var(--paper);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
-}
-.heroText small {
-  font-family: var(--font-mono), monospace;
-  font-size: 2.4cqi;
-  letter-spacing: 0.02em;
-}
-.heroText strong {
-  font-size: 6.4cqi;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+  font-size: 9cqi;
+  font-weight: 800;
+  line-height: 1.2;
 }
 
 .text {
   padding: 6cqi 4.5cqi 4cqi;
 }
 .text h3 {
-  margin: 0 0 3cqi;
-  font-size: 4.4cqi;
-  letter-spacing: -0.01em;
+  margin: 0 0 2cqi;
+  font-size: 5.6cqi;
+  letter-spacing: 0;
+  font-weight: 800;
+  line-height: 1.4;
 }
 .text p {
-  height: 1.6cqi;
-  margin: 0 0 2cqi;
-  background: rgba(10, 10, 10, 0.14);
-}
-.text p.short {
-  width: 62%;
+  margin: 0;
+  font-size: 3.7cqi;
+  line-height: 1.7;
 }
 
 .plates {
@@ -161,13 +124,15 @@
 .plates img {
   aspect-ratio: 4 / 5;
   height: auto;
+  border-radius: 2cqi;
 }
 .plates figcaption {
   margin-top: 1.4cqi;
   font-family: var(--font-mono), monospace;
-  font-size: 2.2cqi;
-  letter-spacing: 0.02em;
-  color: var(--sumi-soft);
+  font-size: 3.7cqi;
+  letter-spacing: 0;
+  color: var(--sumi);
+  line-height: 1.4;
 }
 
 .index {
@@ -175,7 +140,9 @@
 }
 .index h3 {
   margin: 0 0 2cqi;
-  font-size: 4.4cqi;
+  font-size: 5.6cqi;
+  font-weight: 800;
+  line-height: 1.4;
 }
 .index ol {
   list-style: none;
@@ -183,22 +150,11 @@
   padding: 0;
 }
 .index li {
-  display: grid;
-  grid-template-columns: 8cqi auto 1fr;
-  align-items: center;
-  gap: 2cqi;
-  padding: 1.8cqi 0;
+  padding: 2.4cqi 0;
   border-top: 1px solid var(--line);
-  font-size: 3cqi;
-}
-.index li span:first-child {
-  font-family: var(--font-mono), monospace;
-  font-size: 2.4cqi;
-  color: var(--sumi-soft);
-}
-.index li i {
-  height: 0;
-  border-top: 1px dotted rgba(10, 10, 10, 0.3);
+  font-size: 4cqi;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 .strip {
@@ -206,43 +162,29 @@
 }
 
 .colophon {
-  display: flex;
-  align-items: center;
-  gap: 2cqi;
+  display: block;
   padding: 5cqi 4.5cqi 6cqi;
   background: var(--sumi);
-  color: rgba(244, 244, 244, 0.8);
+  color: #fff;
   font-family: var(--font-mono), monospace;
-  font-size: 2.4cqi;
-  letter-spacing: 0.02em;
+  font-size: 5cqi;
+  letter-spacing: 0;
+  font-weight: 800;
+  line-height: 1.4;
 }
-/* ライムは印だけ:ページの最後に着いたことを示す点 */
-.mark {
-  width: 2cqi;
-  height: 2cqi;
-  border-radius: 50%;
-  background: var(--ai);
-}
-
 /* 右端のスクロールバー。窓と同じタイミングでつまみが動く */
 .track {
   position: absolute;
-  top: 22px;
+  top: 28px;
   bottom: 4px;
-  right: -10px;
-  width: 3px;
-  background: rgba(212, 212, 212, 0.14);
+  right: -20px;
+  width: 8px;
+  background: rgba(255, 255, 255, 0.22);
+  border-radius: 4px;
 }
 .thumb {
   width: 100%;
   background: var(--ai);
   will-change: transform;
-}
-
-@container (max-width: 360px) {
-  .caption span:first-child {
-    max-width: 62%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
+  border-radius: 4px;
 }

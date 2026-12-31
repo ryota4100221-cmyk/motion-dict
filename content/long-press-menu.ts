@@ -46,12 +46,12 @@ export const longPressMenu: MotionEntry = {
   ],
   promptTemplate: `画像カードの一覧に long-press menu(押した指のまわりに丸いボタンが扇形に開く長押しメニュー)を実装してください。
 
-- きっかけ: カードへの pointerdown から {{hold}}ms 押し続けるとメニューを開く(その間にポインタが10px以上動くか、離したら取り消す)。開いたあとは指(ポインタ)を離さずにボタンの上へ滑らせると、そのボタンが「指されている」状態になり、その上で離すと実行して閉じる。ボタン以外で離したらメニューは開いたまま残し、ボタンのタップ・クリックでも実行できる。暗幕への pointerdown か Escape で閉じる。開いた瞬間に navigator.vibrate(10) があれば鳴らす。デモでは2.5秒何も操作しないと、5枚目を開く→ボタンを順に指す→Save で確定、を繰り返す
+- きっかけ: カードへの pointerdown から {{hold}}ms 押し続けるとメニューを開く(その間にポインタが10px以上動くか、離したら取り消す)。開いたあとは指(ポインタ)を離さずにボタンの上へ滑らせると、そのボタンが「指されている」状態になり、その上で離すと実行して閉じる。ボタン以外で離したらメニューは開いたまま残し、ボタンのタップ・クリックでも実行できる。暗幕への pointerdown か Escape で閉じる。開いた瞬間に navigator.vibrate(10) があれば鳴らす。デモでは2.5秒何も操作しないと、5枚目を開く→ボタンを順に指す→「保存する」で確定、を繰り返す
 - 開くと、全面に rgba(0,0,0,0.55) の暗幕を 0.2s cubic-bezier(0.16, 1, 0.3, 1) でフェードインし、押したカードだけを暗幕より上(z-index)に出す
 - カードは transform: scale(1.04) rotate(-2deg) にし、none から 0.32s のばねで浮かせる。ばねは CSS の linear() で書く: linear(0, 0.043, 0.15, 0.291, 0.444, 0.593, 0.727, 0.84, 0.929, 0.995, 1.041, 1.068, 1.081, 1.083, 1.078, 1.068, 1.056, 1.043, 1.031, 1.02, 1.011, 1.004, 0.999, 0.996, 0.994, 0.993, 0.993, 0.994, 0.995, 0.996, 0.997, 0.998, 1)(1.083まで行き過ぎて戻る)
 - ボタンは直径48pxの丸を3つ。配置は JS で計算する: 押した点 (x, y) から舞台(画面)の中心へ向く角度 base = atan2(中心y − y, 中心x − x) を真ん中にし、i 番目を角度 base + (i − (個数−1)/2) × {{spread}}deg の方向へ {{radius}}px 離した点に中心を置く。中心は舞台の端から30px以内に入らないよう x・y それぞれを丸め込む(端のカードでも外に出ない)
 - ボタンの出現: opacity 0・scale(0.4) から、カードと同じ 0.32s のばねで、i 番目に animation-delay: i × {{stagger}}ms を付けて開く。fill-mode は backwards にする(both にすると終わったあとも transform を握り続け、指したときの拡大が効かない)
-- 指されている判定は、開いている間だけ window の pointermove で document.elementFromPoint(clientX, clientY) から最寄りのボタンを引く。指されたボタンは scale(1.18) に 0.2s cubic-bezier(0.16, 1, 0.3, 1) の transition で膨らませ、ボタンの名前(Save to Folio など)を文字でも出す
+- 指されている判定は、開いている間だけ window の pointermove で document.elementFromPoint(clientX, clientY) から最寄りのボタンを引く。指されたボタンは scale(1.18) に 0.2s cubic-bezier(0.16, 1, 0.3, 1) の transition で膨らませ、ボタンの名前(「保存する」など)を文字でも出す
 - 押したカードには setPointerCapture を掛け、touch-action: none・contextmenu の preventDefault・-webkit-touch-callout: none・user-select: none で、OS の長押しメニュー・文字選択・画像の保存が出ないようにする
 - 動かすのは transform と opacity だけ。ボタンの位置は left / top で開いたときに1回決め、毎フレーム書き換えない
 - prefers-reduced-motion 時は、カードの浮き・傾きとばねの出現を止め、暗幕とボタンはその場に出す。押したカードは枠線で、指されたボタンは拡大ではなく枠線で示す`,

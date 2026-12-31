@@ -82,6 +82,8 @@ export default function NumberRoll({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage stageRef={stageRef} hint="PC: 数字にホバー / スマホ: タップ">
+      <div className={styles.wrap}>
+      <span className={styles.label}>今日の歩数</span>
       <span className={styles.row} ref={rowRef}>
         {TARGET.split("").map((ch, i) =>
           /\d/.test(ch) ? (
@@ -102,6 +104,7 @@ export default function NumberRoll({ params }: { params: ParamValues }) {
           )
         )}
       </span>
+      </div>
     </DemoStage>
   );
 }

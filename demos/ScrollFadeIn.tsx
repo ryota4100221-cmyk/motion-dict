@@ -7,12 +7,12 @@ import type { ParamValues } from "@/lib/types";
 import styles from "./ScrollFadeIn.module.css";
 
 const CARDS = [
-  "Section 01",
-  "Section 02",
-  "Section 03",
-  "Section 04",
-  "Section 05",
-  "Section 06",
+  { label: "観覧車のある街", photo: "photo-03" },
+  { label: "海と島の一日", photo: "photo-18" },
+  { label: "赤い机のコーヒー", photo: "photo-07" },
+  { label: "チューリップの春", photo: "photo-16" },
+  { label: "青くかすむ山", photo: "photo-15" },
+  { label: "オレンジの木", photo: "photo-12" },
 ];
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
@@ -75,7 +75,7 @@ export default function ScrollFadeIn({ params }: { params: ParamValues }) {
     <DemoStage hint="ステージ内をスクロール" className={styles.scrollStage}>
       <div className={styles.scroller} ref={scrollerRef}>
         <div className={styles.content}>
-          {CARDS.map((label, i) => {
+          {CARDS.map(({ label, photo }, i) => {
             const delay = revealed[i];
             const shown = reduce || delay !== undefined;
             // reduced-motion時はアニメーションなしで即表示
@@ -97,8 +97,11 @@ export default function ScrollFadeIn({ params }: { params: ParamValues }) {
                 data-index={i}
                 key={label}
               >
+                <span
+                  className={styles.cardPhoto}
+                  style={{ backgroundImage: `url("/motion-dict/demo/${photo}.jpg")` }}
+                />
                 <span className={styles.cardLabel}>{label}</span>
-                <span className={styles.cardLine} />
               </div>
             );
           })}

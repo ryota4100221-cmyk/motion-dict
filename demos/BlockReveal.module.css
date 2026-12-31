@@ -2,12 +2,12 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0 0.3em;
-  font-family: var(--font-display), sans-serif;
-  font-size: clamp(30px, 8vw, 54px);
-  line-height: 1.2;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  gap: 0.16em 0.24em;
+  font-family: var(--font-sans), sans-serif;
+  font-size: min(58px, 8vw);
+  font-weight: 800;
+  line-height: 1.25;
+  color: #fff;
   cursor: default;
   user-select: none;
 }

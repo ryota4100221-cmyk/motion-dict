@@ -24,11 +24,11 @@ function useReducedMotion(): boolean {
 type Msg = { from: "bot" | "me"; text: string };
 
 const SCRIPT: Msg[] = [
-  { from: "bot", text: "こんにちは。どんな動きを探していますか？" },
-  { from: "me", text: "押したあとの演出を作りたくて" },
-  { from: "bot", text: "それなら「送信ボタンの状態遷移」が近いです。" },
-  { from: "bot", text: "数値も一緒に渡すと、AIに意図がそのまま伝わります。" },
-  { from: "me", text: "ありがとう！" },
+  { from: "bot", text: "こんにちは。ご用件をお聞かせください。" },
+  { from: "me", text: "予約の時間を変えたいです" },
+  { from: "bot", text: "かしこまりました。何時がよろしいですか？" },
+  { from: "bot", text: "本日は15時と17時に空きがございます。" },
+  { from: "me", text: "17時でお願いします！" },
 ];
 
 const START_DELAY = 500; // 再生開始までの一呼吸(ms)
@@ -119,11 +119,7 @@ export default function ChatSequence({ params }: { params: ParamValues }) {
           if (!reduce) restartRef.current = true;
         }}
       >
-        <div className={styles.bar} aria-hidden>
-          <span />
-          <span />
-          <span />
-        </div>
+        <div className={styles.bar}>予約の窓口</div>
         <div className={styles.log} data-fading={fading || undefined} role="log" aria-live="polite">
           {visible.map((m, i) => (
             <p

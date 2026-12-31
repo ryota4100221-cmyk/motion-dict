@@ -7,11 +7,9 @@ import type { ParamValues } from "@/lib/types";
 import styles from "./HeaderShrink.module.css";
 
 const SECTIONS = [
-  "Section 01",
-  "Section 02",
-  "Section 03",
-  "Section 04",
-  "Section 05",
+  { label: "朝いちばんのコーヒー", photo: "photo-07" },
+  { label: "庭のオレンジ", photo: "photo-12" },
+  { label: "春のお花", photo: "photo-16" },
 ];
 
 // 縮小前のヘッダー高さ(px)。縮小後は BASE_HEIGHT × ratio
@@ -71,19 +69,22 @@ export default function HeaderShrink({ params }: { params: ParamValues }) {
       <div className={styles.scroller} ref={scrollerRef}>
         <header className={styles.header} style={headerStyle}>
           <span className={styles.logo} style={logoStyle}>
-            Motion dict
+            まちの喫茶店
           </span>
           <nav className={styles.nav}>
-            <span>Index</span>
-            <span>Glossary</span>
-            <span>Colophon</span>
+            <span>メニュー</span>
+            <span>お店</span>
+            <span>予約</span>
           </nav>
         </header>
         <div className={styles.content}>
-          {SECTIONS.map((label) => (
-            <div className={styles.card} key={label}>
+          {SECTIONS.map(({ label, photo }) => (
+            <div
+              className={styles.card}
+              key={label}
+              style={{ backgroundImage: `url("/motion-dict/demo/${photo}.jpg")` }}
+            >
               <span className={styles.cardLabel}>{label}</span>
-              <span className={styles.cardLine} />
             </div>
           ))}
         </div>
@@ -93,7 +94,7 @@ export default function HeaderShrink({ params }: { params: ParamValues }) {
           style={{ top: BASE_HEIGHT + params.threshold }}
           aria-hidden
         >
-          <span className={styles.markerLabel}>Threshold</span>
+          <span className={styles.markerLabel}>ここを越えると縮む</span>
         </div>
       </div>
     </DemoStage>

@@ -3,9 +3,9 @@
   "cursor": false,
   "zoom": 1.5,
   "steps": [
-    { "do": "wheel", "dy": 22, "times": 18, "gap": 60 },
+    { "do": "wheel", "dy": 34, "times": 16, "gap": 60 },
     { "do": "wait", "ms": 700 },
-    { "do": "wheel", "dy": -30, "times": 16, "gap": 50 },
+    { "do": "wheel", "dy": -36, "times": 16, "gap": 50 },
     { "do": "wait", "ms": 500 }
   ]
 }

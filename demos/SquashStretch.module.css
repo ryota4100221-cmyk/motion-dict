@@ -2,7 +2,7 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  gap: 64px;
+  gap: 40px;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -23,62 +23,54 @@
 
 /* 頂点まで跳んでも刈られないよう、あらかじめ高さを確保しておく */
 .pit {
-  height: 140px;
+  height: 174px;
   display: flex;
   align-items: flex-end;
 }
 
 .chip {
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  border-radius: 8px;
-  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 72px;
+  border-radius: 18px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1;
   /* 変形の基準は接地面側。center のままだと潰れたときに床へめり込む */
   transform-origin: center bottom;
   will-change: transform;
 }
 
 .ok {
-  color: var(--sumi);
+  color: #0a0a0a;
   background: var(--ai);
 }
 
 /* 比較用は主役より落として、目が正解側へ行くようにする */
 .ng {
-  color: rgba(232, 232, 232, 0.62);
-  background: rgba(232, 232, 232, 0.14);
-  border: 1px solid rgba(232, 232, 232, 0.24);
+  color: #fff;
+  background: #4a4a4a;
 }
 
 .ground {
   width: 150px;
-  height: 1px;
-  background: rgba(232, 232, 232, 0.28);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.6);
 }
 
 .label {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.55);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
 }
 
 @media (max-width: 560px) {
   .rig {
-    gap: 28px;
-  }
-
-  .chip {
-    padding: 14px 16px;
-    font-size: 11px;
-  }
-
-  .ground {
-    width: 110px;
-  }
-
-  .label {
-    font-size: 9px;
+    zoom: 0.56;
   }
 }

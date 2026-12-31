@@ -22,9 +22,9 @@ function useReducedMotion(): boolean {
 }
 
 const TAGS = [
-  { label: "NEW", accent: false },
-  { label: "−30%", accent: true },
-  { label: "SALE", accent: false },
+  { label: "新作", accent: false },
+  { label: "3割引", accent: true },
+  { label: "人気", accent: false },
 ];
 
 const IDLE_WAIT = 2000; // この時間さわられなければ自走に戻る

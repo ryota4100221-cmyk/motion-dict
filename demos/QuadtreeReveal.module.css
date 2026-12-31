@@ -3,15 +3,18 @@
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  width: 100%;
+  display: grid;
+  justify-items: center;
 }
 
 /* 分割結果を描くcanvasだけを見せる枠。解析用の縮小canvasはDOMに置かない */
 .frame {
   position: relative;
-  width: min(360px, 82vw);
+  width: min(500px, 88%);
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: var(--radius);
+  border-radius: 14px;
   background: var(--sumi);
 }
 
@@ -19,13 +22,4 @@
   display: block;
   width: 100%;
   height: 100%;
-}
-
-.caption {
-  margin-top: 10px;
-  text-align: center;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
 }

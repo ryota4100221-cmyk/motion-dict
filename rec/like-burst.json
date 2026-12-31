@@ -1,12 +1,15 @@
 {
   "note": "ハートをONにした瞬間に円→ハート→粒の3段で弾け、OFFに戻すときは何も弾けない。ON/OFFを2往復してOFFで終わる（自走は before のクリックで抑止）",
-  "zoom": 1.5,
+  "zoom": 2.5,
   "settle": 600,
   "before": [
     {
       "do": "click",
-      "sel": "button",
-      "dur": 60
+      "dur": 60,
+      "at": [
+        0.375,
+        0.5
+      ]
     },
     {
       "do": "leave",
@@ -24,8 +27,11 @@
   "steps": [
     {
       "do": "click",
-      "sel": "button",
-      "dur": 260
+      "dur": 260,
+      "at": [
+        0.375,
+        0.5
+      ]
     },
     {
       "do": "wait",
@@ -33,8 +39,11 @@
     },
     {
       "do": "click",
-      "sel": "button",
-      "dur": 60
+      "dur": 60,
+      "at": [
+        0.375,
+        0.5
+      ]
     },
     {
       "do": "wait",
@@ -42,8 +51,11 @@
     },
     {
       "do": "click",
-      "sel": "button",
-      "dur": 60
+      "dur": 60,
+      "at": [
+        0.375,
+        0.5
+      ]
     },
     {
       "do": "wait",
@@ -51,8 +63,11 @@
     },
     {
       "do": "click",
-      "sel": "button",
-      "dur": 60
+      "dur": 60,
+      "at": [
+        0.375,
+        0.5
+      ]
     },
     {
       "do": "wait",

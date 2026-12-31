@@ -1,30 +1,22 @@
 .window {
-  width: min(360px, calc(100% - 32px));
+  width: min(460px, 92%);
   margin-bottom: 28px; /* 下端のヒント文と重ならないよう少し持ち上げる */
-  border: 1px solid rgba(232, 232, 232, 0.24);
-  border-radius: 14px;
+  border-radius: 18px;
   overflow: hidden;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   user-select: none;
+  margin-bottom: 0;
+  background: #1c1c1c;
 }
 
 .bar {
-  display: flex;
-  gap: 6px;
-  padding: 10px 12px;
-  border-bottom: 1px solid rgba(232, 232, 232, 0.24);
-}
-
-.bar span {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: rgba(232, 232, 232, 0.24);
-}
-
-.bar span:first-child {
-  background: var(--ai);
+  padding: 11px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #fff;
 }
 
 /* 高さ固定で下詰め。新しい発言が足されると古い発言が上へ押し出される */
@@ -32,9 +24,9 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  gap: 8px;
-  height: 196px;
-  padding: 14px;
+  gap: 10px;
+  height: 236px;
+  padding: 16px;
   overflow: hidden;
   transition: opacity 0.5s;
 }
@@ -47,21 +39,23 @@
 .me,
 .typing {
   flex: none;
-  max-width: 78%;
+  max-width: 84%;
   margin: 0;
-  padding: 9px 13px;
-  border-radius: 12px;
-  font-size: 13px;
+  padding: 17px 18px;
+  border-radius: 18px;
+  font-size: 16px;
+  font-weight: 700;
   line-height: 1.5;
   animation: enter var(--enter) cubic-bezier(0.22, 1, 0.36, 1) both;
+  gap: 6px;
 }
 
 .bot,
 .typing {
   align-self: flex-start;
   border-bottom-left-radius: 4px;
-  background: rgba(232, 232, 232, 0.12);
-  color: rgba(232, 232, 232, 0.9);
+  background: #383838;
+  color: #fff;
 }
 
 .me {
@@ -80,10 +74,10 @@
 }
 
 .typing span {
-  width: 6px;
-  height: 6px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  background: rgba(232, 232, 232, 0.62);
+  background: #fff;
   animation: dot 1.15s ease-in-out infinite;
 }
 

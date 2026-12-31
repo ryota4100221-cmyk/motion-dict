@@ -5,7 +5,7 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./ColorWave.module.css";
 
-const TEXT = "Color Wave";
+const TEXT = "ひかる、ことば";
 
 // 発色までの立ち上がり/戻りの時間。波の速さはstaggerで作るので固定値にする
 const FADE = 120;

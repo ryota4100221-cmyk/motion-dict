@@ -6,7 +6,7 @@ import type { ParamValues } from "@/lib/types";
 import styles from "./ImageTrail.module.css";
 
 const MAX_CARDS = 10; // 同時表示の上限。超えたら古いものから消す
-const VARIANTS = 8; // 写真(photo-01〜08.jpg)のバリエーション数（紙と活字の18枚のうち前半8枚）
+const VARIANTS = 8; // 写真のバリエーション数
 
 export default function ImageTrail({ params }: { params: ParamValues }) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -119,7 +119,7 @@ export default function ImageTrail({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage stageRef={stageRef} hint="PC: ステージ内を動かす / スマホ: ドラッグ">
-      <p className={styles.text}>Move around</p>
+      <p className={styles.text}>週末、どこへ行こう</p>
     </DemoStage>
   );
 }

@@ -46,15 +46,15 @@ export const otpInput: MotionEntry = {
   ],
   promptTemplate: `ログイン画面に OTP input(6桁の認証コード入力。1桁ずつ弾んで入り、6桁で照合して、合えば枠を束ねて閉じ、違えば首を振って空に戻す)を実装してください。
 
-- きっかけ: 6つの枠の上に重ねた1本の input(inputmode="numeric"・autocomplete="one-time-code"・maxlength 6)へのキー入力と貼り付けで、1桁増えるたびにその桁の登場を再生する。Backspace で最後の桁の退場を再生してから消す。6桁そろった 150ms 後に照合し、合否の動きを1回だけ再生する。デモでは「Fill the right code」「Try a wrong code」ボタンの click(タッチはタップ)で1桁ずつ 140ms 間隔で自動入力し、2.5秒何も入力されなければ同じ自動入力が違うコード→正しいコードの順に交互に走る
+- きっかけ: 6つの枠の上に重ねた1本の input(inputmode="numeric"・autocomplete="one-time-code"・maxlength 6)へのキー入力と貼り付けで、1桁増えるたびにその桁の登場を再生する。Backspace で最後の桁の退場を再生してから消す。6桁そろった 150ms 後に照合し、合否の動きを1回だけ再生する。デモでは「正しいコード」「違うコード」ボタンの click(タッチはタップ)で1桁ずつ 140ms 間隔で自動入力し、2.5秒何も入力されなければ同じ自動入力が違うコード→正しいコードの順に交互に走る
 - 枠は6つ並べ、数字は枠の中の span に入れる。input は透明にして枠全体に重ね、次に入る枠だけ縁を明るくしてキャレットを点滅させる
 - 1桁の登場: transform を translateY(4px) scale(0.95)・opacity 0 → 70% で translateY(-1px) scale(1.02)・opacity 1 → translateY(0) scale(1)。{{enterDuration}}s、cubic-bezier(0.34, 1.56, 0.64, 1)
 - 1桁の退場(Backspace): 登場の逆で、30% で translateY(-1px) scale(1.02) に一度膨らんでから translateY(4px) scale(0.95)・opacity 0。0.1s、cubic-bezier(0.36, 0, 0.66, -0.56)
 - 違ったとき: 枠の列全体の translateX を 0 → -{{shake}} → +{{shake}} → -{{shake}}×0.75 → +{{shake}}×0.75 → -{{shake}}×0.5 → +{{shake}}×0.5 → -{{shake}}×0.25 → +{{shake}}×0.25 → -{{shake}}×0.125 → 0(px)と10%刻みで減衰させる(0.8s、各区間 cubic-bezier(0.25, 0.46, 0.45, 0.94))。同時に各数字を translateY と rotate で 15%刻みにぐらつかせる: (-3px, -{{jumble}}deg) → (2px, {{jumble}}×0.75deg) → (-2px, -{{jumble}}×0.5deg) → (1px, {{jumble}}×0.5deg) → (-1px, -{{jumble}}×0.25deg) → 0(0.6s、同じイージング)。枠の縁はエラー色にし、首振りが終わったら全桁に退場を再生して空に戻す
-- 合ったとき: 全体 {{mergeDuration}}s を4区間に分け、各区間 ease でつなぐ。0〜18% で枠の縁をアクセント色に変え box-shadow 0 0 0 4px(アクセント色の淡い版)の輪を灯す → 53% まで灯ったまま待つ → 82% までに各枠を translateX で列の中央へ寄せ、i 番目の枠は中央から (2.5 − i) × 2.4px だけずらして紙の束のように重ねる → 100% で opacity 0。数字は同時に scale 1 → 1.25 → 1.15 と弾ませる(0.45s、cubic-bezier(0.34, 1.56, 0.64, 1))。束が消えたらチェックと「Verified」を出す
+- 合ったとき: 全体 {{mergeDuration}}s を4区間に分け、各区間 ease でつなぐ。0〜18% で枠の縁をアクセント色に変え box-shadow 0 0 0 4px(アクセント色の淡い版)の輪を灯す → 53% まで灯ったまま待つ → 82% までに各枠を translateX で列の中央へ寄せ、i 番目の枠は中央から (2.5 − i) × 2.4px だけずらして紙の束のように重ねる → 100% で opacity 0。数字は同時に scale 1 → 1.25 → 1.15 と弾ませる(0.45s、cubic-bezier(0.34, 1.56, 0.64, 1))。束が消えたらチェックと「認証しました」を出す
 - WAAPI(element.animate)で書く場合、easing オプションは反復全体に掛かるので、CSS の @keyframes と同じ区間ごとの緩急にするには各キーフレームに easing を書く
 - 動かすのは transform と opacity と縁の色・box-shadow だけ。枠の left や gap を動かしてレイアウトを揺らさない
-- 結果は aria-live="polite" の文で「Code accepted」「That code didn't match」と読み上げる。色と動きだけで合否を伝えない
+- 結果は aria-live="polite" の文で「確認できました」「コードが違います」と読み上げる。色と動きだけで合否を伝えない
 - prefers-reduced-motion 時は登場・退場・首振り・ぐらつき・束ねをすべて止め、数字は即座に出し入れし、合否は縁の色と文だけで伝える`,
   ngExample: {
     say: "「認証コードの入力欄を、6個の箱でいい感じにアニメーションさせて」",

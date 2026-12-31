@@ -1,10 +1,10 @@
 {
-  "note": "Replayを2回押し、棒が基線から左→右へ時間差で伸びて値に届く様子を2度見せる（伸び切り→伸び切り）",
+  "note": "もう一度を2回押し、棒が基線から左→右へ時間差で伸びて値に届く様子を2度見せる（伸び切り→伸び切り）",
   "zoom": 1.25,
   "before": [
     {
       "do": "click",
-      "sel": "text=Replay",
+      "sel": "button",
       "dur": 1
     },
     {
@@ -23,7 +23,7 @@
   "steps": [
     {
       "do": "click",
-      "sel": "text=Replay",
+      "sel": "button",
       "dur": 350
     },
     {
@@ -32,7 +32,7 @@
     },
     {
       "do": "click",
-      "sel": "text=Replay",
+      "sel": "button",
       "dur": 150
     },
     {

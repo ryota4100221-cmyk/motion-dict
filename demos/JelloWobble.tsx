@@ -20,7 +20,7 @@ function useReducedMotion(): boolean {
   );
 }
 
-const WORD = "Glossary";
+const WORD = "ぷるぷるゼリー";
 
 // trammat.helenadang.work のフッターロゴ(fm-lean / fm-bam)の刻みと緩急。
 // CSS の animation-timing-function は区間ごとに掛かるので、WAAPI でも各キーフレームに持たせる
@@ -158,7 +158,6 @@ export default function JelloWobble({ params }: { params: ParamValues }) {
           ))}
         </p>
         <span className={styles.floor} aria-hidden />
-        <p className={styles.caption}>Entry 220 — jello wobble</p>
       </div>
     </DemoStage>
   );

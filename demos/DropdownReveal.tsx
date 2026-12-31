@@ -6,7 +6,7 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./DropdownReveal.module.css";
 
-const ITEMS = ["Overview", "Pricing", "Changelog"];
+const ITEMS = ["新着の器", "人気の器", "贈りもの"];
 const EASE_OPEN = "cubic-bezier(0.22, 1, 0.36, 1)"; // 開き: 減速で素早く
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
@@ -78,9 +78,9 @@ export default function DropdownReveal({ params }: { params: ParamValues }) {
   };
 
   return (
-    <DemoStage hint="PC: Productsにホバー / スマホ: タップで開閉">
+    <DemoStage hint="PC: 「商品」にホバー / スマホ: タップで開閉">
       <div className={styles.nav}>
-        <span className={styles.brand}>Site</span>
+        <span className={styles.navItem}>ホーム</span>
         <div
           className={styles.wrap}
           onMouseEnter={enter}
@@ -94,10 +94,8 @@ export default function DropdownReveal({ params }: { params: ParamValues }) {
               setOpen((o) => !o);
             }}
           >
-            Products
-            <span className={styles.chev} aria-hidden>
-              ▾
-            </span>
+            商品
+            <span className={styles.chev} aria-hidden />
           </button>
           <div className={styles.menu} style={menuStyle} aria-hidden={!open}>
             {ITEMS.map((item) => (
@@ -107,7 +105,7 @@ export default function DropdownReveal({ params }: { params: ParamValues }) {
             ))}
           </div>
         </div>
-        <span className={styles.navItem}>About</span>
+        <span className={styles.navItem}>お店のこと</span>
       </div>
     </DemoStage>
   );

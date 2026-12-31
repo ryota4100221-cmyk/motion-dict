@@ -45,11 +45,10 @@ export default function ModalPop({ params }: { params: ParamValues }) {
   };
 
   return (
-    <DemoStage hint="Open modal: クリック / タップで開閉">
+    <DemoStage hint="「写真を削除」: クリック / タップで開閉">
       <div className={styles.frame}>
-        <span className={styles.pageLabel}>Page</span>
         <button className={styles.openBtn} onClick={() => setOpen(true)}>
-          Open modal
+          写真を削除
         </button>
         <div
           className={styles.overlay}
@@ -64,12 +63,12 @@ export default function ModalPop({ params }: { params: ParamValues }) {
             aria-modal="true"
             onClick={(e) => e.stopPropagation()}
           >
-            <p className={styles.title}>Dialog</p>
+            <p className={styles.title}>この写真を削除しますか？</p>
             <p className={styles.text}>
-              scale({params.scaleFrom.toFixed(2)} → 1) + fade
+              削除すると、元に戻せません。
             </p>
             <button className={styles.closeBtn} onClick={() => setOpen(false)}>
-              Close
+              やめる
             </button>
           </div>
         </div>

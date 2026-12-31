@@ -2,11 +2,10 @@
    写真の大きさと位置はボードに対する割合(=小さい舞台でも全画面でも同じ構図) */
 .board {
   position: absolute;
-  top: 14px;
+  top: 1.667vw;
   left: 50%;
-  height: calc(100% - 58px);
-  aspect-ratio: 16 / 10;
-  max-width: calc(100% - 32px);
+  height: calc(100% - 13vw);
+  aspect-ratio: 22 / 10;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -15,16 +14,16 @@
 
 .slot {
   position: absolute;
-  width: 24%;
+  width: 20.5%;
   transform: rotate(var(--pd-r, 0deg));
 }
 
-.slot:nth-child(1) { top: 0%; left: 4%; }
-.slot:nth-child(2) { top: 5%; left: 38%; }
-.slot:nth-child(3) { top: 1%; left: 72%; }
-.slot:nth-child(4) { top: 50%; left: 7%; }
-.slot:nth-child(5) { top: 54%; left: 39%; }
-.slot:nth-child(6) { top: 49%; left: 70%; }
+.slot:nth-child(1) { top: 0%; left: 3%; }
+.slot:nth-child(2) { top: 3%; left: 38%; }
+.slot:nth-child(3) { top: 0%; left: 73%; }
+.slot:nth-child(4) { top: 51%; left: 6%; }
+.slot:nth-child(5) { top: 53%; left: 40%; }
+.slot:nth-child(6) { top: 51%; left: 71%; }
 
 /* 開始状態だけを書き、終わりは .slot の静止状態(着地角度の rotate だけ)に任せる */
 .drop {
@@ -38,11 +37,11 @@
   }
 }
 
-/* ポラロイドの枠。下の余白を広めにして添え書きを入れる */
+/* ポラロイドの枠。下の余白を広めに取る */
 .polaroid {
   margin: 0;
-  padding: 6% 6% 0;
-  background: #f8f8f8;
+  padding: 5% 5% 14%;
+  background: #fff;
   box-shadow: 0 3px 9px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(36, 36, 36, 0.06);
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -63,41 +62,21 @@
   pointer-events: none;
 }
 
-.caption {
-  padding: 0.7em 0 0.9em;
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(7px, 1.1vw, 13px);
-  letter-spacing: 0.02em;
-  color: #242424;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-/* 狭い舞台では枠が小さいので番号だけ残す */
-@media (max-width: 600px) {
-  .word {
-    display: none;
-  }
-}
-
 .btn {
+  font-family: inherit;
   position: absolute;
-  right: 16px;
-  bottom: 10px;
-  padding: 6px 14px;
-  border: 1px solid rgba(212, 212, 212, 0.4);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--code-fg);
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  left: 50%;
+  bottom: 1.389vw;
+  transform: translateX(-50%);
+  padding: 0 3.611vw;
+  height: 6.389vw;
+  border: 0;
+  border-radius: 999px;
+  background: #fff;
+  color: #0a0a0a;
+  font-size: 2.5vw;
+  font-weight: 700;
   cursor: pointer;
-  transition: background 0.2s;
-}
-
-.btn:hover {
-  background: rgba(212, 212, 212, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {

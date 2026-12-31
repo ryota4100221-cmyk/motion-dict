@@ -10,16 +10,21 @@
   scrollbar-width: thin;
   display: flex;
   flex-direction: column;
-  gap: 14px;
-  padding: 26px 28px 40px;
+  gap: 16px;
+  padding: 24px 7% 30px;
 }
 
 .line {
   flex: none;
   font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: 22px;
+  letter-spacing: 0;
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.4;
+  display: flex;
+  justify-content: space-between;
+  white-space: nowrap;
 }
 
 /* 帯。高さ・掛ける端(top/bottom)・出し入れのopacityはJS側からインラインで指定する */

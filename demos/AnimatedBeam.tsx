@@ -8,14 +8,16 @@ import styles from "./AnimatedBeam.module.css";
 
 const HUB = { x: 160, y: 95 };
 const COUNT = 8;
+// 本部から各地の店へ、注文の知らせが届く場面
+const SHOPS = ["福岡", "広島", "大阪", "京都", "札幌", "仙台", "東京", "金沢"];
 // 黄金比で開始位置をばらす。乱数と違い毎回同じ並びになるので録画が安定する
 const PHASE_STEP = 0.618034;
 
 // ハブから楕円上のノードへ、始点側と終点側で逆向きに少し曲げた3次ベジェ
 const NODES = Array.from({ length: COUNT }, (_, i) => {
   const a = (i / COUNT) * Math.PI * 2 + 0.3;
-  const x = HUB.x + Math.cos(a) * 128;
-  const y = HUB.y + Math.sin(a) * 70;
+  const x = HUB.x + Math.cos(a) * 134;
+  const y = HUB.y + Math.sin(a) * 72;
   const dx = x - HUB.x;
   const dy = y - HUB.y;
   const bend = 0.28;
@@ -122,12 +124,20 @@ export default function AnimatedBeam({ params }: { params: ParamValues }) {
             className={`${styles.node} ${reduce ? styles.lit : ""}`}
             cx={n.x}
             cy={n.y}
-            r={7}
+            r={16}
             onPointerEnter={() => fire(i)}
             onPointerDown={() => fire(i)}
           />
         ))}
-        <circle className={styles.hub} cx={HUB.x} cy={HUB.y} r={11} />
+        <circle className={styles.hub} cx={HUB.x} cy={HUB.y} r={23} />
+        <text className={styles.hubName} x={HUB.x} y={HUB.y}>
+          本部
+        </text>
+        {NODES.map((n, i) => (
+          <text key={`name-${i}`} className={styles.name} x={n.x} y={n.y}>
+            {SHOPS[i]}
+          </text>
+        ))}
       </svg>
     </DemoStage>
   );

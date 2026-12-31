@@ -9,12 +9,12 @@ import styles from "./MorphingDropdown.module.css";
 
 // 中身の量をわざと不揃いにする。器が幅も高さも変形することが一目で分かる
 const ITEMS = [
-  { label: "Work", links: ["Case studies", "Motion reel", "Archive"] },
-  { label: "Studio", links: ["About us", "Team", "Careers", "Contact", "Press kit"] },
-  { label: "Journal", links: ["Latest", "Notes"] },
+  { label: "商品", links: ["新着の商品", "人気ランキング", "ギフト"] },
+  { label: "店舗", links: ["札幌", "東京", "名古屋", "大阪", "福岡"] },
+  { label: "読みもの", links: ["お知らせ", "使い方"] },
 ];
 
-const PAD = 14; // パネルの内側余白(中身の実寸に足して器のサイズにする)
+const PAD = 22; // パネルの内側余白(中身の実寸に足して器のサイズにする)
 const GAP = 14; // ナビ下端とパネル上端の間隔
 const IDLE_WAIT = 2200; // この時間ポインタが来なければ自走に戻る
 const IDLE_STEP = 1300; // 自走時に項目を送る間隔

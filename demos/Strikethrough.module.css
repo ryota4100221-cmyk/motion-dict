@@ -5,7 +5,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-bottom: 44px;
+  padding-bottom: 60px;
 }
 
 .list {
@@ -13,13 +13,13 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.18em;
+  gap: 0.12em;
   font-family: var(--font-sans), sans-serif;
-  font-size: clamp(20px, 4.4vw, 40px);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  line-height: 1.12;
-  color: var(--code-fg);
+  font-size: clamp(24px, 6.6vw, 39px);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  color: #ffffff;
 }
 
 /* 周回の終わりに一度消してから頭に戻る(始まりと終わりを同じ「何も無い」状態にする) */
@@ -28,12 +28,9 @@
   transition: opacity 0.45s ease;
 }
 
-/* 番号 | 本文 | 注記 の3列。本文を真ん中に置き、添え字は字の肩に乗せる */
 .row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: start;
-  column-gap: 0.45rem;
+  justify-items: center;
   animation: st-enter var(--st-enter) cubic-bezier(0.16, 1, 0.3, 1)
     calc(var(--i) * var(--st-stagger)) both;
 }
@@ -43,29 +40,6 @@
     opacity: 0;
     transform: translateY(0.35em);
   }
-}
-
-.n,
-.note {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  line-height: 1.6;
-  color: rgba(232, 232, 232, 0.62);
-  white-space: nowrap;
-}
-
-.n {
-  justify-self: end;
-}
-
-.note {
-  justify-self: start;
-}
-
-/* 残した行の注記だけライムの印にする */
-.row[data-struck="false"] .note {
-  color: var(--ai);
 }
 
 .txt {
@@ -92,16 +66,9 @@
   }
 }
 
-/* 線が8割ほど引けたところから、文字(と線)を沈める。添え字は少し濃いまま */
+/* 線が8割ほど引けたところから、文字(と線)を沈める。 */
 .row[data-struck="true"] .txt {
   animation: st-dim var(--st-dim-dur) ease
-    calc(var(--i) * var(--st-stagger) + var(--st-at) + var(--st-dur) * 0.8)
-    forwards;
-}
-
-.row[data-struck="true"] .n,
-.row[data-struck="true"] .note {
-  animation: st-dim-meta var(--st-dim-dur) ease
     calc(var(--i) * var(--st-stagger) + var(--st-at) + var(--st-dur) * 0.8)
     forwards;
 }
@@ -112,41 +79,34 @@
   }
 }
 
-@keyframes st-dim-meta {
-  to {
-    opacity: min(1, calc(var(--st-dim) + 0.12));
-  }
-}
-
 /* reduced-motion：動かさず、線が引かれて沈んだ最終状態を最初から出す */
 .sheet[data-reduce="true"] .row,
 .sheet[data-reduce="true"] .strike,
-.sheet[data-reduce="true"] .txt,
-.sheet[data-reduce="true"] .n,
-.sheet[data-reduce="true"] .note {
+.sheet[data-reduce="true"] .txt {
   animation-duration: 0s !important;
   animation-delay: 0s !important;
 }
 
 .replay {
   position: absolute;
-  bottom: 34px;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(232, 232, 232, 0.24);
-  border-radius: 2px;
-  padding: 8px 18px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: #ffffff;
+  background: #2a2a2a;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 24px;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: background-color 0.2s;
 }
 
 .replay:hover {
-  border-color: rgba(232, 232, 232, 0.6);
+  background: #3a3a3a;
 }
 
 .replay:focus-visible {

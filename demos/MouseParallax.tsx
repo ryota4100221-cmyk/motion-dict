@@ -102,7 +102,7 @@ export default function MouseParallax({ params }: { params: ParamValues }) {
             layerRefs.current[2] = el;
           }}
         >
-          Depth
+          山へ、行こう。
         </div>
       </div>
     </DemoStage>

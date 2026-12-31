@@ -6,10 +6,11 @@ import { addTick } from "@/lib/raf";
 import type { ParamValues } from "@/lib/types";
 import styles from "./ScrollProgress.module.css";
 
-// ダミー本文の行幅(%)。0は段落の区切り
-const LINES = [
-  96, 88, 100, 72, 0, 94, 100, 90, 84, 100, 58, 0, 92, 100, 86, 96, 70, 0, 100,
-  90, 96, 82, 100, 64, 0, 94, 88, 100, 76,
+// 読み物らしい長さの記事(末尾まで読むとバーが満ちる)
+const PARAGRAPHS = [
+  "おいしく淹れるこつは、急がないこと。お湯は沸かしたてより少し冷まして、90度くらいがちょうどいい。",
+  "粉にお湯をそっと落として、30秒待つ。ふっくらふくらんだら、香りが立ってきた合図です。",
+  "あとは細く、円をかくように。2分半ほどで、いつもの一杯が少しだけ特別になります。",
 ];
 
 export default function ScrollProgress({ params }: { params: ParamValues }) {
@@ -58,18 +59,13 @@ export default function ScrollProgress({ params }: { params: ParamValues }) {
       </span>
       <div className={styles.scroller} ref={scrollerRef}>
         <div className={styles.content}>
-          <h3 className={styles.heading}>On motion</h3>
-          {LINES.map((w, i) =>
-            w === 0 ? (
-              <div className={styles.break} key={i} />
-            ) : (
-              <div
-                className={styles.line}
-                style={{ width: `${w}%` }}
-                key={i}
-              />
-            )
-          )}
+          <h3 className={styles.heading}>朝のコーヒーの淹れ方</h3>
+          <img className={styles.photo} src="/motion-dict/demo/photo-07.jpg" alt="" draggable={false} />
+          {PARAGRAPHS.map((p) => (
+            <p className={styles.para} key={p}>
+              {p}
+            </p>
+          ))}
         </div>
       </div>
     </DemoStage>

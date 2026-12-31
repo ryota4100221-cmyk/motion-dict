@@ -31,6 +31,11 @@ const T_LAND = 0.58; // カードが消えて受け皿の中身になる
 const T_RELEASE = 0.68; // 受け皿がリングを畳む
 const T_RESET = 0.88; // 手元に戻す
 
+// 親に掛かった zoom の倍率。画面のpxを要素のpxへ割り戻すのに使う
+function scaleOf(el: HTMLElement): number {
+  return el.getBoundingClientRect().width / el.offsetWidth || 1;
+}
+
 // 両端の傾きが0になる補間。運搬の加減速に使う
 function smoothstep(o: number): number {
   const t = o < 0 ? 0 : o > 1 ? 1 : o;
@@ -79,9 +84,10 @@ export default function DropZone({ params }: { params: ParamValues }) {
     const measure = () => {
       const h = home.getBoundingClientRect();
       const s = slot.getBoundingClientRect();
+      const z = scaleOf(home);
       travel = {
-        x: s.left + s.width / 2 - (h.left + h.width / 2),
-        y: s.top + s.height / 2 - (h.top + h.height / 2),
+        x: (s.left + s.width / 2 - (h.left + h.width / 2)) / z,
+        y: (s.top + s.height / 2 - (h.top + h.height / 2)) / z,
       };
     };
     measure();
@@ -185,16 +191,18 @@ export default function DropZone({ params }: { params: ParamValues }) {
   }
 
   function onPointerMove(e: ReactPointerEvent<HTMLDivElement>) {
-    if (!draggingRef.current) return;
+    // 舞台の上でポインタが動いている間は自走を止め、カードを手元に置いておく
     touchedRef.current = true;
+    if (!draggingRef.current) return;
+    const z = homeRef.current ? scaleOf(homeRef.current) : 1;
     posRef.current = {
-      x: e.clientX - grabRef.current.x,
-      y: e.clientY - grabRef.current.y,
+      x: (e.clientX - grabRef.current.x) / z,
+      y: (e.clientY - grabRef.current.y) / z,
     };
     overRef.current = isOverZone(e.clientX, e.clientY);
   }
 
-  function onPointerUp(e: ReactPointerEvent<HTMLDivElement>) {
+  function onPointerUp() {
     if (!draggingRef.current) return;
     draggingRef.current = false;
     touchedRef.current = true;
@@ -206,7 +214,6 @@ export default function DropZone({ params }: { params: ParamValues }) {
       posRef.current = { x: 0, y: 0 };
     }
     overRef.current = false;
-    e.currentTarget.releasePointerCapture(e.pointerId);
   }
 
   return (
@@ -214,6 +221,9 @@ export default function DropZone({ params }: { params: ParamValues }) {
       <div
         ref={fieldRef}
         className={styles.field}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
         style={{
           ["--ring" as string]: `${ring}px`,
           ["--respond" as string]: reduce ? "0s" : `${respond}s`,
@@ -227,15 +237,11 @@ export default function DropZone({ params }: { params: ParamValues }) {
               ref={cardRef}
               className={styles.card}
               onPointerDown={onPointerDown}
-              onPointerMove={onPointerMove}
-              onPointerUp={onPointerUp}
-              onPointerCancel={onPointerUp}
             >
               <span className={styles.face} aria-hidden />
-              <span className={styles.tag}>REF</span>
+              <span className={styles.tag}>海の写真</span>
             </div>
           </div>
-          <p className={styles.caption}>drag me</p>
         </div>
 
         <div className={styles.side}>
@@ -246,7 +252,7 @@ export default function DropZone({ params }: { params: ParamValues }) {
                 <span className={styles.face} aria-hidden />
               </div>
             </div>
-            <p className={styles.zoneLabel}>drop here</p>
+            <p className={styles.zoneLabel}>ここに入れる</p>
           </div>
         </div>
       </div>

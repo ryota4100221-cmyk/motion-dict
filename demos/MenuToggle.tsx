@@ -77,7 +77,7 @@ export default function MenuToggle({ params }: { params: ParamValues }) {
           <span className={styles.bar} style={midStyle} />
           <span className={styles.bar} style={bottomStyle} />
         </span>
-        <span className={styles.label}>{open ? "Close" : "Menu"}</span>
+        <span className={styles.label}>{open ? "閉じる" : "メニュー"}</span>
       </button>
     </DemoStage>
   );

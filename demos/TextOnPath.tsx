@@ -7,13 +7,13 @@ import type { ParamValues } from "@/lib/types";
 import styles from "./TextOnPath.module.css";
 
 // パスを流れる文。長すぎると弧に収まらず、短すぎると送りが一瞬で終わる
-const SENTENCE = "TEXT ON A PATH · CURVED TYPE ·";
+const SENTENCE = "ことばが、線の上をながれていく。";
 
 // viewBoxの基準。パスの両端(-100 / VB_W+100)はステージの外に置き、
 // 文字の出入りをステージの縁で隠す
 const VB_W = 480;
-const VB_H = 200;
-const BASE_Y = 112;
+const VB_H = 270;
+const BASE_Y = 178;
 
 // 送りの開始位置(パス長に対する%)。0%から始めず«頭出し»した位置に置くことで、
 // スクロールする前から見出しの先頭が画面に掛かる

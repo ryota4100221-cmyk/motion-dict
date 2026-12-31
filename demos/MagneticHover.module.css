@@ -1,18 +1,19 @@
 .magBtn {
-  width: 120px;
-  height: 120px;
+  width: 152px;
+  height: 152px;
   border-radius: 50%;
-  border: 1px solid rgba(212, 212, 212, 0.5);
-  background: transparent;
-  color: var(--code-fg);
+  border: 0;
+  background: var(--ai);
+  color: #0a0a0a;
   font-family: var(--font-mono), monospace;
-  font-size: 12px;
+  font-size: 17px;
   letter-spacing: 0.02em;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   will-change: transform;
+  font-weight: 800;
 }
 
 .magBtn span {

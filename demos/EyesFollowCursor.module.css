@@ -1,7 +1,7 @@
 /* 舞台いっぱいの器。文字の大きさを舞台の寸法(cq)から決め、全面表示と詳細の小窓で構図をそろえる */
 .scene {
   position: absolute;
-  inset: 0 0 40px;
+  inset: 0;
   container-type: size;
   display: flex;
   flex-direction: column;
@@ -11,16 +11,17 @@
   pointer-events: none;
 }
 
-/* 見出し語「Look」。2つの o が目になっている */
+/* 「じーっ」と見る。まん中の2つが目 */
 .word {
   margin: 0;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   font-family: var(--font-display), serif;
-  font-size: min(42cqh, 24cqw);
+  font-size: min(48cqh, 21cqw);
+  font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: #e8e8e8;
+  color: #fff;
   user-select: none;
 }
 
@@ -28,18 +29,18 @@
   display: inline-flex;
   gap: 0.06em;
   margin: 0 0.04em;
-  /* x-height に目を収める */
+  /* 文字の中心に目を合わせる */
   transform: translateY(0.02em);
 }
 
-/* 白目。文字の o の大きさに合わせる */
+/* 白目。文字とほぼ同じ高さにする */
 .eye {
   position: relative;
   display: block;
-  width: 0.56em;
-  height: 0.56em;
+  width: 0.86em;
+  height: 0.86em;
   border-radius: 50%;
-  background: #e8e8e8;
+  background: #fff;
   overflow: hidden;
 }
 
@@ -48,32 +49,13 @@
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 0.24em;
-  height: 0.24em;
-  margin: -0.12em 0 0 -0.12em;
+  width: 0.38em;
+  height: 0.38em;
+  margin: -0.19em 0 0 -0.19em;
   border-radius: 50%;
   background: var(--sumi);
   transform: translate(calc(var(--mx, 0) * 1px), calc(var(--my, 0) * 1px));
   transition-property: transform;
   transition-timing-function: ease-out;
   will-change: transform;
-}
-
-.caption {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.58);
-}
-
-/* ライムは印だけ */
-.mark {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ai);
 }

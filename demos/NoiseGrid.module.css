@@ -32,91 +32,16 @@
   pointer-events: none;
 }
 
-.slab {
-  position: absolute;
-  margin: 0;
-  padding: 0.75em 0.95em;
-  background: #0a0a0a;
-  color: #f4f4f4;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  line-height: 1.2;
-  white-space: nowrap;
-  animation: slab-in 0.9s cubic-bezier(0.87, 0, 0.13, 1) calc(0.35s + var(--i) * 0.05s) both;
-}
-
-.light {
-  background: #f4f4f4;
-  color: #0a0a0a;
-}
-
-@keyframes slab-in {
-  from {
-    clip-path: inset(0 100% 0 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-.name {
-  top: 3.4cqh;
-  left: 2.2cqw;
-  font-family: var(--font-display), sans-serif;
-  font-size: 13px;
-  font-weight: 700;
-}
-
-.mark {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 8px;
-  background: var(--ai);
-}
-
-.kicker {
-  top: calc(3.4cqh + 48px);
-  left: 2.2cqw;
-}
-
-.kicker2 {
-  top: calc(3.4cqh + 48px);
-  left: calc(2.2cqw + 88px);
-}
-
-.lede {
-  top: 21.4cqh;
-  right: 2.2cqw;
-  width: min(330px, 36cqw);
-  box-sizing: border-box;
-  font-family: var(--font-sans), sans-serif;
-  font-size: clamp(12px, 1.15cqw, 17px);
-  line-height: 1.35;
-  white-space: normal;
-}
-
-.note {
-  top: calc(21.4cqh + clamp(56px, 5.9cqw, 84px));
-  right: 2.2cqw;
-  font-size: 10px;
-}
-
-.foot {
-  right: 2.2cqw;
-  bottom: 14px;
-}
-
 /* 帯ごと横に広げて、幅広の極太にする */
 .title {
   position: absolute;
-  bottom: 11.6cqh;
-  left: 1.6cqw;
+  bottom: 9cqh;
+  left: 4cqw;
   margin: 0;
   color: #f4f4f4;
-  font-family: var(--font-display), sans-serif;
-  font-size: min(13.6cqw, 21.8cqh);
-  font-weight: 900;
+  font-family: var(--font-sans), sans-serif;
+  font-size: min(15.4cqw, 28cqh);
+  font-weight: 800;
   line-height: 1;
   letter-spacing: -0.03em;
 }
@@ -124,23 +49,23 @@
 .line {
   display: block;
   width: max-content;
-  height: 0.89em;
-  padding: 0 0.1em;
+  height: 1.2em;
+  padding: 0 0.14em;
   overflow: hidden;
   background: #0a0a0a;
   white-space: nowrap;
-  transform: scaleX(1.36);
+  transform: scaleX(1.2);
   transform-origin: 0 0;
 }
 
 .line + .line {
-  height: 1.1em;
-  margin: 0.1em 0 0 0.62em;
+  height: 1.2em;
+  margin: 0.1em 0 0 0.5em;
 }
 
 .char {
   position: relative;
-  top: -0.07em;
+  top: 0.1em;
   display: inline-block;
   animation: char-in 1.2s cubic-bezier(0.16, 1, 0.3, 1) calc(0.1s + var(--c) * 0.04s) both;
 }
@@ -167,21 +92,21 @@
 
 .replay {
   position: absolute;
-  top: 3.4cqh;
-  right: 2.2cqw;
-  padding: 0.8em 1em;
-  border: 1px solid #f4f4f4;
-  background: #0a0a0a;
-  color: #f4f4f4;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  line-height: 1.2;
+  top: 4cqh;
+  right: 2.6cqw;
+  padding: 12px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ai);
+  color: #0a0a0a;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
   cursor: pointer;
 }
 
 .replay:hover {
-  background: #f4f4f4;
-  color: #0a0a0a;
+  background: #fff;
 }
 
 .replay:focus-visible {
@@ -189,31 +114,7 @@
   outline-offset: 2px;
 }
 
-/* 狭い枠・低い枠では脇の帯を減らし、見出しと面を残す */
-@container (max-width: 700px) {
-  .lede,
-  .note,
-  .foot {
-    display: none;
-  }
-}
-
-@container (max-height: 480px) {
-  .kicker,
-  .kicker2,
-  .note {
-    display: none;
-  }
-}
-
-@container (max-height: 480px) {
-  .title {
-    bottom: 50px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .slab,
   .char {
     animation: none;
   }

@@ -1,12 +1,10 @@
 /* ミニサイト1枚。旧テーマと新テーマの2枚をこの枠内に重ねる */
 .frame {
   position: relative;
-  width: min(480px, calc(100% - 32px));
-  height: 236px;
-  margin-bottom: 18px;
-  border-radius: 10px;
+  width: 83.333vw;
+  height: 45.833vw;
+  border-radius: 2.778vw;
   overflow: hidden;
-  border: 1px solid rgba(232, 232, 232, 0.24);
 }
 
 .page {
@@ -14,89 +12,58 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  padding: 14px 18px;
+  padding: 3.889vw;
 }
 
 .light {
-  --bg: #e8e8e8;
+  --bg: #fff;
   --fg: #0a0a0a;
-  --mute: rgba(10, 10, 10, 0.22);
   --card-dim: 1;
   background: var(--bg);
 }
 
 .dark {
-  --bg: #1b1b1b;
-  --fg: #e8e8e8;
-  --mute: rgba(232, 232, 232, 0.3);
+  --bg: #2a2a2a;
+  --fg: #fff;
   --card-dim: 0.72;
   background: var(--bg);
-}
-
-.header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  height: 26px;
-  padding-right: 40px;
-}
-
-.logo {
-  width: 18px;
-  height: 18px;
-  border-radius: 4px;
-  background: var(--fg);
-  margin-right: auto;
-}
-
-.nav {
-  width: 34px;
-  height: 5px;
-  border-radius: 3px;
-  background: var(--mute);
 }
 
 .body {
   flex: 1;
   display: flex;
   align-items: flex-end;
-  gap: 18px;
-  padding-bottom: 6px;
+  gap: 3.333vw;
 }
 
 .copy {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 0.833vw;
 }
 
 .title {
-  font-size: clamp(40px, 11vw, 64px);
-  font-weight: 500;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: 8.056vw;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
   color: var(--fg);
   user-select: none;
 }
 
 .line {
-  height: 6px;
-  width: 88%;
-  border-radius: 3px;
-  background: var(--mute);
-}
-
-.short {
-  width: 56%;
+  font-size: 2.778vw;
+  line-height: 1.5;
+  color: var(--fg);
 }
 
 /* ページ内の画像ブロック(/demo/photo-15.jpg)。同じページの色違いなので写真は共通で、
    ダークでは明度だけ落として地に馴染ませる */
 .card {
-  width: 30%;
-  height: 120px;
-  border-radius: 6px;
+  width: 42%;
+  height: 27.778vw;
+  border-radius: 1.944vw;
   background: #0a0a0a url("/motion-dict/demo/photo-15.jpg") center / cover;
   filter: brightness(var(--card-dim));
 }
@@ -145,21 +112,21 @@
 /* ボタン中心(右上)から、対角の隅まで届く半径へ */
 @keyframes sweepCircle {
   from {
-    clip-path: circle(0 at calc(100% - 32px) 27px);
+    clip-path: circle(0 at calc(100% - 6.389vw) 6.389vw);
   }
   to {
-    clip-path: circle(150% at calc(100% - 32px) 27px);
+    clip-path: circle(150% at calc(100% - 6.389vw) 6.389vw);
   }
 }
 
 /* 切替ボタン(ページ2枚より上に置く) */
 .toggle {
   position: absolute;
-  top: 13px;
-  right: 18px;
+  top: 2.778vw;
+  right: 2.778vw;
   z-index: 2;
-  width: 28px;
-  height: 28px;
+  width: 7.222vw;
+  height: 7.222vw;
   display: grid;
   place-items: center;
   padding: 0;
@@ -178,19 +145,19 @@
 
 .ring {
   grid-area: 1 / 1;
-  width: 22px;
-  height: 22px;
+  width: 6.111vw;
+  height: 6.111vw;
   border-radius: 50%;
-  border: 1.5px solid #0a0a0a;
+  border: 0.417vw solid #0a0a0a;
   transition: border-color 0.3s ease-out;
 }
 
 .dot {
   grid-area: 1 / 1;
-  width: 11px;
-  height: 22px;
-  margin-left: 11px;
-  border-radius: 0 11px 11px 0;
+  width: 3.056vw;
+  height: 6.111vw;
+  margin-left: 3.056vw;
+  border-radius: 0 3.056vw 3.056vw 0;
   background: #0a0a0a;
   transition:
     background-color 0.3s ease-out,
@@ -198,12 +165,12 @@
 }
 
 .toggleDark .ring {
-  border-color: #e8e8e8;
+  border-color: #fff;
 }
 
 .toggleDark .dot {
   background: var(--ai);
-  transform: scaleX(-1) translateX(11px);
+  transform: scaleX(-1) translateX(3.056vw);
 }
 
 @media (prefers-reduced-motion: reduce) {

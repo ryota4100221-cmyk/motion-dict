@@ -2,12 +2,13 @@
 .button {
   display: flex;
   align-items: center;
-  gap: 18px;
-  padding: 12px;
+  gap: 8px;
+  padding: 6px;
   background: transparent;
   border: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  flex-direction: column;
 }
 
 /* 3本線を絶対配置する基準。全体をrotateさせる回転体でもある */
@@ -26,16 +27,18 @@
   right: 0;
   top: 50%; /* 縦中央はtransformのtranslateY(-50%)で取る(太さに依存しない) */
   border-radius: 999px;
-  background: var(--code-fg);
+  background: #fff;
   will-change: transform, opacity;
 }
 
 .label {
   font-family: var(--font-mono), monospace;
   font-size: 13px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  min-width: 5ch;
-  text-align: left;
+  letter-spacing: 0;
+  color: #fff;
+  min-width: 4em;
+  text-align: center;
   user-select: none;
+  font-weight: 800;
+  line-height: 1.4;
 }

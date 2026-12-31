@@ -2,17 +2,21 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 4px;
+  /* 落ちてくる高さぶん、接地面を舞台の下寄りに置く */
+  margin-top: 124px;
 }
 
 .badge {
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.3;
+  white-space: nowrap;
   color: var(--sumi);
   background: var(--ai);
   border-radius: 999px;
-  padding: 14px 26px;
+  padding: 16px 40px;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -27,7 +31,8 @@
 
 /* 接地面。落ちる先が見えていると跳ねの減衰が読み取りやすい */
 .ground {
-  width: 140px;
-  height: 1px;
-  background: rgba(232, 232, 232, 0.28);
+  width: 340px;
+  height: 4px;
+  border-radius: 999px;
+  background: #ffffff;
 }

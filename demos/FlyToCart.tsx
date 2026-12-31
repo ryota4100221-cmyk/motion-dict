@@ -109,7 +109,11 @@ export default function FlyToCart({ params }: { params: ParamValues }) {
           onAnimationEnd={() => setBumping(false)}
           aria-hidden
         >
-          <span className={styles.cartGlyph}>CART</span>
+          <svg className={styles.cartGlyph} viewBox="0 0 24 24" fill="none">
+            <path d="M2.5 4h3l2.6 11h10.2l2.2-8H6.3" />
+            <circle cx="9.5" cy="19" r="1.4" />
+            <circle cx="17" cy="19" r="1.4" />
+          </svg>
           <span className={styles.badge} key={count}>
             {count}
           </span>
@@ -117,7 +121,7 @@ export default function FlyToCart({ params }: { params: ParamValues }) {
 
         <div className={styles.card}>
           <span ref={thumbRef} className={styles.thumb} aria-hidden />
-          <span className={styles.name}>Letterpress note</span>
+          <span className={styles.name}>チューリップの花束</span>
           <button className={styles.button} onClick={add}>
             カートに入れる
           </button>

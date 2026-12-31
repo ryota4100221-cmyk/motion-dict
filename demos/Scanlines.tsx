@@ -6,9 +6,6 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./Scanlines.module.css";
 
-// 走査線を乗せる先の「観測装置の画面」らしいダミー出力
-const LINES = ["SIGNAL ....... LOCKED", "DRIFT ........ 0.02%", "UPTIME ....... 1184h"];
-
 export default function Scanlines({ params }: { params: ParamValues }) {
   const [off, setOff] = useState(false);
 
@@ -30,12 +27,8 @@ export default function Scanlines({ params }: { params: ParamValues }) {
       >
         <div className={styles.screen} style={vars}>
           <div className={styles.content}>
-            <span className={styles.brand}>CRT-04</span>
-            {LINES.map((line) => (
-              <span key={line} className={styles.row}>
-                {line}
-              </span>
-            ))}
+            <span className={styles.row}>あすの天気</span>
+            <span className={styles.brand}>晴れ、24度</span>
           </div>
 
           {/* ラスタも走査バーもこの1枚の擬似要素。DOMには線を並べない */}
@@ -46,9 +39,6 @@ export default function Scanlines({ params }: { params: ParamValues }) {
             aria-hidden
           />
         </div>
-        <figcaption className={styles.caption}>
-          {off ? "Scanlines off" : "Scanlines on"} — spacing {params.spacing}px
-        </figcaption>
       </figure>
     </DemoStage>
   );

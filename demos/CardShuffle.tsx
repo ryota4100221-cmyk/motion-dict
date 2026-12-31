@@ -92,8 +92,8 @@ export default function CardShuffle({ params }: { params: ParamValues }) {
             );
           })}
         </div>
-        <button className={styles.button} onClick={shuffle} aria-label="Next card">
-          Shuffle
+        <button className={styles.button} onClick={shuffle}>
+          次の写真
         </button>
       </div>
     </DemoStage>

@@ -46,7 +46,7 @@ export const strikethrough: MotionEntry = {
   ],
   promptTemplate: `案を順に消していく見出しに animated strikethrough を実装してください。
 
-- きっかけ: 表示した時点で自動で1回再生する(行が下から順に出て、消す行だけに線が引かれる)。最後の行は消さずに残す。「Strike again」ボタンを押すと最初からやり直す。繰り返しはこのボタンだけ
+- きっかけ: 表示した時点で自動で1回再生する(行が下から順に出て、消す行だけに線が引かれる)。最後の行は消さずに残す。「もう一度」ボタンを押すと最初からやり直す。繰り返しはこのボタンだけ
 - 行は {{stagger}}s 間隔で順に、translateY(0.35em)→0 と opacity 0→1 を 0.7s cubic-bezier(0.16, 1, 0.3, 1) で出す
 - 消す行の文字を span で包み、background-image: linear-gradient(currentColor, currentColor) を background-position: 0 57% / background-repeat: no-repeat で敷く
 - 線は background-size を 0% {{thickness}}% → 100% {{thickness}}% (高さは font-size の {{thickness}}%、最低2px)に {{duration}}s の cubic-bezier(0.7, 0, 0.2, 1) で伸ばす。行が出てから0.55s後に引き始める

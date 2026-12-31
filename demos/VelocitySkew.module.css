@@ -11,26 +11,28 @@
 }
 
 .wrap {
+  --u: min(1px, calc(100vw / 720));
   min-height: 900px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
-  padding: 40px 24px 64px;
+  gap: calc(18 * var(--u));
+  padding: calc(28 * var(--u)) calc(40 * var(--u)) 64px;
   will-change: transform;
 }
 
 .row {
   font-family: var(--font-display), sans-serif;
-  font-size: 54px;
-  line-height: 1.05;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.85);
+  font-size: calc(98 * var(--u));
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
   white-space: nowrap;
   user-select: none;
 }
 
 .rowDim {
-  color: rgba(212, 212, 212, 0.28);
+  color: rgba(255, 255, 255, 0.5);
 }
 
 .rowAccent {

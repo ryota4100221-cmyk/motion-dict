@@ -80,8 +80,7 @@ export default function Tilt({ params }: { params: ParamValues }) {
   return (
     <DemoStage stageRef={stageRef} hint="PC: ステージ内を動かす / スマホ: ドラッグ">
       <div className={styles.card} ref={cardRef}>
-        <span className={styles.cardLabel}>Tilt the card</span>
-        <span className={styles.cardSub}>rotateX / rotateY</span>
+        <span className={styles.cardLabel}>あさの珈琲</span>
       </div>
     </DemoStage>
   );

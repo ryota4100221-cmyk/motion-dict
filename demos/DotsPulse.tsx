@@ -26,7 +26,9 @@ export default function DotsPulse({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage hint="操作不要(自動でループ再生)">
-      <div className={styles.bubble} role="img" aria-label="typing">
+      <div className={styles.chat}>
+        <span className={styles.message}>駅に着いたよ</span>
+        <div className={styles.bubble} role="img" aria-label="相手が入力中">
         {DOTS.map((i) => (
           <span
             key={i}
@@ -43,6 +45,7 @@ export default function DotsPulse({ params }: { params: ParamValues }) {
             }
           />
         ))}
+        </div>
       </div>
     </DemoStage>
   );

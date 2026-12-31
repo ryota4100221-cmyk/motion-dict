@@ -9,6 +9,7 @@ import styles from "./SpotlightHover.module.css";
 export default function SpotlightHover({ params }: { params: ParamValues }) {
   const stageRef = useRef<HTMLDivElement>(null);
   const lightRef = useRef<HTMLDivElement>(null);
+  const litRef = useRef<HTMLDivElement>(null);
   const paramsRef = useRef(params);
 
   useEffect(() => {
@@ -60,10 +61,18 @@ export default function SpotlightHover({ params }: { params: ParamValues }) {
       const hardStop = (1 - p.softness) * 100;
       light.style.background =
         `radial-gradient(circle ${p.radius}px at ${target.x}px ${target.y}px, ` +
-        `rgba(230, 230, 230, 0.14) 0%, ` +
-        `rgba(230, 230, 230, 0.14) ${hardStop.toFixed(0)}%, ` +
+        `rgba(230, 230, 230, 0.2) 0%, ` +
+        `rgba(230, 230, 230, 0.2) ${hardStop.toFixed(0)}%, ` +
         `transparent 100%)`;
       light.style.opacity = visible ? "1" : "0";
+      // 光の中に入った文字だけを、同じ円で明るく見せる
+      const lit = litRef.current;
+      if (lit) {
+        const mask = `radial-gradient(circle ${p.radius}px at ${target.x}px ${target.y}px, #000 ${hardStop.toFixed(0)}%, transparent 100%)`;
+        lit.style.maskImage = mask;
+        lit.style.webkitMaskImage = mask;
+        lit.style.opacity = visible ? "1" : "0";
+      }
     });
 
     return () => {
@@ -78,10 +87,14 @@ export default function SpotlightHover({ params }: { params: ParamValues }) {
   return (
     <DemoStage stageRef={stageRef} hint="PC: ステージ内を動かす / スマホ: ドラッグ">
       <div className={styles.content}>
-        <span className={styles.big}>Spotlight</span>
-        <span className={styles.small}>Move the light to read this line</span>
+        <span className={styles.big}>夜の水族館</span>
+        <span className={styles.small}>金曜は21時まで開館</span>
       </div>
       <div className={styles.light} ref={lightRef} />
+      <div className={`${styles.content} ${styles.lit}`} ref={litRef} aria-hidden>
+        <span className={styles.big}>夜の水族館</span>
+        <span className={styles.small}>金曜は21時まで開館</span>
+      </div>
     </DemoStage>
   );
 }

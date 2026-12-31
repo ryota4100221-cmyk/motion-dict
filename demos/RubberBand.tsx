@@ -20,7 +20,8 @@ function useReducedMotion(): boolean {
   );
 }
 
-const CARDS = ["01", "02", "03", "04", "05", "06", "07", "08"];
+// 写真アルバムの1列（public/demo/photo-XX.jpg）
+const CARDS = ["02", "03", "06", "09", "12", "15", "17", "18"];
 
 // はみ出しの生値rawを、初速pull・上限maxに漸近するカーブへ潰す(Appleのラバーバンド式)
 function damp(raw: number, pull: number, max: number): number {
@@ -96,9 +97,11 @@ export default function RubberBand({ params }: { params: ParamValues }) {
       >
         <div className={styles.track} ref={trackRef} style={trackStyle}>
           {CARDS.map((n) => (
-            <div className={styles.card} key={n}>
-              {n}
-            </div>
+            <div
+              className={styles.card}
+              key={n}
+              style={{ backgroundImage: `url("/motion-dict/demo/photo-${n}.jpg")` }}
+            />
           ))}
         </div>
         <span className={styles.edge} aria-hidden />

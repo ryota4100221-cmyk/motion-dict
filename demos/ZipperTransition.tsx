@@ -6,10 +6,10 @@ import { addTick } from "@/lib/raf";
 import type { ParamValues } from "@/lib/types";
 import styles from "./ZipperTransition.module.css";
 
-// 交互に開く2枚の図版。直前の項目 fold-transition(photo-02 / 14)と重ならない写真
+// 交互に開く2枚の紙面。直前の項目 fold-transition と重ならない写真
 const PLATES = [
-  { src: "/motion-dict/demo/photo-05.jpg", no: "Plate 05", title: "Zipper transition", word: "ジーッ" },
-  { src: "/motion-dict/demo/photo-07.jpg", no: "Plate 07", title: "Unzip to the next", word: "パカッ" },
+  { src: "/motion-dict/demo/photo-18.jpg", title: "島へ渡る" },
+  { src: "/motion-dict/demo/photo-07.jpg", title: "朝の一杯" },
 ];
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
@@ -312,12 +312,7 @@ export default function ZipperTransition({ params }: { params: ParamValues }) {
       <>
         <img src={p.src} alt="" draggable={false} className={styles.photo} />
         <div className={styles.card}>
-          <span className={styles.no}>{p.no}</span>
           <span className={styles.title}>{p.title}</span>
-          <span className={styles.word}>
-            <span className={styles.mark} aria-hidden />
-            {p.word}
-          </span>
         </div>
       </>
     );
@@ -326,7 +321,7 @@ export default function ZipperTransition({ params }: { params: ParamValues }) {
   return (
     <DemoStage
       stageRef={stageRef}
-      hint="クリック / タップ: ファスナーが右上から下りて紙面が開き、次の図版が出る"
+      hint="クリック / タップ: ファスナーが右上から下りて紙面が開き、次の写真が出る"
     >
       <div className={styles.scene} onClick={unzip} aria-hidden>
         {/* 下に敷く次の紙面(再生中だけ見える) */}
@@ -346,7 +341,7 @@ export default function ZipperTransition({ params }: { params: ParamValues }) {
       </div>
 
       <button className={styles.btn} onClick={unzip} disabled={running}>
-        Unzip to next plate
+        次を見る
       </button>
     </DemoStage>
   );

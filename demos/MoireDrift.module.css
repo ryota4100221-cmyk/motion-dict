@@ -7,8 +7,8 @@
 /* 干渉を起こす帯。isolationで重なりをこの中に閉じる */
 .band {
   position: relative;
-  width: min(360px, 82vw);
-  height: 200px;
+  width: min(490px, 88vw);
+  height: 244px;
   overflow: hidden;
   isolation: isolate;
   border-radius: var(--radius);
@@ -23,7 +23,7 @@
   position: absolute;
   inset: -25%;
   pointer-events: none;
-  opacity: 0.28;
+  opacity: 1;
   background-image: radial-gradient(var(--ai) 30%, transparent 32%);
   -webkit-mask-image: linear-gradient(
     to bottom,
@@ -69,9 +69,12 @@
 }
 
 .caption {
-  margin-top: 10px;
+  margin-top: 8px;
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 17px;
   letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
 }

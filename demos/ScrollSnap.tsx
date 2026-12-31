@@ -8,7 +8,12 @@ import styles from "./ScrollSnap.module.css";
 const STRICTNESS = ["mandatory", "proximity"] as const;
 const ALIGN = ["start", "center"] as const;
 
-const SECTIONS = ["Section 01", "Section 02", "Section 03", "Section 04"];
+const SECTIONS = [
+  { label: "観覧車に乗る", photo: "photo-03" },
+  { label: "くらげを見る", photo: "photo-08" },
+  { label: "みかんを摘む", photo: "photo-12" },
+  { label: "島へわたる", photo: "photo-18" },
+];
 
 export default function ScrollSnap({ params }: { params: ParamValues }) {
   const strictness = STRICTNESS[Math.round(params.strictness)] ?? "mandatory";
@@ -26,14 +31,16 @@ export default function ScrollSnap({ params }: { params: ParamValues }) {
         className={styles.scroller}
         style={{ scrollSnapType: `y ${strictness}` }}
       >
-        {SECTIONS.map((label) => (
+        {SECTIONS.map((s) => (
           <div
             className={styles.section}
-            style={{ scrollSnapAlign: align }}
-            key={label}
+            style={{
+              scrollSnapAlign: align,
+              backgroundImage: `linear-gradient(0deg, rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0) 55%), url("/motion-dict/demo/${s.photo}.jpg")`,
+            }}
+            key={s.label}
           >
-            <span className={styles.sectionLabel}>{label}</span>
-            <span className={styles.sectionLine} />
+            <span className={styles.sectionLabel}>{s.label}</span>
           </div>
         ))}
       </div>

@@ -117,7 +117,7 @@ export default function SpringEasing({ params }: { params: ParamValues }) {
         }}
       >
         <div className={styles.row}>
-          <span className={styles.label}>spring</span>
+          <span className={styles.label}>ばね</span>
           <div className={styles.track}>
             <div className={`${styles.chip} ${styles.spring}`} />
           </div>
@@ -132,9 +132,7 @@ export default function SpringEasing({ params }: { params: ParamValues }) {
         </div>
 
         <p className={styles.readout}>
-          ζ={(params.damping / (2 * Math.sqrt(params.stiffness))).toFixed(2)}
-          {" / overshoot "}
-          {(peak * 100).toFixed(1)}%
+          行き過ぎ {Math.max(0, (peak - 1) * 100).toFixed(1)}%
         </p>
       </div>
     </DemoStage>

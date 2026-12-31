@@ -20,12 +20,11 @@ function useReducedMotion(): boolean {
   );
 }
 
-// 手前と奥の2被写体。距離表示はピントを送っている感じを出すための飾り。
-// 被写体は写真。手前=タイプライターの活字キー(photo-03)、奥=開いた本(photo-02)にして、
+// 手前と奥の2被写体。手前=葉の上の水滴(photo-10)、奥=かすむ山並み(photo-15)にして、
 // 「手前の物から奥の景色へピントを送る」という撮影の実際の画で見せる
 const SUBJECTS = [
-  { key: "near", tag: "NEAR — 1.2m" },
-  { key: "far", tag: "FAR — 12m" },
+  { key: "near", tag: "葉のしずく" },
+  { key: "far", tag: "遠くの山" },
 ];
 
 export default function RackFocus({ params }: { params: ParamValues }) {
@@ -62,7 +61,6 @@ export default function RackFocus({ params }: { params: ParamValues }) {
             <span className={styles.tag}>{s.tag}</span>
           </div>
         ))}
-        <div className={styles.readout}>FOCUS → {SUBJECTS[focus].tag}</div>
       </div>
     </DemoStage>
   );

@@ -1,6 +1,6 @@
 .wrap {
   position: relative;
-  margin-bottom: 36px;
+  margin-bottom: 28px;
 }
 
 .svg {
@@ -10,8 +10,8 @@
 /* 容器の輪郭 */
 .vessel {
   fill: none;
-  stroke: rgba(212, 212, 212, 0.3);
-  stroke-width: 2;
+  stroke: #fff;
+  stroke-width: 3;
 }
 
 .wave {
@@ -38,13 +38,13 @@
   }
 }
 
-/* 半透明のライムを2枚重ね、%表示の可読性と水の奥行きを両立する */
+/* 手前はライムのベタ、奥だけ半透明にして水の奥行きを出す */
 .waveBack {
-  fill: rgba(165, 224, 46, 0.28);
+  fill: rgba(165, 224, 46, 0.45);
 }
 
 .waveFront {
-  fill: rgba(165, 224, 46, 0.55);
+  fill: var(--ai);
 }
 
 .label {
@@ -54,27 +54,32 @@
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono), monospace;
-  font-size: 20px;
+  font-size: 27px;
   letter-spacing: 0.02em;
   color: var(--code-fg);
   pointer-events: none;
+  font-weight: 800;
+  padding-top: 6px;
 }
 
 .playBtn {
   position: absolute;
-  bottom: 36px;
+  bottom: 8px;
   left: 50%;
   transform: translateX(-50%);
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 7.909px;
   letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 22px;
+  color: #0a0a0a;
+  background: #fff;
+  border: 0;
+  border-radius: 999px;
+  padding: 4.545px 11.82px;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: background-color 0.2s;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .playBtn:hover {

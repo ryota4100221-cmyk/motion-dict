@@ -2,15 +2,15 @@
   "note": "行を上から順にホバーして他の行が沈む様子を見せ、一覧から離れて全行が戻る",
   "zoom": 1.3,
   "steps": [
-    { "do": "move", "sel": "text=KEN BURNS", "dur": 400 },
-    { "do": "wait", "ms": 700 },
-    { "do": "move", "sel": "text=PARALLAX", "dur": 350 },
-    { "do": "wait", "ms": 600 },
-    { "do": "move", "sel": "text=SCRAMBLE", "dur": 350 },
-    { "do": "wait", "ms": 600 },
-    { "do": "move", "sel": "text=GLITCH", "dur": 350 },
-    { "do": "wait", "ms": 700 },
-    { "do": "leave", "at": [0.5, 1.15], "dur": 450 },
-    { "do": "wait", "ms": 600 }
+    {"do": "move", "sel": "text=カフェラテ", "dur": 400},
+    {"do": "wait", "ms": 700},
+    {"do": "move", "sel": "text=レモネード", "dur": 350},
+    {"do": "wait", "ms": 600},
+    {"do": "move", "sel": "text=チーズケーキ", "dur": 350},
+    {"do": "wait", "ms": 600},
+    {"do": "move", "sel": "text=サンドイッチ", "dur": 350},
+    {"do": "wait", "ms": 700},
+    {"do": "leave", "at": [0.5, 1.15], "dur": 450},
+    {"do": "wait", "ms": 600}
   ]
 }

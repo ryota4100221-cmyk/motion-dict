@@ -55,7 +55,6 @@ export default function Snowfall({ params }: { params: ParamValues }) {
   return (
     <DemoStage hint="雪は自走 / depthを0にすると奥行きのない水玉(NG)" className={styles.snowStage}>
       <div className={styles.scene} aria-hidden>
-        <div className={styles.ridge} />
         <div className={styles.snow}>
           {FLAKES.slice(0, count).map((f, i) => {
             // depth 0 では全粒を中間の z に寄せる=大きさも速さも揃う

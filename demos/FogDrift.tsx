@@ -68,15 +68,8 @@ export default function FogDrift({ params }: { params: ParamValues }) {
               ))
               .reverse()}
           </div>
-          <span className={styles.title}>Fog</span>
+          <span className={styles.title}>霧の朝</span>
         </div>
-        <figcaption className={styles.caption}>
-          {solo
-            ? `Solo — 手前の1層だけ(片道 ${params.duration}s)`
-            : `${count}層 / 片道 ${layers
-                .map((l) => `${l.dur.toFixed(0)}s`)
-                .join(" · ")} — 幅 ${params.travel}%`}
-        </figcaption>
       </figure>
     </DemoStage>
   );

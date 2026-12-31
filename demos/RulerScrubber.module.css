@@ -2,7 +2,8 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 26px;
+  gap: 20px;
+  width: 100%;
 }
 
 .readout {
@@ -14,25 +15,27 @@
 }
 
 .value {
-  font-size: 52px;
+  font-size: 100px;
   line-height: 1;
-  letter-spacing: 0.04em;
-  color: var(--code-fg);
+  letter-spacing: 0;
+  color: #fff;
   /* 桁が入れ替わっても幅が動かないようにする(定規の読みは等幅が前提) */
   font-variant-numeric: tabular-nums;
+  font-weight: 800;
 }
 
 .unit {
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  color: rgba(232, 232, 232, 0.55);
+  font-size: 28px;
+  letter-spacing: 0;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 700;
 }
 
 /* 目盛が流れる窓。左右端はmaskで溶かし「まだ先がある」を出す */
 .window {
   position: relative;
-  width: min(420px, 78vw);
-  height: 52px;
+  width: min(500px, 92%);
+  height: 90px;
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -69,26 +72,29 @@
 
 .line {
   display: block;
-  width: 1px;
-  height: 9px;
-  background: rgba(232, 232, 232, 0.35);
+  width: 3px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.5);
   /* 上端を揃えたまま下へ伸ばす。centerだと目盛の頭が波打つ */
   transform-origin: center top;
   will-change: transform;
+  border-radius: 2px;
 }
 
 .major .line {
-  height: 18px;
-  background: rgba(232, 232, 232, 0.62);
+  height: 50px;
+  background: #fff;
 }
 
 .label {
-  margin-top: 5px;
+  margin-top: 8px;
   font-family: var(--font-mono), monospace;
-  font-size: 9px;
-  letter-spacing: 0.02em;
+  font-size: 16px;
+  letter-spacing: 0;
   white-space: nowrap;
-  color: rgba(232, 232, 232, 0.55);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.4;
 }
 
 /* 読み取り位置の針。ここだけアクセント色に置いて視線を集める */
@@ -96,21 +102,22 @@
   position: absolute;
   top: 0;
   left: 50%;
-  width: 2px;
-  height: 18px;
+  width: 5px;
+  height: 50px;
   margin-left: -1px;
   background: var(--ai);
   pointer-events: none;
+  border-radius: 3px;
 }
 
 .needle::after {
   content: "";
   position: absolute;
-  top: 18px;
+  top: 46px;
   left: 50%;
-  width: 5px;
-  height: 5px;
-  margin-left: -2.5px;
+  width: 13px;
+  height: 13px;
+  margin-left: -6.5px;
   border-radius: 50%;
   background: var(--ai);
 }

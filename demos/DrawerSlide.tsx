@@ -9,7 +9,7 @@ import styles from "./DrawerSlide.module.css";
 // content/drawer-slide.ts の direction options と同順
 const DIRECTIONS = ["left", "right"] as const;
 
-const ITEMS = ["Home", "Works", "Contact"];
+const ITEMS = ["客室", "お風呂", "朝ごはん", "予約する"];
 
 const EASE_OUT = "cubic-bezier(0.22, 1, 0.36, 1)";
 
@@ -59,20 +59,19 @@ export default function DrawerSlide({ params }: { params: ParamValues }) {
   const btnInverted = open && dir === "right";
 
   return (
-    <DemoStage hint="Menu: クリック / タップで開閉">
-      <div className={styles.frame}>
+    <DemoStage hint="メニュー: クリック / タップで開閉">
+      <div className={styles.frame} data-md-bleed="">
         <div className={styles.header}>
-          <span className={styles.logo}>Site</span>
           <button
             className={
               btnInverted ? `${styles.menuBtn} ${styles.menuBtnOpen}` : styles.menuBtn
             }
             onClick={() => setOpen((o) => !o)}
           >
-            {open ? "Close" : "Menu"}
+            {open ? "閉じる" : "メニュー"}
           </button>
         </div>
-        <span className={styles.pageLabel}>Page</span>
+        <span className={styles.pageLabel}>海のそばの宿</span>
         <div
           className={styles.overlay}
           style={overlayStyle}
@@ -81,9 +80,8 @@ export default function DrawerSlide({ params }: { params: ParamValues }) {
         />
         <div className={styles.panel} style={panelStyle} aria-hidden={!open}>
           <nav className={styles.nav}>
-            {ITEMS.map((item, i) => (
+            {ITEMS.map((item) => (
               <span key={item} className={styles.item}>
-                <span className={styles.index}>0{i + 1}</span>
                 {item}
               </span>
             ))}

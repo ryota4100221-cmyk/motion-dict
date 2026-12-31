@@ -6,9 +6,6 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./CrtPowerOff.module.css";
 
-// 画面に映しておくダミー出力(潰れる過程が見えるよう、行は少なめ)
-const ROWS = ["CH 03 ...... MOTION", "SIGNAL ..... GOOD"];
-
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
 function useReducedMotion(): boolean {
@@ -162,7 +159,7 @@ export default function CrtPowerOff({ params }: { params: ParamValues }) {
   };
 
   return (
-    <DemoStage hint="Power: 画面の電源をオフ/オンする(タップでも可)">
+    <DemoStage hint="「電源を切る」: 画面の電源をオフ/オンする(タップでも可)">
       <div className={styles.set}>
         <div className={styles.bezel}>
           <div
@@ -174,18 +171,14 @@ export default function CrtPowerOff({ params }: { params: ParamValues }) {
             style={screenStyle()}
           >
             <div className={styles.content}>
-              <span className={styles.brand}>MOTION DICT</span>
-              {ROWS.map((row) => (
-                <span key={row} className={styles.row}>
-                  {row}
-                </span>
-              ))}
+              <span className={styles.row}>あしたの天気</span>
+              <span className={styles.brand}>晴れ 24℃</span>
             </div>
             <div className={styles.glow} style={glowStyle()} aria-hidden />
           </div>
         </div>
         <button className={styles.powerBtn} onClick={toggle} disabled={busy}>
-          {OFF_PHASES.includes(phase) ? "Power on" : "Power off"}
+          {OFF_PHASES.includes(phase) ? "電源を入れる" : "電源を切る"}
         </button>
       </div>
     </DemoStage>

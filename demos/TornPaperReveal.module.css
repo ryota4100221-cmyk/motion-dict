@@ -1,4 +1,4 @@
-/* 下の層=破れ目から現れる図版(/demo/photo-09.jpg)。舞台いっぱいに敷く */
+/* 下の層=破れ目から現れる写真(photo-16.jpg)。舞台いっぱいに敷く */
 .plate {
   position: absolute;
   inset: 0;
@@ -11,19 +11,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-}
-
-.caption {
-  position: absolute;
-  top: 14px;
-  left: 16px;
-  padding: 4px 8px;
-  border-radius: 2px;
-  background: rgba(10, 10, 10, 0.5);
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(238, 238, 238, 0.9);
 }
 
 /* 上の層=覆っている紙(上下2枚の紙片) */
@@ -72,14 +59,14 @@
 .fiber {
   position: absolute;
   inset: 0;
-  background: #f7f7f7;
+  background: #ffffff;
 }
 
 /* 紙の表面(地の色＋刷り)。繊維より rim ぶん内側で切る */
 .body {
   position: absolute;
   inset: 0;
-  background: #e2e2e2;
+  background: var(--ai);
   overflow: hidden;
 }
 
@@ -94,7 +81,7 @@
   align-items: center;
   justify-content: center;
   gap: 10px;
-  color: #252525;
+  color: var(--sumi);
   user-select: none;
 }
 
@@ -108,16 +95,10 @@
 
 .title {
   font-family: var(--font-display), serif;
-  font-size: clamp(26px, 6vw, 44px);
-  letter-spacing: 0.01em;
+  font-size: clamp(40px, 12vw, 88px);
+  letter-spacing: 0;
   line-height: 1;
-}
-
-.folio {
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(37, 37, 37, 0.6);
+  font-weight: 800;
 }
 
 /* 紙面のどこを押しても破れる */
@@ -134,18 +115,19 @@
   left: 50%;
   transform: translateX(-50%);
   z-index: 4;
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: rgba(10, 10, 10, 0.62);
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 18px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 18px;
+  letter-spacing: 0;
+  color: #ffffff;
+  background: var(--sumi);
+  border: 0;
+  border-radius: 999px;
+  padding: 13px 28px;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: background-color 0.2s;
+  font-weight: 700;
 }
 
 .btn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
+  background: #2a2a2a;
 }

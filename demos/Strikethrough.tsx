@@ -22,10 +22,10 @@ function useReducedMotion(): boolean {
 
 // 頼み方の言い直し。上3行(曖昧な頼み方)を消し、最後の1行(数値で言えた頼み方)だけ残す
 const ROWS = [
-  { n: "[01]", text: "Make it pop", note: "[Too vague]", struck: true },
-  { n: "[02]", text: "Something smooth", note: "[Says nothing]", struck: true },
-  { n: "[03]", text: "Animate it nicely", note: "[No numbers]", struck: true },
-  { n: "[04]", text: "Fade up 24px in 0.6s", note: "[Approved]", struck: false },
+  { text: "いい感じに動かす", struck: true },
+  { text: "なめらかに出す", struck: true },
+  { text: "おしゃれに見せる", struck: true },
+  { text: "0.6秒で下から出す", struck: false },
 ] as const;
 
 // 出典(adriangnzl.es の404)の固定値：行の出 0.7s、線は行が出て 0.55s 後、沈めるのは 0.5s
@@ -78,7 +78,7 @@ export default function Strikethrough({ params }: { params: ParamValues }) {
   } as CSSProperties;
 
   return (
-    <DemoStage hint="自動で再生 / Strike again で最初から(PC・スマホ共通)">
+    <DemoStage hint="自動で再生 / もう一度 で最初から(PC・スマホ共通)">
       <div
         className={styles.sheet}
         style={vars}
@@ -94,9 +94,6 @@ export default function Strikethrough({ params }: { params: ParamValues }) {
               data-struck={r.struck ? "true" : "false"}
               style={{ "--i": i } as CSSProperties}
             >
-              <span className={styles.n} aria-hidden="true">
-                {r.n}
-              </span>
               <span className={styles.txt}>
                 {r.struck ? (
                   <span className={styles.strike}>{r.text}</span>
@@ -104,14 +101,11 @@ export default function Strikethrough({ params }: { params: ParamValues }) {
                   r.text
                 )}
               </span>
-              <span className={styles.note} aria-hidden="true">
-                {r.note}
-              </span>
             </li>
           ))}
         </ol>
         <button type="button" className={styles.replay} onClick={replay}>
-          Strike again
+          もう一度
         </button>
       </div>
     </DemoStage>

@@ -1,10 +1,11 @@
 {
  "note": "破棄を押すとレシートがギザギザの多角形へ縮みながらねじれ、しわの影が浮いて紙玉になり右下へ放られる→次の紙が印字されて出る。2回で元のレシートに戻る",
+  "zoom": 1.7,
  "settle": 600,
  "before": [
   {
    "do": "click",
-   "sel": "text=破棄 / Discard",
+   "sel": "text=破棄",
    "dur": 120
   },
   {
@@ -15,7 +16,7 @@
  "steps": [
   {
    "do": "click",
-   "sel": "text=破棄 / Discard",
+   "sel": "text=破棄",
    "dur": 80
   },
   {
@@ -24,7 +25,7 @@
   },
   {
    "do": "click",
-   "sel": "text=破棄 / Discard",
+   "sel": "text=破棄",
    "dur": 60
   },
   {

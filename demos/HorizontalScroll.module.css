@@ -20,28 +20,18 @@
 .card {
   flex: none;
   height: 96px;
-  border: 1px solid rgba(212, 212, 212, 0.22);
-  border-radius: 4px;
-  background: rgba(212, 212, 212, 0.05);
-  padding: 16px 20px;
+  padding: 0 4px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: center;
 }
 
 .cardLabel {
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-}
-
-.cardLine {
-  display: block;
-  height: 6px;
-  width: 56%;
-  border-radius: 3px;
-  background: rgba(212, 212, 212, 0.14);
+  font-size: 44px;
+  letter-spacing: 0;
+  color: #ffffff;
+  font-weight: 800;
 }
 
 /* 縦量→横量の変換の源。高さはJSで「ステージ高+横移動距離」に設定する */
@@ -65,48 +55,32 @@
 .track {
   display: flex;
   gap: 16px;
-  height: 64%;
+  height: 80%;
   padding: 0 24px;
   will-change: transform;
+  flex: none;
+  box-sizing: border-box;
 }
 
 /* 写真はJSがinlineでbackground-imageに敷く(暗幕グラデーション+写真) */
 .panel {
   flex: 1 1 0;
   min-width: 160px;
-  border: 1px solid rgba(212, 212, 212, 0.22);
-  border-radius: 4px;
+  border-radius: 20px;
   background-color: var(--sumi);
   background-size: cover;
   background-position: center;
-  padding: 16px 20px;
+  padding: 24px 28px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  justify-content: flex-end;
 }
 
 .panelLabel {
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: 34px;
+  letter-spacing: 0;
+  color: #ffffff;
+  font-weight: 800;
 }
 
-.panelLabel::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ai);
-  margin-right: 10px;
-  vertical-align: 1px;
-}
-
-.panelLine {
-  display: block;
-  height: 6px;
-  width: 52%;
-  border-radius: 3px;
-  background: rgba(232, 232, 232, 0.32);
-}

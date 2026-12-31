@@ -55,8 +55,7 @@ export default function StickyPin({ params }: { params: ParamValues }) {
       <div className={styles.scroller} ref={scrollerRef}>
         <div className={styles.content}>
           <div className={styles.card}>
-            <span className={styles.cardLabel}>Section 01</span>
-            <span className={styles.cardLine} />
+            <span className={styles.cardLabel}>島をめぐる3日間</span>
           </div>
           {/* 高さのある親セクション。stickyが効くのはこの範囲内だけ=固定区間 */}
           <div className={styles.pinSection} ref={sectionRef}>
@@ -65,16 +64,24 @@ export default function StickyPin({ params }: { params: ParamValues }) {
               ref={panelRef}
               style={{ top: params.top }}
             >
-              <span className={styles.panelLabel}>Pinned</span>
+              <span className={styles.panelLabel}>3日間のプラン</span>
+              <span className={styles.price}>48,000円</span>
               <div className={styles.track}>
                 <div className={styles.bar} ref={barRef} />
               </div>
-              <span className={styles.panelNote}>固定区間の消化率</span>
+            </div>
+            {/* 右の列は普通に流れる。止まっている面との差がここで出る */}
+            <div className={styles.flow} aria-hidden>
+              {["18", "15", "10"].map((n) => (
+                <span
+                  key={n}
+                  style={{ backgroundImage: `url("/motion-dict/demo/photo-${n}.jpg")` }}
+                />
+              ))}
             </div>
           </div>
           <div className={styles.card}>
-            <span className={styles.cardLabel}>Section 02</span>
-            <span className={styles.cardLine} />
+            <span className={styles.cardLabel}>よくある質問</span>
           </div>
         </div>
       </div>

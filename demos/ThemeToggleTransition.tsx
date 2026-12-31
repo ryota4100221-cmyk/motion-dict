@@ -30,17 +30,10 @@ function useReducedMotion(): boolean {
 function MockPage({ theme }: { theme: Theme }) {
   return (
     <div className={`${styles.page} ${theme === "dark" ? styles.dark : styles.light}`}>
-      <div className={styles.header}>
-        <span className={styles.logo} />
-        <span className={styles.nav} />
-        <span className={styles.nav} />
-        <span className={styles.nav} />
-      </div>
       <div className={styles.body}>
         <div className={styles.copy}>
-          <span className={styles.title}>Folio</span>
-          <span className={styles.line} />
-          <span className={`${styles.line} ${styles.short}`} />
+          <span className={styles.title}>山の天気</span>
+          <span className={styles.line}>朝は霧、昼から晴れ</span>
         </div>
         <div className={styles.card} />
       </div>

@@ -62,7 +62,9 @@ export default function EqualizerBars({ params }: { params: ParamValues }) {
         onClick={() => setPlaying((p) => !p)}
       >
         <span className={styles.icon} aria-hidden>
-          {playing ? "❚❚" : "▶"}
+          <svg viewBox="0 0 24 24">
+            <path d={playing ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z"} />
+          </svg>
         </span>
         <span className={barsClass} aria-hidden>
           {bars.map((style, i) => (
@@ -72,7 +74,7 @@ export default function EqualizerBars({ params }: { params: ParamValues }) {
           ))}
         </span>
         <span className={styles.label}>
-          {playing ? "Now playing" : "Paused"}
+          {playing ? "再生中" : "停止中"}
         </span>
       </button>
     </DemoStage>

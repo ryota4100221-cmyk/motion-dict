@@ -1,16 +1,17 @@
 .field {
   display: grid;
   justify-items: center;
-  gap: 18px;
+  gap: 16px;
   width: 100%;
-  padding: 24px 0;
+  padding: 0;
 }
 
 .caption {
   margin: 0;
-  font-size: 13px;
-  letter-spacing: 0.06em;
-  color: rgba(232, 232, 232, 0.62);
+  font-size: 20px;
+  letter-spacing: 0;
+  color: #ffffff;
+  font-weight: 700;
 }
 
 .row {
@@ -30,12 +31,12 @@
 .star {
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 70px;
+  height: 70px;
   padding: 0;
   border: none;
   background: transparent;
-  color: rgba(232, 232, 232, 0.45);
+  color: rgba(255, 255, 255, 0.6);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   /* 観察元: transition: color .15s, transform .15s */
@@ -45,14 +46,15 @@
 }
 
 .star svg {
-  width: 34px;
-  height: 34px;
+  width: 56px;
+  height: 56px;
   fill: transparent;
   stroke: currentColor;
   stroke-width: 1.5;
   stroke-linejoin: round;
   transition: fill var(--sr-dur) ease;
   transition-delay: inherit;
+  pointer-events: none;
 }
 
 .star:focus-visible {
@@ -76,26 +78,12 @@
 }
 
 .label {
-  min-width: 6.5em;
   font-family: var(--font-mono), monospace;
-  font-size: 14px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.62);
+  font-size: 20px;
+  letter-spacing: 0;
+  color: #ffffff;
   user-select: none;
-}
-
-.score {
-  margin: 0;
-  font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.55);
-  font-variant-numeric: tabular-nums;
-}
-
-.score strong {
-  color: var(--ai);
-  font-weight: 500;
+  font-weight: 800;
 }
 
 @media (prefers-reduced-motion: reduce) {

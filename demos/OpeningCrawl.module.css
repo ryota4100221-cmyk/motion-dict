@@ -2,21 +2,22 @@
   margin: 0;
   cursor: default;
   user-select: none;
+  position: absolute;
+  inset: 0;
 }
 
 /* 消失点を持つ面の親。perspectiveはここに置かないと行ごとにバラバラの遠近になる */
 .space {
   position: relative;
-  width: min(340px, 78vw);
-  aspect-ratio: 4 / 3;
-  border-radius: 3px;
+  width: 100%;
   overflow: clip;
-  background: radial-gradient(120% 80% at 50% 18%, #12121a 0%, #06060a 62%, #030305 100%);
+  background: var(--sumi);
   perspective: var(--perspective);
   perspective-origin: 50% 25%;
   /* 奥(上端)へ行くほど暗闇に溶かす。opacityでは要素ごと薄まるのでmaskで削る */
   mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
+  height: 100%;
 }
 
 /* 傾けた面そのもの。下端(手前)を軸に倒すのでtransform-originは 50% 100% */
@@ -24,14 +25,16 @@
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: 82%;
+  width: 76%;
   transform-origin: 50% 100%;
   transform: translateX(-50%) rotateX(var(--tilt)) translateY(100%);
   animation: crawl var(--duration) linear infinite;
+  /* 開いた瞬間から文章が面に乗っているよう、3割進んだ所から始める */
   font-family: var(--font-display), sans-serif;
   color: var(--ai);
   text-align: justify;
   will-change: transform;
+  animation-delay: calc(var(--duration) * -0.3);
 }
 
 /* ホバー/タップ中は送りを止めて読ませる。再生位置は保持される */
@@ -42,24 +45,26 @@
 .episode {
   margin: 0 0 0.6em;
   text-align: center;
-  font-size: 10px;
+  font-size: 24px;
   font-weight: 700;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.1em;
 }
 
 .title {
   margin: 0 0 1em;
   text-align: center;
-  font-size: 26px;
+  font-size: 62px;
   font-weight: 800;
-  line-height: 1;
-  letter-spacing: 0.02em;
+  line-height: 1.2;
+  letter-spacing: 0;
+  white-space: nowrap;
 }
 
 .body {
   margin: 0 0 0.9em;
-  font-size: 12px;
-  line-height: 1.7;
+  font-size: 30px;
+  line-height: 1.6;
+  font-weight: 700;
 }
 
 /* 手前(下端の外)から奥(上端の外)へ1本ぶん送りきる。
@@ -91,10 +96,3 @@
   }
 }
 
-.caption {
-  margin-top: 10px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.6);
-}

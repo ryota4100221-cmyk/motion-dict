@@ -15,29 +15,17 @@
   will-change: opacity, transform;
 }
 
-/* 写真(01=photo-14.jpg / 02=photo-06.jpg) */
+/* 写真(01=photo-03.jpg / 02=photo-16.jpg) */
 .imgA {
-  background-image: url("/motion-dict/demo/photo-14.jpg");
+  background-image: url("/motion-dict/demo/photo-03.jpg");
   background-size: cover;
   background-position: center;
 }
 
 .imgB {
-  background-image: url("/motion-dict/demo/photo-06.jpg");
+  background-image: url("/motion-dict/demo/photo-16.jpg");
   background-size: cover;
   background-position: center;
-}
-
-.tag {
-  position: absolute;
-  right: 8px;
-  bottom: 6px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(238, 238, 238, 0.85);
-  text-shadow: 0 1px 2px rgba(10, 10, 10, 0.45);
-  user-select: none;
 }
 
 .playBtn {
@@ -45,20 +33,16 @@
   bottom: 36px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 22px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--sumi);
+  background: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  padding: 9px 26px;
   cursor: pointer;
-  transition: border-color 0.2s;
-}
-
-.playBtn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
 }
 
 /* r7（2026-10-25）：写真が主役のデモは舞台いっぱいに敷く。
@@ -77,5 +61,4 @@
 .playBtn {
   z-index: 3;
   bottom: 18px;
-  background: rgba(10, 10, 10, 0.62);
 }

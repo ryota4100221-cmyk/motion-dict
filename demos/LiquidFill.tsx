@@ -93,11 +93,13 @@ export default function LiquidFill({ params }: { params: ParamValues }) {
 
   const labelStyle: CSSProperties = {
     opacity: filled ? 1 : 0,
+    // 水に沈む高さなら黒、水面より上なら白
+    color: params.progress >= 58 ? "#0a0a0a" : "#fff",
     transition: instant || reduce ? "none" : `opacity ${params.duration}s ease-out`,
   };
 
   return (
-    <DemoStage hint="Play: 充填を再生">
+    <DemoStage hint="「もう一度」: 充填を再生">
       <div className={styles.wrap}>
         <svg className={styles.svg} width="130" height="130" viewBox="0 0 120 120">
           <defs>
@@ -127,7 +129,7 @@ export default function LiquidFill({ params }: { params: ParamValues }) {
         </span>
       </div>
       <button className={styles.playBtn} onClick={play}>
-        {filled ? "Replay" : "Play"}
+        {filled ? "もう一度" : "満たす"}
       </button>
     </DemoStage>
   );

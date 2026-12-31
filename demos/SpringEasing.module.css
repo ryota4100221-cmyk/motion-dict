@@ -2,12 +2,12 @@
   display: flex;
   flex-direction: column;
   gap: 18px;
-  width: min(100%, 420px);
+  width: min(74%, 350px);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  /* チップが走る距離。track幅からチップ幅を引いた値 */
-  --travel: 232px;
+  /* チップが走る距離。track幅からチップ幅と左右の余白を引いた値(100cqw=track幅) */
+  --travel: calc(100cqw - 64px);
 }
 
 .wrap:focus-visible {
@@ -18,34 +18,35 @@
 
 .row {
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: flex-start;
+  gap: 8px;
+  flex-direction: column;
 }
 
 .label {
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.62);
-  width: 58px;
+  font-size: 16px;
+  letter-spacing: 0;
+  color: #ffffff;
   flex: none;
-  text-align: right;
+  font-weight: 700;
 }
 
 .track {
   position: relative;
-  width: 264px;
-  height: 32px;
-  border: 1px solid rgba(232, 232, 232, 0.24);
+  width: 100%;
+  height: 60px;
   border-radius: 999px;
+  container-type: inline-size;
+  background: #1c1c1c;
 }
 
 .chip {
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 26px;
-  height: 24px;
+  top: 4px;
+  left: 4px;
+  width: 56px;
+  height: 52px;
   border-radius: 999px;
   /* 動かすのは translate だけ。left を動かすとリフローが走る */
   translate: var(--x);
@@ -59,15 +60,16 @@
 
 /* 対照側は同じ尺のまま、標準的な ease-out で走らせる */
 .easeOut {
-  background: rgba(232, 232, 232, 0.45);
+  background: #9a9a9a;
   transition: translate var(--dur) cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .readout {
   margin: 0;
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.55);
+  font-size: 15px;
+  letter-spacing: 0;
+  color: #ffffff;
   text-align: center;
+  font-weight: 700;
 }

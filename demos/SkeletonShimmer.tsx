@@ -35,7 +35,7 @@ export default function SkeletonShimmer({ params }: { params: ParamValues }) {
     : {
         backgroundImage: `linear-gradient(105deg, transparent ${
           50 - half
-        }%, rgba(165, 224, 46, 0.22) 50%, transparent ${50 + half}%)`,
+        }%, rgba(165, 224, 46, 0.6) 50%, transparent ${50 + half}%)`,
         animationDuration: `${params.speed}s`,
       };
   const boneClass = reduce
@@ -63,14 +63,14 @@ export default function SkeletonShimmer({ params }: { params: ParamValues }) {
           <>
             <div className={styles.row}>
               <img
-                src="/motion-dict/demo/photo-17.jpg"
+                src="/motion-dict/demo/photo-03.jpg"
                 alt=""
                 className={`${styles.photo} ${styles.avatar}`}
               />
               <span className={styles.lines}>
-                <span className={`${styles.text} ${styles.lineWide}`}>Aki Mori</span>
+                <span className={`${styles.text} ${styles.lineWide}`}>海辺のまちだより</span>
                 <span className={`${styles.text} ${styles.textMute} ${styles.lineNarrow}`}>
-                  2 min ago
+                  2分前
                 </span>
               </span>
             </div>
@@ -80,10 +80,10 @@ export default function SkeletonShimmer({ params }: { params: ParamValues }) {
               className={`${styles.photo} ${styles.thumb}`}
             />
             <span className={`${styles.text} ${styles.lineFull}`}>
-              Notes, taken by hand.
+              島まで、船で20分でした。
             </span>
             <span className={`${styles.text} ${styles.textMute} ${styles.lineHalf}`}>
-              Proof, p.12
+              続きを読む
             </span>
           </>
         ) : (

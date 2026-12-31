@@ -6,11 +6,11 @@ import { addTick } from "@/lib/raf";
 import type { ParamValues } from "@/lib/types";
 import styles from "./HorizontalScroll.module.css";
 
-const PANELS = ["Plate 01", "Plate 02", "Plate 03", "Plate 04"];
-// 各Workパネルの写真（public/demo/photo-XX.jpg）。ラベルが読めるよう上下に暗幕を重ねる
+const PANELS = ["観覧車", "コーヒー", "葉のしずく", "山の朝"];
+// 各パネルの写真（public/demo/photo-XX.jpg）。ラベルが読めるよう下に暗幕を重ねる
 const PHOTOS = [3, 7, 10, 15];
 const photoBg = (n: number) =>
-  `linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.05) 40%, rgba(10,10,10,0.05) 60%, rgba(10,10,10,0.6) 100%), url("/motion-dict/demo/photo-${String(n).padStart(2, "0")}.jpg")`;
+  `linear-gradient(180deg, rgba(10,10,10,0) 55%, rgba(10,10,10,0.7) 100%), url("/motion-dict/demo/photo-${String(n).padStart(2, "0")}.jpg")`;
 
 export default function HorizontalScroll({ params }: { params: ParamValues }) {
   const scrollerRef = useRef<HTMLDivElement>(null);
@@ -67,8 +67,7 @@ export default function HorizontalScroll({ params }: { params: ParamValues }) {
       <div className={styles.scroller} ref={scrollerRef}>
         <div className={styles.content}>
           <div className={styles.card}>
-            <span className={styles.cardLabel}>Section 01</span>
-            <span className={styles.cardLine} />
+            <span className={styles.cardLabel}>春の写真展</span>
           </div>
           {/* 高さ=ステージ高+横移動距離。この中でstickyのビューポートを固定する */}
           <div className={styles.pinSection} ref={sectionRef}>
@@ -81,15 +80,13 @@ export default function HorizontalScroll({ params }: { params: ParamValues }) {
                     style={{ backgroundImage: photoBg(PHOTOS[i]) }}
                   >
                     <span className={styles.panelLabel}>{label}</span>
-                    <span className={styles.panelLine} />
                   </div>
                 ))}
               </div>
             </div>
           </div>
           <div className={styles.card}>
-            <span className={styles.cardLabel}>Section 02</span>
-            <span className={styles.cardLine} />
+            <span className={styles.cardLabel}>また来てください</span>
           </div>
         </div>
       </div>

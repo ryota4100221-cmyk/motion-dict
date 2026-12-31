@@ -46,7 +46,7 @@ export default function FillHover({ params }: { params: ParamValues }) {
     transitionDuration: `${duration}s`,
   };
   const labelStyle: CSSProperties = {
-    color: hovered ? "var(--paper)" : undefined,
+    color: hovered ? "var(--sumi)" : undefined,
     transitionDuration: `${duration}s`,
   };
 
@@ -60,7 +60,7 @@ export default function FillHover({ params }: { params: ParamValues }) {
       >
         <span className={styles.fill} style={fillStyle} aria-hidden />
         <span className={styles.label} style={labelStyle}>
-          Hover to fill
+          資料を請求する
         </span>
       </button>
     </DemoStage>

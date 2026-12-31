@@ -2,7 +2,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: min(380px, 84vw);
+  width: min(456px, 88%);
   /* 行の高さが動く演出なので、レイアウト再計算を一覧の中に閉じ込める */
   contain: layout;
 }
@@ -28,7 +28,9 @@
   flex: none;
   height: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
+  border-radius: 10px;
+  background-size: cover;
+  background-position: center;
 }
 
 /* height: auto は畳めないので max-height を 0 へ動かす。
@@ -38,16 +40,17 @@
   justify-content: space-between;
   overflow: hidden;
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  line-height: 13px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: rgba(232, 232, 232, 0.62);
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0;
+  color: #ffffff;
   transition-property: max-height, margin-top, opacity;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   will-change: max-height, opacity;
+  font-weight: 700;
 }
 
 .meta {
-  color: rgba(232, 232, 232, 0.34);
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 400;
 }

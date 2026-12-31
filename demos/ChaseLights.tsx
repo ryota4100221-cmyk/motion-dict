@@ -71,12 +71,7 @@ export default function ChaseLights({ params }: { params: ParamValues }) {
           aria-hidden
         >
           <div className={styles.plate}>
-            <span className={styles.kicker}>
-              <i className={styles.mark} />
-              Now showing · Entry 207
-            </span>
-            <span className={styles.title}>Chase lights</span>
-            <span className={styles.word}>ピカピカ · Marquee bulbs</span>
+            <span className={styles.title}>本日開店</span>
           </div>
 
           <div className={styles.rail}>
@@ -106,7 +101,7 @@ export default function ChaseLights({ params }: { params: ParamValues }) {
       </div>
 
       <button className={styles.btn} onClick={toggle}>
-        {on ? "Switch off" : "Switch on"}
+        {on ? "消す" : "つける"}
       </button>
     </DemoStage>
   );

@@ -6,7 +6,7 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./HoverWave.module.css";
 
-const WORD = "Navigation";
+const WORD = "お問い合わせ";
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 

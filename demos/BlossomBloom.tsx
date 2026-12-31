@@ -86,7 +86,8 @@ export default function BlossomBloom({ params }: { params: ParamValues }) {
   const reduce = useReducedMotion();
   const [round, setRound] = useState(0);
 
-  const nodes = NODES.map(([bi, t, r, side, flower], i) => {
+  const nodes = NODES.map(([bi, t, size, side, flower], i) => {
+    const r = size * 1.35;
     const b = BRANCHES[bi];
     const [x, y] = bez(b, t);
     // 絵は上向きに描いてあるので +90 で接線方向へ。そこから枝の片側へ 72°(真横より18°だけ枝の先へ傾け「生えている」に見せる)
@@ -104,7 +105,7 @@ export default function BlossomBloom({ params }: { params: ParamValues }) {
 
   return (
     <DemoStage
-      hint="Bloom again(クリック・タップ)で最初から咲き直す / スライダーを動かしても咲き直す"
+      hint="「もう一度」(クリック・タップ)で最初から咲き直す / スライダーを動かしても咲き直す"
       className={styles.stage}
     >
       <div className={styles.field} data-reduce={reduce || undefined}>
@@ -157,11 +158,8 @@ export default function BlossomBloom({ params }: { params: ParamValues }) {
             })}
           </g>
         </svg>
-        <p className={styles.caption}>
-          Blossom bloom <span className={styles.captionJa}>ぷくっ、ふわっ</span>
-        </p>
         <button type="button" className={styles.replay} onClick={() => setRound((r) => r + 1)}>
-          Bloom again
+          もう一度
         </button>
       </div>
     </DemoStage>

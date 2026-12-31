@@ -4,18 +4,36 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 0;
   z-index: 1;
+  width: 84%;
+  height: 82%;
 }
 
+.list li {
+  flex: 1;
+  display: flex;
+  border-top: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+.list li:last-child {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.28);
+}
+
+/* 行の幅いっぱいを当たりにする＝文字の右側でも画像が消えない */
 .link {
   font-family: var(--font-mono), monospace;
-  font-size: clamp(16px, 4vw, 22px);
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: clamp(28px, 6.4vw, 60px);
+  letter-spacing: 0;
+  color: #fff;
   cursor: default;
   user-select: none;
-  padding: 4px 0;
+  padding: 0;
+  font-weight: 800;
+  line-height: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
 }
 
 /* カーソル追従の外側(translateはrAFで書く)。クリックを妨げない */
@@ -30,9 +48,9 @@
 /* 出現アニメーション(opacity+scale)は内側に持たせて追従と分離する */
 .previewInner {
   position: relative;
-  width: min(180px, 46vw);
+  width: min(320px, 48vw);
   aspect-ratio: 16 / 10;
-  border-radius: 2px;
+  border-radius: 16px;
   overflow: hidden;
   transition-property: opacity, transform;
   transition-timing-function: ease-out;

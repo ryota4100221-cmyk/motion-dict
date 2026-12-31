@@ -71,17 +71,9 @@ export default function HoloSheen({ params }: { params: ParamValues }) {
         onPointerLeave={onPointerLeave}
         onPointerCancel={onPointerLeave}
       >
-        {/* 絵柄はCSSだけで描く(写真は本番のbasePathで404になる) */}
-        <div className={styles.art} aria-hidden>
-          <span className={styles.rings} />
-          <span className={styles.emblem} />
-        </div>
+        <div className={styles.art} aria-hidden />
         <div className={styles.meta}>
-          <span className={styles.no}>No. 07</span>
-          <span className={styles.title}>Holo Foil</span>
-          <span className={styles.rarity} aria-hidden>
-            ★★★
-          </span>
+          <span className={styles.title}>春の限定カード</span>
         </div>
         <span className={styles.sheen} aria-hidden />
       </div>

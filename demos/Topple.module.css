@@ -2,33 +2,12 @@
   touch-action: manipulation;
 }
 
-.caption {
-  position: absolute;
-  left: 24px;
-  top: 20px;
-  pointer-events: none;
-}
-
-.folio {
-  margin: 0;
-  color: rgba(232, 232, 232, 0.62);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-}
-
-.sub {
-  margin: 6px 0 0;
-  color: rgba(232, 232, 232, 0.55);
-  font-size: 12px;
-}
-
 /* 棚：本の並びは左寄り。右に倒れた本が寝る空き(本の高さ以上)を取る */
 .shelf {
   position: absolute;
   left: 50%;
-  top: 58%;
-  width: 400px;
+  top: 71%;
+  width: 420px;
   transform: translate(-50%, -100%);
 }
 
@@ -36,7 +15,7 @@
   display: flex;
   align-items: flex-end;
   gap: 3px;
-  padding-left: 40px;
+  padding-left: 26px;
 }
 
 .book {
@@ -44,34 +23,39 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 128px;
-  border: 1px solid rgba(232, 232, 232, 0.32);
-  background: rgba(232, 232, 232, 0.07);
-  color: rgba(232, 232, 232, 0.72);
+  width: 38px;
+  height: 134px;
+  border: 0;
+  background: #fff;
+  color: #0a0a0a;
+  border-radius: 4px;
 }
 
 .book:nth-child(2) {
-  height: 146px;
-  width: 30px;
+  height: 152px;
+  width: 34px;
+  background: #5a5a5a;
+  color: #fff;
 }
 
 .book:nth-child(3) {
-  height: 118px;
-  width: 38px;
+  height: 122px;
+  width: 42px;
+  background: #d0d0d0;
 }
 
 .book:nth-child(4) {
-  height: 138px;
+  height: 144px;
+  background: #3a3a3a;
+  color: #fff;
 }
 
 /* 主役：右下の角が軸。倒れた先(右)は棚板の上 */
 .hero {
-  width: 40px;
-  height: 150px;
-  border-color: rgba(232, 232, 232, 0.6);
-  background: rgba(232, 232, 232, 0.14);
-  color: rgba(232, 232, 232, 0.98);
+  width: 46px;
+  height: 160px;
+  background: var(--ai);
+  color: #0a0a0a;
   transform-origin: 100% 100%;
   will-change: transform;
 }
@@ -79,82 +63,42 @@
 .spine {
   writing-mode: vertical-rl;
   font-family: var(--font-mono), monospace;
-  font-size: 12px;
-  letter-spacing: 0.02em;
+  font-size: 15px;
+  letter-spacing: 0.04em;
   white-space: nowrap;
-}
-
-/* 主役の印だけライム */
-.mark {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  margin-left: -3px;
-  border-radius: 50%;
-  background: var(--ai);
+  font-weight: 700;
 }
 
 .board {
-  height: 2px;
-  background: rgba(232, 232, 232, 0.5);
+  height: 5px;
+  background: #fff;
+  border-radius: 3px;
 }
 
 .knock {
   position: absolute;
   left: 50%;
-  bottom: 52px;
+  bottom: 20px;
   transform: translateX(-50%);
-  padding: 8px 16px;
-  border: 1px solid rgba(232, 232, 232, 0.32);
-  background: rgba(10, 10, 10, 0.5);
-  color: rgba(232, 232, 232, 0.85);
-  font-family: var(--font-mono), monospace;
+  padding: 6.897px 16.55px;
+  border: 0;
+  background: #fff;
+  color: #0a0a0a;
   font-size: 12px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
+  font-weight: 700;
+  border-radius: 999px;
+  white-space: nowrap;
+  line-height: 1.4;
+  transition: background-color 0.2s;
 }
 
 .knock:hover {
-  border-color: var(--ai);
+  background: var(--ai);
 }
 
 .knock:focus-visible {
   outline: 2px solid var(--code-fg);
   outline-offset: 2px;
-}
-
-@media (max-width: 560px) {
-  .shelf {
-    width: 300px;
-  }
-  .books {
-    padding-left: 8px;
-  }
-  .book {
-    width: 26px;
-    height: 104px;
-  }
-  .book:nth-child(2) {
-    width: 24px;
-    height: 116px;
-  }
-  .book:nth-child(3) {
-    width: 28px;
-    height: 96px;
-  }
-  .book:nth-child(4) {
-    height: 110px;
-  }
-  .hero {
-    width: 32px;
-    height: 120px;
-  }
-  .spine {
-    font-size: 10px;
-  }
-  .knock {
-    bottom: 76px;
-  }
 }

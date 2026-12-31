@@ -23,23 +23,23 @@ function useReducedMotion(): boolean {
 
 // 図版の並び。写真は部品(カード)なので舞台いっぱいには敷かない
 const PLATES = [
-  { id: "p01", label: "Plate 01", photo: "photo-01" },
-  { id: "p02", label: "Plate 02", photo: "photo-02" },
-  { id: "p04", label: "Plate 04", photo: "photo-04" },
-  { id: "p06", label: "Plate 06", photo: "photo-06" },
-  { id: "p08", label: "Plate 08", photo: "photo-08" },
-  { id: "p10", label: "Plate 10", photo: "photo-10" },
+  { id: "p01", label: "団地", photo: "photo-01" },
+  { id: "p02", label: "パイナップル", photo: "photo-02" },
+  { id: "p04", label: "白い花", photo: "photo-04" },
+  { id: "p06", label: "ワゴン車", photo: "photo-06" },
+  { id: "p08", label: "くらげ", photo: "photo-08" },
+  { id: "p10", label: "葉のしずく", photo: "photo-10" },
 ] as const;
 
 const ACTIONS = [
-  { key: "save", label: "Save to Folio", done: "Saved to Folio" },
-  { key: "share", label: "Copy link", done: "Link copied" },
-  { key: "cite", label: "Open entry", done: "Opening entry" },
+  { key: "save", label: "保存する", done: "保存しました" },
+  { key: "share", label: "共有する", done: "リンクをコピーしました" },
+  { key: "cite", label: "メモを書く", done: "メモを開きます" },
 ] as const;
 type ActionKey = (typeof ACTIONS)[number]["key"];
 
 const MOVE_CANCEL = 10; // 長押し中にこれ以上動いたら取り消す(px)
-const EDGE = 30; // ボタンの中心を舞台の端からこれ以上離す(px)
+const EDGE = 36; // ボタンの中心を舞台の端からこれ以上離す(px)
 
 // 無操作時の自走: 開く→ボタンを順に指す→Save で確定→閉じる
 const IDLE_AFTER = 2500;
@@ -143,7 +143,7 @@ export default function LongPressMenu({ params }: { params: ParamValues }) {
     if (!m) return;
     const a = ACTIONS.find((v) => v.key === k);
     close();
-    setStatus(`${a?.done ?? ""} — ${PLATES[m.plate].label}`);
+    setStatus(a?.done ?? "");
     pickedRef.current = true;
   };
 
@@ -167,7 +167,11 @@ export default function LongPressMenu({ params }: { params: ParamValues }) {
     if (e.button !== 0) return;
     touchedRef.current = true;
     if (menuRef.current) return;
-    e.currentTarget.setPointerCapture(e.pointerId);
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId);
+    } catch {
+      // 台本の再生(合成イベント)ではポインタを捕まえられない。長押しの判定はそのまま続ける
+    }
     clearHold();
     const { clientX, clientY, pointerId } = e;
     const timer = window.setTimeout(() => {
@@ -232,10 +236,11 @@ export default function LongPressMenu({ params }: { params: ParamValues }) {
 
   // 無操作時の自走と、確定の文を消す時刻。時刻は rAF の time だけで扱う
   useEffect(() => {
-    let lastInput = 0;
+    let lastInput = -1; // 最初のフレームで埋める(表示直後にいきなり自走させない)
     let autoStart = -1;
     let step = 0;
     return addTick((time) => {
+      if (lastInput < 0) lastInput = time;
       if (pickedRef.current) {
         pickedRef.current = false;
         statusAtRef.current = time;
@@ -287,7 +292,7 @@ export default function LongPressMenu({ params }: { params: ParamValues }) {
   return (
     <DemoStage
       stageRef={stageRef}
-      hint="PC: 図版を長押し→ボタンへ動かして離す(クリックも可)、外かEscで閉じる / スマホ: 長押しのまま指を滑らせて離す(無操作時は自動再生)"
+      hint="PC: 写真を長押し→ボタンへ動かして離す(クリックも可)、外かEscで閉じる / スマホ: 長押しのまま指を滑らせて離す(無操作時は自動再生)"
     >
       <div
         className={styles.wrap}
@@ -295,7 +300,6 @@ export default function LongPressMenu({ params }: { params: ParamValues }) {
         data-open={menu ? "" : undefined}
         data-reduce={reduce || undefined}
       >
-        <p className={styles.folio}>Glossary · {PLATES.length} plates</p>
         <div className={styles.grid}>
           {PLATES.map((p, i) => (
             <div
@@ -312,13 +316,12 @@ export default function LongPressMenu({ params }: { params: ParamValues }) {
               onContextMenu={(e) => e.preventDefault()}
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`/motion-dict/demo/${p.photo}.jpg`} alt="" draggable={false} />
-              <span className={styles.caption}>{p.label}</span>
+              <img src={`/motion-dict/demo/${p.photo}.jpg`} alt={p.label} draggable={false} />
             </div>
           ))}
         </div>
         <p className={styles.status} aria-live="polite">
-          {status || (menu ? overLabel ?? "Slide to an action" : "Long-press a plate")}
+          {status || (menu ? overLabel ?? "ボタンまで動かして離す" : "写真を長押し")}
         </p>
       </div>
 
@@ -339,7 +342,7 @@ export default function LongPressMenu({ params }: { params: ParamValues }) {
               className={styles.action}
               data-lpm-action={a.key}
               data-over={over === a.key || undefined}
-              aria-label={`${a.label} — ${PLATES[menu.plate].label}`}
+              aria-label={`${a.label}: ${PLATES[menu.plate].label}`}
               style={{ left: pts[i]?.x ?? menu.x, top: pts[i]?.y ?? menu.y, "--lpm-i": i } as CSSProperties}
               onClick={() => {
                 touchedRef.current = true;

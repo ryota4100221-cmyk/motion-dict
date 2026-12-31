@@ -8,8 +8,8 @@ import type { ParamValues } from "@/lib/types";
 import styles from "./DragScroll.module.css";
 
 // 掴んで放り投げるための、幅が表示領域を超える横並びパネル
-const PANELS = Array.from({ length: 8 }, (_, i) => i + 1);
-// パネルn枚目に写真 DRAG_PHOTOS[n-1] を敷く（隣の cover-flow / card-shuffle と重ならない8枚）。番号が読めるよう下へ濃くなる暗幕を重ねる
+const NAMES = ["パイナップル", "観覧車", "美術館", "くらげ", "古いくるま", "みかん", "空", "山の朝"];
+// パネル i に写真 DRAG_PHOTOS[i] を敷く（隣の cover-flow / card-shuffle と重ならない8枚）。名前が読めるよう下へ濃くなる暗幕を重ねる
 const DRAG_PHOTOS = [2, 3, 5, 8, 11, 12, 13, 15];
 const photoBg = (n: number) =>
   `linear-gradient(180deg, rgba(10,10,10,0) 45%, rgba(10,10,10,0.65) 100%), url("/motion-dict/demo/photo-${String(n).padStart(2, "0")}.jpg")`;
@@ -117,13 +117,13 @@ export default function DragScroll({ params }: { params: ParamValues }) {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}
       >
-        {PANELS.map((n) => (
+        {NAMES.map((name, i) => (
           <div
-            key={n}
-            className={n === 3 ? `${styles.panel} ${styles.accent}` : styles.panel}
-            style={{ backgroundImage: photoBg(DRAG_PHOTOS[n - 1]) }}
+            key={name}
+            className={styles.panel}
+            style={{ backgroundImage: photoBg(DRAG_PHOTOS[i]) }}
           >
-            <span className={styles.num}>{String(n).padStart(2, "0")}</span>
+            <span className={styles.num}>{name}</span>
           </div>
         ))}
       </div>

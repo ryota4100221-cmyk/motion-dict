@@ -7,8 +7,8 @@
 /* カードは全てこの中に絶対配置で完全に重ねる。束に見せるのは rotate と scale だけ */
 .deck {
   position: relative;
-  width: min(150px, 38vw);
-  aspect-ratio: 3 / 4;
+  width: min(208px, 60vw);
+  aspect-ratio: 1;
   cursor: pointer;
 }
 
@@ -18,8 +18,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  border-radius: 10px;
-  border: 1px solid var(--line);
+  border-radius: 18px;
   background: var(--sumi);
   will-change: transform;
   backface-visibility: hidden;
@@ -47,20 +46,22 @@
 }
 
 .button {
-  margin-top: 18px;
-  padding: 7px 16px;
-  border: 1px solid var(--line);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--code-fg);
-  font-size: 12px;
-  letter-spacing: 0.04em;
+  margin-top: 24px;
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--sumi);
+  font-size: 15px;
+  letter-spacing: 0;
   cursor: pointer;
   transition: background 0.2s;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 700;
 }
 
 .button:hover {
-  background: rgba(212, 212, 212, 0.1);
+  background: var(--ai);
 }
 
 @media (prefers-reduced-motion: reduce) {

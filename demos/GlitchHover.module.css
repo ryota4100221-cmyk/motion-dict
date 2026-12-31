@@ -1,9 +1,9 @@
 .glitch {
   position: relative;
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(24px, 6vw, 40px);
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
+  font-size: 7.5vw;
+  font-weight: 800;
+  line-height: 1.2;
+  color: #fff;
   cursor: default;
   user-select: none;
 }

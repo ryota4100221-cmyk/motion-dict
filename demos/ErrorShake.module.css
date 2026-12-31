@@ -1,10 +1,10 @@
 .form {
   /* エラー色(ライムは肯定の色なので流用しない) */
-  --error: #e05e4a;
+  --error: #ff5a45;
   display: flex;
   flex-direction: column;
   gap: 10px;
-  width: min(300px, 80%);
+  width: min(350px, 84%);
 }
 
 /* シェイクはこのラッパーごとtranslateXで振る */
@@ -12,10 +12,10 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 6px 6px 14px;
-  background: #1d1d1d;
-  border: 1px solid rgba(232, 232, 232, 0.16);
-  border-radius: 8px;
+  padding: 7px 7px 7px 16px;
+  background: #262626;
+  border: 2px solid transparent;
+  border-radius: 14px;
   will-change: transform;
   transition: border-color 0.15s;
 }
@@ -29,7 +29,7 @@
   flex: 1;
   min-width: 0;
   font-family: var(--font-mono), monospace;
-  font-size: 12px;
+  font-size: 14px;
   letter-spacing: 0.02em;
   color: var(--code-fg);
   background: transparent;
@@ -39,21 +39,24 @@
 }
 
 .input::placeholder {
-  color: rgba(232, 232, 232, 0.35);
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .submit {
   font-family: var(--font-mono), monospace;
-  font-size: 11px;
+  font-size: 12.5px;
   letter-spacing: 0.02em;
-  padding: 8px 16px;
-  background: transparent;
-  color: var(--ai);
-  border: 1px solid var(--ai);
+  padding: 8.125px 13.75px;
+  background: var(--ai);
+  color: #0a0a0a;
+  border: 0;
   border-radius: 999px;
   cursor: pointer;
   flex-shrink: 0;
   transition: transform 0.15s ease-out;
+  font-weight: 700;
+  white-space: nowrap;
+  line-height: 1.4;
 }
 
 .submit:active {
@@ -62,9 +65,18 @@
 
 .message {
   font-family: var(--font-mono), monospace;
-  font-size: 10px;
+  font-size: 13px;
   letter-spacing: 0.02em;
   color: var(--error);
   transition: opacity 0.15s;
   user-select: none;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.title {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: #fff;
 }

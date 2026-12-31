@@ -20,7 +20,14 @@ function useReducedMotion(): boolean {
   );
 }
 
-const CARDS = ["01", "02", "03", "04", "05", "06"];
+const CARDS = [
+  { label: "観覧車", photo: "photo-03" },
+  { label: "コーヒー", photo: "photo-07" },
+  { label: "海と島", photo: "photo-18" },
+  { label: "オレンジ", photo: "photo-12" },
+  { label: "お花", photo: "photo-16" },
+  { label: "青い山", photo: "photo-15" },
+];
 
 // 操作が止まってからヒントを復帰させるまで。
 // 実運用では「一度触ったら二度と出さない」でよく、ここはデモとして見返せるようにしている
@@ -65,9 +72,13 @@ export default function HintNudge({ params }: { params: ParamValues }) {
         onScroll={onEngage}
         onPointerDown={onEngage}
       >
-        {CARDS.map((n) => (
-          <div className={styles.card} key={n}>
-            {n}
+        {CARDS.map(({ label, photo }) => (
+          <div
+            className={styles.card}
+            key={label}
+            style={{ backgroundImage: `url("/motion-dict/demo/${photo}.jpg")` }}
+          >
+            <span className={styles.name}>{label}</span>
           </div>
         ))}
       </div>
@@ -81,7 +92,9 @@ export default function HintNudge({ params }: { params: ParamValues }) {
         onAnimationEnd={() => setCycle((c) => c + 1)}
         aria-hidden
       >
-        →
+        <svg viewBox="0 0 24 24" className={styles.arrow}>
+          <path d="M4 12h15M12.5 5.5 19 12l-6.5 6.5" />
+        </svg>
       </span>
     </DemoStage>
   );

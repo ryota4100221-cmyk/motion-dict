@@ -5,7 +5,7 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./SlicedText.module.css";
 
-const WORD = "SLICED";
+const WORD = "切れ味";
 // slicesスライダーの上限。DOMは常にこの枚数を持ち、使わない帯は非表示にする
 const MAX_SLICES = 6;
 // ずれが最大になる位置。残りは戻りの余韻に使う(実測サイトも前半3割で開ききる)

@@ -20,7 +20,8 @@ function useReducedMotion(): boolean {
   );
 }
 
-const CARDS = ["01", "02", "03", "04", "05", "06", "07", "08"];
+// ギャラリーの写真（public/demo/photo-XX.jpg）
+const CARDS = ["16", "18", "07", "03", "10", "12", "17", "09"];
 
 // 触ってからヒントを復帰させるまで。
 // 実運用では既読を保存して二度と出さないが、デモとして見返せるようにしている
@@ -104,9 +105,11 @@ export default function GestureHint({ params }: { params: ParamValues }) {
     >
       <div className={styles.scroller} onScroll={onEngage} onPointerDown={onEngage}>
         {CARDS.map((n) => (
-          <div className={styles.card} key={n}>
-            {n}
-          </div>
+          <div
+            className={styles.card}
+            key={n}
+            style={{ backgroundImage: `url("/motion-dict/demo/photo-${n}.jpg")` }}
+          />
         ))}
       </div>
 
@@ -135,7 +138,7 @@ export default function GestureHint({ params }: { params: ParamValues }) {
       </div>
 
       {/* reduced-motion時は動きの代わりに操作名を言葉で添える */}
-      {reduce && <span className={styles.caption}>{tap ? "tap" : "drag ←"}</span>}
+      {reduce && <span className={styles.caption}>{tap ? "タップ" : "ドラッグ"}</span>}
     </DemoStage>
   );
 }

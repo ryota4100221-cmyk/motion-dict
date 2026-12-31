@@ -2,19 +2,15 @@
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 12px;
-  width: min(240px, 62%);
-  /* Replayボタンと重ならないよう上に寄せる */
-  margin-bottom: 44px;
+  width: min(324px, 72%);
   cursor: pointer;
 }
 
 /* 渦の軌道はWAAPIがtransformで動かす。初期状態は隠しておき、
    再生前の1フレームだけ最終位置が見えてしまうのを防ぐ */
 .cell {
-  aspect-ratio: 4 / 3;
-  border: 1px solid rgba(212, 212, 212, 0.25);
-  border-radius: 3px;
-  background: rgba(232, 232, 232, 0.05);
+  aspect-ratio: 3 / 2;
+  border-radius: 10px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -47,29 +43,32 @@
 .thumb {
   align-self: stretch;
   flex: 1 1 auto;
-  border-radius: 2px;
-  background-color: rgba(232, 232, 232, 0.05);
+  border-radius: 10px;
+  background-color: #1c1c1c;
   background-size: cover;
   background-position: center;
 }
 
 .playBtn {
   position: absolute;
-  bottom: 36px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-  background: transparent;
-  border: 1px solid rgba(212, 212, 212, 0.35);
-  border-radius: 2px;
-  padding: 8px 22px;
+  bottom: 18px;
+  right: 18px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 22px;
+  line-height: 1;
+  color: #fff;
+  background: #2a2a2a;
+  border: 0;
+  border-radius: 999px;
   cursor: pointer;
-  transition: border-color 0.2s;
+  transition: background-color 0.2s;
 }
 
 .playBtn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
+  background: #3a3a3a;
 }

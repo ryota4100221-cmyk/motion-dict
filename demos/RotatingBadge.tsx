@@ -56,13 +56,12 @@ export default function RotatingBadge({ params }: { params: ParamValues }) {
               textLength={CIRCUMFERENCE}
               lengthAdjust="spacing"
             >
-              Scroll down · Scroll down · Scroll down ·{" "}
+              下へすすむ・下へすすむ・下へすすむ・
             </textPath>
           </text>
         </g>
-        <text className={styles.arrow} x="50" y="52">
-          ↓
-        </text>
+        <circle className={styles.core} cx="50" cy="50" r="22" />
+        <path className={styles.arrow} d="M50 39.5 V60 M41.5 52 L50 60.5 L58.5 52" />
       </svg>
     </DemoStage>
   );

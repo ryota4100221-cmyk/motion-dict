@@ -7,16 +7,16 @@ import type { ParamValues } from "@/lib/types";
 import styles from "./HeaderHideOnScroll.module.css";
 
 const SECTIONS = [
-  "Section 01",
-  "Section 02",
-  "Section 03",
-  "Section 04",
-  "Section 05",
-  "Section 06",
+  { label: "チューリップ", photo: "16" },
+  { label: "ペチュニア", photo: "17" },
+  { label: "マーガレット", photo: "04" },
+  { label: "さといもの葉", photo: "10" },
+  { label: "みかんの木", photo: "12" },
+  { label: "パイナップル", photo: "02" },
 ];
 
 // ヘッダー高さ(px)。格納時はこの分だけ上へ逃がす
-const HEADER_HEIGHT = 64;
+const HEADER_HEIGHT = 84;
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -87,18 +87,23 @@ export default function HeaderHideOnScroll({ params }: { params: ParamValues }) 
     <DemoStage hint="ステージ内を下へ、そして上へスクロール" className={styles.scrollStage}>
       <div className={styles.scroller} ref={scrollerRef}>
         <header className={styles.header} style={headerStyle}>
-          <span className={styles.logo}>Motion dict</span>
+          <span className={styles.logo}>みどりの店</span>
           <nav className={styles.nav}>
-            <span>Index</span>
-            <span>Glossary</span>
-            <span>Colophon</span>
+            <span>商品</span>
+            <span>育て方</span>
+            <span>店舗</span>
           </nav>
         </header>
         <div className={styles.content}>
-          {SECTIONS.map((label) => (
-            <div className={styles.card} key={label}>
+          {SECTIONS.map(({ label, photo }) => (
+            <div
+              className={styles.card}
+              key={label}
+              style={{
+                backgroundImage: `linear-gradient(180deg, rgba(10,10,10,0) 45%, rgba(10,10,10,0.6) 100%), url("/motion-dict/demo/photo-${photo}.jpg")`,
+              }}
+            >
               <span className={styles.cardLabel}>{label}</span>
-              <span className={styles.cardLine} />
             </div>
           ))}
         </div>
@@ -107,14 +112,8 @@ export default function HeaderHideOnScroll({ params }: { params: ParamValues }) 
           className={styles.marker}
           style={{ top: HEADER_HEIGHT + params.offset }}
           aria-hidden
-        >
-          <span className={styles.markerLabel}>offset</span>
-        </div>
+        />
       </div>
-      {/* ヘッダーが画面外へ出ると状態が見えなくなるので手前に出す */}
-      <span className={styles.status} data-hidden={hidden || undefined} aria-hidden>
-        {hidden ? "HIDDEN" : "VISIBLE"}
-      </span>
     </DemoStage>
   );
 }

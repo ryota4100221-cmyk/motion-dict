@@ -102,7 +102,7 @@ export default function StampIn({ params }: { params: ParamValues }) {
         }}
       >
         {/* 台紙。押される側は動かさない(動かすと画面全体が揺れて衝撃の主体がぼける) */}
-        <div className={styles.docHead}>INVOICE — 0912</div>
+        <div className={styles.docHead}>休暇のおねがい</div>
         <div className={styles.docLines}>
           <span className={styles.line} />
           <span className={`${styles.line} ${styles.short}`} />
@@ -111,9 +111,7 @@ export default function StampIn({ params }: { params: ParamValues }) {
         </div>
         {/* 判子。transform-origin は中心のまま(端を軸にすると弧を描く別の動きになる) */}
         <div ref={sealRef} className={styles.seal}>
-          <span className={styles.sealTop}>APPROVED</span>
-          <span className={styles.sealBar} />
-          <span className={styles.sealDate}>09 · 11</span>
+          <span className={styles.sealTop}>承認</span>
         </div>
       </div>
     </DemoStage>

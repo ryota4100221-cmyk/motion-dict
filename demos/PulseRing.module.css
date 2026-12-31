@@ -2,7 +2,9 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
+  gap: 28px;
+  /* 輪の上端から札の下端までを舞台の中央に置く */
+  padding-top: 20px;
 }
 
 /* コアと同心リングの基準枠。この16px四方が拡大の起点になる */
@@ -51,10 +53,11 @@
 }
 
 .label {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--ai);
+  font-weight: 800;
+  line-height: 1.3;
+  color: #ffffff;
 }
 
 /* JSのフォールバック(初回描画時など)としてCSS側でも拡大を止める */

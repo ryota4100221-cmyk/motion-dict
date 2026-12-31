@@ -45,7 +45,7 @@ export default function UnderlineReveal({ params }: { params: ParamValues }) {
         onMouseLeave={() => setHovered(false)}
         onTouchStart={() => setHovered((h) => !h)}
       >
-        Underline
+        採用情報を見る
         <span className={styles.line} style={lineStyle} />
         <span
           className={styles.originMarker}

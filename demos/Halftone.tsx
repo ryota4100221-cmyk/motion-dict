@@ -39,14 +39,14 @@ function drawSource(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   // 幅いっぱいに収まる最大サイズまで詰める(端が切れると網点の粗密が読めない)
-  let size = h * 0.34;
-  ctx.font = `700 ${size}px ui-sans-serif, system-ui, sans-serif`;
-  const fit = (w * 0.88) / ctx.measureText("HALFTONE").width;
+  let size = h * 0.56;
+  ctx.font = `800 ${size}px "LINE Seed JP", sans-serif`;
+  const fit = (w * 0.88) / ctx.measureText("まんが").width;
   if (fit < 1) {
     size *= fit;
-    ctx.font = `700 ${size}px ui-sans-serif, system-ui, sans-serif`;
+    ctx.font = `800 ${size}px "LINE Seed JP", sans-serif`;
   }
-  ctx.fillText("HALFTONE", w / 2, h * 0.4);
+  ctx.fillText("まんが", w / 2, h * 0.38);
 
   // 下半分に階調の帯を敷く。左から右へ連続的に濃くなるので、
   // 半径がどう効いているかを文字より正確に読める
@@ -54,7 +54,7 @@ function drawSource(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ramp.addColorStop(0, "#ffffff");
   ramp.addColorStop(1, "#000000");
   ctx.fillStyle = ramp;
-  ctx.fillRect(w * 0.12, h * 0.68, w * 0.76, h * 0.16);
+  ctx.fillRect(w * 0.12, h * 0.76, w * 0.76, h * 0.16);
 }
 
 export default function Halftone({ params }: { params: ParamValues }) {
@@ -101,6 +101,9 @@ export default function Halftone({ params }: { params: ParamValues }) {
     };
 
     resize();
+    // 書体は後から届くので、届いたら素材を描き直す
+    let alive = true;
+    document.fonts?.load('800 100px "LINE Seed JP"', "まんが").then(() => alive && resize(), () => {});
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
@@ -202,6 +205,7 @@ export default function Halftone({ params }: { params: ParamValues }) {
     });
 
     return () => {
+      alive = false;
       ro.disconnect();
       removeTick();
     };
@@ -231,7 +235,6 @@ export default function Halftone({ params }: { params: ParamValues }) {
         <div className={styles.frame}>
           <canvas className={styles.canvas} ref={canvasRef} aria-hidden />
         </div>
-        <figcaption className={styles.caption}>halftone screen</figcaption>
       </figure>
     </DemoStage>
   );

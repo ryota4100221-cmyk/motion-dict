@@ -33,6 +33,7 @@ export default function GodRays({ params }: { params: ParamValues }) {
   return (
     <DemoStage hint="PC: ホバーで光条オフ(比較) / スマホ: タップで切替">
       <figure
+        data-md-bleed=""
         className={styles.card}
         onMouseEnter={() => setOff(true)}
         onMouseLeave={() => setOff(false)}
@@ -41,17 +42,8 @@ export default function GodRays({ params }: { params: ParamValues }) {
         <div className={styles.frame} style={vars}>
           {/* 光条はDOMに1本ずつ並べない。この1要素のconic-gradientが全本数を持つ */}
           <div className={styles.rays} aria-hidden />
-          <span className={styles.title}>Daybreak</span>
+          <span className={styles.title}>夜が、明ける。</span>
         </div>
-        <figcaption className={styles.caption}>
-          {off
-            ? "Rays off — 光条なしの背景"
-            : `見え ${params.rays}本(全周 ${around}本) / 1本 ${spread.toFixed(
-                0
-              )}deg — 1ループ ${(period / params.speed).toFixed(
-                1
-              )}s(1周期 ${period.toFixed(1)}deg)`}
-        </figcaption>
       </figure>
     </DemoStage>
   );

@@ -1,35 +1,45 @@
 /* 再生ボタンを模したフレーム。バーの上下だけが主役 */
 .player {
+  /* 720px 幅の舞台で 1px。狭い舞台では比例して縮む */
+  --u: min(1px, calc(100vw / 720));
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 14px 22px;
-  border: 1px solid rgba(212, 212, 212, 0.18);
-  border-radius: 999px;
-  background: transparent;
-  color: var(--code-fg);
+  gap: calc(34 * var(--u));
+  padding: calc(40 * var(--u)) calc(52 * var(--u));
+  border: 0;
+  border-radius: calc(28 * var(--u));
+  background: #1c1c1c;
+  color: #fff;
+  font-family: var(--font-sans), sans-serif;
   cursor: pointer;
 }
 
+/* 丸い再生ボタン。「▶」と「❚❚」で幅が変わらない */
 .icon {
-  font-size: 11px;
-  line-height: 1;
-  color: var(--ai);
-  /* 「▶」と「❚❚」で幅が変わってバーが動かないよう固定 */
-  width: 14px;
-  text-align: center;
+  display: grid;
+  place-items: center;
+  width: calc(76 * var(--u));
+  height: calc(76 * var(--u));
+  border-radius: 50%;
+  background: #fff;
+}
+
+.icon svg {
+  width: calc(38 * var(--u));
+  height: calc(38 * var(--u));
+  fill: var(--sumi);
 }
 
 /* バーは下端揃え。track側の高さでレイアウトが決まるので伸縮しても行が動かない */
 .bars {
   display: flex;
   align-items: flex-end;
-  gap: 3px;
-  height: 22px;
+  gap: calc(9 * var(--u));
+  height: calc(140 * var(--u));
 }
 
 .bar {
-  width: 3px;
+  width: calc(18 * var(--u));
   height: 100%;
   display: flex;
   align-items: flex-end;
@@ -64,10 +74,9 @@
 }
 
 .label {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: rgba(232, 232, 232, 0.7);
+  font-size: calc(32 * var(--u));
+  font-weight: 800;
+  white-space: nowrap;
 }
 
 /* JSのフォールバック(初回描画時など)としてCSS側でも止める */

@@ -27,7 +27,7 @@ const WRONG = "418027";
 const CHECK_DELAY = 150; // 6桁そろってから照合するまで(ms)
 const AUTO_GAP = 140; // 自動入力の1桁の間隔(ms)
 const IDLE_WAIT = 2500; // 何も入力されなければ自動入力を始めるまで(ms)
-const VERIFIED_HOLD = 1400; // Verified を見せてから空に戻すまで(ms)
+const VERIFIED_HOLD = 1400; // 「認証しました」を見せてから空に戻すまで(ms)
 
 // 観察元(Shop Pay のコード入力)の緩急。CSS の @keyframes と同じく区間ごとに掛けるため各キーフレームに書く
 const SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
@@ -327,16 +327,16 @@ export default function OtpInput({ params }: { params: ParamValues }) {
   const typing = phase === "typing";
   const status =
     phase === "error"
-      ? "That code didn't match"
+      ? "コードが違います"
       : phase === "success" || phase === "verified"
-        ? "Code accepted"
-        : "Enter the 6 digits from the slip";
+        ? "確認できました"
+        : "届いた6桁を入力してください";
 
   return (
     <DemoStage hint="PC: 数字キーで6桁を打つ(Backspace で消す) / スマホ: 枠をタップしてテンキーで入力。ボタンで正しいコード・違うコードを自動入力。放っておくと自動で交互に入る">
       <div className={styles.wrap} data-phase={phase}>
         <p className={styles.slip}>
-          <span className={styles.slipLabel}>Code on the slip</span>
+          <span className={styles.slipLabel}>SMSに届いたコード</span>
           <span className={styles.slipCode}>418 072</span>
         </p>
 
@@ -374,7 +374,7 @@ export default function OtpInput({ params }: { params: ParamValues }) {
             inputMode="numeric"
             autoComplete="one-time-code"
             maxLength={LEN}
-            aria-label="Verification code, 6 digits"
+            aria-label="6桁の確認コード"
             spellCheck={false}
           />
           {phase === "verified" && (
@@ -382,7 +382,7 @@ export default function OtpInput({ params }: { params: ParamValues }) {
               <svg viewBox="0 0 24 24" className={styles.check}>
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
-              Verified
+              認証しました
             </span>
           )}
         </div>
@@ -393,10 +393,10 @@ export default function OtpInput({ params }: { params: ParamValues }) {
 
         <div className={styles.actions}>
           <button type="button" className={styles.btn} onClick={() => autoType(RIGHT)} disabled={!typing}>
-            Fill the right code
+            正しいコード
           </button>
           <button type="button" className={styles.btn} onClick={() => autoType(WRONG)} disabled={!typing}>
-            Try a wrong code
+            違うコード
           </button>
         </div>
       </div>

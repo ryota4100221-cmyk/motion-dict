@@ -11,68 +11,38 @@
 }
 
 .content {
-  min-height: 920px;
   display: flex;
   flex-direction: column;
-  gap: 130px;
-  padding: 48px 24px 64px;
+  gap: 48px;
+  padding: 44px 40px 72px;
 }
 
-.card {
+.title {
   flex: none;
-  height: 96px;
-  border: 1px solid rgba(212, 212, 212, 0.22);
-  border-radius: 4px;
-  background: rgba(212, 212, 212, 0.05);
-  padding: 16px 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-
-.cardLabel {
-  font-family: var(--font-mono), monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  color: var(--code-fg);
-}
-
-.cardLine {
-  display: block;
-  height: 6px;
-  width: 52%;
-  border-radius: 3px;
-  background: rgba(212, 212, 212, 0.14);
+  margin: 0;
+  font-family: var(--font-sans), sans-serif;
+  font-size: clamp(28px, 6.4vw, 46px);
+  font-weight: 800;
+  line-height: 1.35;
+  color: #fff;
 }
 
 /* 画像フレーム。overflow: clip ではみ出しを描画だけ断つ(hiddenと違いstickyを殺さない) */
 .frame {
   position: relative;
   flex: none;
-  height: 200px;
-  border-radius: 4px;
+  height: 300px;
+  border-radius: 16px;
   overflow: clip;
-  border: 1px solid rgba(212, 212, 212, 0.22);
 }
 
-/* 写真(/demo/photo-01.jpg)。拡縮はこの面にかかる */
+/* 写真(/demo/photo-18.jpg)。拡縮はこの面にかかる */
 .image {
   position: absolute;
   inset: 0;
-  background-image: url("/motion-dict/demo/photo-01.jpg");
+  background-image: url("/motion-dict/demo/photo-18.jpg");
   background-size: cover;
   background-position: center;
   transform-origin: center;
   will-change: transform;
-}
-
-.frameLabel {
-  position: absolute;
-  bottom: 12px;
-  left: 14px;
-  font-family: var(--font-mono), monospace;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.7);
-  pointer-events: none;
 }

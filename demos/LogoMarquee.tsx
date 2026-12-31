@@ -9,103 +9,63 @@ import styles from "./LogoMarquee.module.css";
 
 // content/logo-marquee.ts の hoverPause options と同順: 0=off, 1=pause
 
-// ダミーロゴ(インラインSVG)。実案件では filter: grayscale(1) で無彩色化するが、
+// お店のロゴの見立て(インラインSVG)。実案件では filter: grayscale(1) で無彩色化するが、
 // ここでは最初から単色で描き、「見た目の面積」が揃うよう各ロゴの寸法を個別に調整している
 const LOGOS: { name: string; node: ReactNode }[] = [
   {
-    name: "Orbit",
+    name: "まちの書店",
     node: (
-      <svg width="88" height="26" viewBox="0 0 88 26" aria-hidden>
-        <circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" strokeWidth="2" />
-        <circle cx="13" cy="13" r="3" fill="currentColor" />
-        <text
-          x="30"
-          y="18"
-          fill="currentColor"
-          fontSize="14"
-          letterSpacing="1.5"
-          fontFamily="var(--font-mono), monospace"
-        >
-          Orbit
+      <svg width="138" height="28" viewBox="0 0 138 28" aria-hidden>
+        <path d="M14 7C10 4 6 4 2 5v17c4-1 8-1 12 2 4-3 8-3 12-2V5c-4-1-8-1-12 2z" fill="currentColor" />
+        <text x="36" y="21" fill="currentColor" fontSize="20" fontWeight="800" fontFamily="var(--font-sans), sans-serif">
+          まちの書店
         </text>
       </svg>
     ),
   },
   {
-    name: "Kado",
+    name: "花屋",
     node: (
-      <svg width="82" height="24" viewBox="0 0 82 24" aria-hidden>
-        <polygon points="12 2 22 12 12 22 2 12" fill="currentColor" />
-        <text
-          x="30"
-          y="17"
-          fill="currentColor"
-          fontSize="13"
-          letterSpacing="1.5"
-          fontFamily="var(--font-mono), monospace"
-        >
-          Kado
+      <svg width="76" height="28" viewBox="0 0 76 28" aria-hidden>
+        {[0, 72, 144, 216, 288].map((a) => (
+          <circle key={a} cx="14" cy="7" r="5.4" fill="currentColor" transform={`rotate(${a} 14 14)`} />
+        ))}
+        <text x="34" y="21" fill="currentColor" fontSize="20" fontWeight="800" fontFamily="var(--font-sans), sans-serif">
+          花屋
         </text>
       </svg>
     ),
   },
   {
-    name: "Folio & co.",
+    name: "朝のパン",
     node: (
-      // ワードマークのみのロゴ。横長なので高さを抑えて面積を合わせる
-      <svg width="118" height="16" viewBox="0 0 118 16" aria-hidden>
-        <text
-          x="0"
-          y="13"
-          fill="currentColor"
-          fontSize="13"
-          letterSpacing="1"
-          fontFamily="var(--font-mono), monospace"
-        >
-          Folio &amp; co.
+      <svg width="114" height="28" viewBox="0 0 114 28" aria-hidden>
+        <path d="M3 13a7 7 0 0 1 7-8h8a7 7 0 0 1 7 8v10H3z" fill="currentColor" />
+        <text x="33" y="21" fill="currentColor" fontSize="20" fontWeight="800" fontFamily="var(--font-sans), sans-serif">
+          朝のパン
         </text>
       </svg>
     ),
   },
   {
-    name: "Peak",
+    name: "山の宿",
     node: (
-      <svg width="84" height="24" viewBox="0 0 84 24" aria-hidden>
-        <polygon
-          points="2 20 12 4 22 20"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="2"
-          strokeLinejoin="round"
-        />
-        <text
-          x="30"
-          y="17"
-          fill="currentColor"
-          fontSize="13"
-          letterSpacing="1.5"
-          fontFamily="var(--font-mono), monospace"
-        >
-          Peak
+      <svg width="94" height="28" viewBox="0 0 94 28" aria-hidden>
+        <polygon points="2 24 12 5 18 16 21 11 28 24" fill="currentColor" />
+        <text x="34" y="21" fill="currentColor" fontSize="20" fontWeight="800" fontFamily="var(--font-sans), sans-serif">
+          山の宿
         </text>
       </svg>
     ),
   },
   {
-    name: "Nova",
+    name: "めがね店",
     node: (
-      <svg width="90" height="26" viewBox="0 0 90 26" aria-hidden>
-        <circle cx="11" cy="13" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
-        <circle cx="19" cy="13" r="8" fill="none" stroke="currentColor" strokeWidth="2" />
-        <text
-          x="36"
-          y="18"
-          fill="currentColor"
-          fontSize="14"
-          letterSpacing="1.5"
-          fontFamily="var(--font-mono), monospace"
-        >
-          Nova
+      <svg width="122" height="28" viewBox="0 0 122 28" aria-hidden>
+        <circle cx="9" cy="14" r="7" fill="none" stroke="currentColor" strokeWidth="3" />
+        <circle cx="26" cy="14" r="7" fill="none" stroke="currentColor" strokeWidth="3" />
+        <text x="42" y="21" fill="currentColor" fontSize="20" fontWeight="800" fontFamily="var(--font-sans), sans-serif">
+          めがね店
         </text>
       </svg>
     ),

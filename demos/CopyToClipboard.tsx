@@ -25,8 +25,8 @@ type Result = "success" | "error";
 type Shown = { row: number; result: Result; run: number } | null;
 
 const ROWS = [
-  { label: "install", text: "npm i motion-dict" },
-  { label: "share", text: "https://motion-dict.framer.website" },
+  { label: "クーポン", text: "HARU-2027" },
+  { label: "招待リンク", text: "example.com/invite" },
 ];
 
 const FADE = 0.8; // ラベルが消える時間(観察元 _aO0 0.8s ease-in)

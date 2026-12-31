@@ -21,14 +21,14 @@ function useReducedMotion(): boolean {
 
 type Item = { id: number; name: string; price: string; photo: number; leaving: boolean; entering: boolean };
 
-// 品名は写真(public/demo/photo-NN.jpg)の絵柄に合わせた紙と文具
+// 品名は写真(public/demo/photo-NN.jpg)の絵柄に合わせる
 const POOL = [
-  { name: "Folio book", price: "¥480", photo: 9 },
-  { name: "Paper bundle", price: "¥620", photo: 8 },
-  { name: "Steel rule", price: "¥540", photo: 12 },
-  { name: "Pencil set", price: "¥1,280", photo: 11 },
-  { name: "Compass", price: "¥860", photo: 17 },
-  { name: "Drafting sheet", price: "¥360", photo: 13 },
+  { name: "チューリップ", price: "¥480", photo: 16 },
+  { name: "パイナップル", price: "¥620", photo: 2 },
+  { name: "コーヒー", price: "¥540", photo: 7 },
+  { name: "オレンジの苗", price: "¥1,280", photo: 12 },
+  { name: "紫の花の苗", price: "¥860", photo: 17 },
+  { name: "観葉植物", price: "¥760", photo: 10 },
 ];
 
 const MAX_ROWS = 4;
@@ -153,7 +153,6 @@ function Row({ item, params, reduce, onRemove, onDone }: RowProps) {
         aria-hidden
       />
       <span className={styles.name}>{item.name}</span>
-      <span className={styles.qty}>×1</span>
       <span className={styles.price}>{item.price}</span>
       <button
         type="button"
@@ -227,9 +226,9 @@ export default function ListAddRemove({ params }: { params: ParamValues }) {
     <DemoStage hint="自動で再生: ゴミ箱で削除 / ＋で追加(PC・スマホ共通)">
       <div className={styles.panel}>
         <div className={styles.head}>
-          <span className={styles.title}>CART</span>
-          <span className={styles.count}>{count} items</span>
-          <button type="button" className={styles.add} onClick={add} aria-label="項目を追加">
+          <span className={styles.title}>カート</span>
+          <span className={styles.count}>{count}点</span>
+          <button type="button" className={styles.add} onClick={add} aria-label="商品を追加">
             ＋
           </button>
         </div>

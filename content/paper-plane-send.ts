@@ -46,13 +46,13 @@ export const paperPlaneSend: MotionEntry = {
   ],
   promptTemplate: `お問い合わせフォームの送信に paper plane send animation(便箋を紙飛行機に畳んで飛ばす)を実装してください。
 
-- きっかけ: 「Send letter」ボタンへの click / タップで1回再生する。再生中のクリックは無視する。飛び終わって 0.9s 後に新しい便箋を 0.4s で下から戻す。戻ってから 3s 何もされなければ自動で送る(無操作でも繰り返す。最初の表示のときだけ 6s 待つ)
+- きっかけ: 「手紙を送る」ボタンへの click / タップで1回再生する。再生中のクリックは無視する。飛び終わって 0.9s 後に新しい便箋を 0.4s で下から戻す。戻ってから 3s 何もされなければ自動で送る(無操作でも繰り返す。最初の表示のときだけ 6s 待つ)
 - 便箋(縦長の紙・中央)を {{foldDuration}}s ease-in で畳む: transform を translate(-50%, -50%) rotate(0) → translate(-50%, -15%) rotate(-20deg) scale(0.45)、同時に clip-path を polygon(0 0, 100% 0, 100% 100%, 0 100%) → polygon(0 0, 100% 45%, 15% 100%, 30% 48%)(同じ4点のまま紙飛行機の輪郭へ寄せる)、opacity 1 → 0
 - 押してから {{launchDelay}}s 遅れて、紙飛行機(幅95px × 高さ60px、clip-path: polygon(0 0, 100% 45%, 15% 100%, 30% 48%)、紙色の linear-gradient(140deg) で折り目の影を付ける)を便箋の下寄り(舞台の 左50%・上60%)から飛ばす
 - 紙飛行機は {{flightDuration}}s cubic-bezier(0.2, 0.5, 0.5, 1) で、translate(-50%, 50%) rotate(-20deg) scale(1.8)・opacity 1 → translate(40cqw, -65cqh) rotate(-{{climb}}deg) scale(0.02)・opacity 0(舞台を container-type: size にして右上の奥へ。fill-mode は both)
 - 全部 transform・clip-path・opacity だけで動かす(width / top を動かさない=リフロー禁止)
-- 飛び終わりに合わせて「Sent」の小さな表示を出し、完了を言葉でも伝える
-- prefers-reduced-motion 時は畳み・飛行・自動再生をすべて止め、押したら便箋を 0.2s の opacity だけで消して「Sent」を出す。もう一度押すと元に戻す`,
+- 飛び終わりに合わせて「送信しました」の小さな表示を出し、完了を言葉でも伝える
+- prefers-reduced-motion 時は畳み・飛行・自動再生をすべて止め、押したら便箋を 0.2s の opacity だけで消して「送信しました」を出す。もう一度押すと元に戻す`,
   ngExample: {
     say: "「送信ボタンを押したら紙飛行機が飛んでいく感じにして」",
     why: "「飛んでいく感じ」では何が紙飛行機になるのか決まらない。ボタンのアイコンだけが右へ滑って消えるか、便箋がフェードで消えた後に別の紙飛行機がまっすぐ横切る実装が返り、畳む過程と重ね合わせが抜けて「書いたものが飛んだ」に見えない。",

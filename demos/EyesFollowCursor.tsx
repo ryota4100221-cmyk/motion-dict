@@ -108,8 +108,8 @@ export default function EyesFollowCursor({ params }: { params: ParamValues }) {
   return (
     <DemoStage hint="PC: カーソルを動かすと瞳がその方向を見る / スマホ: タップ・なぞった位置を見る">
       <div className={styles.scene}>
-        <p className={styles.word} aria-label="Look">
-          <span aria-hidden>L</span>
+        <p className={styles.word} aria-label="じーっ">
+          <span aria-hidden>じ</span>
           <span ref={faceRef} className={styles.face} aria-hidden>
             {[0, 1].map((k) => (
               <span
@@ -129,11 +129,7 @@ export default function EyesFollowCursor({ params }: { params: ParamValues }) {
               </span>
             ))}
           </span>
-          <span aria-hidden>k</span>
-        </p>
-        <p className={styles.caption}>
-          <span className={styles.mark} aria-hidden />
-          Entry — eyes follow cursor
+          <span aria-hidden>っ</span>
         </p>
       </div>
     </DemoStage>
