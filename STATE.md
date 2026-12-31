@@ -3,8 +3,8 @@
 <!-- checkpoint:begin -->
 - 状態: 進行中
 - 更新: 2026-12-31
-- いまここ: シンプル版（studio.design／Studio.Drop を参考にした灰地＋白角丸）をブランチ simple に完成・未公開（本番は手ぶりの版のまま）。確認＝~/projects/motion-dict-site で npx next build → node .work/serve.cjs 8841
-- 次の一手: Ryota の目視→公開の合図で simple を main へ／見本の黒い地を明るくするか（251本の作り直し）は Ryota の判断待ち
+- いまここ: シンプル版＋見本251本の明るい舞台版をブランチ simple に完成・未公開（本番は手ぶりの版のまま）。決まり＝docs/STAGE_LIGHT.md。確認＝npx next build → node .work/serve.cjs 8841
+- 次の一手: Ryota の目視→公開の合図で simple を main へ（先に git fetch で origin/main の新着確認）→ 本番確認 → ~/projects/motion-dict を最新へ
 - 所要: 15分
 - 待ち: Ryota
 <!-- checkpoint:end -->
