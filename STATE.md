@@ -3,8 +3,8 @@
 <!-- checkpoint:begin -->
 - 状態: 進行中
 - 更新: 2026-12-31
-- いまここ: シンプル版＋見本251本の明るい舞台版をブランチ simple に完成・未公開（本番は手ぶりの版のまま）。決まり＝docs/STAGE_LIGHT.md。確認＝npx next build → node .work/serve.cjs 8841
-- 次の一手: Ryota の目視→公開の合図で simple を main へ（先に git fetch で origin/main の新着確認）→ 本番確認 → ~/projects/motion-dict を最新へ
+- いまここ: シンプル版＋見本251本の明るい舞台版を 2026-12-31 17時に本番公開済み（8beb65f）。決まり＝docs/STAGE_LIGHT.md。戻す目印＝タグ pre-simple-2026-12-31（この Mac）
+- 次の一手: 1/3(日)3:15 の自動追加が明るい舞台で載ったか確認／iPhone 実機は Ryota
 - 所要: 15分
 - 待ち: Ryota
 <!-- checkpoint:end -->
