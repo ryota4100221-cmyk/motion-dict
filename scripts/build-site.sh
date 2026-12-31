@@ -10,6 +10,7 @@ if [ "${SITE_LIVE:-}" = "1" ]; then
   mkdir -p out/motion-dict && cp -R public/demo out/motion-dict/demo
   printf 'User-agent: *\nAllow: /\n\nSitemap: https://motion-dict.monakadesign.com/sitemap.xml\n' > out/robots.txt
   echo "motion-dict.monakadesign.com" > out/CNAME
+  node scripts/indexnow.mjs key out
 else
   npx next build
 fi

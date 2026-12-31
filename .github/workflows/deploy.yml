@@ -47,6 +47,18 @@ jobs:
           SITE_LIVE: ${{ vars.SITE_LIVE }}
         run: bash scripts/build-site.sh
 
+      # Bing などへ知らせるため、公開で本番が入れ替わる前に「変わったページ」を控える
+      - name: List changed pages
+        if: vars.SITE_LIVE == '1'
+        run: node scripts/indexnow.mjs diff out changed.json
+
+      - uses: actions/upload-artifact@v4
+        if: vars.SITE_LIVE == '1'
+        with:
+          name: changed-pages
+          path: changed.json
+          retention-days: 7
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
@@ -62,3 +74,19 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # 公開のあと、変わったページだけを IndexNow（Bing など）へ知らせる。失敗しても公開は成功のまま
+  notify:
+    needs: deploy
+    if: vars.SITE_LIVE == '1'
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: changed-pages
+      - run: node scripts/indexnow.mjs send changed.json
