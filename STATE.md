@@ -4,7 +4,7 @@
 - 状態: 公開済
 - 更新: 2026-12-31
 - いまここ: Framer を抜けて https://motion-dict.monakadesign.com （GitHub Pages）へ切り替え済み。旧 framer.website は新URLへ転送。
-- 次の一手: Search Console に登録して sitemap.xml を送る（Ryota のログインが要る）。次の自動追加（1/3 日曜 3:15）が新しい形で載るかを見る
+- 次の一手: iPhone 実機で見る（Search Console は 12/31 登録・送信済み・252ページ検出）。次の自動追加（1/3 日曜 3:15）が新しい形で載るかを見る
 - 所要: 15分
 - 待ち: Ryota
 <!-- checkpoint:end -->
