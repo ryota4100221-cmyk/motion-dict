@@ -55,7 +55,7 @@ export default function Pad({ count, onFind }: { count: number; onFind: (r: Read
     const o = path[path.length - 1];
     word.current?.querySelectorAll<HTMLElement>("i").forEach((el, i) => {
       const q = at(path, t - i * LAG), z = S.current.mode === "drag" ? path[0] : o;
-      el.style.transform = `translate(${((q.x - z.x) * 0.22).toFixed(1)}px,${(Math.max(-44, Math.min(18, (q.y - z.y) * 0.32))).toFixed(1)}px)`;
+      el.style.transform = `translate(${((q.x - z.x) * 0.22).toFixed(1)}px,${(Math.max(-44, Math.min(innerWidth < 900 ? 6 : 18, (q.y - z.y) * 0.32))).toFixed(1)}px)`;
     });
     draw(path, t);
   }, [draw]);
@@ -86,7 +86,8 @@ export default function Pad({ count, onFind }: { count: number; onFind: (r: Read
     s.t0 = performance.now() + 500;
     // 画面が狭いときは、お手本も小さく動かす（数値の読みも、その小さい動きから取り直す）
     if (innerWidth < 900) {
-      s.set = SAMPLES.map((p) => p.map((q) => ({ t: q.t, x: q.x * 0.56, y: q.y * 0.56 })));
+      const k = innerHeight < 760 ? 0.3 : 0.56;
+      s.set = SAMPLES.map((p) => p.map((q) => ({ t: q.t, x: q.x * k, y: q.y * k })));
       s.path = s.set[0];
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setRead(readGesture(s.path));

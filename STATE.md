@@ -1,13 +1,21 @@
 # motion-dict v2 ブラッシュアップ（2026-10-24〜）— 再開はここから
 
 <!-- checkpoint:begin -->
-- 状態: 公開済
+- 状態: 判断待ち
 - 更新: 2026-12-31
-- いまここ: Framer を抜けて https://motion-dict.monakadesign.com （GitHub Pages）へ切り替え済み。旧 framer.website は新URLへ転送。
-- 次の一手: iPhone 実機で見る（Search Console は 12/31 登録・送信済み・252ページ検出）。次の自動追加（1/3 日曜 3:15）が新しい形で載るかを見る
+- いまここ: 全面刷新（対訳＝白は言葉・黒は動き・手ぶり検索）が ~/projects/motion-dict-site のブランチ renewal に完成。公開中のサイトは旧デザインのまま。
+- 次の一手: Ryota が手元で見る → 公開の合図 → renewal を main へ入れて push（push＝本番公開）
 - 所要: 15分
 - 待ち: Ryota
 <!-- checkpoint:end -->
+
+## 2026-12-31 全面刷新（ブランチ renewal・未公開）
+- 見る：`cd ~/projects/motion-dict-site && bash scripts/build-site.sh && node .work/serve.cjs 8841` → http://localhost:8841/motion-dict/
+- 部品＝components/dict（Pad 手ぶり／Dictionary 一覧・検索・見開きの管理／Entry 項目／wake 動画の灯り／About フッター）、lib/feel.ts（12の感じ・手ぶりの読み取り）、lib/search.ts（話し言葉の検索。言い換えは SAME に足す）
+- 一覧の寄せ（zoom）・明るさ（dim）・絵の強さ（ink）は scripts/poster-derive.py が録画から測る＝自動追加でも手作業なし
+- 点検：`node .work/act2.cjs`（65件）・`npx tsx .work/feel.mts`・`npx tsx .work/s3.mts`（.work は git 外＝この Mac だけ）
+- 独立レビュー：見た目の平均 7.45→7.3→（総合1人）7.5／使いやすさ 6.5→7.3→（総合1人）7.0。受賞級には未達
+- 残り：見本の中身が英字・古書の写真で外枠と合わない（251本の作り直しになる）／iPhone 実機未確認／1/3 日曜3:15 の自動追加が新しい形で載るか
 
 ## 2026-12-31 Framer を抜ける（作業場所＝~/projects/motion-dict-site・ブランチ own-site → main へ push）
 - 画面＝app/(site)・部品＝components/site（framer/*.tsx の移植。Framer の口は framer-shim.tsx）・骨組みの寸法＝site.css（公開版の実測）・データ＝lib/siteData.ts

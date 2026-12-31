@@ -19,7 +19,7 @@ function Tile({ r, first, big }: { r: Row; first?: boolean; big?: boolean }) {
     <a className={big ? "t t-big" : "t"} href={entryHref(r.slug)} data-s={r.slug} data-v={videoOf(r.slug)} data-at={r.at} style={vars(r)}>
       <span className="t-v">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={posterOf(r.slug)} alt="" width={1440} height={810} loading={first ? "eager" : "lazy"} decoding="async" />
+        <img src={posterOf(r.slug)} alt="" width={1440} height={810} loading={first ? "eager" : "lazy"} decoding={first ? "sync" : "async"} />
       </span>
       <span className="t-n">{short(r.ja)}</span>
       <span className="t-f">{r.word}</span>
@@ -71,6 +71,22 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
   const order = useMemo(() => (filtered ? list : groups.flatMap((g) => g.all)).map((r) => r.slug), [filtered, list, groups]);
 
   useEffect(() => wake(wall.current!), []);
+  // いま見ている章に、帯で印をつける
+  const [here, setHere] = useState("");
+  useEffect(() => {
+    if (filtered) return;
+    const heads = [...wall.current!.querySelectorAll<HTMLElement>("section > .gh")];
+    let raf = 0;
+    const see = () => { raf = 0; let id = ""; for (const h of heads) if (h.getBoundingClientRect().top < innerHeight * 0.45) id = h.dataset.feel!; if (scrollY < 200) id = ""; setHere(id); };
+    const on = () => { if (!raf) raf = requestAnimationFrame(see); };
+    addEventListener("scroll", on, { passive: true });
+    on();
+    return () => { removeEventListener("scroll", on); cancelAnimationFrame(raf); };
+  }, [filtered, groups]);
+  useEffect(() => {
+    const b = bar.current?.querySelector<HTMLElement>("[data-here]"), f = b?.parentElement;
+    if (b && f && f.scrollWidth > f.clientWidth) f.scrollTo({ left: b.offsetLeft - f.offsetLeft - 40, behavior: "smooth" });
+  }, [here]);
 
   /* ── 並び替え：残るものは今の場所から滑って動く ── */
   const before = useRef<Map<string, DOMRect> | null>(null);
@@ -139,9 +155,9 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
     if (!p) { p = fetch(`${BASE}/data/${s}.json`).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json() as Promise<Full>; }); p.catch(() => cache.current.delete(s)); cache.current.set(s, p); }
     return p;
   }, []);
-  const go = useCallback((s: string, how: "push" | "replace" | "none" = "push") => {
+  const go = useCallback((s: string, how: "push" | "none" = "push") => {
     load(s).then((d) => {
-      if (how !== "none") history[how === "push" ? "pushState" : "replaceState"](history.state, "", entryHref(s));
+      if (how !== "none") history.pushState({ ...history.state, md: (history.state?.md ?? 0) + 1 }, "", entryHref(s)); // md＝一覧から何項目ぶん進んだか
       setOpen(d);
       document.title = `${d.ja} — 動きの伝え方辞典`;
     }).catch(() => { location.href = entryHref(s); });
@@ -189,7 +205,7 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
             </label>
             <div className="bar-f" role="group" aria-label="感じで絞り込む">
               {FEELS.map((f) => (
-                <button key={f.id} type="button" aria-pressed={feel === f.id} disabled={!counts[f.id]} onClick={() => pickFeel(f.id)}>{f.ja}</button>
+                <button key={f.id} type="button" aria-pressed={feel === f.id} data-here={(!filtered && here === f.id) || undefined} disabled={!counts[f.id]} onClick={() => pickFeel(f.id)}>{f.ja}</button>
               ))}
             </div>
             <label className="bar-p" data-on={place ? "" : undefined}>
@@ -223,7 +239,7 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
             ) : groups.map(({ f, all, show, rest }, gi) => (
               <section key={f.id} aria-labelledby={`f-${f.id}`}>
                 <div className="gh" data-feel={f.id}>
-                  <h2 id={`f-${f.id}`}>{Array.from(f.ja).map((c, i) => <i key={i} style={{ "--i": i } as React.CSSProperties}>{c}</i>)}</h2>
+                  <h2 id={`f-${f.id}`} style={{ "--n": Array.from(f.ja).length } as React.CSSProperties}>{Array.from(f.ja).map((c, i) => <i key={i} style={{ "--i": i } as React.CSSProperties}>{c}</i>)}</h2>
                   <p>{f.line}</p>
                   <span>{all.length}</span>
                 </div>
@@ -240,7 +256,7 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
           </div>
         </div>
       </div>
-      {open ? <Entry d={open} over from={takeFrom} near={near} onGo={(s) => go(s, "replace")} onClose={() => history.back()} /> : null}
+      {open ? <Entry d={open} over from={takeFrom} near={near} onGo={(s) => go(s)} onClose={() => history.go(-(history.state?.md || 1))} /> : null}
     </>
   );
 }
