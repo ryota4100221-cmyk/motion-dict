@@ -22,7 +22,7 @@
 }
 
 .ring:focus-visible {
-  outline: 1px solid var(--code-fg);
+  outline: 1px solid #222;
   outline-offset: 10px;
 }
 
@@ -104,8 +104,8 @@
   align-items: center;
   justify-content: center;
   font-size: 2.083vw;
-  font-weight: 800;
-  color: #fff;
+  font-weight: 600;
+  color: #141414;
   pointer-events: none;
 }
 

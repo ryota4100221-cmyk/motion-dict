@@ -19,7 +19,7 @@
   width: min(380px, 88%);
   height: 220px;
   border-radius: 16px;
-  background: #1c1c1c;
+  background: #fff;
   overflow: hidden;
   transform: translateX(-50%);
   pointer-events: none;
@@ -103,7 +103,7 @@
 }
 
 .waxBody {
-  fill: #fff;
+  fill: #141414;
 }
 
 .waxInner {
@@ -115,7 +115,7 @@
 .glyph {
   fill: rgba(10, 10, 10, 0.6);
   font-size: 32px;
-  font-weight: 800;
+  font-weight: 600;
   font-family: var(--font-sans), sans-serif;
 }
 
@@ -166,7 +166,7 @@
   position: absolute;
   inset: -45%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(232, 232, 232, 0.75), rgba(232, 232, 232, 0.2) 45%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(20, 20, 20, 0.75), rgba(20, 20, 20, 0.2) 45%, transparent 72%);
   opacity: 0;
   transform: scale(0.6);
   pointer-events: none;
@@ -190,9 +190,9 @@
 .note {
   margin: 16px 0 0;
   min-height: 1.4em;
-  color: #fff;
+  color: #141414;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
 }
 

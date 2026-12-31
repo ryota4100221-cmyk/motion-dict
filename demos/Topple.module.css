@@ -35,7 +35,7 @@
   height: 152px;
   width: 34px;
   background: #5a5a5a;
-  color: #fff;
+  color: #141414;
 }
 
 .book:nth-child(3) {
@@ -46,8 +46,8 @@
 
 .book:nth-child(4) {
   height: 144px;
-  background: #3a3a3a;
-  color: #fff;
+  background: #dcdcdc;
+  color: #141414;
 }
 
 /* 主役：右下の角が軸。倒れた先(右)は棚板の上 */
@@ -66,7 +66,7 @@
   font-size: 15px;
   letter-spacing: 0.04em;
   white-space: nowrap;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .board {
@@ -87,7 +87,7 @@
   font-size: 12px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  font-weight: 700;
+  font-weight: 500;
   border-radius: 999px;
   white-space: nowrap;
   line-height: 1.4;
@@ -99,6 +99,6 @@
 }
 
 .knock:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 2px;
 }

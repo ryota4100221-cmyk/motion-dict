@@ -7,14 +7,14 @@
   margin-bottom: 29.722vw;
   padding: 0 6.389vw;
   border-radius: 999px;
-  background: #2a2a2a;
+  background: #fff;
 }
 
 .navItem {
   font-size: 3.333vw;
-  font-weight: 700;
+  font-weight: 500;
   white-space: nowrap;
-  color: #fff;
+  color: #141414;
   user-select: none;
 }
 
@@ -32,9 +32,9 @@
   border: none;
   background: transparent;
   font-size: 3.333vw;
-  font-weight: 700;
+  font-weight: 500;
   white-space: nowrap;
-  color: var(--ai);
+  color: #141414;
   cursor: pointer;
 }
 
@@ -71,7 +71,7 @@
   padding: 1.528vw 3.056vw;
   border-radius: 1.667vw;
   font-size: 3.333vw;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
   color: #0a0a0a;

@@ -25,7 +25,7 @@
 }
 
 .front {
-  background: #1c1c1c;
+  background: #fff;
 }
 
 .img {
@@ -51,7 +51,7 @@
   margin: 0 0 8px;
   font-family: var(--font-sans), sans-serif;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   color: var(--sumi);
 }
@@ -61,7 +61,7 @@
   font-family: var(--font-sans), sans-serif;
   font-size: 34px;
   font-feature-settings: "palt";
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.25;
   color: var(--sumi);
 }

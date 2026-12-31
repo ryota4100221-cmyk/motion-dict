@@ -2,9 +2,9 @@
   display: flex;
   font-family: var(--font-display), sans-serif;
   font-size: clamp(28px, 8vw, 57px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.25;
-  color: #ffffff;
+  color: #141414;
   cursor: default;
   user-select: none;
 }

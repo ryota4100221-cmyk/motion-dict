@@ -37,7 +37,7 @@
 .labelB {
   font-family: var(--font-sans), sans-serif;
   font-size: min(72px, 12vw);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   color: #0a0a0a;
   user-select: none;

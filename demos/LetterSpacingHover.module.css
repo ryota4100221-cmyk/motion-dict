@@ -20,18 +20,18 @@
   font-family: var(--font-mono), monospace;
   font-size: 34px;
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(20, 20, 20, 0.72);
   cursor: pointer;
   /* 動かすのは字間と、その打ち消し用のマージンだけ。色は開いていることの合図に留める */
   transition-property: letter-spacing, margin-inline-start, margin-inline-end, color;
   transition-duration: var(--lsh-dur);
   transition-timing-function: var(--lsh-ease);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
 }
 
 .link[data-on="1"] {
-  color: var(--ai);
+  color: #141414;
 }
 
 /* margin-left:auto で右端に貼り付けてはいけない。押されないと reflow が見えない */
@@ -42,7 +42,7 @@
   color: var(--sumi);
   padding: 9px 20px;
   user-select: none;
-  font-weight: 800;
+  font-weight: 600;
   background: #fff;
   border-radius: 999px;
   line-height: 1.4;

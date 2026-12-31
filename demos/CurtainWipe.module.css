@@ -27,7 +27,7 @@
   letter-spacing: 0.02em;
   color: #fff;
   user-select: none;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.55);
   margin-bottom: 24px;
@@ -62,7 +62,7 @@
   padding: 11px 24px;
   cursor: pointer;
   transition: background-color 0.2s;
-  font-weight: 700;
+  font-weight: 500;
   white-space: nowrap;
   line-height: 1.4;
 }

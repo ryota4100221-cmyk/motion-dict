@@ -1,6 +1,6 @@
 .terminal {
   width: min(300px, 82%);
-  background: #1c1c1c;
+  background: #fff;
   border-radius: 12px;
   overflow: hidden;
 }
@@ -16,7 +16,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(20, 20, 20, 0.5);
 }
 
 /* 行数分の高さは行を常にDOMに置くことで確保(opacityだけ切り替える) */
@@ -33,13 +33,13 @@
   font-family: var(--font-code), monospace;
   font-size: 14px;
   line-height: 1.4;
-  color: #ffffff;
+  color: #141414;
   opacity: 0;
   user-select: none;
 }
 
 .prompt {
-  color: var(--ai);
+  color: #141414;
   flex-shrink: 0;
 }
 
@@ -60,6 +60,6 @@
 }
 
 .caret {
-  color: var(--ai);
+  color: #141414;
   opacity: 0;
 }

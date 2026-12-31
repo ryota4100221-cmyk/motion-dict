@@ -30,8 +30,8 @@
   font-family: var(--font-mono), monospace;
   font-size: 44px;
   letter-spacing: 0;
-  color: #ffffff;
-  font-weight: 800;
+  color: #141414;
+  font-weight: 600;
 }
 
 /* 縦量→横量の変換の源。高さはJSで「ステージ高+横移動距離」に設定する */
@@ -67,7 +67,7 @@
   flex: 1 1 0;
   min-width: 160px;
   border-radius: 20px;
-  background-color: var(--sumi);
+  background-color: #fff;
   background-size: cover;
   background-position: center;
   padding: 24px 28px;
@@ -80,7 +80,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 34px;
   letter-spacing: 0;
-  color: #ffffff;
-  font-weight: 800;
+  color: #141414;
+  font-weight: 600;
 }
 

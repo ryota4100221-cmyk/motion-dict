@@ -31,7 +31,7 @@
 /* 白地用の --line は暗い舞台で見えないので、紙色の線を直に書く */
 .frame {
   fill: none;
-  stroke: #ffffff;
+  stroke: #141414;
   stroke-width: 1.4;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -61,11 +61,11 @@
 
 .caption {
   margin: 0;
-  color: #ffffff;
+  color: #141414;
   font-family: var(--font-mono), monospace;
   font-size: 16px;
   letter-spacing: 0;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* 文末の3点：1.6s で step-end に1つずつ足す */
@@ -109,19 +109,19 @@
   padding: 10px 20px;
   border: 0;
   border-radius: 999px;
-  background: #2a2a2a;
-  color: #ffffff;
+  background: #fff;
+  color: #141414;
   font-family: var(--font-sans), sans-serif;
   font-size: 13px;
   letter-spacing: 0;
   cursor: pointer;
   transition: background-color 0.2s, color 0.2s;
   -webkit-tap-highlight-color: transparent;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .again:focus-visible {
-  outline: 1px dashed var(--code-fg);
+  outline: 1px dashed #222;
   outline-offset: 4px;
 }
 

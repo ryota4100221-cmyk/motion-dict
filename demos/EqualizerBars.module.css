@@ -8,8 +8,8 @@
   padding: calc(40 * var(--u)) calc(52 * var(--u));
   border: 0;
   border-radius: calc(28 * var(--u));
-  background: #1c1c1c;
-  color: #fff;
+  background: #fff;
+  color: #141414;
   font-family: var(--font-sans), sans-serif;
   cursor: pointer;
 }
@@ -75,7 +75,7 @@
 
 .label {
   font-size: calc(32 * var(--u));
-  font-weight: 800;
+  font-weight: 600;
   white-space: nowrap;
 }
 

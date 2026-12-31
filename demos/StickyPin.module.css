@@ -22,7 +22,7 @@
   height: 120px;
   border: 0;
   border-radius: 16px;
-  background: #1c1c1c;
+  background: #fff;
   padding: 0 28px;
   display: flex;
   flex-direction: column;
@@ -33,8 +33,8 @@
   font-family: var(--font-mono), monospace;
   font-size: 28px;
   letter-spacing: 0.02em;
-  color: #fff;
-  font-weight: 800;
+  color: #141414;
+  font-weight: 600;
 }
 
 /* 高さのある親。高さはJSで「ステージ高 × length」に設定する(固定区間の源) */
@@ -62,7 +62,7 @@
   font-size: 20px;
   letter-spacing: 0.02em;
   color: #0a0a0a;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .track {
@@ -75,7 +75,7 @@
 
 .bar {
   height: 100%;
-  background: #0a0a0a;
+  background: #fff;
   transform: scaleX(0);
   transform-origin: left;
   will-change: transform;
@@ -84,7 +84,7 @@
 
 .price {
   font-size: 40px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
   color: #0a0a0a;
 }

@@ -4,7 +4,7 @@
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.05em;
-  color: var(--code-fg);
+  color: #222;
   white-space: nowrap;
   cursor: default;
   user-select: none;
@@ -22,7 +22,7 @@
 
 .word {
   display: inline-block;
-  color: var(--ai);
+  color: #141414;
   will-change: transform;
 }
 

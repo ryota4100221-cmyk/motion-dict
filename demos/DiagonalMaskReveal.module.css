@@ -90,7 +90,7 @@
   margin: 0;
   font-family: var(--font-sans), sans-serif;
   font-size: var(--dmr-size);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.18;
   letter-spacing: -0.02em;
   white-space: nowrap;
@@ -136,7 +136,7 @@
 .note p {
   font-size: clamp(17px, 2.2cqw, 30px);
   line-height: 1.5;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .note small {
@@ -186,7 +186,7 @@
   font-size: 17px;
   cursor: pointer;
   border-radius: 999px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
 }
 

@@ -5,14 +5,14 @@
   width: min(345px, 80%);
   height: 180px;
   border-radius: 18px;
-  background: #1c1c1c;
+  background: #fff;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
 
 .board:focus-visible {
-  outline: 1px solid var(--code-fg);
+  outline: 1px solid #222;
   outline-offset: 4px;
 }
 
@@ -21,10 +21,10 @@
 .sign {
   font-family: var(--font-sans), sans-serif;
   font-size: min(84px, 15vw);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-  color: #fff;
+  color: #141414;
   opacity: 0;
   text-shadow:
     0 0 calc(var(--glow, 18px) * 0.25) #ffffff,

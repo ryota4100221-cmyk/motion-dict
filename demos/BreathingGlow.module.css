@@ -43,10 +43,10 @@
 
 .label {
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
-  color: #fff;
+  color: #141414;
 }
 
 .card {
@@ -59,28 +59,28 @@
   padding: 24px 0;
   border: 2px solid var(--ai);
   border-radius: 18px;
-  background: var(--sumi);
+  background: #fff;
 }
 
 .badge {
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
-  color: var(--ai);
+  color: #141414;
 }
 
 .plan {
   font-size: 34px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
-  color: #fff;
+  color: #141414;
 }
 
 .price {
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
-  color: #fff;
+  color: #141414;
 }
 
 /* sine in-out: 両端でゆっくり切り返すので、点滅ではなく呼吸に見える */

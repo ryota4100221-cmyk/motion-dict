@@ -13,12 +13,12 @@
   padding: 17px 26px;
   border: 2px solid transparent;
   border-radius: 999px;
-  background: #1c1c1c;
+  background: #fff;
   font-family: var(--font-sans), sans-serif;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
-  color: #ffffff;
+  color: #141414;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -31,7 +31,7 @@
 }
 
 .btn:focus-visible {
-  outline: 1px dashed var(--code-fg);
+  outline: 1px dashed #222;
   outline-offset: 4px;
 }
 

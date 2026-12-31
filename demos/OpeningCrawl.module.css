@@ -11,7 +11,7 @@
   position: relative;
   width: 100%;
   overflow: clip;
-  background: var(--sumi);
+  background: #fff;
   perspective: var(--perspective);
   perspective-origin: 50% 25%;
   /* 奥(上端)へ行くほど暗闇に溶かす。opacityでは要素ごと薄まるのでmaskで削る */
@@ -31,7 +31,7 @@
   animation: crawl var(--duration) linear infinite;
   /* 開いた瞬間から文章が面に乗っているよう、3割進んだ所から始める */
   font-family: var(--font-display), sans-serif;
-  color: var(--ai);
+  color: #141414;
   text-align: justify;
   will-change: transform;
   animation-delay: calc(var(--duration) * -0.3);
@@ -46,7 +46,7 @@
   margin: 0 0 0.6em;
   text-align: center;
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: 0.1em;
 }
 
@@ -54,7 +54,7 @@
   margin: 0 0 1em;
   text-align: center;
   font-size: 62px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0;
   white-space: nowrap;
@@ -64,7 +64,7 @@
   margin: 0 0 0.9em;
   font-size: 30px;
   line-height: 1.6;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* 手前(下端の外)から奥(上端の外)へ1本ぶん送りきる。

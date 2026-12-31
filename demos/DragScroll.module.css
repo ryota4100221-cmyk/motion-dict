@@ -30,7 +30,7 @@
   height: 76%;
   max-height: 420px;
   /* 写真はJSがinlineでbackground-imageに敷く(div背景なのでネイティブの画像ドラッグは起きない) */
-  background-color: var(--sumi);
+  background-color: #fff;
   background-size: cover;
   background-position: center;
   border-radius: 18px;
@@ -43,8 +43,8 @@
 .num {
   font-family: var(--font-sans), sans-serif;
   font-size: min(28px, 5vw);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
-  color: #fff;
+  color: #141414;
 }

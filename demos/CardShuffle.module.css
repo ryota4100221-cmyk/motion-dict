@@ -19,7 +19,7 @@
   height: 100%;
   object-fit: cover;
   border-radius: 18px;
-  background: var(--sumi);
+  background: #fff;
   will-change: transform;
   backface-visibility: hidden;
 }
@@ -50,14 +50,14 @@
   padding: 10px 24px;
   border: 0;
   border-radius: 999px;
-  background: #ffffff;
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   font-size: 15px;
   letter-spacing: 0;
   cursor: pointer;
   transition: background 0.2s;
   font-family: var(--font-sans), sans-serif;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .button:hover {

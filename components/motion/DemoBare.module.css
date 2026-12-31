@@ -7,7 +7,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: var(--sumi);
+  background: var(--stage);
 }
 
 /* Demoの直下ルート(=DemoStageの.stage div)。自然な高さを保ちつつ幅だけ広げ、

@@ -35,12 +35,12 @@
 .name {
   padding: 4px 14px;
   border-radius: 999px;
-  background: var(--sumi);
+  background: #fff;
   font-family: var(--font-sans), sans-serif;
   font-size: 18px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
-  color: #ffffff;
+  color: #141414;
 }
 
 .arrow {
@@ -60,7 +60,7 @@
   top: 0;
   bottom: 0;
   width: 150px;
-  background: linear-gradient(90deg, rgba(10, 10, 10, 0), var(--sumi));
+  background: linear-gradient(90deg, rgba(10, 10, 10, 0), #fff);
   pointer-events: none;
 }
 

@@ -98,7 +98,7 @@
   font-size: clamp(40px, 12vw, 88px);
   letter-spacing: 0;
   line-height: 1;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* 紙面のどこを押しても破れる */
@@ -125,7 +125,7 @@
   padding: 13px 28px;
   cursor: pointer;
   transition: background-color 0.2s;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .btn:hover {

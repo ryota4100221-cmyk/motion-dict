@@ -1,9 +1,9 @@
 .glitch {
   position: relative;
   font-size: 7.5vw;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
-  color: #fff;
+  color: #141414;
   cursor: default;
   user-select: none;
 }
@@ -27,13 +27,13 @@
 
 .on .layerA {
   opacity: 0.85;
-  color: var(--ai);
+  color: #141414;
   animation: sliceA var(--period) steps(1, end) infinite;
 }
 
 .on .layerB {
   opacity: 0.7;
-  color: var(--ai-pale);
+  color: #141414;
   animation: sliceB var(--period) steps(1, end) infinite;
 }
 
@@ -91,7 +91,7 @@
 /* reduced-motion時は乱れを止め、色の変化のみ */
 @media (prefers-reduced-motion: reduce) {
   .on {
-    color: var(--ai);
+    color: #141414;
     text-shadow: none;
   }
 

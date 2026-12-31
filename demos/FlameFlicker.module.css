@@ -12,26 +12,26 @@
   padding: 14px 26px 14px 20px;
   border: 2px solid transparent;
   border-radius: 999px;
-  background: #1c1c1c;
+  background: #fff;
   font-family: var(--font-mono), monospace;
   font-size: 19px;
   letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(20, 20, 20, 0.75);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   transition: color 0.2s, border-color 0.2s;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .btn:hover,
 .btn[data-active="true"] {
-  color: var(--code-fg);
+  color: #222;
   border-color: var(--ai);
 }
 
 .btn:focus-visible {
-  outline: 1px dashed var(--code-fg);
+  outline: 1px dashed #222;
   outline-offset: 4px;
 }
 
@@ -54,14 +54,14 @@
 
 .outer {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.75);
+  stroke: rgba(20, 20, 20, 0.75);
   stroke-width: 1.8;
   stroke-linejoin: round;
   transition: stroke 0.2s;
 }
 
 .inner {
-  fill: rgba(255, 255, 255, 0.6);
+  fill: rgba(20, 20, 20, 0.6);
   transition: fill 0.2s;
 }
 

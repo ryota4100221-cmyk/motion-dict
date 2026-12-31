@@ -32,7 +32,7 @@
 .openBtn {
   font-family: var(--font-sans), sans-serif;
   font-size: calc(28 * var(--u));
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   color: var(--sumi);
   background: var(--paper);
@@ -135,7 +135,7 @@
 
 .title {
   font-size: calc(30 * var(--u));
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -171,7 +171,7 @@
   padding: calc(13 * var(--u)) 0;
   border-bottom: 1px solid rgba(10, 10, 10, 0.14);
   font-size: calc(24 * var(--u));
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
 }
 

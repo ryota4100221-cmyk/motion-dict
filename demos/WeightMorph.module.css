@@ -16,7 +16,7 @@
   margin: 0;
   display: flex;
   /* 字幅はJS側で1字ずつ固定するので、ここでは詰めも空けもしない */
-  color: #fff;
+  color: #141414;
   /* 太さを連続に変えるため、ここだけ可変フォントを使う */
   font-family: "Noto Sans JP", sans-serif;
   font-size: calc(98 * var(--u));
@@ -35,5 +35,5 @@
 .axis {
   font-family: var(--font-mono), monospace;
   font-size: calc(22 * var(--u));
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(20, 20, 20, 0.7);
 }

@@ -36,7 +36,7 @@
   flex: none;
   color: #ffffff;
   font-size: clamp(40px, 11vw, 84px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -55,7 +55,7 @@
 
 .card .title {
   font-size: 40px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
 }
 

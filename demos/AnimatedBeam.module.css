@@ -9,7 +9,7 @@
 /* 接続線そのもの。動かさず、ビームの下敷きとして常に見えている */
 .base {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.4);
+  stroke: rgba(20, 20, 20, 0.4);
   stroke-width: 1.5;
 }
 
@@ -48,13 +48,13 @@
 }
 
 .hub {
-  fill: #fff;
+  fill: #141414;
 }
 
 .name,
 .hubName {
   font-family: var(--font-sans), sans-serif;
-  font-weight: 800;
+  font-weight: 600;
   text-anchor: middle;
   dominant-baseline: central;
   pointer-events: none;
@@ -62,7 +62,7 @@
 
 .name {
   font-size: 10px;
-  fill: #fff;
+  fill: #141414;
   /* 灯った丸(ライム)の上でも読めるよう、字の外側を暗く縁取る */
   paint-order: stroke;
   stroke: rgba(10, 10, 10, 0.75);
@@ -76,7 +76,7 @@
 
 /* reduced-motion: 光は走らせず、線を少し明るい静止線にする */
 .still .base {
-  stroke: rgba(232, 232, 232, 0.4);
+  stroke: rgba(20, 20, 20, 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {

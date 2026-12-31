@@ -16,9 +16,9 @@
 
 .title {
   font-size: 32px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
-  color: #ffffff;
+  color: #141414;
 }
 
 .bar {
@@ -27,7 +27,7 @@
   width: 100%;
   padding: 8px;
   border-radius: 20px;
-  background: #1c1c1c;
+  background: #fff;
 }
 
 /* ヒット領域は 44px 以上 */
@@ -41,21 +41,21 @@
   border: 0;
   border-radius: 18px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(20, 20, 20, 0.55);
   font: inherit;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: color 200ms ease-out;
 }
 
 .tab[aria-selected="true"] {
-  color: #ffffff;
+  color: #141414;
 }
 
 .tab:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 2px;
 }
 

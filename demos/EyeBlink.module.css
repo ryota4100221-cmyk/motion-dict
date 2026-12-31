@@ -31,7 +31,7 @@
 }
 
 .face:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 3px;
 }
 
@@ -52,13 +52,13 @@
   width: 30px;
   height: 36px;
   border-radius: 50%;
-  background: #0a0a0a;
+  background: #fff;
   transform-origin: 50% 60%;
   will-change: transform;
 }
 
 .accent .eye {
-  background: var(--sumi);
+  background: #fff;
 }
 
 .pupil {

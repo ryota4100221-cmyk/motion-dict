@@ -16,10 +16,10 @@
   gap: 0.12em;
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(24px, 6.6vw, 39px);
-  font-weight: 700;
+  font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
-  color: #ffffff;
+  color: #141414;
 }
 
 /* 周回の終わりに一度消してから頭に戻る(始まりと終わりを同じ「何も無い」状態にする) */
@@ -94,10 +94,10 @@
   transform: translateX(-50%);
   font-family: var(--font-sans), sans-serif;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
-  color: #ffffff;
-  background: #2a2a2a;
+  color: #141414;
+  background: #fff;
   border: 0;
   border-radius: 999px;
   padding: 8px 24px;
@@ -106,10 +106,10 @@
 }
 
 .replay:hover {
-  background: #3a3a3a;
+  background: #dcdcdc;
 }
 
 .replay:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 2px;
 }

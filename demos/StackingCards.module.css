@@ -25,7 +25,7 @@
   border-radius: 18px;
   /* 積層するので背景は不透明に(半透明だと奥のカードが透けて汚れる)。
      写真はJSがinlineでbackground-imageに敷く(暗幕グラデーション+写真) */
-  background-color: var(--sumi);
+  background-color: #fff;
   background-size: cover;
   background-position: center;
   padding: 22px 26px;
@@ -40,9 +40,9 @@
 .cardLabel {
   font-family: var(--font-sans), sans-serif;
   font-size: 34px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
-  color: #fff;
+  color: #141414;
 }
 
 .tail {

@@ -23,18 +23,18 @@
 .row {
   font-family: var(--font-display), sans-serif;
   font-size: calc(98 * var(--u));
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: #141414;
   white-space: nowrap;
   user-select: none;
 }
 
 .rowDim {
-  color: rgba(255, 255, 255, 0.5);
+  color: rgba(20, 20, 20, 0.5);
 }
 
 .rowAccent {
-  color: var(--ai);
+  color: #141414;
 }

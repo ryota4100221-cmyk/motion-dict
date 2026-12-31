@@ -18,16 +18,16 @@
   margin: 16px 3.333vw;
   padding: 3.333vw 3.889vw;
   border-radius: 2.778vw;
-  background: #1c1c1c center / cover;
+  background: #fff center / cover;
   display: flex;
   align-items: flex-end;
 }
 
 .sectionLabel {
   font-size: 6.111vw;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
-  color: #fff;
+  color: #141414;
 }
 
 

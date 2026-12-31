@@ -16,7 +16,7 @@
   padding: 24px 0 64px;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.16) 0 1px,
+    rgba(20, 20, 20, 0.16) 0 1px,
     transparent 1px 56px
   );
 }
@@ -36,15 +36,15 @@
   display: flex;
   font-family: var(--font-display), sans-serif;
   font-size: calc(92 * var(--u));
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
-  color: var(--ai);
+  color: #141414;
   will-change: transform;
   user-select: none;
 }
 
 .rowDim {
-  color: #fff;
+  color: #141414;
 }
 
 .group {

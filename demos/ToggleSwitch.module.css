@@ -5,7 +5,7 @@
   justify-content: space-between;
   gap: 38px;
   padding: 16px 18px 16px 22px;
-  background: #1c1c1c;
+  background: #fff;
   border: none;
   border-radius: 16px;
   cursor: pointer;
@@ -32,9 +32,9 @@
 .label {
   font-family: var(--font-sans), sans-serif;
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
-  color: #ffffff;
+  color: #141414;
   white-space: nowrap;
   user-select: none;
 }

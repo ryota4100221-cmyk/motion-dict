@@ -6,7 +6,7 @@
 
 .item {
   border-radius: 13px;
-  background: #1c1c1c;
+  background: #fff;
 }
 
 
@@ -20,9 +20,9 @@
   border: none;
   font-family: var(--font-sans), sans-serif;
   font-size: 17px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
-  color: #fff;
+  color: #141414;
   cursor: pointer;
   text-align: left;
 }
@@ -31,7 +31,7 @@
   display: inline-block;
   font-size: 24px;
   line-height: 1;
-  color: var(--ai);
+  color: #141414;
   will-change: transform;
   user-select: none;
 }
@@ -52,5 +52,5 @@
   padding: 0 18px 14px;
   font-size: 13px;
   line-height: 1.7;
-  color: #d4d4d4;
+  color: #555;
 }

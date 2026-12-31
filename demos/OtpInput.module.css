@@ -19,14 +19,14 @@
 .slipLabel {
   font-family: var(--font-sans), sans-serif;
   font-size: 13px;
-  color: #d4d4d4;
+  color: #555;
 }
 
 .slipCode {
   font-family: var(--font-sans), sans-serif;
   font-size: 19px;
-  font-weight: 800;
-  color: var(--code-fg);
+  font-weight: 600;
+  color: #222;
 }
 
 .field {
@@ -52,11 +52,11 @@
 
 /* 次に入る枠だけ縁を明るくする。入力欄にフォーカスがあるあいだはキャレットも点滅させる(＝フォーカスの印) */
 .box[data-next] {
-  border-color: rgba(232, 232, 232, 0.6);
+  border-color: rgba(20, 20, 20, 0.6);
 }
 
 .field:has(.input:focus) .box[data-next] {
-  border-color: var(--code-fg);
+  border-color: #222;
 }
 
 .field:has(.input:focus) .box[data-next]::after {
@@ -85,9 +85,9 @@
 .digit {
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(22px, 7vw, 34px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
-  color: var(--code-fg);
+  color: #222;
   will-change: transform;
 }
 
@@ -121,8 +121,8 @@
   justify-content: center;
   gap: 8px;
   font-size: 26px;
-  font-weight: 800;
-  color: var(--ai);
+  font-weight: 600;
+  color: #141414;
   pointer-events: none;
   animation: otpVerified 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) both;
 }
@@ -141,9 +141,9 @@
   margin: 0;
   min-height: 1.4em;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
-  color: #fff;
+  color: #141414;
 }
 
 .wrap[data-phase="error"] .status {
@@ -152,7 +152,7 @@
 
 .wrap[data-phase="success"] .status,
 .wrap[data-phase="verified"] .status {
-  color: var(--ai);
+  color: #141414;
 }
 
 .actions {
@@ -166,10 +166,10 @@
   padding: 9px 20px;
   font: inherit;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
-  color: #fff;
-  background: #333;
+  color: #141414;
+  background: #e2e2e2;
   border: 0;
   border-radius: 999px;
   cursor: pointer;
@@ -183,7 +183,7 @@
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 3px;
 }
 

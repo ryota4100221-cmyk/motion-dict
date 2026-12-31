@@ -23,7 +23,7 @@
   flex-shrink: 0;
   font-family: var(--font-mono), monospace;
   font-size: calc(100 * var(--u));
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--sumi);

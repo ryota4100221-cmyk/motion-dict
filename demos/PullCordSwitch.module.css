@@ -57,7 +57,7 @@
 .state {
   color: #ffffff;
   font-size: 38px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
 }
 
@@ -198,7 +198,7 @@
   color: #ffffff;
   font-family: var(--font-sans), sans-serif;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
   padding: 4px 14px;
   border-radius: 99px;

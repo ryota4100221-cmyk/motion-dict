@@ -8,7 +8,7 @@
   padding: 36px 32px;
   border-radius: 20px;
   /* 貼られている面。めくれた跡にこの面がのぞく */
-  background: #1c1c1c;
+  background: #fff;
 }
 
 .sticker {
@@ -24,7 +24,7 @@
 }
 
 .sticker:focus-visible {
-  outline: 1px dashed var(--code-fg);
+  outline: 1px dashed #222;
   outline-offset: 8px;
 }
 
@@ -83,7 +83,7 @@
   color: var(--sp-ink);
   font-family: var(--font-mono), monospace;
   font-size: 32px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0;
   user-select: none;
 }

@@ -14,7 +14,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 22px;
   color: #fff;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -62,5 +62,5 @@
   letter-spacing: 0.02em;
   white-space: nowrap;
   color: #fff;
-  font-weight: 700;
+  font-weight: 500;
 }

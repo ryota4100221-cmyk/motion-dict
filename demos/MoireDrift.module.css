@@ -12,7 +12,7 @@
   overflow: hidden;
   isolation: isolate;
   border-radius: var(--radius);
-  background: var(--sumi);
+  background: #fff;
 }
 
 /* 2枚のドットグリッド。inset を負にして、回転しても隅が空かないよう広めに敷く。
@@ -73,8 +73,8 @@
   font-family: var(--font-mono), monospace;
   font-size: 17px;
   letter-spacing: 0.02em;
-  color: #fff;
-  font-weight: 700;
+  color: #141414;
+  font-weight: 500;
   line-height: 1.5;
   text-align: center;
 }

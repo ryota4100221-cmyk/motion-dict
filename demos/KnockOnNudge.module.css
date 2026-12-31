@@ -19,7 +19,7 @@
   color: #0a0a0a;
   font-family: var(--font-sans), sans-serif;
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
   will-change: transform;
@@ -37,11 +37,11 @@
   padding: 9px 22px;
   border: 0;
   border-radius: 999px;
-  background: #2a2a2a;
-  color: #fff;
+  background: #fff;
+  color: #141414;
   font-family: var(--font-sans), sans-serif;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
   cursor: pointer;
@@ -54,7 +54,7 @@
 }
 
 .again:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 2px;
 }
 

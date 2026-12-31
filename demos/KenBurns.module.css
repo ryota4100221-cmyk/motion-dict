@@ -62,7 +62,7 @@
   top: calc(26 * var(--u));
   z-index: 2;
   font-size: calc(54 * var(--u));
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   color: #fff;
   text-shadow: 0 2px 18px rgba(10, 10, 10, 0.45);

@@ -1,7 +1,7 @@
 .stage {
   position: relative;
   height: 320px;
-  background: var(--sumi);
+  background: var(--stage);
   border-radius: var(--radius);
   display: flex;
   align-items: center;
@@ -17,6 +17,6 @@
   font-family: var(--font-mono), monospace;
   font-size: 10px;
   letter-spacing: 0.02em;
-  color: rgba(212, 212, 212, 0.45);
+  color: rgba(20, 20, 20, 0.5);
   pointer-events: none;
 }

@@ -18,17 +18,17 @@
   font-size: 100px;
   line-height: 1;
   letter-spacing: 0;
-  color: #fff;
+  color: #141414;
   /* 桁が入れ替わっても幅が動かないようにする(定規の読みは等幅が前提) */
   font-variant-numeric: tabular-nums;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .unit {
   font-size: 28px;
   letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.8);
-  font-weight: 700;
+  color: rgba(20, 20, 20, 0.8);
+  font-weight: 500;
 }
 
 /* 目盛が流れる窓。左右端はmaskで溶かし「まだ先がある」を出す */
@@ -74,7 +74,7 @@
   display: block;
   width: 3px;
   height: 24px;
-  background: rgba(255, 255, 255, 0.5);
+  background: rgba(20, 20, 20, 0.5);
   /* 上端を揃えたまま下へ伸ばす。centerだと目盛の頭が波打つ */
   transform-origin: center top;
   will-change: transform;
@@ -92,8 +92,8 @@
   font-size: 16px;
   letter-spacing: 0;
   white-space: nowrap;
-  color: #fff;
-  font-weight: 700;
+  color: #141414;
+  font-weight: 500;
   line-height: 1.4;
 }
 

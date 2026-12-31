@@ -1,9 +1,9 @@
 .link {
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(26px, 7vw, 46px);
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.02em;
-  color: var(--code-fg);
+  color: #222;
   cursor: default;
   user-select: none;
 }

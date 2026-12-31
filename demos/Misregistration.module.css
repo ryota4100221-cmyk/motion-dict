@@ -58,7 +58,7 @@
   margin: 0;
   font-family: var(--font-display), sans-serif;
   font-size: 1em;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.03em;
   white-space: nowrap;
@@ -105,10 +105,10 @@
 }
 
 .button {
-  font: 700 18px/1.4 var(--font-sans), sans-serif;
+  font: 500 18px/1.4 var(--font-sans), sans-serif;
   letter-spacing: 0;
-  color: var(--paper);
-  background: var(--sumi);
+  color: #222;
+  background: #fff;
   border: 0;
   padding: 11px 26px;
   cursor: pointer;

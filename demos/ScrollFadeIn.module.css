@@ -22,7 +22,7 @@
   flex: none;
   height: 160px;
   border-radius: 16px;
-  background: #1c1c1c;
+  background: #fff;
   overflow: hidden;
   display: flex;
   align-items: center;
@@ -35,9 +35,9 @@
 .cardLabel {
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(18px, 4.6vw, 32px);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.35;
-  color: #ffffff;
+  color: #141414;
 }
 
 .cardPhoto {

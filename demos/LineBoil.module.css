@@ -48,7 +48,7 @@
   display: inline-block;
   font-family: var(--font-sans), sans-serif;
   font-size: 28px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
 }
@@ -83,7 +83,7 @@
 }
 
 .button:focus-visible {
-  outline: 1px solid var(--code-fg);
+  outline: 1px solid #222;
   outline-offset: 6px;
 }
 

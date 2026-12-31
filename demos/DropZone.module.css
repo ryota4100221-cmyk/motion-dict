@@ -54,7 +54,7 @@
 .tag {
   font-family: var(--font-sans), sans-serif;
   font-size: 14px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   text-align: center;
   color: var(--sumi);
@@ -64,7 +64,7 @@
   margin: 0;
   font-family: var(--font-sans), sans-serif;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   color: #ffffff;
 }

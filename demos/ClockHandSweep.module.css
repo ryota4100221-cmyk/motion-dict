@@ -15,7 +15,7 @@
   padding: 13px 16px;
   border-bottom: 0;
   border-radius: 14px;
-  background: #1c1c1c;
+  background: #fff;
 }
 
 .text {
@@ -26,8 +26,8 @@
 
 .title {
   font-size: 17px;
-  color: #fff;
-  font-weight: 700;
+  color: #141414;
+  font-weight: 500;
 }
 
 /* ヒット領域は 44px 以上。文字はアイコンの横に添える */
@@ -40,23 +40,23 @@
   padding: 6px 16px 6px 8px;
   border: 0;
   border-radius: 999px;
-  background: #333;
-  color: #fff;
+  background: #e2e2e2;
+  color: #141414;
   font: inherit;
   font-size: 14px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition: background-color 250ms ease-in-out;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .btn:hover,
 .btn[data-saved] {
-  color: #fff;
+  color: #141414;
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 3px;
 }
 
@@ -70,13 +70,13 @@
 
 .face {
   fill: transparent;
-  stroke: var(--code-fg);
+  stroke: #222;
   transition: fill 250ms ease-in-out, stroke 250ms ease-in-out;
 }
 
 /* 針の軸は文字盤の中心(viewBox の 12,12) */
 .hand {
-  stroke: var(--code-fg);
+  stroke: #222;
   transform-box: view-box;
   transform-origin: 12px 12px;
   transition: stroke 250ms ease-in-out;

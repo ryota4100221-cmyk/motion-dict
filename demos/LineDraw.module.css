@@ -16,11 +16,11 @@
 }
 
 .ridgeBack {
-  stroke: rgba(255, 255, 255, 0.55);
+  stroke: rgba(20, 20, 20, 0.55);
 }
 
 .ridgeFront {
-  stroke: #fff;
+  stroke: #141414;
 }
 
 .sun {
@@ -35,20 +35,20 @@
   font-family: var(--font-mono), monospace;
   font-size: 14px;
   letter-spacing: 0;
-  color: #fff;
-  background: #2a2a2a;
+  color: #141414;
+  background: #fff;
   border: 0;
   border-radius: 999px;
   padding: 9px 22px;
   cursor: pointer;
   transition: background 0.2s;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
 }
 
 .playBtn:hover:not(:disabled) {
-  background: #3a3a3a;
+  background: #dcdcdc;
 }
 
 .playBtn:disabled {

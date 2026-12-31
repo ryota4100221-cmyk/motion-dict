@@ -37,7 +37,7 @@
   border-radius: 999px;
   background: var(--sumi);
   font-size: calc(44 * var(--u));
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
   color: #fff;
   user-select: none;

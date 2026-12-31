@@ -3,7 +3,7 @@
   width: min(470px, 92%);
   padding: 18px 24px 14px;
   border-radius: 18px;
-  background: #1c1c1c;
+  background: #fff;
 }
 
 .head {
@@ -16,34 +16,34 @@
   font-family: var(--font-mono), monospace;
   font-size: 16px;
   letter-spacing: 0;
-  color: #fff;
-  font-weight: 700;
+  color: #141414;
+  font-weight: 500;
 }
 
 .replay {
   padding: 6px 16px;
   border: 0;
   border-radius: 999px;
-  background: #333;
+  background: #e2e2e2;
   font-family: var(--font-mono), monospace;
   font-size: 14px;
-  color: #fff;
+  color: #141414;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
 }
 
 .replay:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 2px;
 }
 
 .value {
   margin: 0 0 12px;
   font-size: 38px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
-  color: var(--ai);
+  color: #141414;
 }
 
 .bars {
@@ -69,7 +69,7 @@
   position: relative;
   flex: 1;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(20, 20, 20, 0.1);
 }
 
 .fill {
@@ -125,8 +125,8 @@
   font-family: var(--font-mono), monospace;
   font-size: 15px;
   text-align: center;
-  color: #fff;
-  font-weight: 700;
+  color: #141414;
+  font-weight: 500;
   line-height: 1.3;
 }
 

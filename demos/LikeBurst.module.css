@@ -13,8 +13,8 @@
   gap: 14px;
   min-height: 64px;
   padding: 8px 22px 8px 14px;
-  background: #1c1c1c;
-  color: rgba(255, 255, 255, 0.8);
+  background: #fff;
+  color: rgba(20, 20, 20, 0.8);
   border: 0;
   border-radius: 999px;
   cursor: pointer;
@@ -22,7 +22,7 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 3px;
 }
 
@@ -46,7 +46,7 @@
 }
 
 .on {
-  color: var(--ai);
+  color: #141414;
 }
 
 .on .heart {
@@ -154,7 +154,7 @@
 .count {
   font-family: var(--font-sans), sans-serif;
   font-size: 24px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   font-variant-numeric: tabular-nums;
   user-select: none;

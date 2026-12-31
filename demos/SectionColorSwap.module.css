@@ -41,7 +41,7 @@
 
 .cardLabel {
   font-size: calc(84 * var(--u));
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
   white-space: nowrap;

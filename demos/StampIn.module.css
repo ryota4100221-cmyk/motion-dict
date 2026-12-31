@@ -15,8 +15,8 @@
   font-family: var(--font-mono), monospace;
   font-size: 17px;
   letter-spacing: 0.02em;
-  color: #fff;
-  font-weight: 800;
+  color: #141414;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -31,7 +31,7 @@
   display: block;
   height: 3px;
   width: 100%;
-  background: rgba(255, 255, 255, 0.28);
+  background: rgba(20, 20, 20, 0.28);
   border-radius: 2px;
 }
 
@@ -55,13 +55,13 @@
   justify-content: center;
   border: 6px solid var(--ai);
   border-radius: 50%;
-  color: var(--ai);
+  color: #141414;
   pointer-events: none;
   will-change: transform, opacity;
 }
 
 .sealTop {
   font-size: 42px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
 }

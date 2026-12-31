@@ -85,7 +85,7 @@
 .label {
   font-family: var(--font-mono), monospace;
   font-size: 21px;
-  font-weight: 800;
+  font-weight: 600;
   color: var(--sumi);
   user-select: none;
   white-space: nowrap;

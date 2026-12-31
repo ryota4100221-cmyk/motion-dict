@@ -21,10 +21,10 @@
 .frame {
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(32px, 8vw, 56px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
-  color: #ffffff;
+  color: #141414;
 }
 
 /* スクロール入力だけを担う層。中身は空でtrackの高さぶんだけ動く */

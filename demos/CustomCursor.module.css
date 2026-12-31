@@ -5,11 +5,11 @@
 .text {
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(20px, 6vw, 44px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  color: #ffffff;
+  color: #141414;
   pointer-events: none;
   user-select: none;
 }

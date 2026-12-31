@@ -26,23 +26,23 @@
   line-height: 1.25;
   letter-spacing: 0;
   white-space: nowrap;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* 下層 = 塗られる前の薄い文字 */
 .base {
-  color: rgba(255, 255, 255, 0.26);
+  color: rgba(20, 20, 20, 0.26);
 }
 
 /* 上層 = 本来の文字色。clip-pathの右側を100%→0%にして左から開く */
 .fill {
   position: absolute;
   inset: 0;
-  color: #fff;
+  color: #141414;
   clip-path: inset(0 100% 0 0);
   will-change: clip-path;
 }
 
 .fillAccent {
-  color: var(--ai);
+  color: #141414;
 }

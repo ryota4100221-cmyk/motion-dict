@@ -31,13 +31,13 @@
 }
 
 .figure:focus-visible {
-  outline: 2px dashed rgba(232, 232, 232, 0.5);
+  outline: 2px dashed rgba(20, 20, 20, 0.5);
   outline-offset: 4px;
 }
 
 .limb {
   fill: none;
-  stroke: #fff;
+  stroke: #141414;
   stroke-width: 6;
   stroke-linecap: round;
 }
@@ -48,7 +48,7 @@
 
 .head,
 .hand {
-  fill: #fff;
+  fill: #141414;
 }
 
 .eye {
@@ -87,8 +87,8 @@
   top: 226px;
   margin: 0;
   font-size: 22px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
   text-align: center;
-  color: #fff;
+  color: #141414;
 }

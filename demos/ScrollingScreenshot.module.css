@@ -17,7 +17,7 @@
 
 .window {
   position: relative;
-  background: #1a1a1a;
+  background: #fff;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
   border-radius: 14px;
 }
@@ -33,7 +33,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(212, 212, 212, 0.35);
+  background: rgba(20, 20, 20, 0.35);
 }
 
 /* 見える窓。固定の16:10で、はみ出したページを切り落とす */
@@ -77,7 +77,7 @@
 .nav b {
   font-size: 4.6cqi;
   letter-spacing: 0;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -89,10 +89,10 @@
   position: absolute;
   left: 4.5cqi;
   bottom: 4cqi;
-  color: var(--paper);
+  color: #222;
   text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
   font-size: 9cqi;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
 }
 
@@ -103,7 +103,7 @@
   margin: 0 0 2cqi;
   font-size: 5.6cqi;
   letter-spacing: 0;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
 }
 .text p {
@@ -141,7 +141,7 @@
 .index h3 {
   margin: 0 0 2cqi;
   font-size: 5.6cqi;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
 }
 .index ol {
@@ -153,7 +153,7 @@
   padding: 2.4cqi 0;
   border-top: 1px solid var(--line);
   font-size: 4cqi;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
 }
 
@@ -164,12 +164,12 @@
 .colophon {
   display: block;
   padding: 5cqi 4.5cqi 6cqi;
-  background: var(--sumi);
-  color: #fff;
+  background: #fff;
+  color: #141414;
   font-family: var(--font-mono), monospace;
   font-size: 5cqi;
   letter-spacing: 0;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
 }
 /* 右端のスクロールバー。窓と同じタイミングでつまみが動く */
@@ -179,7 +179,7 @@
   bottom: 4px;
   right: -20px;
   width: 8px;
-  background: rgba(255, 255, 255, 0.22);
+  background: rgba(20, 20, 20, 0.22);
   border-radius: 4px;
 }
 .thumb {

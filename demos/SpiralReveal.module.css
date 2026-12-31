@@ -44,7 +44,7 @@
   align-self: stretch;
   flex: 1 1 auto;
   border-radius: 10px;
-  background-color: #1c1c1c;
+  background-color: #fff;
   background-size: cover;
   background-position: center;
 }
@@ -61,8 +61,8 @@
   font-family: var(--font-sans), sans-serif;
   font-size: 22px;
   line-height: 1;
-  color: #fff;
-  background: #2a2a2a;
+  color: #141414;
+  background: #fff;
   border: 0;
   border-radius: 999px;
   cursor: pointer;
@@ -70,5 +70,5 @@
 }
 
 .playBtn:hover {
-  background: #3a3a3a;
+  background: #dcdcdc;
 }

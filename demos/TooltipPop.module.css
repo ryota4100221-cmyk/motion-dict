@@ -2,11 +2,11 @@
   position: relative;
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(32px, 9vw, 64px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
-  color: var(--code-fg);
+  color: #222;
   padding-bottom: 6px;
-  border-bottom: 3px dashed rgba(255, 255, 255, 0.5);
+  border-bottom: 3px dashed rgba(20, 20, 20, 0.5);
   cursor: default;
   user-select: none;
 }
@@ -22,7 +22,7 @@
   background: var(--ai);
   border-radius: 999px;
   font-size: 20px;
-  font-weight: 700;
+  font-weight: 500;
   color: #0a0a0a;
   pointer-events: none;
   will-change: transform, opacity;

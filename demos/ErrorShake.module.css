@@ -31,7 +31,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 14px;
   letter-spacing: 0.02em;
-  color: var(--code-fg);
+  color: #222;
   background: transparent;
   border: none;
   outline: none;
@@ -39,7 +39,7 @@
 }
 
 .input::placeholder {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(20, 20, 20, 0.55);
 }
 
 .submit {
@@ -54,7 +54,7 @@
   cursor: pointer;
   flex-shrink: 0;
   transition: transform 0.15s ease-out;
-  font-weight: 700;
+  font-weight: 500;
   white-space: nowrap;
   line-height: 1.4;
 }
@@ -70,13 +70,13 @@
   color: var(--error);
   transition: opacity 0.15s;
   user-select: none;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
 }
 
 .title {
   font-size: 23px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
-  color: #fff;
+  color: #141414;
 }

@@ -13,7 +13,7 @@
   aspect-ratio: 4 / 3;
   border: 2px solid transparent;
   border-radius: 10px;
-  background-color: rgba(232, 232, 232, 0.05);
+  background-color: rgba(20, 20, 20, 0.05);
   background-size: cover;
   background-position: center;
   opacity: 0;
@@ -64,18 +64,18 @@
   font-family: var(--font-mono), monospace;
   font-size: 14px;
   letter-spacing: 0;
-  color: #fff;
-  background: #2a2a2a;
+  color: #141414;
+  background: #fff;
   border: 0;
   border-radius: 999px;
   padding: 9px 22px;
   cursor: pointer;
   transition: background 0.2s;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
 }
 
 .playBtn:hover {
-  background: #3a3a3a;
+  background: #dcdcdc;
 }

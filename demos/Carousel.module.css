@@ -44,7 +44,7 @@
   place-items: center;
   cursor: pointer;
   transition: background 0.2s;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .arrow:hover {
@@ -72,7 +72,7 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(20, 20, 20, 0.45);
   cursor: pointer;
   transition: background 0.2s;
 }

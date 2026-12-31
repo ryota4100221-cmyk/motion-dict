@@ -11,11 +11,11 @@
   font-family: var(--font-display), sans-serif;
   font-size: clamp(28px, 11vw, 110px);
   letter-spacing: 0;
-  color: #fff;
+  color: #141414;
   white-space: nowrap;
   backface-visibility: hidden;
   will-change: transform, opacity;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
 }
 

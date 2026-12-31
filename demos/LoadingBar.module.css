@@ -31,7 +31,7 @@
   color: #fff;
   user-select: none;
   position: relative;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .playBtn {
@@ -49,7 +49,7 @@
   padding: 5.263px 12.63px;
   cursor: pointer;
   transition: background-color 0.2s;
-  font-weight: 700;
+  font-weight: 500;
   white-space: nowrap;
   line-height: 1.4;
 }

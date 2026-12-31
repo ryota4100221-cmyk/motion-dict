@@ -45,12 +45,12 @@
 }
 
 .seg[data-tone="c"] {
-  fill: rgba(232, 232, 232, 0.45);
+  fill: rgba(20, 20, 20, 0.45);
 }
 
 .label {
   font-size: 17px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0.02em;
   text-anchor: middle;
 }
@@ -61,15 +61,15 @@
 }
 
 .label[data-tone="b"] {
-  fill: rgba(232, 232, 232, 0.92);
+  fill: rgba(20, 20, 20, 0.92);
 }
 
 .peg {
-  fill: #ffffff;
+  fill: #141414;
 }
 
 .hubOuter {
-  fill: #ffffff;
+  fill: #141414;
 }
 
 .hubInner {
@@ -78,7 +78,7 @@
 
 /* 当たり枠を2回明滅させる */
 .win {
-  fill: #fff;
+  fill: #141414;
   opacity: 0;
   animation: flash 0.9s ease-out both;
 }
@@ -94,7 +94,7 @@
 }
 
 .pointer path {
-  fill: #ffffff;
+  fill: #141414;
   stroke: var(--sumi);
   stroke-width: 2.5;
   stroke-linejoin: round;
@@ -110,9 +110,9 @@
 .head {
   margin: 0;
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0;
-  color: #ffffff;
+  color: #141414;
   white-space: nowrap;
 }
 
@@ -126,7 +126,7 @@
   color: var(--sumi);
   font: inherit;
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -140,7 +140,7 @@
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 3px;
 }
 
@@ -149,8 +149,8 @@
   min-height: 1.4em;
   font-size: 17px;
   letter-spacing: 0;
-  color: #ffffff;
-  font-weight: 700;
+  color: #141414;
+  font-weight: 500;
   white-space: nowrap;
 }
 

@@ -24,7 +24,7 @@
   /* 下辺を軸に「床から起き上がる」ように見せる */
   transform-origin: center bottom;
   border-radius: 18px;
-  background: #1c1c1c center / cover;
+  background: #fff center / cover;
   padding: 20px 26px;
   display: flex;
   align-items: flex-end;
@@ -36,7 +36,7 @@
 .cardLabel {
   font-family: var(--font-sans), sans-serif;
   font-size: 34px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
-  color: #fff;
+  color: #141414;
 }

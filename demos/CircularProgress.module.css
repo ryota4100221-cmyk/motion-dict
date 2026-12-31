@@ -33,8 +33,8 @@
   align-items: center;
   justify-content: center;
   font-size: calc(68 * var(--u));
-  font-weight: 800;
-  color: #fff;
+  font-weight: 600;
+  color: #141414;
   pointer-events: none;
 }
 
@@ -46,7 +46,7 @@
   transform: translateX(-50%);
   font-family: var(--font-sans), sans-serif;
   font-size: calc(19 * var(--u));
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   color: var(--sumi);
   background: var(--paper);

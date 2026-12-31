@@ -5,7 +5,7 @@
   height: 244px;
   padding: 14px;
   border-radius: 14px;
-  background: #1c1c1c;
+  background: #fff;
   overflow: hidden;
   cursor: pointer;
   display: flex;
@@ -48,15 +48,15 @@
   align-self: center;
   margin: 0;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
-  color: #fff;
+  color: #141414;
   white-space: nowrap;
 }
 
 .info b {
   font-weight: 400;
-  color: rgba(255, 255, 255, 0.75);
+  color: rgba(20, 20, 20, 0.75);
 }
 
 /* 1行目はサムネの高さ(116×9/16)に文字を揃える */

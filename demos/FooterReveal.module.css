@@ -21,7 +21,7 @@
 
 .footerTitle {
   font-size: 6.667vw;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   user-select: none;
 }
@@ -30,7 +30,7 @@
 .scrim {
   position: absolute;
   inset: 0;
-  background: #000;
+  background: #fff;
   pointer-events: none;
 }
 
@@ -46,7 +46,7 @@
 /* 本文。背景が透けるとフッターが常に見えてしまうため必ず不透明にする */
 .body {
   position: relative;
-  background: #1c1c1c;
+  background: #fff;
   display: flex;
   flex-direction: column;
   gap: 2.222vw;
@@ -62,9 +62,9 @@
 
 .cardLabel {
   font-size: 2.778vw;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
-  color: #fff;
+  color: #141414;
 }
 
 .cardPhoto {

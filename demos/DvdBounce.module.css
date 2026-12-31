@@ -22,7 +22,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--ai);
+  color: #141414;
   /* 反射ごとのhue-rotateとtranslateはJSが直接書き込む */
   will-change: transform, filter;
   container-type: inline-size;
@@ -44,7 +44,7 @@
   border-radius: 50%;
   font-family: var(--font-mono), monospace;
   font-size: 24cqw;
-  font-weight: 800;
+  font-weight: 600;
   letter-spacing: 0;
   transform-origin: center;
   background: currentColor;
@@ -78,9 +78,9 @@
   font-family: var(--font-mono), monospace;
   font-size: 11px;
   letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.7);
+  color: rgba(20, 20, 20, 0.7);
   pointer-events: none;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 @media (prefers-reduced-motion: reduce) {

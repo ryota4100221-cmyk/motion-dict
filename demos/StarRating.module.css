@@ -10,8 +10,8 @@
   margin: 0;
   font-size: 20px;
   letter-spacing: 0;
-  color: #ffffff;
-  font-weight: 700;
+  color: #141414;
+  font-weight: 500;
 }
 
 .row {
@@ -36,7 +36,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: rgba(255, 255, 255, 0.6);
+  color: rgba(20, 20, 20, 0.6);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   /* 観察元: transition: color .15s, transform .15s */
@@ -58,14 +58,14 @@
 }
 
 .star:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: -2px;
   border-radius: 8px;
 }
 
 /* 1番目から表示値までを塗る */
 .lit {
-  color: var(--ai);
+  color: #141414;
 }
 
 .lit svg {
@@ -81,9 +81,9 @@
   font-family: var(--font-mono), monospace;
   font-size: 20px;
   letter-spacing: 0;
-  color: #ffffff;
+  color: #141414;
   user-select: none;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 @media (prefers-reduced-motion: reduce) {

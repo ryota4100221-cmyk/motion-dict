@@ -17,11 +17,11 @@
 }
 
 .title {
-  color: #fff;
+  color: #141414;
   font-family: var(--font-mono), monospace;
   font-size: 20px;
   letter-spacing: 0.02em;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -37,7 +37,7 @@
   letter-spacing: 0.02em;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  font-weight: 700;
+  font-weight: 500;
   white-space: nowrap;
   line-height: 1.4;
   transition: background-color 0.2s;
@@ -63,14 +63,14 @@
   padding: 9px 16px 9px 9px;
   border-bottom: 0;
   border-radius: 12px;
-  background: #1c1c1c;
+  background: #fff;
 }
 
 .thumb {
   flex: none;
   width: 56px;
   height: 56px;
-  background-color: rgba(232, 232, 232, 0.08);
+  background-color: rgba(20, 20, 20, 0.08);
   background-size: cover;
   background-position: center;
   border-radius: 8px;
@@ -85,26 +85,26 @@
 
 .name {
   overflow: hidden;
-  color: #fff;
+  color: #141414;
   font-size: 15.5px;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
 }
 
 .state {
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(20, 20, 20, 0.65);
   font-family: var(--font-mono), monospace;
   font-size: 13.2px;
   letter-spacing: 0.02em;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
 }
 
 /* 状態の印。最後の1分はライム、最後の10秒は時計と同じ赤 */
 .state[data-state="closing"] {
-  color: var(--ai);
+  color: #141414;
 }
 
 .state[data-state="final"] {
@@ -116,7 +116,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.35em;
-  color: #fff;
+  color: #141414;
   font-family: var(--font-mono), monospace;
   font-size: 28px;
   line-height: 1;
@@ -130,20 +130,20 @@
 }
 
 .num {
-  font-weight: 800;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
 
 .unit {
   font-size: 0.48em;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .ended {
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(20, 20, 20, 0.65);
   font-size: 0.7em;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* 最後の1分: 札全体ではなく時計だけを、明るさで呼吸させる(観察元 timer-breathe) */

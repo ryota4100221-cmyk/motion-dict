@@ -7,16 +7,16 @@
   touch-action: manipulation;
   user-select: none;
   margin-bottom: 0;
-  background: #1c1c1c;
+  background: #fff;
 }
 
 .bar {
   padding: 11px 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom: 1px solid rgba(20, 20, 20, 0.14);
   font-size: 15px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
-  color: #fff;
+  color: #141414;
 }
 
 /* 高さ固定で下詰め。新しい発言が足されると古い発言が上へ押し出される */
@@ -44,7 +44,7 @@
   padding: 17px 18px;
   border-radius: 18px;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
   animation: enter var(--enter) cubic-bezier(0.22, 1, 0.36, 1) both;
   gap: 6px;
@@ -55,7 +55,7 @@
   align-self: flex-start;
   border-bottom-left-radius: 4px;
   background: #383838;
-  color: #fff;
+  color: #141414;
 }
 
 .me {

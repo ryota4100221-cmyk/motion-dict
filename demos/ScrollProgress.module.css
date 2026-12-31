@@ -22,12 +22,12 @@
   right: 1.944vw;
   padding: 0.417vw 1.389vw;
   border-radius: 999px;
-  background: #0a0a0a;
+  background: #fff;
   font-size: 2.083vw;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
-  color: var(--ai);
+  color: #141414;
   z-index: 2;
   pointer-events: none;
 }
@@ -47,9 +47,9 @@
 .heading {
   margin: 0 0 1.944vw;
   font-size: 2.778vw;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
-  color: #fff;
+  color: #141414;
 }
 
 
@@ -66,5 +66,5 @@
   margin: 0 0 1.944vw;
   font-size: 1.528vw;
   line-height: 1.9;
-  color: #e8e8e8;
+  color: #222;
 }

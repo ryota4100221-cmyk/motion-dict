@@ -26,7 +26,7 @@
 
 .track {
   fill: none;
-  stroke: rgba(232, 232, 232, 0.16);
+  stroke: rgba(20, 20, 20, 0.16);
   stroke-width: 10;
   stroke-linecap: round;
 }
@@ -49,16 +49,16 @@
 }
 
 .tick {
-  stroke: rgba(232, 232, 232, 0.45);
+  stroke: rgba(20, 20, 20, 0.45);
   stroke-width: 1.5;
   stroke-linecap: round;
 }
 
 .tickLabel {
-  fill: #d4d4d4;
+  fill: #555;
   font-family: var(--font-sans), sans-serif;
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 500;
   text-anchor: middle;
   dominant-baseline: middle;
 }
@@ -75,7 +75,7 @@
 }
 
 .needle line {
-  stroke: var(--code-fg);
+  stroke: #222;
   stroke-width: 4;
   stroke-linecap: round;
   transition: stroke 0.2s ease;
@@ -86,7 +86,7 @@
 }
 
 .hub {
-  fill: var(--code-fg);
+  fill: #222;
 }
 
 .readout {
@@ -103,16 +103,16 @@
 .value {
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(20px, 5.4vw, 40px);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
-  color: var(--code-fg);
+  color: #222;
   font-variant-numeric: tabular-nums;
 }
 
 .unit {
   font-size: clamp(12px, 2.6vw, 19px);
-  font-weight: 700;
-  color: #d4d4d4;
+  font-weight: 500;
+  color: #555;
 }
 
 .failing .unit {
@@ -131,11 +131,11 @@
   padding: 0 14px;
   border: 0;
   border-radius: 999px;
-  background: #1c1c1c;
-  color: #fff;
+  background: #fff;
+  color: #141414;
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(13px, 2.8vw, 20px);
-  font-weight: 700;
+  font-weight: 500;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   transition:
@@ -149,7 +149,7 @@
 }
 
 .preset:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 2px;
 }
 

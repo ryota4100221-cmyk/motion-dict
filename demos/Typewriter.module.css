@@ -3,9 +3,9 @@
   font-family: var(--font-mono), monospace;
   font-size: clamp(16px, 4.4vw, 28px);
   letter-spacing: 0;
-  color: #ffffff;
+  color: #141414;
   user-select: none;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.6;
 }
 
@@ -27,6 +27,6 @@
 }
 
 .caret {
-  color: var(--ai);
+  color: #141414;
   opacity: 1;
 }

@@ -48,7 +48,7 @@
   letter-spacing: 0;
   color: var(--header-fg);
   user-select: none;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .nav {
@@ -59,7 +59,7 @@
   letter-spacing: 0;
   color: var(--header-fg);
   user-select: none;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* セクションは隙間なく積む(ヘッダーの下が必ずどれかのセクションになる) */
@@ -87,7 +87,7 @@
 
 .dark {
   background: #111114;
-  color: var(--paper);
+  color: #222;
 }
 
 .sectionLabel {
@@ -95,7 +95,7 @@
   font-size: 52px;
   letter-spacing: 0;
   color: currentColor;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
 }
 

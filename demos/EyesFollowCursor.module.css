@@ -18,10 +18,10 @@
   align-items: center;
   font-family: var(--font-display), serif;
   font-size: min(48cqh, 21cqw);
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: #141414;
   user-select: none;
 }
 
@@ -53,7 +53,7 @@
   height: 0.38em;
   margin: -0.19em 0 0 -0.19em;
   border-radius: 50%;
-  background: var(--sumi);
+  background: #fff;
   transform: translate(calc(var(--mx, 0) * 1px), calc(var(--my, 0) * 1px));
   transition-property: transform;
   transition-timing-function: ease-out;

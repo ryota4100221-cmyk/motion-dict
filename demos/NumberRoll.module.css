@@ -4,12 +4,12 @@
   gap: 0.06em;
   font-family: var(--font-mono), monospace;
   font-size: clamp(40px, 12vw, 88px);
-  color: #ffffff;
+  color: #141414;
   /* 回転中に桁幅がガタつかないよう数字を等幅で描画する */
   font-variant-numeric: tabular-nums;
   cursor: default;
   user-select: none;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* 桁の窓。1行分だけ見せる */
@@ -36,7 +36,7 @@
   display: block;
   height: 1em;
   line-height: 1;
-  color: var(--ai);
+  color: #141414;
 }
 
 .wrap {
@@ -47,6 +47,6 @@
 
 .label {
   font-size: 16px;
-  font-weight: 700;
-  color: #ffffff;
+  font-weight: 500;
+  color: #141414;
 }

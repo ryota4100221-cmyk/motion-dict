@@ -3,11 +3,11 @@
   padding: calc(40 * var(--u)) calc(84 * var(--u));
   border: 0;
   border-radius: 999px;
-  background: #1c1c1c;
+  background: #fff;
   font-family: var(--font-mono), monospace;
   font-size: calc(54 * var(--u));
-  font-weight: 800;
-  color: #fff;
+  font-weight: 600;
+  color: #141414;
   cursor: pointer;
   user-select: none;
 }

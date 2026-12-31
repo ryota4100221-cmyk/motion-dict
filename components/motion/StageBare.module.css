@@ -6,7 +6,7 @@
 .bareFill {
   height: 100vh;
   height: 100dvh;
-  background: var(--sumi);
+  background: var(--stage);
   overflow: hidden;
 }
 

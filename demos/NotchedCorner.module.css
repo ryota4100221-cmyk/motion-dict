@@ -25,10 +25,10 @@
   letter-spacing: 0;
   line-height: 1;
   cursor: pointer;
-  background: #333;
-  color: #fff;
+  background: #e2e2e2;
+  color: #141414;
   will-change: clip-path;
-  font-weight: 800;
+  font-weight: 600;
   white-space: nowrap;
 }
 

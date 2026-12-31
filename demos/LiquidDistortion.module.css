@@ -38,7 +38,7 @@
   font-size: clamp(44px, 13vw, 96px);
   letter-spacing: 0;
   color: #fff;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   text-shadow: 0 2px 18px rgba(10, 40, 80, 0.35);
 }

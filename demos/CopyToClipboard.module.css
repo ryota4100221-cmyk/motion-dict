@@ -16,25 +16,25 @@
   height: 76px;
   padding: 0 10px 0 22px;
   border-radius: 16px;
-  background: #1c1c1c;
+  background: #fff;
 }
 
 .tag {
   font-family: var(--font-mono), monospace;
   font-size: 15px;
   letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.7);
-  font-weight: 700;
+  color: rgba(20, 20, 20, 0.7);
+  font-weight: 500;
 }
 
 .code {
   overflow: hidden;
   font-family: var(--font-mono), monospace;
   font-size: 22px;
-  color: #fff;
+  color: #141414;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* 幅は固定。フィードバックが出てもボタンの大きさは変えない */
@@ -47,15 +47,15 @@
   padding: 0;
   border: 0;
   border-radius: 12px;
-  background: #333;
-  color: var(--code-fg);
+  background: #e2e2e2;
+  color: #222;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 2px;
 }
 
@@ -97,7 +97,7 @@
 .check {
   opacity: 0;
   transform: scale(0.6);
-  color: var(--ai);
+  color: #141414;
 }
 
 .check[data-result="error"] {
@@ -126,7 +126,7 @@
   background: #fff;
   color: var(--sumi);
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
   transform: translateX(var(--cc-x));
@@ -147,7 +147,7 @@
 
 .label[data-result="error"] {
   background: #e05e4a;
-  color: #fff;
+  color: #141414;
 }
 
 .live {

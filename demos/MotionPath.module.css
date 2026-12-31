@@ -6,7 +6,7 @@
 }
 
 .stage:focus-visible {
-  outline: 1px solid var(--code-fg);
+  outline: 1px solid #222;
   outline-offset: 6px;
   border-radius: var(--radius);
 }
@@ -26,7 +26,7 @@
   background: var(--ai);
   color: var(--sumi);
   font-size: 20px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1;
   will-change: offset-distance;
 }
@@ -43,7 +43,7 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  border: 2px dashed rgba(255, 255, 255, 0.5);
+  border: 2px dashed rgba(20, 20, 20, 0.5);
 }
 
 .trails {
@@ -51,7 +51,7 @@
   inset: 0;
   overflow: visible;
   fill: none;
-  stroke: rgba(255, 255, 255, 0.4);
+  stroke: rgba(20, 20, 20, 0.4);
   stroke-width: 1.5;
   stroke-dasharray: 2 6;
   stroke-linecap: round;

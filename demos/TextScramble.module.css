@@ -2,11 +2,11 @@
   font-family: var(--font-mono), monospace;
   font-size: clamp(18px, 5vw, 32px);
   letter-spacing: 0;
-  color: #ffffff;
+  color: #141414;
   cursor: default;
   user-select: none;
   text-align: center;
-  font-weight: 800;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -18,5 +18,5 @@
 }
 
 .cell[data-wait] {
-  color: var(--ai);
+  color: #141414;
 }

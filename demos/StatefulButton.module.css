@@ -16,8 +16,8 @@
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: #ffffff;
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   font: inherit;
   font-size: 24px;
   letter-spacing: 0;
@@ -26,7 +26,7 @@
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
   transition: background-color 0.3s;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .btn[aria-disabled="true"] {
@@ -38,7 +38,7 @@
 }
 
 .btn:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 3px;
 }
 
@@ -91,8 +91,8 @@
   margin: 0;
   font-size: 14px;
   letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.85);
-  font-weight: 700;
+  color: rgba(20, 20, 20, 0.85);
+  font-weight: 500;
 }
 
 @keyframes fadeIn {

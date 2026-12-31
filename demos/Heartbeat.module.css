@@ -51,7 +51,7 @@
   display: flex;
   gap: calc(20 * var(--u));
   padding: calc(16 * var(--u)) calc(34 * var(--u));
-  background: #1c1c1c;
+  background: #fff;
   border-radius: 999px;
   cursor: pointer;
   touch-action: manipulation;
@@ -69,7 +69,7 @@
   width: calc(46 * var(--u));
   height: calc(46 * var(--u));
   fill: none;
-  stroke: rgba(255, 255, 255, 0.85);
+  stroke: rgba(20, 20, 20, 0.85);
   stroke-width: 1.8;
   stroke-linejoin: round;
 }

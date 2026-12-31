@@ -46,7 +46,7 @@
 
 .panelTitle {
   font-size: 6.667vw;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.25;
   color: #fff;
   text-shadow: 0 0 2.222vw rgba(10, 10, 10, 0.45);
@@ -54,7 +54,7 @@
 
 .panelSub {
   font-size: 3.333vw;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   color: #fff;
   text-shadow: 0 0 1.667vw rgba(10, 10, 10, 0.5);

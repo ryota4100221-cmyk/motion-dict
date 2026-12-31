@@ -6,7 +6,7 @@
   padding: 18px 24px;
   justify-self: start;
   border-radius: 28px 28px 28px 6px;
-  background: #2a2a2a;
+  background: #fff;
 }
 
 /* 自分が送った文と、相手の「入力中」の吹き出し */
@@ -23,7 +23,7 @@
   background: #fff;
   color: #0a0a0a;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.5;
 }
 

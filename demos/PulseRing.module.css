@@ -55,9 +55,9 @@
 .label {
   font-family: var(--font-sans), sans-serif;
   font-size: 11px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.3;
-  color: #ffffff;
+  color: #141414;
 }
 
 /* JSのフォールバック(初回描画時など)としてCSS側でも拡大を止める */

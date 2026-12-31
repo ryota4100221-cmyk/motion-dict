@@ -2,12 +2,12 @@
   font-family: var(--font-display), sans-serif;
   --u: min(1px, calc(100vw / 720));
   font-size: calc(128 * var(--u));
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: 0.5em;
   margin-right: -0.5em;
   margin-bottom: calc(64 * var(--u));
-  color: #fff;
+  color: #141414;
   opacity: 0;
   white-space: nowrap;
   cursor: default;
@@ -22,7 +22,7 @@
   transform: translateX(-50%);
   font-family: var(--font-sans), sans-serif;
   font-size: calc(19 * var(--u));
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.4;
   color: var(--sumi);
   background: var(--paper);

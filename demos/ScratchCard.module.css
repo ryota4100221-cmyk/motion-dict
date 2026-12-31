@@ -36,14 +36,14 @@
 
 .big {
   font-size: 66px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
 .small {
   font-size: 26px;
-  font-weight: 800;
+  font-weight: 600;
   line-height: 1.4;
 }
 
@@ -78,8 +78,8 @@
 .meter {
   margin: 0;
   font-size: 14px;
-  font-weight: 700;
-  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  color: rgba(20, 20, 20, 0.8);
 }
 
 .sr {

@@ -9,7 +9,7 @@
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 0%, #1c2440 0%, #0f1220 60%, var(--sumi) 100%);
+  background: radial-gradient(120% 90% at 50% 0%, #1c2440 0%, #0f1220 60%, #fff 100%);
 }
 
 .star {
@@ -53,7 +53,7 @@
   height: 2px;
   opacity: 0;
   transform-origin: 0 50%;
-  background: linear-gradient(90deg, rgba(232, 232, 232, 0) 0%, rgba(232, 232, 232, 0.9) 100%);
+  background: linear-gradient(90deg, rgba(20, 20, 20, 0) 0%, rgba(20, 20, 20, 0.9) 100%);
   filter: drop-shadow(0 0 3px rgba(232, 232, 232, 0.6));
 }
 
@@ -71,7 +71,7 @@
   letter-spacing: 0;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .toggle[aria-pressed="true"] {
@@ -80,7 +80,7 @@
 }
 
 .toggle:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 2px;
 }
 

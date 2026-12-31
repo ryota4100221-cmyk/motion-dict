@@ -10,7 +10,7 @@
 /* 容器の輪郭 */
 .vessel {
   fill: none;
-  stroke: #fff;
+  stroke: #141414;
   stroke-width: 3;
 }
 
@@ -56,9 +56,9 @@
   font-family: var(--font-mono), monospace;
   font-size: 27px;
   letter-spacing: 0.02em;
-  color: var(--code-fg);
+  color: #222;
   pointer-events: none;
-  font-weight: 800;
+  font-weight: 600;
   padding-top: 6px;
 }
 
@@ -70,18 +70,18 @@
   font-family: var(--font-mono), monospace;
   font-size: 7.909px;
   letter-spacing: 0.02em;
-  color: #0a0a0a;
-  background: #fff;
+  color: #fff;
+  background: #141414;
   border: 0;
   border-radius: 999px;
   padding: 4.545px 11.82px;
   cursor: pointer;
   transition: background-color 0.2s;
-  font-weight: 700;
+  font-weight: 500;
   white-space: nowrap;
   line-height: 1.4;
 }
 
 .playBtn:hover {
-  border-color: rgba(212, 212, 212, 0.7);
+  border-color: rgba(20, 20, 20, 0.7);
 }

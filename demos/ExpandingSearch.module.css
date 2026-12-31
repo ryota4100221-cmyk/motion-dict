@@ -18,7 +18,7 @@
   padding: 0 10px 0 28px;
   border: 0;
   border-radius: 999px;
-  background: #1c1c1c;
+  background: #fff;
 }
 
 .bar[data-anchor="left"] {
@@ -29,9 +29,9 @@
   font-family: var(--font-mono), monospace;
   font-size: 21px;
   letter-spacing: 0;
-  color: #ffffff;
+  color: #141414;
   user-select: none;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 .nav {
@@ -41,9 +41,9 @@
   font-family: var(--font-mono), monospace;
   font-size: 16px;
   letter-spacing: 0;
-  color: rgba(255, 255, 255, 0.85);
+  color: rgba(20, 20, 20, 0.85);
   user-select: none;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* left 固定のときは虫眼鏡を行の先頭へ、ナビを右端へ */
@@ -91,7 +91,7 @@
 
 .toggle:focus-visible,
 .close:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 2px;
 }
 
@@ -143,7 +143,7 @@
   font-size: 19px;
   letter-spacing: 0;
   color: var(--sumi);
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .input::placeholder {

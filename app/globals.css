@@ -1,18 +1,19 @@
 :root {
   /* monaka design. トンマナ: 白 × 黒#0a0a0a × ライム#A5E02E */
   --paper: #ffffff;
-  --sumi: #0a0a0a;
+  --sumi: #141414;
+  --stage: #efefef; /* 見本の舞台。光・夜・画面の消灯が主役の見本だけ、自分で黒を敷く */
   --sumi-soft: #666666;
   --ai: #a5e02e; /* アクセント=ライム(黒地の上で使う。白地では図形・マーカーのみ) */
   --ai-pale: #e4f5bd;
   --line: rgba(10, 10, 10, 0.16);
   --line-strong: #0a0a0a;
-  --code-bg: #0a0a0a;
-  --code-fg: #e8e8e8;
+  --code-bg: #ffffff;
+  --code-fg: #141414;
   /* 見本の書体はサイトと同じ1つ。--font-mono という名前は昔の名残（372か所が使う）。本物のコードを見せる所だけ --font-code */
-  --font-mono: "LINE Seed JP";
-  --font-sans: "LINE Seed JP";
-  --font-display: "LINE Seed JP";
+  --font-mono: Inter, "Noto Sans JP";
+  --font-sans: Inter, "Noto Sans JP";
+  --font-display: Inter, "Noto Sans JP";
   --radius: 0px;
 }
 

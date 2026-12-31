@@ -12,12 +12,12 @@
   font-size: clamp(40px, 12vw, 150px);
   line-height: 1;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: #141414;
   white-space: nowrap;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
-  font-weight: 800;
+  font-weight: 600;
 }
 
 /* インラインの span には transform が効かないので inline-block。ホバー判定は外側、変形は内側 */
@@ -36,7 +36,7 @@
 
 .char:hover .glyph,
 .char[data-active="true"] .glyph {
-  color: var(--ai);
+  color: #141414;
 }
 
 /* 文字が立っている床。足もとが動かないことを見せる */
@@ -45,7 +45,7 @@
   width: 88%;
   height: 3px;
   margin-top: -10px;
-  background: rgba(255, 255, 255, 0.45);
+  background: rgba(20, 20, 20, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {

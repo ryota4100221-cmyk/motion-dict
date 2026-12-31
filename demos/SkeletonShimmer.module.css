@@ -1,7 +1,7 @@
 .card {
   width: min(340px, 80%);
   border-radius: 18px;
-  background: #1c1c1c;
+  background: #fff;
   padding: 18px;
   display: flex;
   flex-direction: column;
@@ -11,7 +11,7 @@
 }
 
 .card:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #222;
   outline-offset: 2px;
 }
 
@@ -69,9 +69,9 @@
   display: block;
   font-family: var(--font-sans), sans-serif;
   font-size: 13px;
-  font-weight: 700;
+  font-weight: 500;
   line-height: 16px;
-  color: #fff;
+  color: #141414;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
