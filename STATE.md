@@ -1,18 +1,18 @@
 # motion-dict v2 ブラッシュアップ（2026-10-24〜）— 再開はここから
 
 <!-- checkpoint:begin -->
-- 状態: 進行中
+- 状態: 公開済
 - 更新: 2026-12-31
-- いまここ: Framer を抜けて自分のドメインへ移す（Ryota「Bで進めたい」）。画面を Next に移植し、プレビューを https://ryota4100221-cmyk.github.io/motion-dict/ に公開（noindex）。Framer 本番は無変更。
-- 次の一手: Ryota がプレビューを見て OK なら、下の「切り替えの手順」
-- 所要: 60分
-- 待ち: Ryota の確認
+- いまここ: Framer を抜けて https://motion-dict.monakadesign.com （GitHub Pages）へ切り替え済み。旧 framer.website は新URLへ転送。
+- 次の一手: Search Console に登録して sitemap.xml を送る（Ryota のログインが要る）。次の自動追加（1/3 日曜 3:15）が新しい形で載るかを見る
+- 所要: 15分
+- 待ち: Ryota
 <!-- checkpoint:end -->
 
 ## 2026-12-31 Framer を抜ける（作業場所＝~/projects/motion-dict-site・ブランチ own-site → main へ push）
 - 画面＝app/(site)・部品＝components/site（framer/*.tsx の移植。Framer の口は framer-shim.tsx）・骨組みの寸法＝site.css（公開版の実測）・データ＝lib/siteData.ts
 - 直したこと：251項目のリンクが最初から HTML に入る（Framer 版は1件）／html lang=ja／構造化データ／下地の定数97KBを廃止／バッジなし
-- 切り替えの手順（順番が大事）
+- 切り替えの手順（2026-12-31 に6以外は実施済み。Framer の転送は scripts/framer-redirect.mjs）
   1. 毎朝の同期 scripts/sync-to-framer.mts を「push → 公開URLが200」だけの形に変える（Framer への upsert/publish を外す・GH の定数を新ドメインに）
   2. リポジトリ変数 SITE_LIVE=1（gh variable set SITE_LIVE --body 1）
   3. Netlify の motion-dict-monaka から motion-dict.monakadesign.com を外し、DNS を CNAME → ryota4100221-cmyk.github.io に
