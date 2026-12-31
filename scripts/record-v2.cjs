@@ -23,7 +23,7 @@ const { execSync } = require("child_process");
 const args = process.argv.slice(2);
 const slug = args[0];
 const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
-const BASE = opt("--base", "https://ryota4100221-cmyk.github.io/motion-dict");
+const BASE = opt("--base", "https://motion-dict.monakadesign.com");
 const REPO = path.resolve(__dirname, "..");
 const OUT = opt("--out", path.join(REPO, "public", "v2"));
 const W = 720, H = 405, DPR = 2, FPS = 60;

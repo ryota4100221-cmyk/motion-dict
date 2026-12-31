@@ -12,15 +12,15 @@ const errors: string[] = [];
 
 // ── 見出しの演技（titleAct）と検索の別名（aliases）（2026-10-26〜 全項目で必須）──
 // 表に無い新項目は、詳細の見出しが自分の動きを演じず章扉の演技に落ち、擬音の検索にも乗らなかった（speed-dial で確認）。
-// 型＝framer/EntryTitle.tsx の SPEC のキーか "C:<章>"。一覧の写し（MotionDictionaryV2 の SPEC）も同じキーを持つこと
-const SPEC = readSpec("framer/EntryTitle.tsx");
-const SPEC_V2 = readSpec("framer/MotionDictionaryV2.tsx");
+// 型＝components/site/EntryTitle.tsx の SPEC のキーか "C:<章>"。一覧の写し（MotionDictionaryV2 の SPEC）も同じキーを持つこと
+const SPEC = readSpec("components/site/EntryTitle.tsx");
+const SPEC_V2 = readSpec("components/site/MotionDictionaryV2.tsx");
 for (const k of SPEC.keys()) if (!SPEC_V2.has(k)) errors.push(`framer: SPEC "${k}" が EntryTitle にあって MotionDictionaryV2 に無い（カード名だけ章扉の演技になる）`);
 for (const k of SPEC_V2.keys()) if (!SPEC.has(k)) errors.push(`framer: SPEC "${k}" が MotionDictionaryV2 にあって EntryTitle に無い`);
 for (const e of entryList) {
   const ta = e.titleAct;
   if (!ta || typeof ta.act !== "string") { errors.push(`${e.slug}: titleAct がない（例 titleAct: { act: "scroll-fade-in", map: { stagger: "stagger*1000" } }）`); }
-  else if (!isActName(ta.act, SPEC)) errors.push(`${e.slug}: titleAct.act "${ta.act}" は既存の型にない（framer/EntryTitle.tsx の SPEC のキー か "C:hover|scroll|text|transition|media|ui|loading"）`);
+  else if (!isActName(ta.act, SPEC)) errors.push(`${e.slug}: titleAct.act "${ta.act}" は既存の型にない（components/site/EntryTitle.tsx の SPEC のキー か "C:hover|scroll|text|transition|media|ui|loading"）`);
   else if (ta.map) {
     const own = new Set(e.params.map((p) => p.key));
     const src = ta.act.startsWith("C:") ? null : entries[ta.act];

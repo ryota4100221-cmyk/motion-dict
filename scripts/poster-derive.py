@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# 一覧（framer/MotionDictionaryV2.tsx）がポスターから使う値を、ポスターそのものから作る（2026-10-26）。
+# 一覧（components/site/MotionDictionaryV2.tsx）がポスターから使う値を、ポスターそのものから作る（2026-10-26）。
 #   lqip ＝ ポスターを 96×54（LANCZOS）に縮めた WebP（quality 35）の base64。本画像が来るまで .ph の下地に敷く
 #   dim  ＝ 暗すぎるポスターの明るさ補正。平均輝度（L）< 20 のとき min(1.9, 205 / p99)。1.0 以下（補正なし）は 0
 #           lqip にも同じ補正を焼き込む（下地と本画像の明るさをそろえる）

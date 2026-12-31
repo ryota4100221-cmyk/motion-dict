@@ -15,7 +15,7 @@ const eslintConfig = defineConfig([
     // netlify-cliのローカル実行が生成する成果物
     ".netlify/**",
     // 毎朝ルーティンのツール群（Node/execサンドボックス用でrequire必須・アプリコードではない）
-    "scripts/**", "framer/**",
+    "scripts/**",
     // Framer から移した部品（書き方は旧環境のまま）
     "components/site/**", ".work/**",
   ]),

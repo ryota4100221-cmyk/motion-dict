@@ -18,7 +18,8 @@
    - 汎用性がある（他の案件・サイトでも使い回せる動き）
    - 名前が付けられる（英語圏で通じる呼び名が実在する）
    - 2〜4個の数値パラメータに落とせる（duration / strength / offset など）
-   - CSS/JS（React）だけでデモを再現できる。WebGL必須の動きは当面スキップ対象
+   - DOM・CSS・JS・canvas 2D でデモを再現できる（GSAP製・スクロール連動の動きも対象。シェーダー必須のWebGLだけ当面スキップ）
+   - 🔴 **そのサイトの主役の動きであること**（2026-12-18〜・末尾「2026-12-18 追加」）
 3. その日のサイトに辞典向きの新規の動きが1つもない場合は**追加をスキップしてよい**。
    スキップ時はSlack報告にその旨と理由を書く。無理に水増ししない。
 
@@ -87,11 +88,11 @@ npm run build      # 型エラー・ビルド失敗はここで捕まえる
 ## 7. 報告
 
 Slack通知には以下を含める:
-- 追加した項目名（nameJa / slug）とライブデモURL `https://ryota4100221-cmyk.github.io/motion-dict/demo/<slug>`
+- 追加した項目名（nameJa / slug）とライブデモURL `https://motion-dict.monakadesign.com/demo/<slug>/`
 - 出典サイト
 - スキップした場合はその理由
 
-> 辞典本体（Framer CMS）への同期は skill の仕事ではなく、`daily.sh` が push後に `scripts/sync-to-framer.mts` で自動実行する（録画→動画push→CMS upsert）。Framerの辞典項目URL `https://motion-dict.framer.website/entries/<slug>` は同期完了時に daily.sh が別途Slack通知する。
+> 辞典本体（motion-dict.monakadesign.com）への掲載は skill の仕事ではなく、`daily.sh` が push後に `scripts/sync-to-framer.mts` で自動実行する（録画→動画push→公開URLの確認）。辞典の項目URL `https://motion-dict.monakadesign.com/entries/<slug>/` は同期完了時に daily.sh が別途Slack通知する。
 
 ## 2026-10-24 追加：録画v2と、デモで踏んだ本番の不具合2型
 
@@ -137,13 +138,13 @@ Slack通知には以下を含める:
   ポスターを手で撮り直したときは `python3 scripts/poster-derive.py <slug> && npx tsx scripts/export-entries-json.mts` を流す（流し忘れは export が警告する）。
 
 ### D. 新しい欄 `titleAct`（見出しの演技）
-詳細ページの見出し（h1）と一覧のカード名は、**その項目の動きを文字で演じる**。演技は Framer のコード（`framer/EntryTitle.tsx` の対応表 `SPEC`）にある**既存の型**から選ぶ。
+詳細ページの見出し（h1）と一覧のカード名は、**その項目の動きを文字で演じる**。演技は Framer のコード（`components/site/EntryTitle.tsx` の対応表 `SPEC`）にある**既存の型**から選ぶ。
 新しい型は作らない（コードを触らない）。**見出しの文字で演じられる、いちばん近い型**を選び、値の対応を書く。
 
 ```ts
 titleAct: { act: "scroll-fade-in", map: { distance: "distance", duration: "duration", stagger: "stagger*1000" } },
 ```
-- `act`：型の名前＝**既存項目の slug**（`grep -n '^    "' framer/EntryTitle.tsx` で一覧。`["C", …]` と書かれた項目は型として選んでも章扉の演技になる）
+- `act`：型の名前＝**既存項目の slug**（`grep -n '^    "' components/site/EntryTitle.tsx` で一覧。`["C", …]` と書かれた項目は型として選んでも章扉の演技になる）
   か `"C:<章>"`（hover / scroll / text / transition / media / ui / loading。文字に移せる近い型がどうしても無い時だけ。章扉と同じ演技）。
 - `map`：**型の値の鍵 → この項目の値の鍵**。型の項目（`content/<act>.ts`）の params の key を左に、自分の params の key を右に書く。
   - 単位が違うときは倍率を付ける：型が ms・自分が s なら `"stagger*1000"`
@@ -161,3 +162,23 @@ aliases: ["ぽこぽこ", "にょきにょき", "ピョコッ", "FAB", "プラ�
 ```
 - **3〜5語**。擬音（ふわっと・ぷるん・シュッ）を2語以上＋俗な言い方（「プラスがバツに」「横から出る」）・略語。`ngExample.say` の口語から拾うと当たる
 - ひらがな／カタカナ・小書き・長音のゆれは検索側で畳むので、表記の揺れ違いを並べない。`,` `|` `:` は使えない
+
+## 2026-12-18 追加：主役の動きを選び、出典と並べて通ったものだけ出す
+
+Ryota「あんまりうまくいっていない」（選ぶ動きが小物ばかり／デモが元と似ていない）を受けて、選び方・舞台・関門を変えた。
+運用手順と道具は `~/projects/anime-demo/skill/SKILL.md`（STEP 3・4・5・6.5）と `~/projects/anime-demo/tools/`。ここには決まりだけ書く。
+
+### F. 選ぶのは主役の動き
+- サイトを全編コマ撮りし、**画面がいちばん動いた場面の上位3つ**からだけ選ぶ（`tools/capture.cjs --survey`→`tools/motion.py survey`）。**4位以下に降りない。**
+- 主役が複数の動きの組み合わせなら、**組み合わせとして**新しい見出し語にしてよい（部品が既存項目なら `related` で結ぶ）。
+- 作り方（CSS / GSAP / canvas）で候補を絞らない。値はコマから取り、読めれば出荷コードで裏を取る。
+
+### G. 舞台は出典の構図を残す（A〜C の色・写真・言葉の決まりは変えない）
+- 出典のコマに合わせるもの3つ：**主役が舞台に占める大きさと位置／主役のまわりにあるものの量／動く範囲**。
+- 黒い空の舞台に主役だけを浮かせない。まわりは、モノクロの線・面・`photo-01〜18`・辞典の言葉で**置き直す**（出典の文言・ロゴ・イラストは写さない）。
+- 既定値は出典の実測値にする。
+
+### H. push 前の関門（§5 の3本に加えて必須）
+- 出典と同じ台本でデモを撮り、**機械**（面積比 0.5〜2.0・時間比 0.6〜1.6・山比 0.4〜2.5）と**独立レビュー**（別プロセス・5観点25点・18点以上かつ1点なし）の両方に通す。
+- どちらか落ちたら直して1周だけ。2周目も落ちたら **push せずスキップ**。しきい値とレビューの文面は、通すために変えない。
+- 頻度は毎晩 → **週2本（水・日）**。1本に関門2周ぶんの手間を掛けるため。

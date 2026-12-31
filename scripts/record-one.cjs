@@ -10,7 +10,7 @@ const slug = process.argv[2];
 const category = process.argv[3] || "ui";
 if (!slug) { console.error("usage: record-one.cjs <slug> <category>"); process.exit(2); }
 
-const BASE = "https://ryota4100221-cmyk.github.io/motion-dict/demo";
+const BASE = "https://motion-dict.monakadesign.com/demo";
 const VIDEODIR = path.resolve(__dirname, "..", "public", "videos");
 const TMP = `/tmp/rec-${slug}`;
 fs.mkdirSync(VIDEODIR, { recursive: true });
