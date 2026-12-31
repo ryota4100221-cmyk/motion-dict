@@ -36,7 +36,7 @@
 /* 被写体の枠。overflow: hiddenでボケてにじんだ縁を枠の外へ出さない */
 .plate {
   position: relative;
-  background: #1c1c1c;
+  background: #fff;
   overflow: hidden;
   border-radius: 16px;
 }
@@ -71,10 +71,10 @@
 .tag {
   display: block;
   margin-top: 8px;
-  font-family: var(--font-mono), monospace;
-  font-size: 16px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 18px;
   letter-spacing: 0;
-  color: #ffffff;
+  color: #141414;
   font-weight: 500;
 }
 

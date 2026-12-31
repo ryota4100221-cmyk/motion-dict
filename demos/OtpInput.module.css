@@ -1,4 +1,4 @@
-/* 観察元(Shop Pay のコード入力)の6枠を、暗いステージ向けの線の枠に置き換えて中央に置く */
+/* 観察元(Shop Pay のコード入力)の6枠を、白い枠に置き換えて中央に置く */
 .wrap {
   --otp-error: #e05e4a;
   display: grid;
@@ -46,17 +46,17 @@
   height: clamp(46px, 14vw, 66px);
   border: 2px solid transparent;
   border-radius: 12px;
-  background: #222;
+  background: #fff;
   transition: border-color 0.15s;
 }
 
 /* 次に入る枠だけ縁を明るくする。入力欄にフォーカスがあるあいだはキャレットも点滅させる(＝フォーカスの印) */
 .box[data-next] {
-  border-color: rgba(20, 20, 20, 0.6);
+  border-color: #c8c8c8;
 }
 
 .field:has(.input:focus) .box[data-next] {
-  border-color: #222;
+  border-color: #141414;
 }
 
 .field:has(.input:focus) .box[data-next]::after {
@@ -87,7 +87,7 @@
   font-size: clamp(22px, 7vw, 34px);
   font-weight: 600;
   line-height: 1;
-  color: #222;
+  color: #141414;
   will-change: transform;
 }
 
@@ -131,7 +131,11 @@
   width: 34px;
   height: 34px;
   fill: none;
-  stroke: var(--ai);
+  box-sizing: border-box;
+  padding: 6px;
+  border-radius: 50%;
+  background: var(--ai);
+  stroke: #141414;
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -169,12 +173,17 @@
   font-weight: 500;
   line-height: 1.4;
   color: #141414;
-  background: #e2e2e2;
+  background: #fff;
   border: 0;
   border-radius: 999px;
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+}
+
+.btn:first-child {
+  color: #fff;
+  background: #141414;
 }
 
 .btn:disabled {

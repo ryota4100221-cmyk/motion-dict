@@ -14,7 +14,7 @@
   width: 120px;
   height: 120px;
   padding: 0;
-  background: #222;
+  background: #fff;
   color: #141414;
   border: 0;
   border-radius: 28px;
@@ -126,7 +126,7 @@
   height: 28px;
   border-radius: 999px;
   background: var(--ai);
-  box-shadow: 0 0 0 5px var(--sumi);
+  box-shadow: 0 0 0 5px var(--stage);
   animation:
     nbPop var(--nb-dur) var(--nb-ease) both,
     nbPulse 2s cubic-bezier(0.5, 1, 0.89, 1) 1.2s infinite;
@@ -168,8 +168,8 @@
 
 .send {
   padding: 12px 28px;
-  background: #fff;
-  color: #0a0a0a;
+  background: #141414;
+  color: #fff;
   border: 0;
   border-radius: 999px;
   font-size: 17px;
@@ -180,7 +180,7 @@
 }
 
 .send:hover {
-  background: #d4d4d4;
+  background: #333;
 }
 
 @media (prefers-reduced-motion: reduce) {

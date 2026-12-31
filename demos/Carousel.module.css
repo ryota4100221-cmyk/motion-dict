@@ -37,7 +37,7 @@
   border: none;
   border-radius: 50%;
   background: #fff;
-  color: #0a0a0a;
+  color: #141414;
   font-size: 22px;
   line-height: 1;
   display: grid;
@@ -48,7 +48,7 @@
 }
 
 .arrow:hover {
-  background: var(--ai);
+  background: #e2e2e2;
 }
 
 .prev {
@@ -72,11 +72,11 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgba(20, 20, 20, 0.45);
+  background: #c8c8c8;
   cursor: pointer;
   transition: background 0.2s;
 }
 
 .dotActive {
-  background: var(--ai);
+  background: #141414;
 }

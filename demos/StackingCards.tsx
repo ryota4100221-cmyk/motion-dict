@@ -10,7 +10,7 @@ const CARDS = ["白い花", "くらげ", "オレンジ", "チューリップ"];
 // 各カードの写真（public/demo/photo-XX.jpg）。ラベルが読めるよう上下に暗幕を重ねる
 const PHOTOS = [4, 8, 12, 16];
 const photoBg = (n: number) =>
-  `linear-gradient(180deg, rgba(10,10,10,0.55) 0%, rgba(10,10,10,0.05) 40%, rgba(10,10,10,0.05) 60%, rgba(10,10,10,0.6) 100%), url("/motion-dict/demo/photo-${String(n).padStart(2, "0")}.jpg")`;
+  `url("/motion-dict/demo/photo-${String(n).padStart(2, "0")}.jpg")`;
 
 // CSSと合わせるレイアウト定数(.content padding-top / .card height / カード間margin)
 const PAD_TOP = 24;

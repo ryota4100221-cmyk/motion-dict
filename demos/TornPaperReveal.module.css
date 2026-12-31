@@ -59,14 +59,14 @@
 .fiber {
   position: absolute;
   inset: 0;
-  background: #ffffff;
+  background: #d8d8d8;
 }
 
 /* 紙の表面(地の色＋刷り)。繊維より rim ぶん内側で切る */
 .body {
   position: absolute;
   inset: 0;
-  background: var(--ai);
+  background: #fff;
   overflow: hidden;
 }
 

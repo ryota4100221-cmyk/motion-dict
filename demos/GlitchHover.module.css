@@ -22,7 +22,7 @@
   /* ベース文字にはtext-shadowの2色ずらし(色収差)を足す */
   text-shadow:
     calc(var(--strength) * 0.5) 0 var(--ai),
-    calc(var(--strength) * -0.5) 0 var(--ai-pale);
+    calc(var(--strength) * -0.5) 0 rgba(20, 20, 20, 0.25);
 }
 
 .on .layerA {

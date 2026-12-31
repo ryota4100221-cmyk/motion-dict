@@ -9,9 +9,9 @@
 
 /* 容器の輪郭 */
 .vessel {
-  fill: none;
+  fill: #fff;
   stroke: #141414;
-  stroke-width: 3;
+  stroke-width: 2;
 }
 
 .wave {
@@ -55,8 +55,8 @@
   justify-content: center;
   font-family: var(--font-mono), monospace;
   font-size: 27px;
-  letter-spacing: 0.02em;
-  color: #222;
+  letter-spacing: 0;
+  color: #141414;
   pointer-events: none;
   font-weight: 600;
   padding-top: 6px;
@@ -69,9 +69,9 @@
   transform: translateX(-50%);
   font-family: var(--font-mono), monospace;
   font-size: 7.909px;
-  letter-spacing: 0.02em;
-  color: #fff;
-  background: #141414;
+  letter-spacing: 0;
+  color: #141414;
+  background: #fff;
   border: 0;
   border-radius: 999px;
   padding: 4.545px 11.82px;
@@ -83,5 +83,5 @@
 }
 
 .playBtn:hover {
-  border-color: rgba(20, 20, 20, 0.7);
+  background: #dcdcdc;
 }

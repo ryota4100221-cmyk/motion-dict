@@ -74,7 +74,7 @@
   display: block;
   width: 3px;
   height: 24px;
-  background: rgba(20, 20, 20, 0.5);
+  background: #b8b8b8;
   /* 上端を揃えたまま下へ伸ばす。centerだと目盛の頭が波打つ */
   transform-origin: center top;
   will-change: transform;
@@ -83,7 +83,7 @@
 
 .major .line {
   height: 50px;
-  background: #fff;
+  background: #141414;
 }
 
 .label {

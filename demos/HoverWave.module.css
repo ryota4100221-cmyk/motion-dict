@@ -2,8 +2,8 @@
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(26px, 7vw, 46px);
   font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #222;
+  letter-spacing: -0.02em;
+  color: #141414;
   cursor: default;
   user-select: none;
 }

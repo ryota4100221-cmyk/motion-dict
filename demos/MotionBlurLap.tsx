@@ -35,7 +35,7 @@ const TRAIL_FRAMES: { offset: number; layers: Layer[] }[] = [
   { offset: 0.52, layers: [[0.08, 0.008, 0.48], [0.21, 0.012, 0.32], [0.42, 0.018, 0.18], [0.78, 0.024, 0.09]] },
   { offset: 0.78, layers: [[0.04, 0.004, 0.2], [0.11, 0.007, 0.12], [0.22, 0.011, 0.06], [0.38, 0.016, 0.03]] },
 ];
-const INK = "236, 236, 236";
+const INK = "20, 20, 20";
 const NO_SHADOW = Array(4).fill(`rgba(${INK}, 0) 0em 0 0em`).join(", ");
 
 const shadow = (layers: Layer[], k: number) =>

@@ -10,8 +10,8 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 17px 26px;
-  border: 2px solid transparent;
+  padding: 19px 28px;
+  border: 0;
   border-radius: 999px;
   background: #fff;
   font-family: var(--font-sans), sans-serif;
@@ -22,12 +22,19 @@
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
-  transition: border-color 0.2s;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .btn:hover,
 .btn[data-active="true"] {
-  border-color: var(--ai);
+  background: #141414;
+  color: #fff;
+}
+
+/* 動いている矢印だけライム */
+.btn:hover .svg,
+.btn[data-active="true"] .svg {
+  stroke: var(--ai);
 }
 
 .btn:focus-visible {
@@ -54,7 +61,8 @@
   width: 100%;
   height: 100%;
   fill: none;
-  stroke: var(--ai);
+  stroke: #141414;
+  transition: stroke 0.2s;
   stroke-width: 2.4;
   stroke-linecap: round;
   stroke-linejoin: round;

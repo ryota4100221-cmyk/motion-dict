@@ -21,8 +21,11 @@ function useReducedMotion(): boolean {
   );
 }
 
-const INK = "#0a0a0a";
-const PAPER = "#f4f4f4";
+const INK = "#141414";
+const PAPER = "#e4e4e4";
+// マスの中の数字。地のうねりが主役なので、字は一段沈める
+const INK_DIGIT = "#6a6a6a";
+const PAPER_DIGIT = "#a8a8a8";
 // 登場の始点。ここから params.cell まで引く
 const START_CELL = 150;
 const CHAR_DELAY = 0.1;
@@ -143,7 +146,7 @@ export default function NoiseGrid({ params }: { params: ParamValues }) {
       if (!c) return tile;
       c.fillStyle = on ? PAPER : INK;
       c.fillRect(0, 0, cellPx, cellPx);
-      c.fillStyle = on ? INK : PAPER;
+      c.fillStyle = on ? PAPER_DIGIT : INK_DIGIT;
       c.font = `500 ${cellPx * 0.62}px Menlo, Monaco, Consolas, monospace`;
       c.textAlign = "center";
       c.textBaseline = "middle";

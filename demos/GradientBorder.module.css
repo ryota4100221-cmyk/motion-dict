@@ -20,27 +20,27 @@
   border-radius: 16px;
   background: conic-gradient(
     from var(--angle, 0deg),
-    rgba(165, 224, 46, 0.14) 0deg,
-    rgba(165, 224, 46, 0.14) 44deg,
+    #e2e2e2 0deg,
+    #e2e2e2 30deg,
     var(--ai) 80deg,
-    #eaf7c6 96deg,
+    var(--ai) 96deg,
     var(--ai) 112deg,
-    rgba(165, 224, 46, 0.14) 148deg,
-    rgba(165, 224, 46, 0.14) 360deg
+    #e2e2e2 162deg,
+    #e2e2e2 360deg
   );
 }
 
 /* 同じ図形をぼかして背後へ。ブラーが縁の外へにじみ出て発光になる */
 .glow {
   filter: blur(var(--glow, 0px));
-  opacity: 0.6;
+  opacity: 0.9;
 }
 
 /* 内側に地色を重ね、--thicknessぶんだけグラデをリングとして覗かせる */
 .inner {
   position: absolute;
-  inset: var(--thickness, 2px);
-  border-radius: calc(16px - var(--thickness, 2px));
+  inset: calc(var(--thickness, 2px) * 1.6);
+  border-radius: calc(16px - var(--thickness, 2px) * 1.6);
   background: #fff;
   display: flex;
   flex-direction: column;

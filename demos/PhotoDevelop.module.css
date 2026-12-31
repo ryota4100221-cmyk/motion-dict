@@ -1,10 +1,9 @@
-/* 暗い机(舞台いっぱい)に写真の一覧を1枚置く。
+/* 明るい机(舞台いっぱい)に写真の一覧を1枚置く。
    一覧は「3段×5コマ」の比率を保ったまま舞台に収め、
    中の寸法はシート幅に対する割合(cqw)で決める＝小さい舞台でも全画面でも同じ構図 */
 .table {
   position: absolute;
   inset: 0;
-  background: #0a0a0a;
   container-type: size;
 }
 
@@ -32,7 +31,7 @@
   position: relative;
 }
 
-/* コマの窓。現像前は暗い印画紙の色 */
+/* コマの窓。現像前は白い印画紙 */
 .frame {
   position: relative;
   display: block;
@@ -42,13 +41,13 @@
   border: 0;
   border-radius: 12px;
   overflow: hidden;
-  background: #1c1c1c;
+  background: #fff;
   cursor: pointer;
   touch-action: manipulation;
 }
 
 .frame:focus-visible {
-  outline: 2px solid var(--code-fg);
+  outline: 2px solid #141414;
   outline-offset: 2px;
 }
 
@@ -86,7 +85,7 @@
   height: 100%;
   object-fit: cover;
   opacity: 0.94;
-  filter: brightness(0.9);
+  filter: brightness(0.97);
   transition: filter 0.5s ease-out, opacity 0.5s ease-out, transform 0.5s ease-out;
   pointer-events: none;
 }
@@ -117,7 +116,7 @@
   border: 0;
   border-radius: 999px;
   background: #fff;
-  color: #0a0a0a;
+  color: #141414;
   font-size: 18px;
   font-weight: 500;
   line-height: 1.3;
@@ -128,7 +127,7 @@
 }
 
 .btn:hover {
-  background: var(--ai);
+  background: #e2e2e2;
 }
 
 @media (prefers-reduced-motion: reduce) {

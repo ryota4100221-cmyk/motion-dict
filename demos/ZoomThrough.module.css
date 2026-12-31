@@ -30,17 +30,17 @@
   will-change: transform, opacity;
 }
 
-/* 写真の上でも読めるよう、黒い札に乗せる */
+/* 写真の上でも読めるよう、白い札に乗せる */
 .label,
 .labelB {
   padding: 5px 18px;
   border-radius: 999px;
-  background: var(--sumi);
+  background: #fff;
   font-family: var(--font-sans), sans-serif;
   font-size: 20px;
   font-weight: 500;
   line-height: 1.5;
-  color: #ffffff;
+  color: var(--sumi);
   user-select: none;
 }
 

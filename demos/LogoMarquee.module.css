@@ -24,7 +24,7 @@
   display: flex;
   align-items: center;
   flex-shrink: 0;
-  color: #dcdcdc;
+  color: #141414;
   user-select: none;
 }
 
@@ -33,4 +33,10 @@
     /* 台本の zoom(舞台ぜんたいの拡大)を、狭い舞台では半分にする */
     zoom: 1.1 !important;
   }
+}
+
+/* 並びの幅（=1周の長さ）は変えず、見た目だけ大きくする */
+.logo svg {
+  overflow: visible;
+  transform: scale(1.3);
 }

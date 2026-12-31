@@ -20,7 +20,8 @@
   width: clamp(120px, 27vw, 164px);
   height: 128px;
   border-radius: 12px;
-  border: 2px dashed rgba(255, 255, 255, 0.4);
+  border: 2px dashed #bdbdbd;
+  z-index: 1;
 }
 
 .card {
@@ -32,7 +33,7 @@
   padding: 8px 8px 6px;
   border-radius: 12px;
   background: #ffffff;
-  box-shadow: 0 var(--settle) var(--settle-blur) rgba(0, 0, 0, 0.55);
+  box-shadow: 0 var(--settle) var(--settle-blur) rgba(0, 0, 0, 0.08);
   cursor: grab;
   touch-action: none;
   user-select: none;
@@ -66,7 +67,7 @@
   font-size: 16px;
   font-weight: 500;
   line-height: 1.4;
-  color: #ffffff;
+  color: #141414;
 }
 
 /* 受け皿。待機中は影で少し浮き、受け入れ時にその浮きをリングと交換する */
@@ -78,10 +79,10 @@
   padding: 16px 20px;
   border-radius: 18px;
   border: 2px solid transparent;
-  background: #1c1c1c;
+  background: #fff;
   box-shadow:
     0 0 0 0 rgba(165, 224, 46, 0),
-    0 var(--settle) var(--settle-blur) rgba(0, 0, 0, 0.55);
+    0 var(--settle) var(--settle-blur) rgba(0, 0, 0, 0.08);
   transition:
     border-color var(--respond) ease-out,
     box-shadow var(--respond) ease-out;
@@ -91,8 +92,8 @@
 .ready {
   border-color: var(--ai);
   box-shadow:
-    0 0 0 var(--ring) rgba(165, 224, 46, 0.4),
-    0 0 0 rgba(0, 0, 0, 0.55);
+    0 0 0 var(--ring) var(--ai),
+    0 0 0 rgba(0, 0, 0, 0.08);
 }
 
 .slot {
@@ -103,12 +104,12 @@
   width: clamp(120px, 27vw, 164px);
   height: 128px;
   border-radius: 12px;
-  border: 2px dashed rgba(255, 255, 255, 0.4);
+  border: 2px dashed #bdbdbd;
   transition: border-color var(--respond) ease-out;
 }
 
 .ready .slot {
-  border-color: var(--ai);
+  border-color: #141414;
 }
 
 .plus {
@@ -124,7 +125,7 @@
   inset: 13.5px 0 auto;
   height: 3px;
   border-radius: 2px;
-  background: #ffffff;
+  background: #141414;
 }
 
 .plus::after {

@@ -22,7 +22,7 @@ function useReducedMotion(): boolean {
 
 // 同時に存在できる粒の上限。連打やinterval最小でもDOMが溜まらないようにする
 const MAX_ALIVE = 40;
-const COLORS = ["var(--ai)", "var(--ai-pale)", "var(--code-fg)"];
+const COLORS = ["var(--ai)", "#141414", "#b5b5b5"];
 const HEART =
   "M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.1 0 3.9 1.2 5.4 3.1 1.5-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z";
 const STAR = "M12 2.5l2.7 6.3 6.8.6-5.2 4.5 1.6 6.7L12 17.1l-5.9 3.5 1.6-6.7-5.2-4.5 6.8-.6z";

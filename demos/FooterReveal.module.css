@@ -14,8 +14,8 @@
   align-items: center;
   justify-content: center;
   gap: 6px;
-  background: var(--ai);
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   will-change: transform;
 }
 
@@ -30,7 +30,7 @@
 .scrim {
   position: absolute;
   inset: 0;
-  background: #fff;
+  background: #000;
   pointer-events: none;
 }
 

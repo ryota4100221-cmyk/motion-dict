@@ -41,12 +41,10 @@
 
 .caption {
   position: absolute;
-  left: 22px;
-  top: 22px;
+  left: 30px;
+  top: 26px;
   margin: 0;
-  padding: 14px 22px 16px;
-  border-radius: 16px;
-  background: var(--sumi);
+  padding: 0;
   pointer-events: none;
 }
 
@@ -63,7 +61,7 @@
 
 .sub {
   margin-top: 4px !important;
-  color: rgba(255, 255, 255, 0.8);
+  color: #fff;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -171,9 +169,7 @@
   width: 4px;
   margin-left: -2px;
   background: #ffffff;
-  box-shadow:
-    0 0 0 1px rgba(0, 0, 0, 0.35),
-    0 0 4px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 0 4px rgba(0, 0, 0, 0.2);
 }
 
 /* 引き手の玉。ライムは印(つかむ場所)だけ */
@@ -186,7 +182,7 @@
   margin-left: -13px;
   border-radius: 13px;
   background: var(--ai);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .label {
@@ -195,14 +191,14 @@
   top: calc(100% - 38px);
   left: calc(50% + 24px);
   white-space: nowrap;
-  color: #ffffff;
+  color: #141414;
   font-family: var(--font-sans), sans-serif;
   font-size: 16px;
   font-weight: 500;
   line-height: 1.5;
   padding: 4px 14px;
   border-radius: 99px;
-  background: var(--sumi);
+  background: #fff;
   pointer-events: none;
 }
 

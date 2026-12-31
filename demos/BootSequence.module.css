@@ -9,14 +9,15 @@
   display: flex;
   gap: 5px;
   padding: 9px 12px;
-  background: #2e2e2e;
+  background: #fff;
+  border-bottom: 1px solid #e2e2e2;
 }
 
 .dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: rgba(20, 20, 20, 0.5);
+  background: #d0d0d0;
 }
 
 /* 行数分の高さは行を常にDOMに置くことで確保(opacityだけ切り替える) */
@@ -39,7 +40,7 @@
 }
 
 .prompt {
-  color: #141414;
+  color: #666;
   flex-shrink: 0;
 }
 
@@ -60,6 +61,6 @@
 }
 
 .caret {
-  color: #141414;
+  color: var(--ai);
   opacity: 0;
 }

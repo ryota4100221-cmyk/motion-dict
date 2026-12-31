@@ -34,8 +34,8 @@ const spec = fs.existsSync(recPath) ? JSON.parse(fs.readFileSync(recPath, "utf8"
 
 // 疑似カーソル：白い点＋細い墨の縁。アクセントのライムと同色だと、ライムの部品（トグルのつまみ等）と重なって見分けられなかった。
 // クリックは波紋で示す。
-const CURSOR_CSS = `#__pw_cursor{opacity:0;transition:opacity .15s,transform .08s ease-out;position:fixed;left:-40px;top:-40px;width:14px;height:14px;border-radius:50%;background:#FFFFFF;box-shadow:0 0 0 1.5px rgba(10,10,10,.75),0 2px 8px rgba(0,0,0,.45);pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%)}
-.__pw_ripple{position:fixed;width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(10,10,10,.4);pointer-events:none;z-index:2147483646;transform:translate(-50%,-50%) scale(1);animation:__pwr .45s cubic-bezier(.2,.7,.2,1) forwards}
+const CURSOR_CSS = `#__pw_cursor{opacity:0;transition:opacity .15s,transform .08s ease-out;position:fixed;left:-40px;top:-40px;width:14px;height:14px;border-radius:50%;background:#141414;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.25);pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%)}
+.__pw_ripple{position:fixed;width:14px;height:14px;border-radius:50%;border:2px solid rgba(20,20,20,.7);box-shadow:0 0 0 1px rgba(255,255,255,.6);pointer-events:none;z-index:2147483646;transform:translate(-50%,-50%) scale(1);animation:__pwr .45s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes __pwr{to{transform:translate(-50%,-50%) scale(3.2);opacity:0}}`;
 
 const P = (pt) => [Math.round(pt[0] * W), Math.round(pt[1] * H)];

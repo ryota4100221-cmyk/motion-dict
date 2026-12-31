@@ -28,7 +28,7 @@
   background-color: #fff;
   background-size: cover;
   background-position: center;
-  padding: 22px 26px;
+  padding: 18px;
   transform-origin: center top;
   will-change: transform;
 }
@@ -39,8 +39,12 @@
 
 .cardLabel {
   font-family: var(--font-sans), sans-serif;
-  font-size: 34px;
-  font-weight: 600;
+  display: inline-block;
+  padding: 7px 20px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: 26px;
+  font-weight: 500;
   line-height: 1.2;
   color: #141414;
 }

@@ -100,7 +100,7 @@ export default function HeaderHideOnScroll({ params }: { params: ParamValues }) 
               className={styles.card}
               key={label}
               style={{
-                backgroundImage: `linear-gradient(180deg, rgba(10,10,10,0) 45%, rgba(10,10,10,0.6) 100%), url("/motion-dict/demo/photo-${photo}.jpg")`,
+                backgroundImage: `url("/motion-dict/demo/photo-${photo}.jpg")`,
               }}
             >
               <span className={styles.cardLabel}>{label}</span>

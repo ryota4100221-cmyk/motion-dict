@@ -23,12 +23,18 @@
   height: 40px;
   /* offset-anchorの既定(center)で要素の中心が軌道に乗る。top/left/marginでの位置合わせは不要 */
   border-radius: 12px;
-  background: var(--ai);
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   font-size: 20px;
   font-weight: 600;
   line-height: 1;
   will-change: offset-distance;
+}
+
+/* 先頭の1枚だけライム */
+.targets + .chip {
+  background: var(--ai);
+  color: #141414;
 }
 
 /* 着地スロット。落ち着く先の目印 */
@@ -43,7 +49,7 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  border: 2px dashed rgba(20, 20, 20, 0.5);
+  border: 2px dashed #c4c4c4;
 }
 
 .trails {
@@ -51,7 +57,7 @@
   inset: 0;
   overflow: visible;
   fill: none;
-  stroke: rgba(20, 20, 20, 0.4);
+  stroke: #b4b4b4;
   stroke-width: 1.5;
   stroke-dasharray: 2 6;
   stroke-linecap: round;

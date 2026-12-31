@@ -45,7 +45,7 @@
   width: 88%;
   height: 3px;
   margin-top: -10px;
-  background: rgba(20, 20, 20, 0.45);
+  background: rgba(20, 20, 20, 0.2);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -24,7 +24,7 @@
   display: flex;
   align-items: center;
   padding: 0 20px;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 24px;
   font-weight: 600;
   letter-spacing: 0;
@@ -39,7 +39,7 @@
   overflow: clip;
 }
 
-/* 進捗率の出せないバー。柄は注意帯と同一で、地の暗さだけが違う */
+/* 進捗率の出せないバー。柄は注意帯と同一で、色だけを静かにする */
 .bar {
   position: relative;
   width: 100%;
@@ -74,7 +74,7 @@
 }
 
 .bar .track {
-  color: #141414;
+  color: #c4c4c4;
 }
 
 /* 送る距離は横方向の1周期ちょうど。終端の絵が始端と一致するので継ぎ目が出ない */
@@ -88,7 +88,7 @@
 }
 
 .caption {
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 14px;
   letter-spacing: 0;
   color: #141414;

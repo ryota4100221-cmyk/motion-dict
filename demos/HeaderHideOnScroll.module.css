@@ -56,15 +56,18 @@
 .card {
   border-radius: 18px;
   background: #fff center / cover;
-  padding: 18px 22px;
+  padding: 16px;
   display: flex;
   align-items: flex-end;
 }
 
 .cardLabel {
   font-family: var(--font-sans), sans-serif;
-  font-size: min(26px, 4.4vw);
-  font-weight: 600;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #fff;
+  font-size: min(21px, 3.6vw);
+  font-weight: 500;
   line-height: 1.2;
   color: #141414;
 }

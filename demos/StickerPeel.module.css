@@ -47,7 +47,7 @@
   position: absolute;
   inset: 0;
   /* clip した flap の外側で影を落とす(同じ要素に付けると影まで切られる) */
-  filter: drop-shadow(0 5px 5px rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 5px 6px rgba(0, 0, 0, 0.18));
   pointer-events: none;
 }
 

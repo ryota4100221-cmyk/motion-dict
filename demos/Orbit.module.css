@@ -24,6 +24,7 @@
   --ob-mix: 1;
   --ob-unit: 2.8px;
   position: relative;
+  isolation: isolate;
   width: 280px;
   height: 168px;
 }
@@ -32,11 +33,11 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 20px;
-  height: 20px;
-  margin: -10px 0 0 -10px;
+  width: 28px;
+  height: 28px;
+  margin: -14px 0 0 -14px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--ai);
 }
 
 /* 1点ぶんの原点。子の guide と dot はここを中心に置く */
@@ -53,11 +54,12 @@
 /* 軌道面の目安。楕円を --ob-start だけ回した形が dot の通り道と一致する */
 .guide {
   position: absolute;
+  z-index: -1;
   left: 0;
   top: 0;
   width: calc(2 * var(--ob-r));
   height: calc(2 * var(--ob-r) * var(--ob-t));
-  border: 1px dashed rgba(20, 20, 20, 0.42);
+  border: 1px solid #cfcfcf;
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(var(--ob-start));
 }
@@ -80,7 +82,7 @@
   width: var(--ob-size);
   height: var(--ob-size);
   border-radius: 50%;
-  background: var(--ai);
+  background: #141414;
   /* 楕円上の点を軌道面の傾き --ob-start だけ回転させる(top/left は動かさない) */
   translate:
     calc(var(--ob-dx) * cos(var(--ob-start)) - var(--ob-dy) * sin(var(--ob-start)))
@@ -126,7 +128,7 @@
 @media (hover: hover) {
   .button:hover {
     --ob-mix: 1;
-    border-color: var(--ai);
+    border-color: #141414;
     transition-duration: 0.5s, 0.3s;
   }
 }
@@ -134,7 +136,7 @@
 .button:focus-visible,
 .on {
   --ob-mix: 1;
-  border-color: var(--ai);
+  border-color: #141414;
   transition-duration: 0.5s, 0.3s;
 }
 
@@ -145,7 +147,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(20, 20, 20, 0.08);
+  background: var(--stage);
 }
 
 .label {

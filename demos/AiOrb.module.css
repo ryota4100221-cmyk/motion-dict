@@ -35,11 +35,11 @@
     var(--ai-pale) 18%,
     transparent 38%,
     var(--ai) 55%,
-    rgba(20, 20, 20, 0.85) 72%,
+    #fff 72%,
     transparent 88%,
     var(--ai) 100%
   );
-  opacity: 0.5;
+  opacity: 0.75;
   filter: blur(14px);
   transition:
     opacity var(--fade),
@@ -50,7 +50,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(100% 100% at 30% 20%, #f7f7f7 0%, var(--code-fg) 60%, #cecece 100%);
+  background: radial-gradient(100% 100% at 30% 20%, #fff 0%, #f4f4f4 55%, #d6d6d6 100%);
   box-shadow:
     inset 0 -4px 8px rgba(10, 10, 10, 0.08),
     inset 0 4px 12px rgba(255, 255, 255, 0.8);
@@ -69,7 +69,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #fff;
+  background: #141414;
   transition:
     width 0.4s cubic-bezier(0.4, 0, 0.2, 1),
     height 0.4s cubic-bezier(0.4, 0, 0.2, 1),
@@ -95,7 +95,7 @@
 
 /* --- thinking: 光が締まり、3点が波打つ --- */
 .orb[data-state="thinking"] .halo {
-  opacity: 0.75;
+  opacity: 0.9;
   filter: blur(10px);
   animation: breathe-think 1.5s ease-in-out infinite;
 }
@@ -114,7 +114,7 @@
 
 /* --- speaking: 一番濃く速く、3点が不揃いな音量バーになる --- */
 .orb[data-state="speaking"] .halo {
-  opacity: 0.85;
+  opacity: 1;
   filter: blur(8px);
   animation: breathe-talk 0.5s ease-in-out infinite alternate;
 }
@@ -168,8 +168,8 @@
 }
 
 .button[aria-pressed="true"] {
-  color: #0a0a0a;
-  background: var(--ai);
+  color: #fff;
+  background: #141414;
 }
 
 .button:focus-visible {

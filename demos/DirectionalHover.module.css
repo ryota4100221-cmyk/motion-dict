@@ -24,20 +24,12 @@
   position: absolute;
   inset: 0;
   z-index: 1;
-  background-color: var(--ai);
+  background-color: #141414;
   background-size: cover;
   background-position: center;
   transform: translate(0%, 101%);
   will-change: transform;
   pointer-events: none;
-}
-
-/* 写真の上でも白い字が読めるよう、薄い影を1枚はさむ */
-.fill::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: rgba(10, 10, 10, 0.32);
 }
 
 /* テキストは塗りより上 */
@@ -46,9 +38,13 @@
   z-index: 2;
   font-family: var(--font-sans), sans-serif;
   font-size: 24px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  color: #222;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: #141414;
+  /* 白い札。白い面の上では見えず、写真が入ると札になって字が読める */
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #fff;
   pointer-events: none;
 }
 

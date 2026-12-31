@@ -44,6 +44,7 @@
   background: #fff;
   overflow: hidden;
   will-change: transform, width, height;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
 }
 
 /* 中身は全部パネル内に置いて実寸を測る。表示中の1つだけを見せる */

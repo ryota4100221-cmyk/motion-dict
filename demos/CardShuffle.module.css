@@ -61,7 +61,7 @@
 }
 
 .button:hover {
-  background: var(--ai);
+  background: #333;
 }
 
 @media (prefers-reduced-motion: reduce) {

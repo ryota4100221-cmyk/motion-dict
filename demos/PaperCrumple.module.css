@@ -124,8 +124,8 @@
   padding: 7px 18px;
   border: 0;
   border-radius: 999px;
-  background: #fff;
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   font-family: var(--font-sans), sans-serif;
   font-size: 13px;
   font-weight: 500;
@@ -134,7 +134,7 @@
 }
 
 .discard:hover {
-  background: #d4d4d4;
+  background: #333;
 }
 
 @media (max-width: 600px) {

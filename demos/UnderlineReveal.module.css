@@ -15,7 +15,7 @@
   right: 0;
   bottom: 0;
   height: 0.278vw;
-  background: #fff;
+  background: #141414;
   transform: scaleX(0);
   transition-property: transform;
   transition-timing-function: ease-out;

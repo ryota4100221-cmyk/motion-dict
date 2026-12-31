@@ -45,20 +45,20 @@
 }
 
 .ok {
-  color: #0a0a0a;
+  color: #141414;
   background: var(--ai);
 }
 
 /* 比較用は主役より落として、目が正解側へ行くようにする */
 .ng {
   color: #141414;
-  background: #d0d0d0;
+  background: #fff;
 }
 
 .ground {
   width: 150px;
   height: 2px;
-  background: rgba(20, 20, 20, 0.6);
+  background: #cfcfcf;
 }
 
 .label {

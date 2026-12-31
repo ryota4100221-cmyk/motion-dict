@@ -17,7 +17,7 @@ const LOGOS: { name: string; node: ReactNode }[] = [
     node: (
       <svg width="138" height="28" viewBox="0 0 138 28" aria-hidden>
         <path d="M14 7C10 4 6 4 2 5v17c4-1 8-1 12 2 4-3 8-3 12-2V5c-4-1-8-1-12 2z" fill="currentColor" />
-        <text x="36" y="21" fill="currentColor" fontSize="20" fontWeight="800" fontFamily="var(--font-sans), sans-serif">
+        <text x="36" y="21" fill="currentColor" fontSize="20" fontWeight="600" fontFamily="var(--font-sans), sans-serif">
           まちの書店
         </text>
       </svg>
@@ -30,7 +30,7 @@ const LOGOS: { name: string; node: ReactNode }[] = [
         {[0, 72, 144, 216, 288].map((a) => (
           <circle key={a} cx="14" cy="7" r="5.4" fill="currentColor" transform={`rotate(${a} 14 14)`} />
         ))}
-        <text x="34" y="21" fill="currentColor" fontSize="20" fontWeight="800" fontFamily="var(--font-sans), sans-serif">
+        <text x="34" y="21" fill="currentColor" fontSize="20" fontWeight="600" fontFamily="var(--font-sans), sans-serif">
           花屋
         </text>
       </svg>
@@ -41,7 +41,7 @@ const LOGOS: { name: string; node: ReactNode }[] = [
     node: (
       <svg width="114" height="28" viewBox="0 0 114 28" aria-hidden>
         <path d="M3 13a7 7 0 0 1 7-8h8a7 7 0 0 1 7 8v10H3z" fill="currentColor" />
-        <text x="33" y="21" fill="currentColor" fontSize="20" fontWeight="800" fontFamily="var(--font-sans), sans-serif">
+        <text x="33" y="21" fill="currentColor" fontSize="20" fontWeight="600" fontFamily="var(--font-sans), sans-serif">
           朝のパン
         </text>
       </svg>
@@ -52,7 +52,7 @@ const LOGOS: { name: string; node: ReactNode }[] = [
     node: (
       <svg width="94" height="28" viewBox="0 0 94 28" aria-hidden>
         <polygon points="2 24 12 5 18 16 21 11 28 24" fill="currentColor" />
-        <text x="34" y="21" fill="currentColor" fontSize="20" fontWeight="800" fontFamily="var(--font-sans), sans-serif">
+        <text x="34" y="21" fill="currentColor" fontSize="20" fontWeight="600" fontFamily="var(--font-sans), sans-serif">
           山の宿
         </text>
       </svg>
@@ -64,7 +64,7 @@ const LOGOS: { name: string; node: ReactNode }[] = [
       <svg width="122" height="28" viewBox="0 0 122 28" aria-hidden>
         <circle cx="9" cy="14" r="7" fill="none" stroke="currentColor" strokeWidth="3" />
         <circle cx="26" cy="14" r="7" fill="none" stroke="currentColor" strokeWidth="3" />
-        <text x="42" y="21" fill="currentColor" fontSize="20" fontWeight="800" fontFamily="var(--font-sans), sans-serif">
+        <text x="42" y="21" fill="currentColor" fontSize="20" fontWeight="600" fontFamily="var(--font-sans), sans-serif">
           めがね店
         </text>
       </svg>

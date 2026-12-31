@@ -23,8 +23,8 @@
   height: 26px;
   margin: 0 -3%;
   border-radius: 13px;
-  background: linear-gradient(180deg, #8a8a8a 0%, #d0d0d0 48%, #fff 100%);
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(180deg, #3a3a3a 0%, #141414 100%);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
 }
 
 /* 筒の帯=ライムの印 */
@@ -52,7 +52,7 @@
   width: 28px;
   height: 28px;
   border-radius: 6px 14px 14px 6px;
-  background: linear-gradient(180deg, #a0a0a0 0%, #3c3c3c 100%);
+  background: linear-gradient(180deg, #8a8a8a 0%, #666 100%);
 }
 
 .capOff {
@@ -141,8 +141,8 @@
   width: 102%;
   border-radius: 999px;
   transform: translateY(-50%);
-  background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 52%, #a8a8a8 100%);
-  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.4);
+  background: linear-gradient(180deg, #fff 0%, #f2f2f2 55%, #d6d6d6 100%);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
 }
 
 .btn {
@@ -167,5 +167,5 @@
 }
 
 .btn:hover {
-  background: var(--ai);
+  background: #333;
 }

@@ -36,7 +36,7 @@ export default function ScrollSnap({ params }: { params: ParamValues }) {
             className={styles.section}
             style={{
               scrollSnapAlign: align,
-              backgroundImage: `linear-gradient(0deg, rgba(10, 10, 10, 0.72), rgba(10, 10, 10, 0) 55%), url("/motion-dict/demo/${s.photo}.jpg")`,
+              backgroundImage: `linear-gradient(0deg, rgba(10, 10, 10, 0.55), rgba(10, 10, 10, 0) 45%), url("/motion-dict/demo/${s.photo}.jpg")`,
             }}
             key={s.label}
           >

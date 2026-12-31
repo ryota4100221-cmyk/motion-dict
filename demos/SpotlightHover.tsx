@@ -85,7 +85,7 @@ export default function SpotlightHover({ params }: { params: ParamValues }) {
   }, []);
 
   return (
-    <DemoStage stageRef={stageRef} hint="PC: ステージ内を動かす / スマホ: ドラッグ">
+    <DemoStage stageRef={stageRef} className={styles.stage} hint="PC: ステージ内を動かす / スマホ: ドラッグ">
       <div className={styles.content}>
         <span className={styles.big}>夜の水族館</span>
         <span className={styles.small}>金曜は21時まで開館</span>

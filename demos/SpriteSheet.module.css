@@ -64,7 +64,7 @@
   right: 8%;
   bottom: 8%;
   height: 2px;
-  background: rgba(20, 20, 20, 0.4);
+  background: #cfcfcf;
 }
 
 .ball {
@@ -90,7 +90,7 @@
 }
 
 .sheetCel + .sheetCel {
-  border-left: 2px solid var(--sumi);
+  border-left: 2px solid #e2e2e2;
 }
 
 .sheetCel .ball {

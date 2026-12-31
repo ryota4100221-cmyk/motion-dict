@@ -13,7 +13,7 @@
   left: 16px;
   right: 16px;
   top: 155px;
-  border-top: 2px solid rgba(20, 20, 20, 0.55);
+  border-top: 2px solid #c4c4c4;
 }
 
 .hole {
@@ -29,8 +29,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: #050505;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+  background: #141414;
 }
 
 /* 顔の箱の下端＝穴の中心線。顔はこの箱の外(下)へは描かれない */
@@ -60,18 +59,18 @@
 
 .skull,
 .ear {
-  fill: #141414;
-  stroke: #0a0a0a;
+  fill: #fff;
+  stroke: #141414;
   stroke-width: 2;
 }
 
 .eye {
-  fill: #0a0a0a;
+  fill: #141414;
 }
 
 .mouth {
   fill: none;
-  stroke: #0a0a0a;
+  stroke: #141414;
   stroke-width: 3;
   stroke-linecap: round;
 }
@@ -92,14 +91,14 @@
 }
 
 .paw ellipse {
-  fill: #141414;
-  stroke: #0a0a0a;
+  fill: #fff;
+  stroke: #141414;
   stroke-width: 2;
 }
 
 .paw path {
   fill: none;
-  stroke: #0a0a0a;
+  stroke: #141414;
   stroke-width: 1.6;
   stroke-linecap: round;
 }

@@ -31,9 +31,9 @@ export default function GradientShine({ params }: { params: ParamValues }) {
     ? // reduced-motion時はアニメーションを止め、静的な文字として表示
       { backgroundImage: "none", animation: "none", color: "var(--code-fg)" }
     : {
-        backgroundImage: `linear-gradient(110deg, var(--sumi-soft) ${
+        backgroundImage: `linear-gradient(110deg, var(--sumi) ${
           50 - band / 2
-        }%, var(--ai) 50%, var(--sumi-soft) ${50 + band / 2}%)`,
+        }%, var(--ai) 50%, var(--sumi) ${50 + band / 2}%)`,
         animationDuration: `${params.period}s`,
       };
 

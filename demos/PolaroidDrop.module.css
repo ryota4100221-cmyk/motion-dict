@@ -42,7 +42,7 @@
   margin: 0;
   padding: 5% 5% 14%;
   background: #fff;
-  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(36, 36, 36, 0.06);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   touch-action: manipulation;
@@ -51,7 +51,7 @@
 /* 持ち上げたら着地角度を打ち消してまっすぐにし、影を深くする */
 .lifted {
   transform: rotate(calc(var(--pd-r, 0deg) * -1)) scale(1.07);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(36, 36, 36, 0.06);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.16);
 }
 
 .photo {

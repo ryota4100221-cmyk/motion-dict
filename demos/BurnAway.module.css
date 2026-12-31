@@ -1,10 +1,11 @@
-/* 紙面を置く机。燃え尽きた後に残る一行もここに置く */
+/* 紙面を置く机。残り火の光が主役なので、ここだけ暗くする。燃え尽きた後に残る一行もここに置く */
 .desk {
   position: absolute;
   inset: 0;
   display: grid;
   place-items: center;
   padding-bottom: 76px;
+  background: #141414;
 }
 
 /* 燃え尽きた後、紙面のあった場所に残る記録 */
@@ -13,7 +14,7 @@
   font-family: var(--font-sans), sans-serif;
   font-size: 22px;
   font-weight: 500;
-  color: #555;
+  color: #fff;
   user-select: none;
   opacity: 0;
   transition: opacity 0.4s ease-out;

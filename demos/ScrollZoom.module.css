@@ -24,7 +24,7 @@
   font-size: clamp(28px, 6.4vw, 46px);
   font-weight: 600;
   line-height: 1.35;
-  color: #fff;
+  color: #141414;
 }
 
 /* 画像フレーム。overflow: clip ではみ出しを描画だけ断つ(hiddenと違いstickyを殺さない) */

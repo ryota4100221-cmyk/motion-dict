@@ -4,7 +4,7 @@
   font-weight: 600;
   line-height: 1.4;
   letter-spacing: 0.05em;
-  color: #222;
+  color: #141414;
   white-space: nowrap;
   cursor: default;
   user-select: none;
@@ -16,6 +16,12 @@
   display: inline-block;
   overflow: hidden;
   height: 1.4em;
+  /* 入れ替わる言葉だけを白い札に載せる(幅はJSの指定＋左右の余白) */
+  box-sizing: content-box;
+  padding: 0 0.28em;
+  margin-right: 0.12em;
+  border-radius: 0.36em;
+  background: #fff;
   vertical-align: bottom;
   transition: width var(--d, 0.5s) cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -35,7 +41,7 @@
 .out {
   position: absolute;
   top: 0;
-  left: 0;
+  left: 0.28em;
   animation: leave var(--d, 0.5s) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 

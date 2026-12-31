@@ -32,7 +32,7 @@
 }
 
 .tile {
-  background: var(--sumi);
+  background: var(--stage);
   will-change: opacity;
 }
 

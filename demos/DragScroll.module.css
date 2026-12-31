@@ -37,6 +37,15 @@
   display: flex;
   align-items: flex-end;
   padding: 18px 20px;
+  overflow: hidden;
+}
+
+/* 写真の上の字を読ませる、下側だけの薄い影 */
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 60% 0 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
 }
 
 
@@ -46,5 +55,6 @@
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
-  color: #141414;
+  position: relative;
+  color: #fff;
 }

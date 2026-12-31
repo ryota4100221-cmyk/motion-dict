@@ -5,13 +5,24 @@
   margin-bottom: 58px;
   border-radius: 16px;
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: flex-start;
   overflow: hidden;
-  background: #1c1c1c url("/motion-dict/demo/photo-06.jpg") center / cover;
+  padding: 0 0 14px 28px;
+}
+
+/* 1px 内側に敷く（幕が閉じている間、角に写真の縁がにじまないように） */
+.frame::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border-radius: 15px;
+  background: linear-gradient(transparent 45%, rgba(0, 0, 0, 0.55)),
+    #1c1c1c url("/motion-dict/demo/photo-06.jpg") center / cover;
 }
 
 .content {
+  position: relative;
   font-family: var(--font-mono), monospace;
   font-size: 52px;
   letter-spacing: 0;
@@ -19,12 +30,11 @@
   user-select: none;
   font-weight: 600;
   line-height: 1.3;
-  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
 }
 
 .curtain {
   position: absolute;
-  inset: 0;
+  inset: -1px;
   background: var(--paper);
   will-change: transform;
 }
@@ -56,8 +66,8 @@
   font-family: var(--font-mono), monospace;
   font-size: 15px;
   letter-spacing: 0;
-  color: #fff;
-  background: #2a2a2a;
+  color: #141414;
+  background: #fff;
   border: 0;
   border-radius: 999px;
   padding: 9px 22px;
@@ -69,10 +79,10 @@
 }
 
 .playBtn:hover:not(:disabled) {
-  background: #3a3a3a;
+  background: #dcdcdc;
 }
 
 .playBtn:disabled {
-  opacity: 0.6;
+  opacity: 0.5;
   cursor: default;
 }

@@ -18,7 +18,7 @@
 .window {
   position: relative;
   background: #fff;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
   border-radius: 14px;
 }
 
@@ -33,7 +33,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(20, 20, 20, 0.35);
+  background: #d0d0d0;
 }
 
 /* 見える窓。固定の16:10で、はみ出したページを切り落とす */
@@ -89,8 +89,7 @@
   position: absolute;
   left: 4.5cqi;
   bottom: 4cqi;
-  color: #222;
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+  color: #141414;
   font-size: 9cqi;
   font-weight: 600;
   line-height: 1.2;
@@ -128,7 +127,7 @@
 }
 .plates figcaption {
   margin-top: 1.4cqi;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 3.7cqi;
   letter-spacing: 0;
   color: var(--sumi);
@@ -166,7 +165,7 @@
   padding: 5cqi 4.5cqi 6cqi;
   background: #fff;
   color: #141414;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 5cqi;
   letter-spacing: 0;
   font-weight: 600;
@@ -179,7 +178,7 @@
   bottom: 4px;
   right: -20px;
   width: 8px;
-  background: rgba(20, 20, 20, 0.22);
+  background: #dcdcdc;
   border-radius: 4px;
 }
 .thumb {

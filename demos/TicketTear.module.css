@@ -39,7 +39,7 @@
   position: absolute;
   inset: 0;
   display: block;
-  filter: drop-shadow(0 calc(8 * var(--u)) calc(6 * var(--u)) rgba(0, 0, 0, 0.45));
+  filter: drop-shadow(0 calc(8 * var(--u)) calc(12 * var(--u)) rgba(0, 0, 0, 0.1));
   transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
 
@@ -73,24 +73,19 @@
   padding: calc(14 * var(--u)) calc(16 * var(--u));
   border-radius: calc(6 * var(--u)) 0 0 calc(6 * var(--u));
   background: #fff;
-  box-shadow:
-    inset 0 0 0 calc(7 * var(--u)) var(--paper),
-    inset 0 0 0 calc(8 * var(--u)) rgba(10, 10, 10, 0.7),
-    inset 0 0 0 calc(11 * var(--u)) var(--paper),
-    inset 0 0 0 calc(11.5 * var(--u)) rgba(10, 10, 10, 0.4);
   mask:
     radial-gradient(circle var(--n) at 100% 0, #0000 97%, #000) top / 100% 51% no-repeat,
     radial-gradient(circle var(--n) at 100% 100%, #0000 97%, #000) bottom / 100% 51% no-repeat;
 }
 
-/* 半券。左端にミシン目の点線 */
+/* 半券。左端にミシン目の点線。切れて落ちる所なのでライム */
 .stub {
   flex: 0 0 auto;
   flex-direction: row;
   gap: calc(6 * var(--u));
   width: 23%;
   border-radius: 0 calc(6 * var(--u)) calc(6 * var(--u)) 0;
-  background-color: #d3d3d3;
+  background-color: var(--ai);
   background-image: radial-gradient(circle, rgba(10, 10, 10, 0.45) 38%, transparent 42%);
   background-size: calc(6 * var(--u)) calc(9 * var(--u));
   background-position: 0 center;
@@ -115,18 +110,6 @@
   line-height: 1.2;
 }
 
-/* ライムは印だけ:見出しの下の細い線 */
-.title::after {
-  content: "";
-  position: absolute;
-  left: 8%;
-  right: 8%;
-  bottom: calc(-4 * var(--u));
-  height: calc(3 * var(--u));
-  border-radius: 2px;
-  background: var(--ai);
-}
-
 .admit {
   writing-mode: vertical-rl;
   font-size: calc(20 * var(--u));
@@ -144,8 +127,8 @@
   height: calc(14 * var(--u));
   margin-left: calc(-7 * var(--u));
   border-radius: 50%;
-  background: #151515;
-  box-shadow: inset 0 calc(2 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.6);
+  background: var(--stage);
+  box-shadow: inset 0 calc(2 * var(--u)) calc(2 * var(--u)) rgba(0, 0, 0, 0.18);
   transform: scale(0);
 }
 
@@ -157,7 +140,7 @@
   width: calc(14 * var(--u));
   height: calc(14 * var(--u));
   border-radius: 50%;
-  background: #d3d3d3;
+  background: var(--ai);
   opacity: 0;
 }
 

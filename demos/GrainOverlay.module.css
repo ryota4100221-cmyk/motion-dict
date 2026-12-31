@@ -11,7 +11,7 @@
   aspect-ratio: 16 / 9;
   border-radius: 16px;
   overflow: clip;
-  background: #1c1c1c url("/motion-dict/demo/photo-15.jpg") center / cover;
+  background: #fff url("/motion-dict/demo/photo-15.jpg") center / cover;
 }
 
 .loupe {
@@ -39,14 +39,14 @@
 
 .caption {
   margin-top: 0;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 22px;
   letter-spacing: 0;
-  color: var(--sumi);
+  color: #141414;
   position: absolute;
   left: 20px;
   bottom: 18px;
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.4;
   padding: 6px 20px;
   border-radius: 999px;

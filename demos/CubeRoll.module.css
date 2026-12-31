@@ -37,7 +37,7 @@
 .back {
   width: var(--w);
   height: var(--h);
-  background: var(--ai);
+  background: #141414;
 }
 
 .front {
@@ -45,13 +45,13 @@
 }
 
 .back {
-  background: #fff;
+  background: var(--ai);
   transform: translate(-50%, -50%) rotateY(180deg) translateZ(calc(var(--d) / 2));
 }
 
 /* 側面は回転中しか見えない「断面」。文字は置かず色だけで厚みを示す */
 .side {
-  background: #5f7d1a;
+  background: #3a3a3a;
 }
 
 .top,
@@ -85,8 +85,12 @@
 .label {
   font-family: var(--font-mono), monospace;
   font-size: 21px;
-  font-weight: 600;
-  color: var(--sumi);
+  font-weight: 500;
+  color: #fff;
   user-select: none;
   white-space: nowrap;
+}
+
+.back .label {
+  color: #141414;
 }

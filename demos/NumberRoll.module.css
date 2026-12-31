@@ -3,7 +3,7 @@
   align-items: flex-end;
   gap: 0.06em;
   font-family: var(--font-mono), monospace;
-  font-size: clamp(40px, 12vw, 88px);
+  font-size: clamp(40px, 12vw, 84px);
   color: #141414;
   /* 回転中に桁幅がガタつかないよう数字を等幅で描画する */
   font-variant-numeric: tabular-nums;
@@ -17,6 +17,9 @@
   display: block;
   overflow: hidden;
   height: 1em;
+  padding: 0 0.09em;
+  border-radius: 0.16em;
+  background: #fff;
 }
 
 /* 0〜9×2周の縦リスト。translateYで目標の数字まで回す */
@@ -42,7 +45,7 @@
 .wrap {
   display: grid;
   justify-items: center;
-  gap: 14px;
+  gap: 16px;
 }
 
 .label {

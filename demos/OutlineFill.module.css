@@ -13,8 +13,10 @@
 
 /* 下層: 縁取りだけの文字 */
 .stroke {
-  color: transparent;
-  -webkit-text-stroke: 1.4px #ffffff;
+  /* 線の内側を舞台の色で塗り、画の重なりの線を消す */
+  color: var(--stage);
+  -webkit-text-stroke: 2.2px #141414;
+  paint-order: stroke fill;
 }
 
 /* 上層: 塗りの文字。clip-pathで面積を動かす */
@@ -22,7 +24,8 @@
   position: absolute;
   inset: 0;
   color: #141414;
-  -webkit-text-stroke: 1.4px var(--ai);
+  -webkit-text-stroke: 2.2px #141414;
+  paint-order: stroke fill;
   transition-property: clip-path;
   transition-timing-function: ease;
   will-change: clip-path;

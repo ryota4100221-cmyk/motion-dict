@@ -50,7 +50,7 @@
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  border: 3px solid #3a3a3a;
+  border: 3px solid #dcdcdc;
   background: #fff;
   font-family: var(--font-mono), monospace;
   font-size: 18px;
@@ -92,13 +92,13 @@
 
 .ctrl {
   padding: 11px 28px;
-  background: #ffffff;
+  background: #141414;
   border: 0;
   border-radius: 999px;
   font-family: var(--font-sans), sans-serif;
   font-size: 14px;
   letter-spacing: 0;
-  color: var(--sumi);
+  color: #fff;
   cursor: pointer;
   transition: background-color 0.2s, opacity 0.2s;
   font-weight: 500;
@@ -111,8 +111,11 @@
 }
 
 .ctrl:hover:not(:disabled) {
-  color: var(--sumi);
-  background: var(--ai);
+  background: #333;
+}
+
+.ctrl:first-child:hover:not(:disabled) {
+  background: #e2e2e2;
 }
 
 .ctrl:disabled {

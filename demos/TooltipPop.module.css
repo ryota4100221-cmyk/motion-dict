@@ -4,7 +4,7 @@
   font-size: clamp(32px, 9vw, 64px);
   font-weight: 600;
   line-height: 1.2;
-  color: #222;
+  color: #141414;
   padding-bottom: 6px;
   border-bottom: 3px dashed rgba(20, 20, 20, 0.5);
   cursor: default;
@@ -23,7 +23,7 @@
   border-radius: 999px;
   font-size: 20px;
   font-weight: 500;
-  color: #0a0a0a;
+  color: #141414;
   pointer-events: none;
   will-change: transform, opacity;
 }

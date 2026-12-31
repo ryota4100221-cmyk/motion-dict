@@ -7,13 +7,13 @@
 }
 
 .node {
-  fill: #2a2a2a;
+  fill: #fff;
   stroke: none;
 }
 
 .label {
   fill: #141414;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 12.5px;
   letter-spacing: 0.02em;
   font-weight: 500;
@@ -22,18 +22,24 @@
 /* 経路そのもの。動かさず、破線の下敷きとして常に見えている */
 .base {
   fill: none;
-  stroke: rgba(20, 20, 20, 0.3);
+  stroke: #d0d0d0;
   stroke-width: 1.4;
 }
 
 /* 流れる破線。JSが stroke-dashoffset だけを毎フレーム書き換える */
 .march {
   fill: none;
-  stroke: var(--ai);
-  stroke-width: 2.4;
+  stroke: #141414;
+  stroke-width: 2;
   /* roundにすると線分が両端に伸びてgapが潰れ、流れが読めなくなる */
   stroke-linecap: butt;
   will-change: stroke-dashoffset;
+}
+
+/* 選択の枠だけライム */
+rect.march {
+  stroke: var(--ai);
+  stroke-width: 3.4;
 }
 
 .arrow {
@@ -45,7 +51,7 @@
   bottom: 14px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 9.5px;
   letter-spacing: 0.02em;
   color: #fff;
@@ -61,5 +67,5 @@
 }
 
 .playBtn:hover {
-  border-color: rgba(20, 20, 20, 0.7);
+  background: #333;
 }

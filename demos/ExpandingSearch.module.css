@@ -64,8 +64,8 @@
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: #ffffff;
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -73,7 +73,7 @@
 }
 
 .toggle:hover {
-  background: var(--ai);
+  background: #333;
 }
 
 .toggle svg,
@@ -107,8 +107,8 @@
   width: calc(100% - 10px);
   padding: 0 10px 0 22px;
   border-radius: 999px;
-  background: #ffffff;
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   overflow: hidden;
   animation: expand var(--dur) ease-out both;
 }
@@ -142,12 +142,12 @@
   font-family: var(--font-mono), monospace;
   font-size: 19px;
   letter-spacing: 0;
-  color: var(--sumi);
+  color: #fff;
   font-weight: 500;
 }
 
 .input::placeholder {
-  color: rgba(10, 10, 10, 0.55);
+  color: rgba(255, 255, 255, 0.6);
 }
 
 .input::-webkit-search-cancel-button {
@@ -163,8 +163,8 @@
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(10, 10, 10, 0.08);
-  color: var(--sumi);
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   touch-action: manipulation;
@@ -178,6 +178,10 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+.close:focus-visible {
+  outline-color: #fff;
 }
 
 @keyframes expand {

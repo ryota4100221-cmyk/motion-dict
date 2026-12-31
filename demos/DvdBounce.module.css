@@ -22,7 +22,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #141414;
+  color: var(--ai);
   /* 反射ごとのhue-rotateとtranslateはJSが直接書き込む */
   will-change: transform, filter;
   container-type: inline-size;
@@ -50,9 +50,9 @@
   background: currentColor;
 }
 
-/* 塗りの上の字。色は地の黒で抜く */
+/* 塗りの上の字。色は黒 */
 .word {
-  color: var(--sumi);
+  color: #141414;
 }
 
 /* コーナーヒットの祝福。倍率はJSが --pop-scale で渡す */
@@ -78,7 +78,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 11px;
   letter-spacing: 0;
-  color: rgba(20, 20, 20, 0.7);
+  color: #666;
   pointer-events: none;
   font-weight: 500;
 }

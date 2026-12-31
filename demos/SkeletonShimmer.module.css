@@ -30,7 +30,7 @@
 
 /* 骨組みブロック。グラデーション(光の帯)はJS側でinline指定する */
 .bone {
-  background-color: #383838;
+  background-color: #e6e6e6;
   border-radius: 8px;
   background-size: 200% 100%;
   background-repeat: no-repeat;
@@ -80,7 +80,7 @@
 
 .textMute {
   font-weight: 400;
-  color: #b4b4b4;
+  color: #666;
 }
 
 @keyframes reveal {

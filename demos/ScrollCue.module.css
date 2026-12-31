@@ -39,16 +39,17 @@
   border: 3px solid #141414;
   border-radius: 17px;
   will-change: transform;
+  background: #fff;
 }
 
 .wheel {
   position: absolute;
   left: 50%;
   top: 9px;
-  width: 6px;
-  height: 11px;
-  margin-left: -3px;
-  border-radius: 3px;
+  width: 8px;
+  height: 13px;
+  margin-left: -4px;
+  border-radius: 4px;
   background: var(--ai);
   transform-origin: 50% 0;
   will-change: transform, opacity;

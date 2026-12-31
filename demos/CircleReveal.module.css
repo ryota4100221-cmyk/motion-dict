@@ -30,15 +30,15 @@
   pointer-events: none;
 }
 
-/* 写真の上でも読めるよう、黒い札に載せる */
+/* 写真の上でも読めるよう、白い札に載せる */
 .label,
 .labelB {
   padding: calc(14 * var(--u)) calc(34 * var(--u));
   border-radius: 999px;
-  background: var(--sumi);
+  background: #fff;
   font-size: calc(44 * var(--u));
   font-weight: 600;
   line-height: 1.4;
-  color: #fff;
+  color: var(--sumi);
   user-select: none;
 }

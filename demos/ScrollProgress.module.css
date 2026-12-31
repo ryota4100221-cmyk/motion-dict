@@ -8,7 +8,7 @@
   top: 0;
   left: 0;
   width: 100%;
-  background: var(--ai);
+  background: #141414;
   transform: scaleX(0);
   transform-origin: left;
   will-change: transform;
@@ -22,7 +22,7 @@
   right: 1.944vw;
   padding: 0.417vw 1.389vw;
   border-radius: 999px;
-  background: #fff;
+  background: var(--ai);
   font-size: 2.083vw;
   font-weight: 600;
   line-height: 1.4;

@@ -36,7 +36,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: rgba(20, 20, 20, 0.6);
+  color: rgba(20, 20, 20, 0.3);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   /* 観察元: transition: color .15s, transform .15s */

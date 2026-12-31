@@ -18,10 +18,7 @@
   width: min(560px, 92%);
   height: 8px;
   border-radius: 4px;
-  background: #dcdcdc;
-  box-shadow:
-    inset 0 2px 3px rgba(0, 0, 0, 0.8),
-    0 1px 0 rgba(232, 232, 232, 0.28);
+  background: #141414;
   z-index: 2;
 }
 
@@ -39,7 +36,7 @@
   --z: var(--rp-teeth);
   width: 156px;
   padding: calc(var(--z) + 9px) 12px calc(var(--z) + 9px);
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0.07), transparent 10%, transparent 90%, rgba(0, 0, 0, 0.08)), #ffffff;
+  background: #fff;
   color: #0a0a0a;
   font-family: var(--font-mono), monospace;
   font-size: 13px;
@@ -151,8 +148,8 @@
   padding: 10px 20px;
   border: 0;
   border-radius: 999px;
-  background: var(--ai);
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   font-family: var(--font-sans), sans-serif;
   font-size: 14px;
   letter-spacing: 0;
@@ -169,7 +166,7 @@
 
 @media (hover: hover) {
   .again:hover {
-    background: #ffffff;
+    background: #333;
   }
 }
 

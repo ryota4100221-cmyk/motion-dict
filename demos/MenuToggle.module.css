@@ -3,12 +3,13 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px;
-  background: transparent;
+  padding: 14px 20px 10px;
+  background: #fff;
   border: none;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   flex-direction: column;
+  border-radius: 14px;
 }
 
 /* 3本線を絶対配置する基準。全体をrotateさせる回転体でもある */
@@ -27,7 +28,7 @@
   right: 0;
   top: 50%; /* 縦中央はtransformのtranslateY(-50%)で取る(太さに依存しない) */
   border-radius: 999px;
-  background: #fff;
+  background: #141414;
   will-change: transform, opacity;
 }
 

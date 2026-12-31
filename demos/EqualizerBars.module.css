@@ -21,13 +21,13 @@
   width: calc(76 * var(--u));
   height: calc(76 * var(--u));
   border-radius: 50%;
-  background: #fff;
+  background: #141414;
 }
 
 .icon svg {
-  width: calc(38 * var(--u));
-  height: calc(38 * var(--u));
-  fill: var(--sumi);
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+  fill: #fff;
 }
 
 /* バーは下端揃え。track側の高さでレイアウトが決まるので伸縮しても行が動かない */

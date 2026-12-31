@@ -23,7 +23,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 15px;
   letter-spacing: 0;
-  color: rgba(20, 20, 20, 0.7);
+  color: #666;
   font-weight: 500;
 }
 
@@ -47,7 +47,7 @@
   padding: 0;
   border: 0;
   border-radius: 12px;
-  background: #e2e2e2;
+  background: #efefef;
   color: #222;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -123,8 +123,8 @@
   left: 50%;
   padding: 5px 14px;
   border-radius: 999px;
-  background: #fff;
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   font-size: 15px;
   font-weight: 500;
   line-height: 1.4;

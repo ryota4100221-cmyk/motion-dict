@@ -86,6 +86,8 @@ export default function CustomCursor({ params }: { params: ParamValues }) {
   const dotStyle: CSSProperties = {
     width: params.size,
     height: params.size,
+    // 明るい舞台では、そのまま重ねる時だけライムにする（反転・除外は白でないと計算が合わない）
+    background: Math.round(params.blend) === 0 ? "var(--ai)" : undefined,
     mixBlendMode: BLENDS[Math.round(params.blend)] ?? "difference",
   };
 

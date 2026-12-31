@@ -52,12 +52,12 @@
 }
 
 .eye {
-  fill: #0a0a0a;
+  fill: #fff;
 }
 
 .mouth {
   fill: none;
-  stroke: #0a0a0a;
+  stroke: #fff;
   stroke-width: 2.6;
   stroke-linecap: round;
 }
@@ -74,9 +74,9 @@
   left: 24px;
   right: 24px;
   top: 209px;
-  height: 3px;
+  height: 2px;
   border-radius: 999px;
-  background: #6a6a6a;
+  background: #c4c4c4;
   pointer-events: none;
 }
 

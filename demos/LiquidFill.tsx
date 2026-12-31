@@ -93,8 +93,8 @@ export default function LiquidFill({ params }: { params: ParamValues }) {
 
   const labelStyle: CSSProperties = {
     opacity: filled ? 1 : 0,
-    // 水に沈む高さなら黒、水面より上なら白
-    color: params.progress >= 58 ? "#0a0a0a" : "#fff",
+    // 水に沈む高さなら黒、水面より上なら灰
+    color: params.progress >= 58 ? "#141414" : "#666",
     transition: instant || reduce ? "none" : `opacity ${params.duration}s ease-out`,
   };
 

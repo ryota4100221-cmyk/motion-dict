@@ -20,7 +20,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 34px;
   text-decoration: none;
-  color: rgba(20, 20, 20, 0.72);
+  color: #666;
   cursor: pointer;
   /* 動かすのは字間と、その打ち消し用のマージンだけ。色は開いていることの合図に留める */
   transition-property: letter-spacing, margin-inline-start, margin-inline-end, color;
@@ -39,11 +39,11 @@
   font-family: var(--font-mono), monospace;
   font-size: 21px;
   letter-spacing: 0;
-  color: var(--sumi);
+  color: #fff;
   padding: 9px 20px;
   user-select: none;
-  font-weight: 600;
-  background: #fff;
+  font-weight: 500;
+  background: #141414;
   border-radius: 999px;
   line-height: 1.4;
   white-space: nowrap;
@@ -54,7 +54,7 @@
   position: absolute;
   top: -40px;
   height: 128px;
-  border-left: 2px dashed rgba(165, 224, 46, 0.8);
+  border-left: 2px dashed rgba(20, 20, 20, 0.28);
   pointer-events: none;
 }
 

@@ -42,7 +42,7 @@
 }
 
 .key {
-  stroke: #0a0a0a;
+  stroke: #fff;
   stroke-width: 2;
 }
 
@@ -129,7 +129,7 @@
 }
 
 .markOn {
-  background: var(--ai);
+  background: #141414;
 }
 
 .again {
@@ -148,7 +148,7 @@
 }
 
 .again:hover {
-  background: var(--ai);
+  background: #e2e2e2;
 }
 
 /* reduced-motion: 震えを止め、鳴っているあいだ弧を灯したまま静止させる */
@@ -176,5 +176,5 @@
 }
 
 .screen {
-  fill: #0a0a0a;
+  fill: #fff;
 }

@@ -76,8 +76,8 @@
   font-size: calc(19 * var(--u));
   font-weight: 500;
   line-height: 1.4;
-  color: var(--sumi);
-  background: var(--ai);
+  color: #fff;
+  background: #141414;
   border: 0;
   border-radius: 999px;
   padding: calc(11 * var(--u)) calc(28 * var(--u));

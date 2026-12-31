@@ -29,13 +29,12 @@
   left: -12%;
   top: 50%;
   width: 124%;
-  height: 0.278vw;
+  height: 0.5vw;
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(20, 20, 20, 0.35) 22%,
-    var(--ai) 50%,
-    rgba(20, 20, 20, 0.35) 78%,
+    var(--ai) 22%,
+    var(--ai) 78%,
     transparent
   );
   transform-origin: left center;

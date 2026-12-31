@@ -10,6 +10,8 @@
   width: min(280px, 70vw);
   aspect-ratio: 16 / 9;
   border-radius: 2px;
+  /* ぼけて透けた縁に舞台の灰色が出ないよう、写真の赤を敷く */
+  background: #c4141c;
   overflow: hidden;
 }
 

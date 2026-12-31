@@ -21,9 +21,9 @@ function useReducedMotion(): boolean {
 }
 
 // 網点の素になるインクの色。基準の版と、版ズレで左右にはみ出す2色
-const INK = "#e8e8e8";
+const INK = "#141414";
 const PLATE_A = "#a5e02e"; // --ai
-const PLATE_B = "#2ea5e0";
+const PLATE_B = "#a8a8a8";
 
 // カーソルが無いときに版ズレの中心が自走する周期(ms)。
 // 触らなくても何が起きる演出なのかが分かるようにするための待機モーション

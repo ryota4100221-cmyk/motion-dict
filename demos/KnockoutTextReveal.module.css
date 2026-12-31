@@ -3,8 +3,7 @@
 }
 
 .stage [data-md-hint] {
-  color: #f4f4f4;
-  text-shadow: 0 0 6px #0a0a0a;
+  color: #141414;
 }
 
 .photo {
@@ -43,7 +42,7 @@
 }
 
 .replay:hover {
-  background: var(--ai);
+  background: #dcdcdc;
 }
 
 .replay:focus-visible {

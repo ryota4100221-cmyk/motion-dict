@@ -34,8 +34,8 @@
   padding: 3px 16px;
   border: 0;
   border-radius: 999px;
-  background: var(--ai);
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   font-family: inherit;
   font-size: 14px;
   font-weight: 500;
@@ -115,7 +115,7 @@
   border-radius: 18px;
   overflow: hidden;
   background: rgba(20, 20, 20, 0.08);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .icon img {
@@ -128,7 +128,7 @@
 }
 
 .tile[data-dragging] .icon {
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.5);
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.2);
 }
 
 .label {

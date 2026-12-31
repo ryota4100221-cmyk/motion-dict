@@ -49,8 +49,8 @@
   border-radius: 12px;
   background: var(--cover);
   background-origin: border-box;
-  border: 2px solid transparent;
-  color: #141414;
+  border: 3px solid transparent;
+  color: #fff;
   font-family: var(--font-sans), sans-serif;
   text-align: left;
 }
@@ -64,6 +64,22 @@
   font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;
+  position: relative;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+
+/* 題名は正面の1枚だけ。重なりで切れた字を並べない */
+.card[data-active="true"] .title {
+  opacity: 1;
+}
+
+.art::before {
+  content: "";
+  position: absolute;
+  inset: 50% 0 0;
+  border-radius: 0 0 9px 9px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
 }
 
 /* 中央から離れたカードに重ねる暗幕。濃さはtickが --shade で渡す */

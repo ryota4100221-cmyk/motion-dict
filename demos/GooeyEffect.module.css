@@ -1,6 +1,6 @@
 .wrap {
   position: relative;
-  width: min(350px, 92%);
+  width: min(380px, 95%);
 }
 
 .svg {
@@ -45,6 +45,6 @@
 }
 
 .hit:focus-visible {
-  outline: 1px solid var(--ai);
+  outline: 2px solid #222;
   outline-offset: -6px;
 }

@@ -24,7 +24,7 @@
 
 .front {
   background: #fff;
-  color: #0a0a0a;
+  color: #141414;
 }
 
 /* 裏(設計図)。普段は半径0の円で切り抜かれて見えない */
@@ -63,7 +63,7 @@
   display: flex;
   align-items: center;
   border-radius: 999px;
-  background: #0a0a0a;
+  background: #141414;
   color: #fff;
   font-size: min(20px, 3.6vw);
   font-weight: 500;
@@ -98,9 +98,9 @@
   top: 6px;
   right: 6px;
   padding: 4px 8px;
-  border-radius: 4px;
+  border-radius: 6px;
   background: var(--ai);
-  color: #0a0a0a;
+  color: #141414;
   font-family: var(--font-sans), sans-serif;
   font-size: 17px;
   font-weight: 500;
@@ -122,7 +122,7 @@
   left: 0;
   width: 0;
   height: 0;
-  border: 1.5px solid var(--ai);
+  border: 3px solid #141414;
   border-radius: 50%;
   pointer-events: none;
   opacity: 0;
@@ -133,7 +133,7 @@
 .crossX,
 .crossY {
   position: absolute;
-  background: rgba(165, 224, 46, 0.55);
+  background: rgba(255, 255, 255, 0.35);
 }
 
 .crossX {

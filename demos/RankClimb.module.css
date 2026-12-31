@@ -35,8 +35,8 @@
   padding: 0 16px;
   border: 0;
   border-radius: 999px;
-  background: #141414;
-  color: #fff;
+  background: #fff;
+  color: #141414;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -79,7 +79,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #6a6a6a;
+  background: #c4c4c4;
 }
 
 .name {
@@ -93,11 +93,10 @@
   text-overflow: ellipsis;
 }
 
-/* 自分の行：追い抜くときに他の行の上を通るので前面に。印(枠と点)だけライム */
+/* 自分の行：追い抜くときに他の行の上を通るので前面に。自分の行だけライム */
 .mine {
   z-index: 2;
-  background: #33431a;
-  box-shadow: inset 0 0 0 2px var(--ai);
+  background: var(--ai);
 }
 
 .mine .name {
@@ -105,7 +104,7 @@
 }
 
 .favMine {
-  background: var(--ai);
+  background: #141414;
 }
 
 .badge {
@@ -121,7 +120,8 @@
   text-align: center;
 }
 
-/* 首位に着いた瞬間だけライムに光る */
+/* 首位に着いた瞬間だけ黒に変わる */
 .badge[data-lit] {
-  background: var(--ai);
+  background: #141414;
+  color: #fff;
 }

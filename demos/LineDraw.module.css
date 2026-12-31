@@ -16,7 +16,7 @@
 }
 
 .ridgeBack {
-  stroke: rgba(20, 20, 20, 0.55);
+  stroke: #bdbdbd;
 }
 
 .ridgeFront {
@@ -32,7 +32,7 @@
   bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 14px;
   letter-spacing: 0;
   color: #141414;
@@ -48,7 +48,7 @@
 }
 
 .playBtn:hover:not(:disabled) {
-  background: #dcdcdc;
+  background: #e2e2e2;
 }
 
 .playBtn:disabled {

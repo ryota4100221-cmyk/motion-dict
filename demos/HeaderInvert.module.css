@@ -22,7 +22,7 @@
   justify-content: space-between;
   padding: 0 28px;
   --header-fg: var(--sumi);
-  --header-bg: rgba(244, 244, 244, 0.86);
+  --header-bg: rgba(255, 255, 255, 0.86);
   color: var(--header-fg);
   background: var(--header-bg);
   transition-property: color, background-color;
@@ -31,8 +31,8 @@
 
 /* 暗いセクションが判定ラインを跨いでいる間 */
 .invert {
-  --header-fg: var(--paper);
-  --header-bg: rgba(10, 10, 10, 0.86);
+  --header-fg: #fff;
+  --header-bg: rgba(20, 20, 20, 0.86);
 }
 
 /* JSの判定を使わず合成モードに任せる方式 */
@@ -75,7 +75,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  background: var(--paper);
+  background: #fff;
   color: var(--sumi);
 }
 
@@ -86,8 +86,8 @@
 }
 
 .dark {
-  background: #111114;
-  color: #222;
+  background: #141414;
+  color: #fff;
 }
 
 .sectionLabel {

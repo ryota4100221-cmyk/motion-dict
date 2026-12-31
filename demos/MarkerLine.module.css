@@ -1,7 +1,7 @@
 .sentence {
   font-family: var(--font-sans), sans-serif;
   font-size: clamp(20px, 5vw, 30px);
-  font-weight: 500;
+  font-weight: 600;
   line-height: 1.6;
   letter-spacing: 0.05em;
   color: #141414;
@@ -15,8 +15,8 @@
 .mark {
   /* var(--ai)=#a5e02e の半透明。不透明ベタ塗りにせず文字の可読性を保つ */
   background-image: linear-gradient(
-    rgba(165, 224, 46, 0.62),
-    rgba(165, 224, 46, 0.62)
+    rgba(165, 224, 46, 0.85),
+    rgba(165, 224, 46, 0.85)
   );
   background-repeat: no-repeat;
   background-position: 0 100%;
@@ -32,8 +32,8 @@
   font-family: var(--font-mono), monospace;
   font-size: 12.2px;
   letter-spacing: 0.02em;
-  color: #fff;
-  background: #141414;
+  color: #141414;
+  background: #fff;
   border: 0;
   border-radius: 999px;
   padding: 7.857px 17.14px;
@@ -45,5 +45,5 @@
 }
 
 .playBtn:hover {
-  border-color: rgba(20, 20, 20, 0.7);
+  background: #dcdcdc;
 }

@@ -24,9 +24,9 @@
   padding: 6px 16px;
   border: 0;
   border-radius: 999px;
-  background: #e2e2e2;
+  background: #efefef;
   font-family: var(--font-mono), monospace;
-  font-size: 14px;
+  font-size: 15px;
   color: #141414;
   cursor: pointer;
   font-weight: 500;
@@ -69,7 +69,7 @@
   position: relative;
   flex: 1;
   border-radius: 6px;
-  background: rgba(20, 20, 20, 0.1);
+  background: #f0f0f0;
 }
 
 .fill {
@@ -78,12 +78,11 @@
   right: 0;
   bottom: 0;
   border-radius: 6px;
-  background: var(--ai);
-  opacity: 0.72;
+  background: #141414;
 }
 
 .now {
-  opacity: 1;
+  background: var(--ai);
 }
 
 /* scaleY: 基線(下端)を固定して伸ばす。角丸は途中で縦に潰れる */

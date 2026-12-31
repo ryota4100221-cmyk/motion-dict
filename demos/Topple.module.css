@@ -27,26 +27,26 @@
   height: 134px;
   border: 0;
   background: #fff;
-  color: #0a0a0a;
+  color: #141414;
   border-radius: 4px;
 }
 
 .book:nth-child(2) {
   height: 152px;
   width: 34px;
-  background: #5a5a5a;
-  color: #141414;
+  background: #141414;
+  color: #fff;
 }
 
 .book:nth-child(3) {
   height: 122px;
   width: 42px;
-  background: #d0d0d0;
+  background: #d4d4d4;
 }
 
 .book:nth-child(4) {
   height: 144px;
-  background: #dcdcdc;
+  background: #fff;
   color: #141414;
 }
 
@@ -55,7 +55,7 @@
   width: 46px;
   height: 160px;
   background: var(--ai);
-  color: #0a0a0a;
+  color: #141414;
   transform-origin: 100% 100%;
   will-change: transform;
 }
@@ -70,8 +70,8 @@
 }
 
 .board {
-  height: 5px;
-  background: #fff;
+  height: 3px;
+  background: #141414;
   border-radius: 3px;
 }
 
@@ -83,7 +83,7 @@
   padding: 6.897px 16.55px;
   border: 0;
   background: #fff;
-  color: #0a0a0a;
+  color: #141414;
   font-size: 12px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -95,7 +95,7 @@
 }
 
 .knock:hover {
-  background: var(--ai);
+  background: #dcdcdc;
 }
 
 .knock:focus-visible {

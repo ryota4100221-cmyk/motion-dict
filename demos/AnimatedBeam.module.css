@@ -9,20 +9,15 @@
 /* 接続線そのもの。動かさず、ビームの下敷きとして常に見えている */
 .base {
   fill: none;
-  stroke: rgba(20, 20, 20, 0.4);
+  stroke: #c8c8c8;
   stroke-width: 1.5;
-}
-
-/* 発光はグループにまとめて掛ける(パスごとのfilterより安い) */
-.glow {
-  filter: drop-shadow(0 0 3px var(--ai));
 }
 
 /* 走る光。JSが dasharray / dashoffset / opacity だけを毎フレーム書き換える */
 .beam {
   fill: none;
   stroke: var(--ai);
-  stroke-width: 3.6;
+  stroke-width: 4;
   /* roundにすると長さ0の瞬間も始点に点が残る */
   stroke-linecap: butt;
   stroke-dasharray: 0 2;
@@ -31,8 +26,8 @@
 }
 
 .node {
-  fill: #2a2a2a;
-  stroke: #2a2a2a;
+  fill: #fff;
+  stroke: #fff;
   stroke-width: 1;
   cursor: pointer;
   transition:
@@ -54,29 +49,25 @@
 .name,
 .hubName {
   font-family: var(--font-sans), sans-serif;
-  font-weight: 600;
+  font-weight: 500;
   text-anchor: middle;
   dominant-baseline: central;
   pointer-events: none;
 }
 
 .name {
-  font-size: 10px;
+  font-size: 10.5px;
   fill: #141414;
-  /* 灯った丸(ライム)の上でも読めるよう、字の外側を暗く縁取る */
-  paint-order: stroke;
-  stroke: rgba(10, 10, 10, 0.75);
-  stroke-width: 2px;
 }
 
 .hubName {
-  font-size: 13px;
-  fill: #0a0a0a;
+  font-size: 14px;
+  fill: #fff;
 }
 
 /* reduced-motion: 光は走らせず、線を少し明るい静止線にする */
 .still .base {
-  stroke: rgba(20, 20, 20, 0.4);
+  stroke: #c8c8c8;
 }
 
 @media (prefers-reduced-motion: reduce) {

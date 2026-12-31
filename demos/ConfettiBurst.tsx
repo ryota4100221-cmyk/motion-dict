@@ -21,7 +21,7 @@ function useReducedMotion(): boolean {
 }
 
 // ライム基調のブランド配色。破片ごとに1色を割り当てる
-const COLORS = ["var(--ai)", "var(--ai-pale)", "#ffffff", "#bdbdbd"];
+const COLORS = ["var(--ai)", "#141414", "#ffffff", "#b5b5b5"];
 
 type Piece = { dx: number; dy: number; rot: number; color: string; delay: number };
 type Burst = { id: number; pieces: Piece[]; duration: number };

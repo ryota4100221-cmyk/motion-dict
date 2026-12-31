@@ -54,7 +54,7 @@
 .typing {
   align-self: flex-start;
   border-bottom-left-radius: 4px;
-  background: #383838;
+  background: #efefef;
   color: #141414;
 }
 
@@ -77,7 +77,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #fff;
+  background: #141414;
   animation: dot 1.15s ease-in-out infinite;
 }
 

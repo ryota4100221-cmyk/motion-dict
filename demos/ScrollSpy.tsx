@@ -66,7 +66,7 @@ export default function ScrollSpy({ params }: { params: ParamValues }) {
               data-index={i}
               key={label}
               style={{
-                backgroundImage: `linear-gradient(180deg, rgba(10,10,10,0.5), rgba(10,10,10,0) 60%), url("/motion-dict/demo/photo-${PHOTOS[i]}.jpg")`,
+                backgroundImage: `url("/motion-dict/demo/photo-${PHOTOS[i]}.jpg")`,
               }}
             >
               <span className={styles.sectionLabel}>{label}</span>

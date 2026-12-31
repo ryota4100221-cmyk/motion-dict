@@ -11,7 +11,7 @@
   height: 244px;
   overflow: hidden;
   isolation: isolate;
-  border-radius: var(--radius);
+  border-radius: 14px;
   background: #fff;
 }
 
@@ -24,7 +24,7 @@
   inset: -25%;
   pointer-events: none;
   opacity: 1;
-  background-image: radial-gradient(var(--ai) 30%, transparent 32%);
+  background-image: radial-gradient(#141414 30%, transparent 32%);
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent,

@@ -32,8 +32,8 @@
 }
 
 .flap path {
-  fill: #2a2a2a;
-  stroke: #454545;
+  fill: #e2e2e2;
+  stroke: none;
   stroke-width: 2;
 }
 
@@ -72,7 +72,7 @@
 }
 
 .wax {
-  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.14));
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -108,12 +108,12 @@
 
 .waxInner {
   fill: none;
-  stroke: rgba(10, 10, 10, 0.22);
+  stroke: rgba(255, 255, 255, 0.28);
   stroke-width: 1.5;
 }
 
 .glyph {
-  fill: rgba(10, 10, 10, 0.6);
+  fill: rgba(255, 255, 255, 0.62);
   font-size: 32px;
   font-weight: 600;
   font-family: var(--font-sans), sans-serif;
@@ -122,7 +122,7 @@
 /* ひびは進み具合どおりに描く。2本目以降は45%を過ぎてから */
 .crack {
   fill: none;
-  stroke: var(--sumi);
+  stroke: #fff;
   stroke-width: 2.6;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -150,7 +150,7 @@
 }
 
 .ringTrack {
-  stroke: #454545;
+  stroke: #cfcfcf;
 }
 
 .ringFill {
@@ -166,7 +166,7 @@
   position: absolute;
   inset: -45%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(20, 20, 20, 0.75), rgba(20, 20, 20, 0.2) 45%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(165, 224, 46, 0.85), rgba(165, 224, 46, 0.3) 45%, transparent 72%);
   opacity: 0;
   transform: scale(0.6);
   pointer-events: none;

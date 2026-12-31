@@ -10,8 +10,8 @@
 .button {
   position: relative;
   padding: 13px 32px;
-  background: var(--ai);
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   border: none;
   border-radius: 999px;
   cursor: pointer;
@@ -95,7 +95,7 @@
 .flash {
   position: absolute;
   inset: 0;
-  background: var(--ai-pale);
+  background: var(--ai);
   animation: flashFade 0.32s ease-out forwards;
   pointer-events: none;
 }

@@ -28,7 +28,7 @@ export default function PressFeedback({ params }: { params: ParamValues }) {
   const btnStyle: CSSProperties = reduce
     ? {
         // reduced-motion: transformを使わず背景の即時変化のみで押下を伝える
-        background: pressed ? "#c8c8c8" : "#fff",
+        background: pressed ? "#444" : "#141414",
         transition: "none",
       }
     : {

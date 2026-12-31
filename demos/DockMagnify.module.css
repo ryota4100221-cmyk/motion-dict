@@ -11,7 +11,7 @@
   align-items: flex-end;
   gap: 6px;
   padding: 9px 10px;
-  border-radius: 16px;
+  border-radius: 18px;
   background: #fff;
 }
 
@@ -22,10 +22,10 @@
   display: grid;
   place-items: center;
   border-radius: 10px;
-  /* 膨らんで重なったときも1枚ずつ見分けられるよう、台と同じ色で縁を取る */
-  box-shadow: 0 0 0 1.5px #242424;
+  /* 膨らんで重なったときも1枚ずつ見分けられるよう、薄い縁と影をつける */
+  box-shadow: 0 0 0 1px #e2e2e2, 0 4px 14px rgba(0, 0, 0, 0.08);
   background: #fff;
-  color: #0a0a0a;
+  color: #141414;
   /* 底辺を揃えたまま上へせり出させる */
   transform-origin: bottom center;
   /* 動かすのは transform だけ。width/height を動かすと列全体にリフローが波及する */
@@ -43,7 +43,7 @@
   stroke-linejoin: round;
 }
 
-.item:nth-child(4n + 1) {
+.item:first-child {
   background: var(--ai);
 }
 

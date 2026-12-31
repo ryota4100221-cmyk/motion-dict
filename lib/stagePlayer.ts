@@ -46,7 +46,7 @@ export function playSpec(spec: RecSpec, opts: { cursor?: boolean } = {}) {
   // 疑似カーソル（白い点）
   const dot = document.createElement("div");
   dot.style.cssText =
-    "position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.5px rgba(10,10,10,.75),0 2px 8px rgba(0,0,0,.45);pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%);opacity:0;transition:opacity .15s";
+    "position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:#141414;box-shadow:0 0 0 2px #fff,0 2px 8px rgba(0,0,0,.25);pointer-events:none;z-index:2147483647;transform:translate(-50%,-50%);opacity:0;transition:opacity .15s";
   if (opts.cursor !== false && spec.cursor !== false) document.body.appendChild(dot);
   const put = (p: Pt) => {
     dot.style.left = p[0] + "px";

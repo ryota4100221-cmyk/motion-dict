@@ -50,7 +50,7 @@
   height: 250px;
   border: 0;
   border-radius: 16px;
-  background: var(--ai);
+  background: #fff;
   padding: 26px 24px 28px;
   display: flex;
   flex-direction: column;
@@ -61,21 +61,21 @@
   font-family: var(--font-mono), monospace;
   font-size: 20px;
   letter-spacing: 0.02em;
-  color: #0a0a0a;
+  color: #666;
   font-weight: 500;
 }
 
 .track {
   height: 10px;
   border-radius: 999px;
-  background: rgba(10, 10, 10, 0.2);
+  background: #e2e2e2;
   overflow: clip;
   margin-top: auto;
 }
 
 .bar {
   height: 100%;
-  background: #fff;
+  background: var(--ai);
   transform: scaleX(0);
   transform-origin: left;
   will-change: transform;
@@ -86,7 +86,7 @@
   font-size: 40px;
   font-weight: 600;
   line-height: 1.3;
-  color: #0a0a0a;
+  color: #141414;
 }
 
 .flow {

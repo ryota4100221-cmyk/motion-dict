@@ -122,7 +122,7 @@
   bottom: 0;
   left: 50%;
   width: 1px;
-  background: rgba(10, 10, 10, 0.25);
+  background: rgba(10, 10, 10, 0.12);
   pointer-events: none;
   z-index: 10;
 }
@@ -171,6 +171,12 @@
   border-radius: 999px;
   cursor: pointer;
   touch-action: manipulation;
+}
+
+/* 脇役の「前へ」は白 */
+.btn:first-child {
+  color: #141414;
+  background: #fff;
 }
 
 .btn:disabled {

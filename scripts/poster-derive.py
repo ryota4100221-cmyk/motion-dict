@@ -24,7 +24,7 @@ os.makedirs(OUT, exist_ok=True)
 
 
 def framing(slug):
-    """一覧で絵をどこまで寄せられるか（2026-12-31）。録画から24コマを取り、3コマ以上で地（10）より明るかった所の広がりを測る（暗い灰のカード #1c1c1c も数える）。
+    """一覧で絵をどこまで寄せられるか（2026-12-31）。録画から24コマを取り、3コマ以上で地と違った所の広がりを測る（地＝四隅の明るさ。白い面 #fff も数える）。
     zoom＝中心から寄せる倍率（1〜1.4）／ink＝明るい所の割合（仲間の大きな1枚を選ぶのに使う）"""
     W, H = 240, 135
     v = os.path.join(ROOT, "videos", slug + ".mp4")
@@ -34,7 +34,9 @@ def framing(slug):
     f = f[: len(f) // (W * H) * (W * H)].reshape(-1, H, W)
     if not len(f):
         return 1.0, 0.0
-    on = (f > 20).sum(0) >= min(3, len(f))
+    # 地の明るさ＝四隅の中央値（明るい舞台 #efefef と、黒を残した見本の両方で測れる）
+    c = np.concatenate([f[:, :6, :6].ravel(), f[:, :6, -6:].ravel(), f[:, -6:, :6].ravel(), f[:, -6:, -6:].ravel()])
+    on = (np.abs(f.astype(np.int16) - int(np.median(c))) > 9).sum(0) >= min(3, len(f))
     ys, xs = np.nonzero(on)
     if not len(xs):
         return 1.0, 0.0

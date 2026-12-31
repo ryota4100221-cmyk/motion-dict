@@ -27,7 +27,7 @@
 }
 
 .face > circle {
-  fill: #141414;
+  fill: #fff;
   stroke: none;
 }
 
@@ -58,8 +58,8 @@
   width: 34px;
   height: 34px;
   border-radius: 999px;
-  background: #d0d0d0;
-  border: 5px solid var(--sumi);
+  background: #c4c4c4;
+  border: 5px solid var(--stage);
 }
 
 .dotOn {

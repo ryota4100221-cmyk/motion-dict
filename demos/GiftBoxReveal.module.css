@@ -21,12 +21,7 @@
   height: 186px;
   padding: 0;
   border: 0;
-  background: radial-gradient(
-      closest-side at 50% 62%,
-      rgba(165, 224, 46, 0.22),
-      rgba(165, 224, 46, 0)
-    ),
-    rgba(20, 20, 20, 0.04);
+  background: #f6f6f6;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
@@ -57,7 +52,7 @@
 }
 
 .lidTop {
-  fill: var(--ai-pale);
+  fill: #c2ec6b;
 }
 
 .knot {
@@ -119,8 +114,8 @@
   height: 40px;
   margin-top: 6px;
   border-radius: 999px;
-  background: var(--ai);
-  color: #0a0a0a;
+  background: #141414;
+  color: #fff;
   font-size: 16px;
   font-weight: 600;
   letter-spacing: 0;

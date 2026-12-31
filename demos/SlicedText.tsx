@@ -45,8 +45,8 @@ export default function SlicedText({ params }: { params: ParamValues }) {
       // 上下の端の帯はアセンダ・ディセンダを切らないよう箱の外まで伸ばす
       const topL = i === 0 ? -1 : top + t / 2;
       const topR = i === 0 ? -1 : top - t / 2;
-      const bottomL = i === n - 1 ? 2 : bottom + t / 2;
-      const bottomR = i === n - 1 ? 2 : bottom - t / 2;
+      const bottomL = i === n - 1 ? 2 : bottom + t / 2 + 0.008; // 下の帯へわずかに重ね、静止中に継ぎ目の線を出さない
+      const bottomR = i === n - 1 ? 2 : bottom - t / 2 + 0.008;
       const pct = (v: number) => `${(v * 100).toFixed(2)}%`;
 
       slice.style.clipPath =

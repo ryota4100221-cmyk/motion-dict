@@ -24,7 +24,7 @@
   font-weight: 600;
   line-height: 1.2;
   font-variant-numeric: tabular-nums;
-  color: #141414;
+  color: #fff;
 }
 
 /* スクロール入力だけを担う層。中身は空でtrackの高さぶんだけ動く */

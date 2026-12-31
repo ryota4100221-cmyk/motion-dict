@@ -17,7 +17,7 @@
    (デモはパラメータ反映と順序の可視化のためspan4本) */
 .side {
   position: absolute;
-  background: var(--ai);
+  background: #141414;
   transition-property: transform;
   /* 一筆書きは速度が均一なlinearが自然。ease系だと辺の継ぎ目で減速して見える */
   transition-timing-function: linear;

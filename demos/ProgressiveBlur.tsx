@@ -90,7 +90,7 @@ export default function ProgressiveBlur({ params }: { params: ParamValues }) {
   };
 
   const scrimStyle: CSSProperties = {
-    background: `linear-gradient(${dir}, transparent 0%, var(--sumi) 92%)`,
+    background: `linear-gradient(${dir}, transparent 0%, var(--stage) 92%)`,
   };
 
   return (

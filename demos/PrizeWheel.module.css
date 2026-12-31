@@ -33,19 +33,19 @@
 }
 
 .rim {
-  fill: #3a3a3a;
+  fill: #141414;
 }
 
 .seg[data-tone="a"] {
-  fill: var(--ai);
+  fill: #2b2b2b;
 }
 
 .seg[data-tone="b"] {
-  fill: #1c1c1c;
+  fill: #fff;
 }
 
 .seg[data-tone="c"] {
-  fill: rgba(20, 20, 20, 0.45);
+  fill: #cfcfcf;
 }
 
 .label {
@@ -55,17 +55,17 @@
   text-anchor: middle;
 }
 
-.label[data-tone="a"],
+.label[data-tone="b"],
 .label[data-tone="c"] {
   fill: var(--sumi);
 }
 
-.label[data-tone="b"] {
-  fill: rgba(20, 20, 20, 0.92);
+.label[data-tone="a"] {
+  fill: #fff;
 }
 
 .peg {
-  fill: #141414;
+  fill: #fff;
 }
 
 .hubOuter {
@@ -73,12 +73,12 @@
 }
 
 .hubInner {
-  fill: var(--sumi);
+  fill: #fff;
 }
 
 /* 当たり枠を2回明滅させる */
 .win {
-  fill: #141414;
+  fill: var(--ai);
   opacity: 0;
   animation: flash 0.9s ease-out both;
 }
@@ -94,7 +94,7 @@
 }
 
 .pointer path {
-  fill: #141414;
+  fill: var(--ai);
   stroke: var(--sumi);
   stroke-width: 2.5;
   stroke-linejoin: round;
@@ -122,8 +122,8 @@
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: var(--ai);
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   font: inherit;
   font-size: 20px;
   font-weight: 600;

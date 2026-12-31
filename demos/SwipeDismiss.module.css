@@ -46,7 +46,7 @@
   border-radius: 20px;
   background: #fff;
   color: #0a0a0a;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 8px 28px rgba(0, 0, 0, 0.08);
   /* 後ろの札が前へ繰り上がるときだけ効かせる。先頭は.frontで切る */
   transition: transform 0.34s ease, opacity 0.34s ease;
   transform-origin: 50% 140%;

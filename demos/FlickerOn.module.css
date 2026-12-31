@@ -2,29 +2,28 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  width: min(345px, 80%);
-  height: 180px;
-  border-radius: 18px;
-  background: #fff;
+  background: #141414;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
+  position: absolute;
+  inset: 0;
 }
 
 .board:focus-visible {
-  outline: 1px solid #222;
-  outline-offset: 4px;
+  outline: 2px solid #fff;
+  outline-offset: -6px;
 }
 
 /* ネオン管。白の芯 + 発光色の滲み + その倍の広い滲み の3枚重ねで「光っている」に見せる。
    点灯はこの要素のopacityだけで表現する(box-shadowのぼかし半径を動かすと再描画が重い) */
 .sign {
   font-family: var(--font-sans), sans-serif;
-  font-size: min(84px, 15vw);
+  font-size: min(96px, 15vw);
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
-  color: #141414;
+  color: #fff;
   opacity: 0;
   text-shadow:
     0 0 calc(var(--glow, 18px) * 0.25) #ffffff,

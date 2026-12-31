@@ -21,7 +21,7 @@ function useReducedMotion(): boolean {
 }
 
 const WORD = "山の朝".split("");
-const COVER = "#0a0a0a";
+const COVER = "#efefef"; // 舞台と同じ明るい幕
 const PAPER = "#f4f4f4";
 
 // 秒。くり抜きは線が描き終わる 0.95s 前から始める
@@ -78,9 +78,9 @@ function drawVeil(c: CanvasRenderingContext2D, w: number, h: number, t: number) 
     w / 2 + fx * half,
     h / 2 + fy * half
   );
-  g.addColorStop(0, "rgba(244, 244, 244, 1)");
-  g.addColorStop(0.4, "rgba(244, 244, 244, 0.68)");
-  g.addColorStop(1, "rgba(244, 244, 244, 0.2)");
+  g.addColorStop(0, "rgba(20, 20, 20, 0.9)");
+  g.addColorStop(0.4, "rgba(20, 20, 20, 0.6)");
+  g.addColorStop(1, "rgba(20, 20, 20, 0.2)");
   c.strokeStyle = g;
   c.lineWidth = 0.7;
 
@@ -128,7 +128,7 @@ function layout(c: CanvasRenderingContext2D, w: number, h: number, font: string)
   const narrow = w < 760;
   const low = h < 480;
   const room = w * (narrow ? 0.84 : 0.66);
-  c.font = `800 100px ${font}`;
+  c.font = `600 100px ${font}`;
   const m = c.measureText(WORD.join(""));
   const unit = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
   const wantH = h * (low ? 0.5 : narrow ? 0.24 : 0.28);
@@ -191,7 +191,7 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
     };
 
     const letters = (draw: (ch: string, x: number, y: number, i: number) => void, l: Layout) => {
-      ctx.font = `800 ${l.size}px ${font}`;
+      ctx.font = `600 ${l.size}px ${font}`;
       WORD.forEach((ch, i) => draw(ch, l.xs[i], l.y, i));
     };
 
@@ -209,40 +209,21 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
 
       ctx.clearRect(0, 0, w, h);
 
-      // 1. 暗い幕と、その上を流れる線
+      // 1. 明るい幕と、その上を流れる線
       ctx.globalAlpha = fadeIn * (1 - openP);
       ctx.fillStyle = COVER;
       ctx.fillRect(0, 0, w, h);
       if (!still) {
-        ctx.globalAlpha = fadeIn;
+        ctx.globalAlpha = fadeIn * (1 - openP);
         ctx.drawImage(veil, 0, 0, w, h);
       }
 
-      // 2. 文字の形に、幕も線もまとめてくり抜く。穴の下が写真
-      if (clearP > 0) {
-        ctx.globalCompositeOperation = "destination-out";
-        ctx.globalAlpha = clearP * 0.98;
-        ctx.fillStyle = "#000";
-        letters((ch, x, y) => ctx.fillText(ch, x, y), l);
-        ctx.globalCompositeOperation = "source-over";
-      }
-
-      // 3. 開いたあとは、同じ場所の文字を白で満たす。足元に薄い影を敷いて読めるようにする
-      if (fillP > 0) {
-        ctx.globalAlpha = fillP * 0.88;
-        ctx.fillStyle = PAPER;
-        ctx.shadowColor = "rgba(10, 10, 10, 0.55)";
-        ctx.shadowBlur = l.size * 0.14 * (canvas.width / w);
-        letters((ch, x, y) => ctx.fillText(ch, x, y), l);
-        ctx.shadowColor = "transparent";
-        ctx.shadowBlur = 0;
-      }
-
-      // 4. 輪郭線。破線の1本目を伸ばして、自分で描かれていくように見せる
+      // 2. 輪郭線。破線の1本目を伸ばして、自分で描かれていくように見せる
       if (drawP > 0) {
         ctx.globalAlpha = 0.85 * fadeIn;
-        ctx.strokeStyle = PAPER;
-        ctx.lineWidth = 1.6;
+        const ink = Math.round(20 + 224 * fillP); // 幕の上では黒、開いた写真の上では白
+        ctx.strokeStyle = `rgb(${ink}, ${ink}, ${ink})`;
+        ctx.lineWidth = 3.2; // 内側の半分は次のくり抜きで消える
         ctx.lineJoin = "round";
         const span = 1 - LETTER_STAGGER * (WORD.length - 1);
         letters((ch, x, y, i) => {
@@ -254,13 +235,33 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
         ctx.setLineDash([]);
       }
 
+      // 3. 文字の形に、幕も線もまとめてくり抜く。穴の下が写真
+      if (clearP > 0) {
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.globalAlpha = clearP * 0.98;
+        ctx.fillStyle = "#000";
+        letters((ch, x, y) => ctx.fillText(ch, x, y), l);
+        ctx.globalCompositeOperation = "source-over";
+      }
+
+      // 4. 開いたあとは、同じ場所の文字を白で満たす。足元に薄い影を敷いて読めるようにする
+      if (fillP > 0) {
+        ctx.globalAlpha = fillP * 0.88;
+        ctx.fillStyle = PAPER;
+        ctx.shadowColor = "rgba(10, 10, 10, 0.55)";
+        ctx.shadowBlur = l.size * 0.14 * (canvas.width / w);
+        letters((ch, x, y) => ctx.fillText(ch, x, y), l);
+        ctx.shadowColor = "transparent";
+        ctx.shadowBlur = 0;
+      }
+
       ctx.globalAlpha = 1;
     };
 
     resize();
     // 書体が届いたら、その字幅で並べ直す
     let alive = true;
-    document.fonts.load(`800 100px ${font}`, WORD.join("")).then(() => {
+    document.fonts.load(`600 100px ${font}`, WORD.join("")).then(() => {
       if (alive) resize();
     });
     const ro = new ResizeObserver(resize);

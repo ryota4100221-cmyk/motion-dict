@@ -1,10 +1,13 @@
 /* 行が畳まれると下が詰まる様子を見せたいので、リストは上寄せにする */
 .panel {
   position: absolute;
-  top: 16px;
+  top: 12px;
   left: 50%;
-  width: min(440px, 88%);
+  width: min(460px, 90%);
   transform: translateX(-50%);
+  padding: 12px 20px 4px;
+  border-radius: 18px;
+  background: #fff;
 }
 
 .head {
@@ -12,7 +15,7 @@
   align-items: center;
   gap: 10px;
   padding: 0 4px 10px;
-  border-bottom: 1px solid #333333;
+  border-bottom: 1px solid #e2e2e2;
 }
 
 .title {
@@ -36,8 +39,8 @@
   height: 36px;
   border: 0;
   border-radius: 50%;
-  background: var(--ai);
-  color: var(--sumi);
+  background: #141414;
+  color: #fff;
   font-size: 20px;
   line-height: 1;
   cursor: pointer;
@@ -58,8 +61,12 @@
   gap: 14px;
   padding: 8px 4px;
   overflow: hidden;
-  border-bottom: 1px solid #333333;
+  border-bottom: 1px solid #e2e2e2;
   will-change: height, opacity, transform;
+}
+
+.row:last-child {
+  border-bottom-color: transparent;
 }
 
 .row[data-leaving] {

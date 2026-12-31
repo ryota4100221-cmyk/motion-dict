@@ -13,11 +13,11 @@
 .list li {
   flex: 1;
   display: flex;
-  border-top: 1px solid rgba(20, 20, 20, 0.28);
+  border-top: 1px solid rgba(20, 20, 20, 0.12);
 }
 
 .list li:last-child {
-  border-bottom: 1px solid rgba(20, 20, 20, 0.28);
+  border-bottom: 1px solid rgba(20, 20, 20, 0.12);
 }
 
 /* 行の幅いっぱいを当たりにする＝文字の右側でも画像が消えない */

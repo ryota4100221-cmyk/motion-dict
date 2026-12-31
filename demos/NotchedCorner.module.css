@@ -19,20 +19,20 @@
   appearance: none;
   border: 0;
   margin: 0;
-  padding: 34px 32px;
+  padding: 46px 32px;
   font-family: var(--font-mono), monospace;
   font-size: 22px;
   letter-spacing: 0;
   line-height: 1;
   cursor: pointer;
-  background: #e2e2e2;
+  background: #fff;
   color: #141414;
   will-change: clip-path;
-  font-weight: 600;
+  font-weight: 500;
   white-space: nowrap;
 }
 
-/* 選択中。ステージが暗いので --line ではなくライムで塗り分ける */
+/* 選択中だけライムで塗り分ける */
 .chip.current {
   background: var(--ai);
   color: var(--sumi);

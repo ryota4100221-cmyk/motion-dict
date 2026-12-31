@@ -50,7 +50,7 @@
   overflow: hidden;
   border-radius: 1.4cqw;
   background: #fff;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
 }
 
 .sleeve img,
@@ -75,16 +75,16 @@
     conic-gradient(
       from 210deg,
       transparent 0deg,
-      rgba(20, 20, 20, 0.1) 30deg,
+      rgba(255, 255, 255, 0.1) 30deg,
       transparent 60deg,
       transparent 200deg,
-      rgba(20, 20, 20, 0.07) 225deg,
+      rgba(255, 255, 255, 0.07) 225deg,
       transparent 250deg
     ),
     repeating-radial-gradient(circle, #0d0b0c 0 1px, #2a2627 1px 2px);
   box-shadow:
     0 0 0 1px rgba(232, 232, 232, 0.16),
-    0 8px 24px rgba(0, 0, 0, 0.55);
+    0 8px 24px rgba(0, 0, 0, 0.14);
   will-change: transform;
 }
 
@@ -119,7 +119,7 @@
   width: 5%;
   height: 5%;
   border-radius: 50%;
-  background: #fff;
+  background: var(--stage);
   transform: translate(-50%, -50%);
 }
 

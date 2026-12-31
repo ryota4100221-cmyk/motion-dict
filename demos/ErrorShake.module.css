@@ -1,6 +1,6 @@
 .form {
   /* エラー色(ライムは肯定の色なので流用しない) */
-  --error: #ff5a45;
+  --error: #dc3b26;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -13,7 +13,7 @@
   align-items: center;
   gap: 8px;
   padding: 7px 7px 7px 16px;
-  background: #262626;
+  background: #fff;
   border: 2px solid transparent;
   border-radius: 14px;
   will-change: transform;
@@ -31,7 +31,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 14px;
   letter-spacing: 0.02em;
-  color: #222;
+  color: #141414;
   background: transparent;
   border: none;
   outline: none;
@@ -47,8 +47,8 @@
   font-size: 12.5px;
   letter-spacing: 0.02em;
   padding: 8.125px 13.75px;
-  background: var(--ai);
-  color: #0a0a0a;
+  background: #141414;
+  color: #fff;
   border: 0;
   border-radius: 999px;
   cursor: pointer;

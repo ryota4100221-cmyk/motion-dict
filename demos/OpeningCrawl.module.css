@@ -11,10 +11,9 @@
   position: relative;
   width: 100%;
   overflow: clip;
-  background: #fff;
   perspective: var(--perspective);
   perspective-origin: 50% 25%;
-  /* 奥(上端)へ行くほど暗闇に溶かす。opacityでは要素ごと薄まるのでmaskで削る */
+  /* 奥(上端)へ行くほど舞台に溶かす。opacityでは要素ごと薄まるのでmaskで削る */
   mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
   -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade));
   height: 100%;

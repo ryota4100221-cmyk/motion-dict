@@ -35,7 +35,7 @@
 }
 
 .roll:hover {
-  background: #363636;
+  background: #fafafa;
 }
 
 .roll:focus-visible {
@@ -57,10 +57,8 @@
   width: 100%;
   height: 100%;
   border-radius: calc(var(--die) * 0.22);
-  background: #fff;
-  box-shadow:
-    inset 0 calc(var(--die) * -0.07) 0 rgba(0, 0, 0, 0.18),
-    inset 0 calc(var(--die) * 0.04) 0 rgba(255, 255, 255, 0.5);
+  background: #141414;
+  box-shadow: inset 0 calc(var(--die) * -0.07) 0 rgba(255, 255, 255, 0.2);
   will-change: transform;
 }
 
@@ -78,7 +76,7 @@
   width: calc(var(--die) * 0.17);
   height: calc(var(--die) * 0.17);
   border-radius: 50%;
-  background: #1b1b1b;
+  background: #fff;
   opacity: 0;
 }
 

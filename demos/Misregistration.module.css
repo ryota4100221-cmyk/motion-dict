@@ -1,4 +1,4 @@
-/* 舞台いっぱいに白い紙を1枚敷き、その上に同じ見出しを2版で刷る。
+/* 舞台いっぱいに紙を1枚敷き、その上に同じ見出しを2版で刷る。
    寸法は紙の大きさ(cq単位)で決める＝小さい舞台でも全画面でも同じ構図。
    下端の操作ヒント(舞台共通・暗い地用の淡い字)は、紙の上なので濃い字に変える */
 .paper [data-md-hint] {
@@ -9,7 +9,7 @@
 .sheet {
   position: absolute;
   inset: 0;
-  background: var(--paper);
+  background: var(--stage);
   color: var(--sumi);
   container-type: size;
   cursor: pointer;
@@ -48,7 +48,7 @@
   transform-origin: 50% 50%;
 }
 
-/* 2枚目の版：同じ墨を刷り重ねる。白い紙の上では重なった所だけが濃くなる */
+/* 2枚目の版：同じ墨を刷り重ねる。紙の上では重なった所だけが濃くなる */
 .second {
   mix-blend-mode: multiply;
   will-change: transform;
@@ -107,8 +107,8 @@
 .button {
   font: 500 18px/1.4 var(--font-sans), sans-serif;
   letter-spacing: 0;
-  color: #222;
-  background: #fff;
+  color: #fff;
+  background: #141414;
   border: 0;
   padding: 11px 26px;
   cursor: pointer;

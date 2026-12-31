@@ -21,7 +21,7 @@
   align-items: center;
   justify-content: center;
   gap: 20px;
-  background: #f2f2f2;
+  background: #fff;
   border: 0;
   border-radius: 73px 73px 38px 38px;
   color: inherit;
@@ -52,38 +52,38 @@
   width: 30px;
   height: 36px;
   border-radius: 50%;
-  background: #fff;
+  background: #141414;
   transform-origin: 50% 60%;
   will-change: transform;
 }
 
 .accent .eye {
-  background: #fff;
+  background: #141414;
 }
 
 .pupil {
   position: absolute;
   top: 7px;
-  left: 8px;
-  width: 13px;
-  height: 14px;
+  left: 14px;
+  width: 9px;
+  height: 10px;
   border-radius: 50%;
-  background: #f2f2f2;
+  background: #fff;
 }
 
 .accent .pupil {
-  background: var(--ai);
+  background: #fff;
 }
 
 .mouth {
   display: block;
   width: 26px;
   height: 12px;
-  border: 3px solid #0a0a0a;
+  border: 3px solid #141414;
   border-top: 0;
   border-radius: 0 0 16px 16px;
 }
 
 .accent .mouth {
-  border-color: #0a0a0a;
+  border-color: #141414;
 }

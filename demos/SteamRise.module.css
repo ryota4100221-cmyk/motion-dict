@@ -20,10 +20,12 @@
   position: relative;
   width: 200px;
   height: 120px;
-  margin-top: 110px;
+  margin-top: 96px;
 }
 
 .cup {
+  position: relative;
+  z-index: 1; /* 湯気はカップの縁の奥から立つ */
   display: block;
   width: 200px;
   height: 120px;
@@ -38,13 +40,13 @@
   fill: #141414;
 }
 
-/* 湯気の箱 240×135(viewBox 160×90 の1.5倍)。口の中心 x=96 に合わせ、下端を口に6px重ねる */
+/* 湯気の箱 200×112.5(viewBox 160×90 の1.25倍。3本ともカップの口の内側に収まる)。口の中心 x=96 に合わせ、下端を口に6px重ねる */
 .steam {
   position: absolute;
-  left: -24px;
+  left: -4px;
   bottom: 96px;
-  width: 240px;
-  height: 135px;
+  width: 200px;
+  height: 112.5px;
   pointer-events: none;
 }
 
@@ -62,7 +64,7 @@
 .wispPath {
   fill: none;
   stroke: var(--ai);
-  stroke-width: 7;
+  stroke-width: 8;
   stroke-linecap: round;
   /* 区間を線の長さ(約89)より長く取る。offset 120 で全部隠れ、-120 で上へ抜けて消える */
   stroke-dasharray: 120;

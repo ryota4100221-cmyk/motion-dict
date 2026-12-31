@@ -60,7 +60,7 @@
   top: 0;
   bottom: 0;
   width: 150px;
-  background: linear-gradient(90deg, rgba(10, 10, 10, 0), #fff);
+  background: linear-gradient(90deg, rgba(239, 239, 239, 0), var(--stage));
   pointer-events: none;
 }
 

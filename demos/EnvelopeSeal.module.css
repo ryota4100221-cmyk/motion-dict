@@ -32,7 +32,7 @@
   padding: calc(24 * var(--u)) calc(22 * var(--u));
   background: #fff;
   color: var(--sumi);
-  box-shadow: 0 calc(30 * var(--u)) calc(50 * var(--u)) calc(-20 * var(--u)) rgba(0, 0, 0, 0.7);
+  box-shadow: 0 calc(30 * var(--u)) calc(50 * var(--u)) calc(-20 * var(--u)) rgba(0, 0, 0, 0.16);
   transform: rotate(-0.6deg);
   transform-origin: 50% 0;
   animation: es-return 0.4s ease-out both;
@@ -68,8 +68,8 @@
 
 .back {
   z-index: 0;
-  background: #a6a6a6;
-  box-shadow: 0 calc(26 * var(--u)) calc(46 * var(--u)) calc(-16 * var(--u)) rgba(0, 0, 0, 0.8);
+  background: #c6c6c6;
+  box-shadow: 0 calc(26 * var(--u)) calc(46 * var(--u)) calc(-16 * var(--u)) rgba(0, 0, 0, 0.2);
 }
 
 /* 前ポケット:上辺をV字に切る */
@@ -78,7 +78,7 @@
   background:
     linear-gradient(to top right, transparent 49.6%, rgba(10, 10, 10, 0.08) 50%, transparent 50.4%) left / 50% 100% no-repeat,
     linear-gradient(to top left, transparent 49.6%, rgba(10, 10, 10, 0.08) 50%, transparent 50.4%) right / 50% 100% no-repeat,
-    #e3e3e3;
+    #fbfbfb;
   clip-path: polygon(0 32%, 50% 66%, 100% 32%, 100% 100%, 0 100%);
 }
 
@@ -93,7 +93,7 @@
   position: absolute;
   inset: 0 0 auto;
   height: 66%;
-  background: linear-gradient(to bottom, #d3d3d3, #c4c4c4);
+  background: linear-gradient(to bottom, #dcdcdc, #cecece);
   clip-path: polygon(0 0, 100% 0, 50% 100%);
   transform: rotateX(180deg);
   transform-origin: 50% 0;
@@ -116,7 +116,7 @@
   line-height: 1;
   box-shadow:
     inset 0 calc(2 * var(--u)) calc(6 * var(--u)) rgba(255, 255, 255, 0.35),
-    0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.45);
+    0 calc(4 * var(--u)) calc(10 * var(--u)) rgba(0, 0, 0, 0.15);
   transform: scale(0);
 }
 
@@ -251,8 +251,8 @@
   font-size: calc(19 * var(--u));
   font-weight: 500;
   line-height: 1.4;
-  color: var(--sumi);
-  background: var(--paper);
+  color: #fff;
+  background: #141414;
   border: 0;
   border-radius: 999px;
   padding: calc(11 * var(--u)) calc(28 * var(--u));
@@ -266,7 +266,7 @@
 }
 
 .send[aria-disabled="true"] {
-  opacity: 0.45;
+  opacity: 0.25;
   cursor: default;
 }
 
@@ -277,7 +277,7 @@
 
 @media (hover: hover) {
   .send:not([aria-disabled="true"]):hover {
-    background: #d4d4d4;
+    background: #333;
   }
 }
 

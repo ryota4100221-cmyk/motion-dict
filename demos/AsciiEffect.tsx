@@ -137,7 +137,7 @@ export default function AsciiEffect({ params }: { params: ParamValues }) {
       if (photoReady) drawPhoto(sctx, photo, t);
       else drawSource(sctx, t);
 
-      ctx.fillStyle = "#0a0a0a";
+      ctx.fillStyle = "#fff";
       ctx.fillRect(0, 0, width, height);
 
       // 比較用。フィルタを外すと元の階調がそのまま見える
@@ -173,8 +173,7 @@ export default function AsciiEffect({ params }: { params: ParamValues }) {
           const l = Math.min(1, Math.max(0, (lum - 0.5) * p.contrast + 0.5));
           const ch = ramp[Math.min(ramp.length - 1, Math.floor(l * ramp.length))];
           if (ch === " ") continue;
-          ctx.fillStyle =
-            l > 0.8 ? "#a5e02e" : `rgba(212, 212, 212, ${(0.18 + l * 0.82).toFixed(2)})`;
+          ctx.fillStyle = `rgba(20, 20, 20, ${(0.18 + l * 0.82).toFixed(2)})`;
           ctx.fillText(ch, c * cellW + cellW / 2, r * cellH + cellH / 2);
         }
       }

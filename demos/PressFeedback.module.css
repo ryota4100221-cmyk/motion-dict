@@ -1,8 +1,8 @@
 /* ボタンの下の台。押すと面が台に近づくので、沈んだ量が目で読める(動かない) */
 .well {
   border-radius: 999px;
-  background: #fff;
-  box-shadow: 0 5px 0 5px #2e2e2e;
+  background: #cfcfcf;
+  box-shadow: 0 5px 0 5px #cfcfcf;
 }
 
 .btn {

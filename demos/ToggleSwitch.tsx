@@ -37,13 +37,13 @@ export default function ToggleSwitch({ params }: { params: ParamValues }) {
 
   // ノブ移動と色遷移を同じdurationで同期させる(色はease-outのまま)
   const trackStyle: CSSProperties = {
-    background: on ? "var(--ai)" : "#4a4a4a",
+    background: on ? "var(--ai)" : "#d6d6d6",
     transition: reduce ? "none" : `background-color ${duration}s ease-out`,
   };
 
   const knobStyle: CSSProperties = {
     transform: on ? `translateX(${TRAVEL}px)` : "translateX(0)",
-    background: on ? "var(--sumi)" : "#ffffff",
+    background: "#ffffff",
     // reduced-motion: アニメーションなしで即時切り替え
     transition: reduce
       ? "none"

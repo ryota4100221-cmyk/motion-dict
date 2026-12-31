@@ -13,13 +13,13 @@
 /* 文字が乗るパスのガイド。主役は文字なので線は気配だけ残す */
 .guide {
   fill: none;
-  stroke: rgba(20, 20, 20, 0.45);
-  stroke-width: 1.5;
+  stroke: rgba(20, 20, 20, 0.22);
+  stroke-width: 2;
 }
 
 .text {
   font-family: var(--font-sans), sans-serif;
-  font-size: 42px;
+  font-size: 54px;
   font-weight: 600;
   fill: #141414;
   user-select: none;

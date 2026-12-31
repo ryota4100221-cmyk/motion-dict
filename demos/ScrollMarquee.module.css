@@ -16,7 +16,7 @@
   padding: 24px 0 64px;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(20, 20, 20, 0.16) 0 1px,
+    rgba(20, 20, 20, 0.09) 0 1px,
     transparent 1px 56px
   );
 }

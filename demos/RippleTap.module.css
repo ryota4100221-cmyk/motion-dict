@@ -4,7 +4,7 @@
   width: min(350px, 86vw);
   height: 170px;
   overflow: hidden;
-  background: #262626;
+  background: #fff;
   border: 0;
   border-radius: 20px;
   cursor: pointer;
@@ -28,7 +28,7 @@
   border-radius: 50%;
   background: var(--ai);
   transform: scale(0);
-  opacity: 0.7;
+  opacity: 0.9;
   animation-name: spread;
   animation-timing-function: ease-out;
   animation-fill-mode: forwards;

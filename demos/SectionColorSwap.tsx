@@ -7,10 +7,10 @@ import styles from "./SectionColorSwap.module.css";
 
 // 各セクションが持つ背景色(実務ではdata-bg属性に相当)
 const SECTIONS = [
-  { label: "春の庭", color: "#0a0a0a", ink: "#ffffff", photo: "16" },
-  { label: "夏の島", color: "#0b63c4", ink: "#ffffff", photo: "18" },
-  { label: "秋の森", color: "#a5e02e", ink: "#0a0a0a", photo: "12" },
-  { label: "冬の山", color: "#ffffff", ink: "#0a0a0a", photo: "15" },
+  { label: "春の庭", color: "#ffffff", ink: "#141414", photo: "16" },
+  { label: "夏の島", color: "#a5e02e", ink: "#141414", photo: "18" },
+  { label: "秋の森", color: "#d6d6d6", ink: "#141414", photo: "12" },
+  { label: "冬の山", color: "#141414", ink: "#ffffff", photo: "15" },
 ];
 
 const REDUCE_QUERY = "(prefers-reduced-motion: reduce)";

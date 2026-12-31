@@ -44,7 +44,7 @@
   outline-offset: 2px;
 }
 
-/* 最後に押した目次の印だけライム */
+/* 最後に押した目次の印は黒。ライムは着地した項目の光だけ */
 .dot {
   width: 10px;
   height: 10px;
@@ -57,8 +57,8 @@
 }
 
 .linkOn .dot {
-  border-color: var(--ai);
-  background: var(--ai);
+  border-color: #141414;
+  background: #141414;
 }
 
 /* 右の用語集。offsetTop の基準にするので relative */

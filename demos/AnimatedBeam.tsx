@@ -113,7 +113,7 @@ export default function AnimatedBeam({ params }: { params: ParamValues }) {
         {NODES.map((n, i) => (
           <path key={`base-${i}`} className={styles.base} d={n.d} />
         ))}
-        <g className={styles.glow}>
+        <g>
           {NODES.map((n, i) => (
             <path key={`beam-${i}`} className={styles.beam} d={n.d} pathLength={1} />
           ))}

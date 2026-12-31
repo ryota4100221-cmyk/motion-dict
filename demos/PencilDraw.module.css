@@ -2,6 +2,8 @@
   position: relative;
   width: min(330px, 78%);
   touch-action: manipulation;
+  border-radius: 16px;
+  background: #fff;
 }
 
 
@@ -16,23 +18,23 @@
 /* 線の初期は「描き上がり」。JS が毎フレーム dasharray / dashoffset を書く */
 .stroke {
   fill: none;
-  stroke: #222;
+  stroke: #141414;
   stroke-width: 4;
   stroke-linecap: round;
   stroke-linejoin: round;
 }
 
-/* 中を舞台の黒で塗る＝鉛筆の下の線が隠れ、鉛筆が紙の上に乗って見える */
+/* 中をライムで塗る＝鉛筆の下の線が隠れ、鉛筆が紙の上に乗って見える */
 .pencil rect,
 .pencil path {
-  fill: var(--sumi);
-  stroke: var(--ai);
+  fill: var(--ai);
+  stroke: #141414;
   stroke-width: 2.4;
   stroke-linejoin: round;
 }
 
 .pencil .lead {
-  fill: var(--ai);
+  fill: #141414;
   stroke: none;
 }
 
@@ -57,7 +59,7 @@
 }
 
 .btn:hover {
-  background: #dcdcdc;
+  background: #e2e2e2;
 }
 
 .btn:focus-visible {

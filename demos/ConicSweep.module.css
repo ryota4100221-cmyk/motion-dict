@@ -30,8 +30,9 @@
 .track {
   position: absolute;
   inset: 0;
-  border: var(--cs-thick) solid #3a3a3a;
+  border: var(--cs-thick) solid #dcdcdc;
   border-radius: 50%;
+  background: #fff;
 }
 
 /* 塗りは円盤のまま作り、中心をマスクでくり抜いて輪にする。
@@ -43,7 +44,7 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg var(--cs-start),
-    var(--ai) var(--cs-start) var(--cs-end),
+    #141414 var(--cs-start) var(--cs-end),
     transparent var(--cs-end) 360deg
   );
   -webkit-mask: radial-gradient(

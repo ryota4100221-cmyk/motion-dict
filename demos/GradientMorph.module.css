@@ -24,17 +24,17 @@
 @property --gm-c1 {
   syntax: "<color>";
   inherits: false;
-  initial-value: #f4fbe2;
+  initial-value: #a5e02e;
 }
 @property --gm-c2 {
   syntax: "<color>";
   inherits: false;
-  initial-value: #a5e02e;
+  initial-value: #d3efa0;
 }
 @property --gm-c3 {
   syntax: "<color>";
   inherits: false;
-  initial-value: #101508;
+  initial-value: #f4f4f4;
 }
 @property --gm-s1 {
   syntax: "<percentage>";
@@ -52,7 +52,7 @@
   inset: 0;
   overflow: hidden;
   cursor: pointer;
-  background: #0d0f08;
+  background: #f4f4f4;
 }
 
 /* 光源そのもの。JSは変数を書き換えるだけで、補間はここのtransitionが持つ */
@@ -71,7 +71,7 @@
   transition-timing-function: ease-in-out;
 }
 
-/* 背景の上に乗る前景。3つの場のどれでも暗い側に入る左上に置く */
+/* 背景の上に乗る前景。3つの場のどれでも淡い側に入る左上に置く */
 .label {
   position: absolute;
   top: 5.556vw;
@@ -79,7 +79,7 @@
   font-size: 7.778vw;
   font-weight: 600;
   line-height: 1.2;
-  color: #fff;
+  color: #141414;
   user-select: none;
 }
 
@@ -92,8 +92,8 @@
   height: 6.389vw;
   border: 0;
   border-radius: 999px;
-  background: #fff;
-  color: #0a0a0a;
+  background: #141414;
+  color: #fff;
   font-size: 2.5vw;
   font-weight: 500;
   cursor: pointer;

@@ -97,7 +97,7 @@ export default function PerspectiveReveal({ params }: { params: ParamValues }) {
             return (
               <div
                 className={styles.card}
-                style={{ ...style, backgroundImage: `linear-gradient(180deg, rgba(10,10,10,0) 40%, rgba(10,10,10,0.6) 100%), url("/motion-dict/demo/photo-${photo}.jpg")` }}
+                style={{ ...style, backgroundImage: `linear-gradient(180deg, rgba(10,10,10,0) 40%, rgba(10,10,10,0.5) 100%), url("/motion-dict/demo/photo-${photo}.jpg")` }}
                 data-index={i}
                 key={label}
               >

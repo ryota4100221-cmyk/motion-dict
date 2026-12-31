@@ -3,17 +3,17 @@
   height: 152px;
   border-radius: 50%;
   border: 0;
-  background: var(--ai);
-  color: #0a0a0a;
-  font-family: var(--font-mono), monospace;
+  background: #141414;
+  color: #fff;
+  font-family: var(--font-sans), sans-serif;
   font-size: 17px;
-  letter-spacing: 0.02em;
+  letter-spacing: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   will-change: transform;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .magBtn span {

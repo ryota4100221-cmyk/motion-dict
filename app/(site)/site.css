@@ -1,7 +1,7 @@
 /* 動きの伝え方辞典（2026-12-31 シンプル版）
-   薄いグレーの地に白い角丸の面。見本だけが黒。差し色のライムは「いま動かせる数値」と「選んでいる印」だけ。
+   薄いグレーの地に白い角丸の面。見本の舞台は #efefef。差し色のライムは「いま動かせる数値」と「選んでいる印」だけ。
    組みの参考＝studio.design/ja・drop.studio.design（実測：太さ500・字間−2〜−4%・見出し44〜56・角丸14〜28） */
-:root{--bg:#f5f5f5;--w:#fff;--k:#141414;--st:#0a0a0a;--lime:#a5e02e;--g1:#f2f2f2;--g2:#e4e4e4;--g5:#666;--x:32px;--r:20px;--out:cubic-bezier(.2,.8,.2,1);--sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
+:root{--bg:#f5f5f5;--w:#fff;--k:#141414;--st:#efefef;--lime:#a5e02e;--g1:#f2f2f2;--g2:#e4e4e4;--g5:#666;--x:32px;--r:20px;--out:cubic-bezier(.2,.8,.2,1);--sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);
   font-family:Inter,"Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;color:var(--k);background:var(--bg);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;font-feature-settings:"palt";line-height:1.75;scroll-padding-top:88px}
 *,*::before,*::after{box-sizing:border-box}
 body,h1,h2,h3,p,ul,dl,dd,blockquote{margin:0;padding:0}

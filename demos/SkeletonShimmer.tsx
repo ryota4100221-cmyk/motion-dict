@@ -35,7 +35,7 @@ export default function SkeletonShimmer({ params }: { params: ParamValues }) {
     : {
         backgroundImage: `linear-gradient(105deg, transparent ${
           50 - half
-        }%, rgba(165, 224, 46, 0.6) 50%, transparent ${50 + half}%)`,
+        }%, rgba(165, 224, 46, 0.85) 50%, transparent ${50 + half}%)`,
         animationDuration: `${params.speed}s`,
       };
   const boneClass = reduce

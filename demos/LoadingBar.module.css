@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: #242424;
+  background: #fff;
 }
 
 .bar {
@@ -27,11 +27,12 @@
 .label {
   font-family: var(--font-mono), monospace;
   font-size: 16px;
-  letter-spacing: 0.02em;
-  color: #fff;
+  letter-spacing: 0;
+  color: #141414;
   user-select: none;
   position: relative;
   font-weight: 600;
+  transition: color 0.3s;
 }
 
 .playBtn {
@@ -41,8 +42,8 @@
   transform: translateX(-50%);
   font-family: var(--font-mono), monospace;
   font-size: 9.053px;
-  letter-spacing: 0.02em;
-  color: #0a0a0a;
+  letter-spacing: 0;
+  color: #141414;
   background: #fff;
   border: 0;
   border-radius: 999px;
@@ -55,14 +56,12 @@
 }
 
 .playBtn:hover:not(:disabled) {
-  border-color: rgba(212, 212, 212, 0.7);
+  background: #dcdcdc;
 }
 
 .playBtn:disabled {
-  opacity: 1;
+  opacity: 0.5;
   cursor: default;
-  background: #555;
-  color: #fff;
 }
 
 /* 読み終わったら、待っていたページの中身(写真)が出る */
@@ -78,4 +77,8 @@
 
 .frame[data-done]::before {
   opacity: 1;
+}
+
+.frame[data-done] .label {
+  color: #fff;
 }
