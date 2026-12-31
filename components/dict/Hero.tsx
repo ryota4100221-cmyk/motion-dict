@@ -26,8 +26,7 @@ export default function Hero({ hand, setHand, count, samples, hits, onSearch, on
 
   return (
     <section className="hero">
-      <h1>動きの伝え方辞典</h1>
-      <p className="hero-t">あの動きを、<br className="sp" />AIに伝わる言葉に。</p>
+      <h1 className="hero-t"><span className="vh">動きの伝え方辞典 — </span>あの動きを、<br className="sp" />AIに伝わる言葉に。</h1>
       <p className="hero-s">{count}の動きを見て、さわって、<br className="sp" />そのまま使える指示文をコピーできます。</p>
       <form className="hero-q" role="search" onSubmit={(e) => { e.preventDefault(); onSearch(q.trim()); }}>
         <svg width="20" height="20" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5" /><path d="m12 12 4 4" /></svg>

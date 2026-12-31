@@ -55,7 +55,7 @@ export const gaugeMeter: MotionEntry = {
 - 針は中心軸に transform-origin を合わせた g 要素を rotate(角度) で回す。width や d 属性ではなく transform で動かす
 - 針の transform と弧の stroke-dashoffset は同じ {{duration}}s・同じイージング({{easing}}。ease-out-quint なら cubic-bezier(0.22, 1, 0.36, 1)、back-out なら cubic-bezier(0.34, 1.56, 0.64, 1))で transition させ、針先と弧の先端がずれないようにする
 - 中央下の数値は 800ms の ease-out-cubic で旧値から新値へカウントアップし、桁区切りと tabular-nums で幅が揺れないようにする
-- 危険域の境目には赤い短い目盛りを1本置き、値が境目を超えたら弧と針を赤に切り替えて、弧だけを 1.4s 周期で opacity 1→0.55→1 に ease-in-out で脈打たせる(色だけでなく数値の横に「超過」などの文字も添える)
+- 危険域の境目には赤い細い印を1本だけ置く(進んだ分の弧はライム、針は黒のまま変えない)。値が境目を超えたら、弧だけを 1.4s 周期で opacity 1→0.55→1 に ease-in-out で脈打たせ、数値の下に「上限をこえました」と文字も添える
 - SVG 全体は aria-hidden にし、値は role="meter" と aria-valuenow / aria-valuemin / aria-valuemax で読み上げさせる
 - prefers-reduced-motion 時は transition とカウントアップと脈動を止め、針・弧・数値を最終値で即時に表示する`,
   ngExample: {
@@ -63,7 +63,7 @@ export const gaugeMeter: MotionEntry = {
     why: "conic-gradient を回しただけの円グラフや、針だけが回って弧は一瞬で差し替わる実装が返ってきやすい。transform-origin を指定しないと針が SVG の左上を軸に回って画面外へ飛ぶ。桁の開いた値を linear で目盛ると、ほとんどの値で針が左端から動かず、メーターにした意味が消える。",
   },
   okExample: {
-    say: "「gauge meterをSVGで。開き角220deg、値はlogで0〜1に正規化。前面の弧はpathLength=100のdashoffset、針はgのrotate(transform-originは中心軸)。針と弧は同じ0.64s cubic-bezier(0.22,1,0.36,1)。数値は800ms ease-out-cubicでカウントアップ、危険域超過で赤＋弧だけ1.4sで脈打つ。reduced-motionでは即時表示」",
+    say: "「gauge meterをSVGで。開き角220deg、値はlogで0〜1に正規化。前面の弧はpathLength=100のdashoffset、針はgのrotate(transform-originは中心軸)。針と弧は同じ0.64s cubic-bezier(0.22,1,0.36,1)。数値は800ms ease-out-cubicでカウントアップ、危険域の境目は赤い細い印、超過で弧だけ1.4sで脈打つ＋文字を添える。reduced-motionでは即時表示」",
     why: "形(開き角)・値から角度への変換・弧と針それぞれの描き方・同期させる時間とイージング・危険域の見せ方まで確定している。特に「針と弧を同じ時間・同じイージング」の一言が無いと、針先が弧の先端を追い越したり置いていかれたりする。",
   },
   vocab: [

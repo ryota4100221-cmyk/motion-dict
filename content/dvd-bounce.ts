@@ -20,10 +20,10 @@ export const dvdBounce: MotionEntry = {
       key: "size",
       label: "size(ロゴの幅 px)",
       min: 40,
-      max: 160,
+      max: 220,
       step: 4,
-      default: 96,
-      desc: "画面短辺の1/5前後が目安。大きいほど可動域が狭くなり反射が増えるので、speedと逆方向に効く。",
+      default: 144,
+      desc: "画面幅の1/3前後が目安。大きいほど可動域が狭くなり反射が増えるので、speedと逆方向に効く。",
     },
     {
       key: "pop",
@@ -35,13 +35,13 @@ export const dvdBounce: MotionEntry = {
       desc: "角に入った1回だけの祝福。1.3〜1.4倍を0.45s前後で戻すと「やった」感が出る。1.0にすると演出なし＝素のスクリーンセーバーになる。",
     },
     {
-      key: "hue",
-      label: "hue(反射ごとの色相変化 deg)",
-      min: 0,
-      max: 120,
-      step: 5,
-      default: 45,
-      desc: "1回の反射で回す色相。40〜60degだと数回の反射で一巡せず飽きにくい。0にすると色は固定され、動きだけの静かな版になる。",
+      key: "colors",
+      label: "colors(反射で替わる色の数)",
+      min: 1,
+      max: 3,
+      step: 1,
+      default: 3,
+      desc: "当たるたびに順に替わる塗りの数。3でライム→黒→白、2でライムと黒。1にすると色は固定され、動きだけの静かな版になる。",
     },
   ],
   promptTemplate: `無操作時の画面に DVD screensaver bounce(ロゴが跳ね回るスクリーンセーバー)を実装してください。
@@ -55,17 +55,17 @@ export const dvdBounce: MotionEntry = {
 - 反射は「はみ出したら端に戻して速度の符号を確定させる」:
   x <= 0 なら x = 0, vx = Math.abs(vx) / x >= maxX なら x = maxX, vx = -Math.abs(vx)(yも同様)
   maxX = コンテナ幅 - ロゴ幅。単純な vx = -vx にすると端に食い込んだとき振動して抜けなくなる
-- 反射のたびに色相を {{hue}}deg 進める(filter: hue-rotate() でよい)
+- ロゴは角丸の札にし、反射のたびに塗りを ライム(#a5e02e)→黒(#141414)→白(#fff) の先頭から {{colors}} 色で順に替える(黒の札だけ字を白にする。hue-rotate は配色から外れるので使わない)
 - **コーナーヒット**: xとyの反射がほぼ同時(140ms以内)に起きたときだけ、ロゴの中身を keyframes 0%: scale(1) → 35%: scale({{pop}}) → 100%: scale(1) の 0.45s ease で1回だけ膨らませて戻す(transform は translate を持つ外側と分けた内側要素に掛ける)
   クラス付与で発火させる場合は、付け直す前に一度外して reflow を挟まないと2回目が再生されない
 - コンテナのリサイズ時は maxX/maxY を取り直し、位置を範囲内へクランプする
-- prefers-reduced-motion 時はループを一切回さず、ロゴを中央に静止表示する(色相も固定)`,
+- prefers-reduced-motion 時はループを一切回さず、ロゴを中央に静止表示する(色も固定)`,
   ngExample: {
     say: "「DVDのスクリーンセーバーみたいにロゴを跳ねさせて」",
     why: "元ネタは伝わるが、速度の単位も反射の作り方も決まらない。setIntervalで1フレームあたり数pxずつ足すだけの実装が返ってきて、画面の性能でスピードが変わる。端の判定を vx = -vx だけで書かれると、はみ出した瞬間に符号が反転し続けて枠に貼り付いたまま震える。",
   },
   okExample: {
-    say: "「DVD screensaver bounceを実装。速度140px/sを角度ランダムでvx/vyに分解し、rAF＋dt=min(0.05,経過秒)で translate のみ更新。端は座標をクランプしてから vx=Math.abs(vx) / -Math.abs(vx) で向きを確定、反射ごとに hue-rotate を45deg進める。xとyの反射が140ms以内なら1.35倍を0.45sでポップ。reduced-motionではループを回さず中央に静止」",
+    say: "「DVD screensaver bounceを実装。速度140px/sを角度ランダムでvx/vyに分解し、rAF＋dt=min(0.05,経過秒)で translate のみ更新。端は座標をクランプしてから vx=Math.abs(vx) / -Math.abs(vx) で向きを確定、反射ごとに札の色をライム→黒→白の順に替える。xとyの反射が140ms以内なら1.35倍を0.45sでポップ。reduced-motionではループを回さず中央に静止」",
     why: "速度を px/s とdtで定義しているので端末に依らず同じ速さになる。反射をクランプ＋符号確定で書かせているので枠に貼り付く定番バグが出ない。コーナーヒットの判定条件（同時性の窓）まで数値で渡しているので、いちばん見せたい一瞬が実装される。",
   },
   vocab: [

@@ -4,9 +4,7 @@
 }
 
 .stage [data-md-hint] {
-  left: calc(clamp(20px, 5.4%, 78px) + 14px);
   color: #f4f4f4;
-  text-shadow: 0 0 6px #0a0a0a;
 }
 
 .scroller {
@@ -62,7 +60,7 @@
 
 .dark {
   background: #141414;
-  color: #a6a6a6;
+  color: #8f8f8f;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
@@ -86,7 +84,7 @@
 .title {
   position: absolute;
   left: 7.2cqw;
-  top: 2.2cqh;
+  top: calc(50cqh - 0.59 * var(--dmr-size));
   margin: 0;
   font-family: var(--font-sans), sans-serif;
   font-size: var(--dmr-size);
@@ -94,7 +92,7 @@
   line-height: 1.18;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  transform: translate3d(0, calc(var(--dmr-up, 0) * -2.95 * var(--dmr-size)), 0)
+  transform: translate3d(0, calc(var(--dmr-up, 0) * (-50cqh - 1.2 * var(--dmr-size))), 0)
     rotate(calc(var(--dmr-up, 0) * -2deg));
 }
 
@@ -107,65 +105,6 @@
 .line > span {
   display: block;
   transform: translate3d(0, var(--dmr-rise, 0%), 0);
-}
-
-.arrow {
-  position: absolute;
-  left: 74.5cqw;
-  top: calc(2.2cqh + 2.65 * var(--dmr-size));
-  width: 10cqw;
-  overflow: hidden;
-  transform: translate3d(calc(var(--dmr-up, 0) * 26cqw), 0, 0);
-}
-
-.arrow svg {
-  display: block;
-  width: 100%;
-  fill: currentColor;
-  transform: translate3d(var(--dmr-arrow, 0%), 0, 0);
-}
-
-.note {
-  position: absolute;
-  left: 14.8cqw;
-  top: 74cqh;
-  transform: translate3d(var(--dmr-text, 0%), 0, 0);
-}
-
-.note p,
-.note p {
-  font-size: clamp(17px, 2.2cqw, 30px);
-  line-height: 1.5;
-  font-weight: 500;
-}
-
-.note small {
-  margin-top: 2.4cqh;
-  font-family: var(--font-mono), monospace;
-  font-size: clamp(9px, 0.85cqw, 13px);
-  line-height: 1.35;
-}
-
-.rail {
-  position: absolute;
-  top: 1.6cqh;
-  bottom: 1.6cqh;
-  left: 1cqw;
-  width: clamp(14px, 4.3cqw, 62px);
-  background: rgba(255, 255, 255, 0.12);
-}
-
-.rail i {
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.rail i {
-  top: 48%;
-  width: 50%;
-  height: 12px;
-  border-block: 3px solid var(--ai);
 }
 
 .card {
@@ -182,7 +121,7 @@
   border: 0;
   background: #fff;
   color: #141414;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 17px;
   cursor: pointer;
   border-radius: 999px;
@@ -195,24 +134,9 @@
   outline-offset: 2px;
 }
 
-/* 低い舞台・狭い舞台では、添え書きを畳んで窓と見出しを残す */
-@container (max-height: 520px) or (max-width: 760px) {
-  .note,
-  .folio,
-  .card strong,
-    .card {
-    width: auto;
-    padding: 0;
-  }
-}
-
 /* 横長で低い舞台では、見出しを左右の幕にまたがる大きさまで上げる */
 @container (max-height: 520px) and (min-width: 761px) {
   .copy {
     --dmr-size: min(12.4cqw, 38cqh);
-  }
-
-  .arrow {
-    display: none;
   }
 }

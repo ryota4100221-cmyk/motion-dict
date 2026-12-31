@@ -33,7 +33,8 @@ function ToolIcon({ tool }: { tool: Tool }) {
   if (tool === "text") {
     return (
       <svg viewBox="0 0 20 20" aria-hidden>
-        <path d="M7 3h6M10 3v14M7 17h6" fill="none" />
+        <path className={styles.under} d="M7 3h6M10 3v14M7 17h6" />
+        <path d="M7 3h6M10 3v14M7 17h6" />
       </svg>
     );
   }
@@ -49,23 +50,23 @@ type Peer = {
   tools: Tool[];
   lines: string[];
   at: { x: number; y: number }; // 舞台に対する位置(%)
-  tone: "ai" | "paper";
+  tone: "ai" | "ink";
 };
 
 const PEERS: Peer[] = [
   {
     name: "編集",
     tools: ["arrow", "pen", "comment", "text"],
-    lines: ["この写真、いいですね", "見出しを足しますか？", "もう少し短くします", "色も確認します"],
-    at: { x: 48, y: 42 },
+    lines: ["この余白、いいですね", "見出しを足しますか？", "もう少し短くします", "色も確認します"],
+    at: { x: 49, y: 38 },
     tone: "ai",
   },
   {
     name: "デザイン",
     tools: ["comment", "arrow", "text", "pen"],
-    lines: ["紫で揃えました", "公開は3月3日です", "これで進めましょう"],
-    at: { x: 22, y: 66 },
-    tone: "paper",
+    lines: ["左で揃えました", "公開は3月3日です", "これで進めましょう"],
+    at: { x: 9, y: 69 },
+    tone: "ink",
   },
 ];
 
@@ -102,11 +103,15 @@ export default function MultiplayerCursors({ params }: { params: ParamValues }) 
           setKick((n) => n + 1);
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className={styles.photo} src="/motion-dict/demo/photo-17.jpg" alt="" draggable={false} />
+        {/* 編集中のページ。カーソルが主役なので、枠だけの下書きにする */}
+        <div className={styles.sheet} aria-hidden>
+          <i />
+          <i />
+          <i />
+        </div>
         <p className={styles.presence} aria-hidden>
           <span className={styles.dotAi} />
-          <span className={styles.dotPaper} />
+          <span className={styles.dotInk} />
           2人が編集中
         </p>
         {PEERS.map((peer, p) => {

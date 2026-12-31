@@ -6,10 +6,10 @@ import DemoStage from "@/components/motion/DemoStage";
 import type { ParamValues } from "@/lib/types";
 import styles from "./OpeningCrawl.module.css";
 
-// 流す本文。段落の粒度まで含めて「読ませる文章」でないと速度の是非が判断できない
+// 流す本文。一覧の大きさでも読めるよう、短い行を大きく組む
 const PARAGRAPHS = [
-  "遠い昔、はるか彼方の台所で。",
-  "ひとつのフライパンが、静かに目を覚ました。卵は割られ、パンは焼かれ、湯気は天井へのぼっていく。だれも起きてこない家で、朝の戦いが始まる。",
+  "遠い昔、ある台所で。",
+  "フライパンが目を覚ました。",
   "急げ、味噌汁がさめる前に。",
 ];
 

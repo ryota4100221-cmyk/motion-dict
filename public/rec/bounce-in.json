@@ -3,12 +3,48 @@
   "zoom": 1.45,
   "settle": 1800,
   "steps": [
-    {"do": "click", "sel": "text=新着あり", "dur": 250},
-    {"do": "move", "at": [0.9, 0.5], "dur": 200},
-    {"do": "wait", "ms": 1300},
-    {"do": "click", "sel": "text=新着あり", "dur": 200},
-    {"do": "move", "at": [0.9, 0.5], "dur": 200},
-    {"do": "wait", "ms": 1300},
-    {"do": "leave", "at": [1.15, 0.5], "dur": 200}
-  ]
+    {
+      "do": "click",
+      "sel": "text=新着あり",
+      "dur": 250
+    },
+    {
+      "do": "move",
+      "at": [
+        0.9,
+        0.5
+      ],
+      "dur": 200
+    },
+    {
+      "do": "wait",
+      "ms": 1300
+    },
+    {
+      "do": "click",
+      "sel": "text=新着あり",
+      "dur": 200
+    },
+    {
+      "do": "move",
+      "at": [
+        0.9,
+        0.5
+      ],
+      "dur": 200
+    },
+    {
+      "do": "wait",
+      "ms": 1300
+    },
+    {
+      "do": "leave",
+      "at": [
+        1.15,
+        0.5
+      ],
+      "dur": 200
+    }
+  ],
+  "posterAt": 0.71
 }

@@ -101,7 +101,12 @@ export default function PaperPlaneSend({ params }: { params: ParamValues }) {
             <span className={styles.rules} aria-hidden />
             <span className={styles.sign}>花より</span>
           </div>
-          <span className={styles.plane} aria-hidden />
+          <span className={styles.plane} aria-hidden>
+            <svg viewBox="0 0 95 60">
+              <path className={styles.wing} d="M0 0 L95 27 L28.5 28.8 Z" />
+              <path className={styles.fold} d="M95 27 L14.25 60 L28.5 28.8 Z" />
+            </svg>
+          </span>
           <span className={styles.sent} aria-live="polite">
             {sending ? "送信しました" : ""}
           </span>

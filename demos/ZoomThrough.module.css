@@ -9,20 +9,17 @@
 .face {
   position: absolute;
   inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  background-color: var(--code-bg);
+  background-color: #141414;
   background-image: url("/motion-dict/demo/photo-18.jpg");
   background-size: cover;
   background-position: center;
 }
 
-/* 写真(A=photo-18.jpg / B=photo-07.jpg) */
+/* 写真(A=photo-18.jpg / B=photo-07.jpg)。Bはカップが小窓に隠れないよう左へ寄せる */
 .faceB {
   background-image: url("/motion-dict/demo/photo-07.jpg");
+  background-size: 114% auto;
+  background-position: 100% 30%;
 }
 
 /* 遷移中に拡大する現在ページのレイヤー */
@@ -30,35 +27,36 @@
   will-change: transform, opacity;
 }
 
-/* 写真の上でも読めるよう、白い札に乗せる */
-.label,
-.labelB {
-  padding: 5px 18px;
+/* 写真の上でも読めるよう、白い札に乗せて左上へ。主役の小窓とは重ねない */
+.label {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 3px 14px;
   border-radius: 999px;
   background: #fff;
   font-family: var(--font-sans), sans-serif;
-  font-size: 20px;
+  font-size: 15px;
   font-weight: 500;
   line-height: 1.5;
-  color: var(--sumi);
+  color: #141414;
   user-select: none;
 }
 
-.tiles {
-  display: flex;
-  gap: 10px;
-}
-
-/* 擬似サムネイル。クリックでこの中心がtransform-originになる */
+/* 小窓。クリックでこの中心がtransform-originになる。中身は次のページの写真で、抜けた先と絵が繋がる */
 .tile {
-  width: 116px;
-  height: 74px;
-  border: 3px solid #ffffff;
-  border-radius: 12px;
-  background-color: #2b2b2b;
+  position: absolute;
+  right: 28px;
+  bottom: 26px;
+  width: 174px;
+  height: 110px;
+  padding: 0;
+  border: 3px solid #fff;
+  border-radius: 14px;
+  background-color: #141414;
   background-image: url("/motion-dict/demo/photo-07.jpg");
-  background-size: cover;
-  background-position: center;
+  background-size: 114% auto;
+  background-position: 100% 30%;
   cursor: pointer;
   transition: border-color 0.2s;
 }
@@ -71,16 +69,9 @@
   cursor: default;
 }
 
-/* 2枚目のタイルは別の写真。01=次のページ(B)の写真で、抜けた先と絵が繋がる */
-.tile:nth-child(2) {
-  background-image: url("/motion-dict/demo/photo-11.jpg");
-}
-
-/* Page B側のタイル。01=抜けて戻る先(A)の写真 */
+/* Page B側の小窓。抜けて戻る先(A)の写真 */
 .tileB {
   background-image: url("/motion-dict/demo/photo-18.jpg");
-}
-
-.tileB:nth-child(2) {
-  background-image: url("/motion-dict/demo/photo-01.jpg");
+  background-size: cover;
+  background-position: center;
 }

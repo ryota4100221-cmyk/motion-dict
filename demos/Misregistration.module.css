@@ -48,8 +48,9 @@
   transform-origin: 50% 50%;
 }
 
-/* 2枚目の版：同じ墨を刷り重ねる。紙の上では重なった所だけが濃くなる */
+/* 2枚目の版：ライムを刷り重ねる。墨と重なった所は黒のまま、はみ出た所だけがライムに見える */
 .second {
+  color: var(--ai);
   mix-blend-mode: multiply;
   will-change: transform;
 }
@@ -67,9 +68,9 @@
 /* トンボ(見当合わせの十字＋円)。版と一緒に動くので、ずれると二重に割れる */
 .mark {
   position: absolute;
-  width: 34px;
-  height: 34px;
-  border: 2px solid currentColor;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid currentColor;
   border-radius: 50%;
 }
 
@@ -81,17 +82,17 @@
 }
 
 .mark::before {
-  left: -12px;
-  right: -12px;
-  top: calc(50% - 1px);
-  height: 2px;
+  left: -7px;
+  right: -7px;
+  top: calc(50% - 0.75px);
+  height: 1.5px;
 }
 
 .mark::after {
-  top: -12px;
-  bottom: -12px;
-  left: calc(50% - 1px);
-  width: 2px;
+  top: -7px;
+  bottom: -7px;
+  left: calc(50% - 0.75px);
+  width: 1.5px;
 }
 
 .markTl {

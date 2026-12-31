@@ -184,31 +184,14 @@ export default function ZipperTransition({ params }: { params: ParamValues }) {
       [1, -1].forEach((side, k) => {
         const pts = edges[k];
         const tape = offset(pts, 17 * hw, side);
-        const stitch = offset(pts, 23 * hw, side);
         // 紙が持ち上がるほど影を広く
         line(pts);
         ctx.strokeStyle = "rgba(0,0,0,.08)";
-        ctx.lineWidth = 44 + 20 * tension;
-        ctx.stroke();
-        ctx.strokeStyle = "rgba(0,0,0,.2)";
-        ctx.lineWidth = 25 + 7 * tension;
+        ctx.lineWidth = 34 + 16 * tension;
         ctx.stroke();
         line(tape);
-        ctx.strokeStyle = "#121212";
-        ctx.lineWidth = 24 * hw;
-        ctx.stroke();
-        ctx.strokeStyle = "#292929";
-        ctx.lineWidth = 22 * hw;
-        ctx.stroke();
-        line(stitch);
-        ctx.setLineDash([2.5, 4]);
-        ctx.strokeStyle = "rgba(232, 232, 232,.55)";
-        ctx.lineWidth = 0.85;
-        ctx.stroke();
-        ctx.setLineDash([]);
-        line(pts);
-        ctx.strokeStyle = "#0a0a0a";
-        ctx.lineWidth = 5 * hw;
+        ctx.strokeStyle = "#141414";
+        ctx.lineWidth = 34 * hw;
         ctx.stroke();
       });
       // 歯: 縁の上に、縁の向きへ回して並べる(片側は半ピッチずらして噛み合わせる)
@@ -221,10 +204,8 @@ export default function ZipperTransition({ params }: { params: ParamValues }) {
         ctx.translate(p.x, p.y);
         ctx.rotate(Math.atan2(b.y - a.y, b.x - a.x));
         ctx.scale(hw, hw * t.side);
-        ctx.fillStyle = "#cccccc";
-        ctx.fillRect(-pitch * 0.32, -3, pitch * 0.64, 14);
-        ctx.fillStyle = "rgba(18, 18, 18,.45)";
-        ctx.fillRect(-pitch * 0.32, 8, pitch * 0.64, 3);
+        ctx.fillStyle = "#e2e2e2";
+        ctx.fillRect(-pitch * 0.2, -1, pitch * 0.4, 9);
         ctx.restore();
       }
       // スライダーと引き手。引き手は同じ進み具合の速さで振れる(別の弾きは足さない)
@@ -235,27 +216,15 @@ export default function ZipperTransition({ params }: { params: ParamValues }) {
       ctx.translate(sp.x, sp.y);
       ctx.rotate(axisAngle - Math.PI / 2);
       ctx.scale(hw, hw);
-      ctx.fillStyle = "#181818";
+      ctx.fillStyle = "#141414";
       ctx.beginPath();
-      ctx.roundRect(-15, -26, 30, 40, 6);
+      ctx.roundRect(-20, -26, 40, 46, 12);
       ctx.fill();
-      ctx.fillStyle = "#cccccc";
-      ctx.beginPath();
-      ctx.roundRect(-12, -23, 24, 34, 5);
-      ctx.fill();
+      // ライムは引き手だけ
       ctx.rotate((-12 * speed * Math.PI) / 180);
-      ctx.fillStyle = "#181818";
+      ctx.fillStyle = getComputedStyle(cv).getPropertyValue("--ai").trim() || "#a5e02e";
       ctx.beginPath();
-      ctx.roundRect(-7, -64, 14, 44, 7);
-      ctx.fill();
-      ctx.fillStyle = "#e8e8e8";
-      ctx.beginPath();
-      ctx.roundRect(-4.5, -60, 9, 30, 4.5);
-      ctx.fill();
-      // ライムは印だけ: 引き手の先の点
-      ctx.fillStyle = getComputedStyle(cv).getPropertyValue("--ai").trim() || "#c6f432";
-      ctx.beginPath();
-      ctx.arc(0, -54, 3, 0, Math.PI * 2);
+      ctx.roundRect(-8, -66, 16, 58, 8);
       ctx.fill();
       ctx.restore();
     };

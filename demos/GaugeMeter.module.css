@@ -1,5 +1,4 @@
 .field {
-  --gm-color: var(--ai);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -7,14 +6,9 @@
   width: 100%;
 }
 
-/* 危険域を超えたら弧と針を赤に切り替える */
-.failing {
-  --gm-color: #e05e4a;
-}
-
 .meter {
   position: relative;
-  width: min(400px, 56%);
+  width: min(420px, 60%);
 }
 
 .svg {
@@ -26,22 +20,20 @@
 
 .track {
   fill: none;
-  stroke: #dadada;
-  stroke-width: 10;
+  stroke: #dcdcdc;
+  stroke-width: 13;
   stroke-linecap: round;
 }
 
 /* 弧は pathLength=100 の dashoffset で描く。針と同じ時間・同じイージング */
 .arc {
   fill: none;
-  stroke: var(--gm-color);
-  stroke-width: 10;
+  stroke: var(--ai);
+  stroke-width: 13;
   stroke-linecap: round;
   /* 間隔は全長より長く取る。0のときに弧の終わりへ点が残らない */
   stroke-dasharray: 100 110;
-  transition:
-    stroke-dashoffset var(--gm-dur) var(--gm-ease),
-    stroke 0.2s ease;
+  transition: stroke-dashoffset var(--gm-dur) var(--gm-ease);
 }
 
 .failing .arc {
@@ -49,13 +41,13 @@
 }
 
 .tick {
-  stroke: rgba(20, 20, 20, 0.45);
+  stroke: rgba(20, 20, 20, 0.25);
   stroke-width: 1.5;
   stroke-linecap: round;
 }
 
 .tickLabel {
-  fill: #555;
+  fill: #666;
   font-family: var(--font-sans), sans-serif;
   font-size: 11px;
   font-weight: 500;
@@ -64,8 +56,8 @@
 }
 
 .limit {
-  stroke: #e05e4a;
-  stroke-width: 3;
+  stroke: #d92d20;
+  stroke-width: 2;
   stroke-linecap: round;
 }
 
@@ -75,18 +67,13 @@
 }
 
 .needle line {
-  stroke: #222;
+  stroke: #141414;
   stroke-width: 4;
   stroke-linecap: round;
-  transition: stroke 0.2s ease;
-}
-
-.failing .needle line {
-  stroke: var(--gm-color);
 }
 
 .hub {
-  fill: #222;
+  fill: #141414;
 }
 
 .readout {
@@ -105,18 +92,18 @@
   font-size: clamp(20px, 5.4vw, 40px);
   font-weight: 600;
   line-height: 1;
-  color: #222;
+  color: #141414;
   font-variant-numeric: tabular-nums;
 }
 
 .unit {
   font-size: clamp(12px, 2.6vw, 19px);
   font-weight: 500;
-  color: #555;
+  color: #666;
 }
 
 .failing .unit {
-  color: var(--gm-color);
+  color: #141414;
 }
 
 .presets {
@@ -149,7 +136,7 @@
 }
 
 .preset:focus-visible {
-  outline: 2px solid #222;
+  outline: 2px solid #141414;
   outline-offset: 2px;
 }
 
@@ -166,7 +153,6 @@
 @media (prefers-reduced-motion: reduce) {
   .arc,
   .needle,
-  .needle line,
   .preset {
     transition: none;
   }

@@ -24,7 +24,8 @@
   inset: -25%;
   pointer-events: none;
   opacity: 1;
-  background-image: radial-gradient(#141414 30%, transparent 32%);
+  /* 点は大きめ。揃う所は白が残り、ずれる所は黒で埋まるので、一覧の大きさでも縞が読める */
+  background-image: radial-gradient(#141414 48%, transparent 50%);
   -webkit-mask-image: linear-gradient(
     to bottom,
     transparent,
@@ -70,9 +71,8 @@
 
 .caption {
   margin-top: 8px;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 17px;
-  letter-spacing: 0.02em;
   color: #141414;
   font-weight: 500;
   line-height: 1.5;

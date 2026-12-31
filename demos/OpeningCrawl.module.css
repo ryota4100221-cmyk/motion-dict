@@ -4,6 +4,8 @@
   user-select: none;
   position: absolute;
   inset: 0;
+  /* 映画の冒頭の見立てなので、この見本だけ暗い地 */
+  background: #141414;
 }
 
 /* 消失点を持つ面の親。perspectiveはここに置かないと行ごとにバラバラの遠近になる */
@@ -24,14 +26,14 @@
   position: absolute;
   left: 50%;
   bottom: 0;
-  width: 76%;
+  width: 100%;
   transform-origin: 50% 100%;
   transform: translateX(-50%) rotateX(var(--tilt)) translateY(100%);
   animation: crawl var(--duration) linear infinite;
   /* 開いた瞬間から文章が面に乗っているよう、3割進んだ所から始める */
   font-family: var(--font-display), sans-serif;
-  color: #141414;
-  text-align: justify;
+  color: #fff;
+  text-align: center;
   will-change: transform;
   animation-delay: calc(var(--duration) * -0.3);
 }
@@ -42,27 +44,26 @@
 }
 
 .episode {
-  margin: 0 0 0.6em;
-  text-align: center;
-  font-size: 24px;
+  margin: 0 0 0.5em;
+  font-size: 38px;
   font-weight: 500;
   letter-spacing: 0.1em;
 }
 
 .title {
-  margin: 0 0 1em;
-  text-align: center;
-  font-size: 62px;
+  margin: 0 0 0.7em;
+  font-size: 92px;
   font-weight: 600;
   line-height: 1.2;
-  letter-spacing: 0;
+  letter-spacing: -0.02em;
   white-space: nowrap;
 }
 
 .body {
-  margin: 0 0 0.9em;
-  font-size: 30px;
-  line-height: 1.6;
+  margin: 0 0 0.7em;
+  font-size: 48px;
+  line-height: 1.4;
+  white-space: nowrap;
   font-weight: 500;
 }
 

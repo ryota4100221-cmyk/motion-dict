@@ -16,13 +16,13 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   user-select: none;
 }
 
 .system {
   --ob-mix: 1;
-  --ob-unit: 2.8px;
+  --ob-unit: 3.4px;
   position: relative;
   isolation: isolate;
   width: 280px;
@@ -33,9 +33,9 @@
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 28px;
-  height: 28px;
-  margin: -14px 0 0 -14px;
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
   border-radius: 50%;
   background: var(--ai);
 }
@@ -59,7 +59,7 @@
   top: 0;
   width: calc(2 * var(--ob-r));
   height: calc(2 * var(--ob-r) * var(--ob-t));
-  border: 1px solid #cfcfcf;
+  border: 1px solid #c4c4c4;
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(var(--ob-start));
 }
@@ -101,12 +101,12 @@
 }
 
 .button {
-  --ob-radius: 8px;
-  --ob-unit: 1px;
+  --ob-radius: 5px;
+  --ob-unit: 0.6px;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
+  gap: 2px;
+  padding: 1px 2px;
   border: 1px solid transparent;
   border-radius: 100vh;
   background: #fff;
@@ -144,21 +144,17 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  background: var(--stage);
+  width: 16px;
+  height: 16px;
 }
 
 .label {
   display: flex;
   align-items: center;
-  height: 32px;
-  padding: 0 14px 0 8px;
-  border-radius: 100vh;
-  font-family: var(--font-mono), monospace;
-  font-size: 13px;
-  letter-spacing: 0;
+  height: 16px;
+  padding: 0 7px 0 2px;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 8.6px;
   font-weight: 500;
   line-height: 1.4;
   white-space: nowrap;

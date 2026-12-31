@@ -22,15 +22,15 @@ function useReducedMotion(): boolean {
 
 // 帯の基準高さと、キャプションが占める高さ(行間+上マージン)。
 // 「飲み込む」= 畳んだ CAP_BLOCK をそのまま帯の高さへ足すこと
-const BASE_H = 64;
+const BASE_H = 88;
 const CAP_LINE = 22;
 const CAP_GAP = 7;
 const CAP_BLOCK = CAP_LINE + CAP_GAP;
 
+// 写真は帯の幅より多めに並べ、余りを右端で切る(閉じても開いても右端がそろう)
 const ROWS = [
-  { title: "花の写真", meta: "12枚", photos: [16, 17, 4] },
-  { title: "海と山", meta: "8枚", photos: [18, 15, 12] },
-  { title: "街の色", meta: "24枚", photos: [11, 3, 6] },
+  { title: "花の写真", meta: "12枚", photos: [16, 4, 17, 10] },
+  { title: "海と山", meta: "8枚", photos: [18, 15, 8, 2] },
 ];
 
 export default function RowExpand({ params }: { params: ParamValues }) {
@@ -67,6 +67,7 @@ export default function RowExpand({ params }: { params: ParamValues }) {
             <div
               key={row.title}
               className={styles.row}
+              data-dim={openIndex !== null && !open ? "" : undefined}
               onMouseEnter={() => setOpenIndex(i)}
               onMouseLeave={() => setOpenIndex(null)}
               onTouchStart={() => setOpenIndex((cur) => (cur === i ? null : i))}

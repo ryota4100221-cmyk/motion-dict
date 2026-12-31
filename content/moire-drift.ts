@@ -47,11 +47,11 @@ export const moireDrift: MotionEntry = {
   promptTemplate: `背景に moiré drift(2枚のドットグリッドの干渉)を実装してください。
 
 - きっかけ: ページ読み込み直後から2枚目が自動でドリフトし続ける(操作不要・無限ループ)
-- グリッドはドットを要素で並べず、radial-gradient(色 30%, transparent 32%) を background-image に敷いた擬似要素2枚(::before / ::after)で作る
+- グリッドはドットを要素で並べず、radial-gradient(色 48%, transparent 50%) を background-image に敷いた擬似要素2枚(::before / ::after)で作る
 - 1枚目の background-size は {{pitch}}px、2枚目は {{pitch}}px + {{beat}}px にする。このピッチ差が干渉縞の間隔(目安 pitch×(pitch+beat)÷beat px)を決める本体で、差が無ければ何も起きない
 - 2枚目だけを rotate({{angle}}deg) 傾ける。角度が付くほど縞は細かく斜めに走る
 - 動かすのは2枚目だけ。自分の回転軸に沿って translate3d でちょうど1タイル分({{pitch}}px + {{beat}}px)を {{cycle}}s linear infinite で送る。1タイル送れば背景の並びが元と一致するので、ループの継ぎ目が出ない
-- 2枚とも opacity は 0.2〜0.35 に抑え、pointer-events: none を付ける。帯の上下は mask-image のグラデーションでぼかして切る(hard edgeで切ると装飾ではなく「パネル」に見える)
+- 縞そのものを見せるなら2枚とも opacity 1、読み物の背景に敷くなら 0.2〜0.35 に抑え、pointer-events: none を付ける。帯の上下は mask-image のグラデーションでぼかして切る(hard edgeで切ると装飾ではなく「パネル」に見える)
 - 動かすのは transform だけ。background-position を毎フレーム書き換えて再描画させない
 - 意味を持たない装飾なので aria-hidden を付ける
 - prefers-reduced-motion 時はドリフトを止め、静止した干渉パターンとしてだけ敷く`,

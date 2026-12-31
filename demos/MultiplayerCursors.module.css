@@ -1,4 +1,4 @@
-/* 舞台いっぱいに写真を敷き、その上を共同編集者のカーソルが漂う */
+/* 編集中の白いページの上を、共同編集者のカーソルが漂う */
 .canvas {
   position: absolute;
   inset: 0;
@@ -11,13 +11,32 @@
   cursor: pointer;
 }
 
-.photo {
+.sheet {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  inset: 22% 6% 0;
+  display: grid;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  gap: 3.4cqw;
+  padding: 3.4cqw 3.4cqw 0;
+  border-radius: 16px 16px 0 0;
+  background: #fff;
   pointer-events: none;
+}
+
+.sheet i {
+  border: 2px solid #ececec;
+  border-radius: 12px;
+}
+
+.sheet i:first-child {
+  grid-row: 1 / 3;
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
+}
+
+.sheet i:last-child {
+  border-bottom: 0;
+  border-radius: 12px 12px 0 0;
 }
 
 .presence {
@@ -32,21 +51,21 @@
   border-radius: 999px;
   background: #fff;
   color: #141414;
-  font-size: clamp(12px, 2.6cqw, 28px);
+  font-size: clamp(12px, 3cqw, 32px);
   font-weight: 500;
 }
 
 .dotAi,
-.dotPaper {
+.dotInk {
   width: 0.7em;
   height: 0.7em;
   border-radius: 50%;
   background: var(--ai);
 }
 
-.dotPaper {
+.dotInk {
   margin-left: -0.55em;
-  background: #cfcfcf;
+  background: #141414;
   box-shadow: 0 0 0 1.5px #fff;
 }
 
@@ -60,8 +79,8 @@
 
 .tool {
   display: block;
-  width: clamp(24px, 6cqw, 64px);
-  height: clamp(24px, 6cqw, 64px);
+  width: clamp(32px, 9cqw, 96px);
+  height: clamp(32px, 9cqw, 96px);
   transform-origin: 15% 15%;
   animation: mc-tool-pick var(--mc-pop) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -80,56 +99,60 @@
   stroke-linejoin: round;
 }
 
-.tool[data-tool="pen"] path,
 .tool[data-tool="text"] path {
   fill: none;
   stroke: var(--ai);
-  stroke-width: 2;
+  stroke-width: 2.4;
   stroke-linecap: round;
-  filter: drop-shadow(0 0 1px var(--sumi)) drop-shadow(0 0 1px var(--sumi));
 }
 
-.cursor[data-tone="paper"] .tool path {
-  fill: rgba(232, 232, 232, 0.95);
+/* 明るい地でライムの線が消えないよう、下に黒を敷く */
+.tool[data-tool="text"] .under {
+  stroke: var(--sumi);
+  stroke-width: 4.8;
 }
 
-.cursor[data-tone="paper"] .tool[data-tool="pen"] path,
-.cursor[data-tone="paper"] .tool[data-tool="text"] path {
+.cursor[data-tone="ink"] .tool path {
+  fill: var(--sumi);
+  stroke: var(--sumi);
+}
+
+.cursor[data-tone="ink"] .tool[data-tool="text"] path {
   fill: none;
-  stroke: rgba(232, 232, 232, 0.95);
 }
 
 .name {
-  margin: 0 0 0 clamp(16px, 4.2cqw, 45px);
+  margin: 0 0 0 clamp(20px, 6cqw, 64px);
   padding: 0.35em 0.8em;
   border-radius: 999px;
   background: var(--ai);
   color: var(--sumi);
-  font-size: clamp(12px, 2.6cqw, 28px);
+  font-size: clamp(12px, 3cqw, 32px);
   font-weight: 500;
   line-height: 1.2;
   white-space: nowrap;
 }
 
-.cursor[data-tone="paper"] .name {
-  background: rgba(232, 232, 232, 0.95);
+.cursor[data-tone="ink"] .name {
+  background: var(--sumi);
+  color: #fff;
 }
 
 /* 吹き出しは発言の周期と同じ長さで「出る→読ませる→上へ抜けて消える」を1回だけ再生する */
 .bubble {
   position: absolute;
   bottom: calc(100% + 4px);
-  left: clamp(16px, 4.2cqw, 45px);
+  left: clamp(20px, 6cqw, 64px);
   padding: 0.55em 0.9em;
   border-radius: 14px;
   background: #fff;
   color: #141414;
-  font-size: clamp(14px, 3.4cqw, 36px);
+  font-size: clamp(13px, 3.2cqw, 34px);
   font-weight: 500;
   line-height: 1.3;
   white-space: nowrap;
   transform-origin: 0 100%;
-  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.1);
   animation: mc-say var(--mc-say) ease-in-out both;
 }
 

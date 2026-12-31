@@ -48,8 +48,8 @@ export const paperPlaneSend: MotionEntry = {
 
 - きっかけ: 「手紙を送る」ボタンへの click / タップで1回再生する。再生中のクリックは無視する。飛び終わって 0.9s 後に新しい便箋を 0.4s で下から戻す。戻ってから 3s 何もされなければ自動で送る(無操作でも繰り返す。最初の表示のときだけ 6s 待つ)
 - 便箋(縦長の紙・中央)を {{foldDuration}}s ease-in で畳む: transform を translate(-50%, -50%) rotate(0) → translate(-50%, -15%) rotate(-20deg) scale(0.45)、同時に clip-path を polygon(0 0, 100% 0, 100% 100%, 0 100%) → polygon(0 0, 100% 45%, 15% 100%, 30% 48%)(同じ4点のまま紙飛行機の輪郭へ寄せる)、opacity 1 → 0
-- 押してから {{launchDelay}}s 遅れて、紙飛行機(幅95px × 高さ60px、clip-path: polygon(0 0, 100% 45%, 15% 100%, 30% 48%)、紙色の linear-gradient(140deg) で折り目の影を付ける)を便箋の下寄り(舞台の 左50%・上60%)から飛ばす
-- 紙飛行機は {{flightDuration}}s cubic-bezier(0.2, 0.5, 0.5, 1) で、translate(-50%, 50%) rotate(-20deg) scale(1.8)・opacity 1 → translate(40cqw, -65cqh) rotate(-{{climb}}deg) scale(0.02)・opacity 0(舞台を container-type: size にして右上の奥へ。fill-mode は both)
+- 押してから {{launchDelay}}s 遅れて、紙飛行機(幅152px × 高さ96px のSVG。便箋と同じ4点の輪郭を、白い翼と薄いグレーの折り面の2枚に分け、近黒の細い線で縁取る。便箋の下の層に置く)を便箋の下寄り(舞台の 左50%・上57%)から飛ばす
+- 紙飛行機は {{flightDuration}}s cubic-bezier(0.2, 0.5, 0.5, 1) で、translate(-50%, 50%) rotate(-20deg) scale(1.8)・opacity 1 → translate(40cqw, -65cqh) rotate(-{{climb}}deg) scale(0.02)・opacity 0(舞台を container-type: size にして右上の奥へ。fill-mode は forwards。待っている間は opacity 0 で隠しておく)
 - 全部 transform・clip-path・opacity だけで動かす(width / top を動かさない=リフロー禁止)
 - 飛び終わりに合わせて「送信しました」の小さな表示を出し、完了を言葉でも伝える
 - prefers-reduced-motion 時は畳み・飛行・自動再生をすべて止め、押したら便箋を 0.2s の opacity だけで消して「送信しました」を出す。もう一度押すと元に戻す`,

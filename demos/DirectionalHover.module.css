@@ -8,14 +8,11 @@
 .item {
   position: relative;
   overflow: hidden;
-  height: 110px;
+  height: 118px;
   border: 0;
   border-radius: 14px;
   background: #fff;
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   padding: 0;
 }
 
@@ -32,24 +29,39 @@
   pointer-events: none;
 }
 
-/* テキストは塗りより上 */
-.label {
-  position: relative;
-  z-index: 2;
+/* 字は左下。白い面では黒字、写真には同じ位置に白字を載せておき、写真が覆った所から入れ替わる */
+.label,
+.onPhoto {
+  position: absolute;
+  left: 18px;
+  bottom: 14px;
   font-family: var(--font-sans), sans-serif;
-  font-size: 24px;
+  font-size: 22px;
   font-weight: 500;
-  letter-spacing: 0;
+  line-height: 1.3;
   color: #141414;
-  /* 白い札。白い面の上では見えず、写真が入ると札になって字が読める */
-  padding: 6px 16px;
-  border-radius: 999px;
-  background: #fff;
   pointer-events: none;
+}
+
+.onPhoto {
+  color: #fff;
+}
+
+/* 白字が読めるよう、写真の下側だけ薄く暗くする */
+.fill::before {
+  content: "";
+  position: absolute;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.5));
 }
 
 @media (prefers-reduced-motion: reduce) {
   .fill {
     transition: none !important;
+  }
+
+  .fill::before,
+  .onPhoto {
+    display: none;
   }
 }

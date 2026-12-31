@@ -110,24 +110,26 @@ export default function WaveHello({ params }: { params: ParamValues }) {
           onClick={wave}
         >
           <svg viewBox="0 0 240 230" aria-hidden>
-            {/* 足と胴 */}
-            <path className={styles.limb} d="M120 150 L102 206 M120 150 L138 206" />
-            <path className={styles.body} d="M120 96 C104 96 98 112 98 128 L98 154 L142 154 L142 128 C142 112 136 96 120 96 Z" />
-            {/* 下ろしたままの左腕 */}
-            <path className={styles.limb} d="M98 112 L82 156" />
-            <circle className={styles.hand} cx="80.5" cy="160" r="8" />
+            {/* 耳と体(peek-a-boo と同じ、白い丸い体＋細い黒線) */}
+            <circle className={styles.skin} cx="76" cy="74" r="15" />
+            <circle className={styles.skin} cx="148" cy="74" r="15" />
+            <path className={styles.skin} d="M42 208 C42 120 62 58 112 58 C162 58 182 120 182 208 Z" />
+            <circle className={styles.eye} cx="92" cy="104" r="6" />
+            <circle className={styles.eye} cx="132" cy="104" r="6" />
+            <path className={styles.mouth} d={waving ? "M100 119 Q112 133 124 119" : "M103 122 Q112 129 121 122"} />
+            {/* 下ろしたままの左手 */}
+            <ellipse className={styles.skin} cx="44" cy="176" rx="12" ry="17" transform="rotate(18 44 176)" />
             {/* 振る右腕: 原点＝肩。回転の中心は transform-origin 0 0 */}
-            <g transform="translate(142 112)">
+            <g transform="translate(164 136)">
               <g ref={armRef} className={styles.arm}>
-                <path className={styles.limb} d="M0 0 L16 44" />
-                <circle className={styles.hand} cx="17.5" cy="48" r="8" />
+                <g transform="rotate(-20)">
+                  <path className={styles.sleeveLine} d="M0 0 V46" />
+                  <path className={styles.sleeve} d="M0 -3 V46" />
+                  <circle className={styles.hand} cx="0" cy="54" r="19" />
+                  <path className={styles.finger} d="M-7 60 V67 M0 61 V69 M7 60 V67" />
+                </g>
               </g>
             </g>
-            {/* 頭 */}
-            <circle className={styles.head} cx="120" cy="68" r="25" />
-            <circle className={styles.eye} cx="111" cy="66" r="3.4" />
-            <circle className={styles.eye} cx="129" cy="66" r="3.4" />
-            <path className={styles.mouth} d={waving ? "M112 76 Q120 84 128 76" : "M113 77 Q120 80 127 77"} />
           </svg>
         </button>
 

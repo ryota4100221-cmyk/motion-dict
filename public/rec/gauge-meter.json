@@ -19,7 +19,7 @@
   "steps": [
     {
       "do": "click",
-      "sel": "button >> nth=3",
+      "sel": "button >> nth=1",
       "dur": 300
     },
     {
@@ -28,7 +28,7 @@
     },
     {
       "do": "click",
-      "sel": "button >> nth=4",
+      "sel": "button >> nth=2",
       "dur": 250
     },
     {

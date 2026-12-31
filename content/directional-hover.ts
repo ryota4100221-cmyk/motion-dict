@@ -35,7 +35,7 @@ export const directionalHover: MotionEntry = {
 - 入った辺の外側(translate ±101%)へ transition: none で退避させ、offsetWidth を読んで位置を確定してから、translate(0,0) へ {{duration}}s の cubic-bezier(.3,.7,.2,1) で流し込む
 - mouseleave 時は塗りを{{leaveMode}}(出た辺＝離脱時のカーソル位置から同じ方法で判定)。同じ {{duration}}s、cubic-bezier(.5,.1,.7,.4)(加速して抜ける)で ±101% へ translate する
 - 動かすのは transform のみ(top/left や width ではなくtranslateXYで、リフローさせない)
-- テキストは z-index でオーバーレイより上に置き、必要なら mix-blend-mode: difference で塗りに対して自動反転させる
+- テキストは左下に黒字で置き、オーバーレイの中にも同じ位置に白字を重ねておく(塗りが覆った所から白字に替わる。塗りが単色なら、z-index で上に置いた文字を mix-blend-mode: difference で反転させてもよい)
 - タッチデバイスでは辺判定ができないので、tap ごとに下辺(101%)からの流し込み/下辺への退避をトグルするフォールバックにする
 - prefers-reduced-motion 時はスライドを無効化し、色の即時切り替え(または薄い定常オーバーレイ)にする(薄い定常オーバーレイなら opacity 0.22 前後)`,
   ngExample: {

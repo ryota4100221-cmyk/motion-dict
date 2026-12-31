@@ -26,6 +26,13 @@ const CORNER_WINDOW = 140;
 // dtの上限(s)。タブを離れて戻ったときの瞬間移動を防ぐ
 const MAX_DT = 0.05;
 
+// 反射ごとに順に替える塗り（地, 字）
+const TONES = [
+  ["var(--ai)", "#141414"],
+  ["#141414", "#fff"],
+  ["#fff", "#141414"],
+];
+
 export default function DvdBounce({ params }: { params: ParamValues }) {
   const fieldRef = useRef<HTMLButtonElement>(null);
   const logoRef = useRef<HTMLDivElement>(null);
@@ -55,7 +62,7 @@ export default function DvdBounce({ params }: { params: ParamValues }) {
     // 向きは単位ベクトルで持ち、速度はtickでspeedを掛けて作る
     let vx = Math.cos(-0.62);
     let vy = Math.sin(-0.62);
-    let hue = 0;
+    let tone = 0;
     let corners = 0;
     let lastHitX = -Infinity;
     let lastHitY = -Infinity;
@@ -132,8 +139,9 @@ export default function DvdBounce({ params }: { params: ParamValues }) {
       if (hitX || hitY) {
         if (hitX) lastHitX = time;
         if (hitY) lastHitY = time;
-        hue = (hue + p.hue) % 360;
-        logo.style.filter = `hue-rotate(${hue}deg)`;
+        tone = (tone + 1) % Math.max(1, Math.round(p.colors));
+        inner.style.background = TONES[tone][0];
+        inner.style.color = TONES[tone][1];
 
         if (Math.abs(lastHitX - lastHitY) < CORNER_WINDOW) {
           lastHitX = -Infinity;
@@ -178,7 +186,7 @@ export default function DvdBounce({ params }: { params: ParamValues }) {
           aria-hidden
         >
           <span ref={innerRef} className={styles.inner}>
-            <span className={styles.word}>休憩中</span>
+            休憩中
           </span>
         </div>
       </button>

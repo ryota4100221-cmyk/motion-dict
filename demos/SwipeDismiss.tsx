@@ -32,7 +32,7 @@ const CARDS = [
 const CARD_W = 460; // .card の width と一致させる(飛び去り距離の基準)
 const STACK = 3; // 同時に見せる枚数
 const TILT = 6; // しきい値ぶん引いたときの傾き(deg)
-const FADE = 0.28; // しきい値ぶん引いたときに落ちる不透明度(下の札が透けて字が重ならない範囲)
+const FADE = 0.06; // しきい値ぶん引いたときに落ちる不透明度(下の札の字が透けない範囲)
 
 const VEL_WINDOW = 80; // 速度を見る直近の時間(ms)。全体平均だと止めてから離しても飛ぶ
 const IDLE_WAIT = 1400; // この時間操作が無ければ自走デモに戻る
@@ -160,12 +160,13 @@ export default function SwipeDismiss({ params }: { params: ParamValues }) {
           dxRef.current = fromRef.current * (1 - e);
         }
         if (t === 1) {
+          modeRef.current = "rest";
+          autoStartRef.current = time + AUTO_REST; // 消えた直後に次を始めない
           if (mode === "fly") {
             dxRef.current = 0;
             setTop((n) => n + 1);
+            return; // ここで描くと、入れ替わる前の札が元の位置に1コマ現れる
           }
-          modeRef.current = "rest";
-          autoStartRef.current = time + AUTO_REST; // 消えた直後に次を始めない
         }
       }
 
@@ -247,8 +248,8 @@ export default function SwipeDismiss({ params }: { params: ParamValues }) {
                   front
                     ? undefined
                     : {
-                        transform: `translateY(${i * 24}px) scale(${1 - i * 0.055})`,
-                        opacity: 1 - i * 0.42,
+                        transform: `translateY(${i * 62}px) scale(${1 - i * 0.055})`,
+                        opacity: 1,
                         zIndex: STACK - i,
                       }
                 }

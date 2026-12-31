@@ -4,6 +4,12 @@
   "cursor": false,
   "keepHead": true,
   "settle": 1500,
-  "steps": [{ "do": "wait", "ms": 5680 }],
-  "tail": 200
+  "steps": [
+    {
+      "do": "wait",
+      "ms": 5680
+    }
+  ],
+  "tail": 200,
+  "posterAt": 2.03
 }

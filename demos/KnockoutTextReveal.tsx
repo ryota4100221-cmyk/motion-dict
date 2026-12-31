@@ -61,7 +61,7 @@ function noise(x: number, y: number): number {
 
 // 斜めに流れる細い線の束。隣どうしが同じ流れに乗るので、薄い布が折れたように見える
 const SHEETS = 4;
-const LINES = 120;
+const LINES = 14;
 const STEP = 11;
 const ANGLE = (-59 * Math.PI) / 180;
 
@@ -78,18 +78,18 @@ function drawVeil(c: CanvasRenderingContext2D, w: number, h: number, t: number) 
     w / 2 + fx * half,
     h / 2 + fy * half
   );
-  g.addColorStop(0, "rgba(20, 20, 20, 0.9)");
-  g.addColorStop(0.4, "rgba(20, 20, 20, 0.6)");
-  g.addColorStop(1, "rgba(20, 20, 20, 0.2)");
+  g.addColorStop(0, "rgba(20, 20, 20, 0.5)");
+  g.addColorStop(0.4, "rgba(20, 20, 20, 0.35)");
+  g.addColorStop(1, "rgba(20, 20, 20, 0.12)");
   c.strokeStyle = g;
-  c.lineWidth = 0.7;
+  c.lineWidth = 1;
 
   for (let k = 0; k < SHEETS; k += 1) {
     const center =
       (k / (SHEETS - 1) - 0.5) * diag * 1.02 + (noise(k * 13.7, 4.2) - 0.5) * diag * 0.12;
     const width = 0.1125 * diag * (0.6 + noise(k * 7.1, 1.3) * 1.5);
     const speed = 0.55 + noise(k * 5.9, 9.4) * 0.9;
-    c.globalAlpha = 0.14 * (0.55 + noise(k * 3.3, 6.6) * 0.55);
+    c.globalAlpha = 0.2 * (0.55 + noise(k * 3.3, 6.6) * 0.55);
     for (let i = 0; i < LINES; i += 1) {
       const u = i / (LINES - 1);
       const off = center + (u - 0.5) * 2 * width;
@@ -126,16 +126,15 @@ type Layout = {
 // 文字は枠の幅いっぱい近くまで散らす。1文字ずつ窓として読めるように間を空ける
 function layout(c: CanvasRenderingContext2D, w: number, h: number, font: string): Layout {
   const narrow = w < 760;
-  const low = h < 480;
-  const room = w * (narrow ? 0.84 : 0.66);
+  const room = w * (narrow ? 0.86 : 0.82);
   c.font = `600 100px ${font}`;
   const m = c.measureText(WORD.join(""));
   const unit = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
-  const wantH = h * (low ? 0.5 : narrow ? 0.24 : 0.28);
+  const wantH = h * 0.5;
   const natural = WORD.reduce((sum, ch) => sum + c.measureText(ch).width, 0) / 100;
-  const size = Math.min((wantH / unit) * 100, (room * 0.92) / natural);
+  const size = Math.min((wantH / unit) * 100, (room * 0.96) / natural);
   const k = size / 100;
-  const y = h * (low ? 0.54 : 0.66) + ((m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2) * k;
+  const y = h * 0.57 + ((m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2) * k;
   const gap = (room - natural * size) / (WORD.length - 1);
   let x = (w - room) / 2;
   const xs = WORD.map((ch) => {
@@ -164,7 +163,9 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
     const ctx = canvas?.getContext("2d");
     const veil = document.createElement("canvas");
     const veilCtx = veil.getContext("2d");
-    if (!canvas || !ctx || !veilCtx) return;
+    const line = document.createElement("canvas");
+    const lineCtx = line.getContext("2d");
+    if (!canvas || !ctx || !veilCtx || !lineCtx) return;
 
     const font = getComputedStyle(canvas).fontFamily;
     let w = 1;
@@ -183,6 +184,9 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      line.width = canvas.width;
+      line.height = canvas.height;
+      lineCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
       // 線は淡いので等倍で足りる
       veil.width = w;
       veil.height = h;
@@ -190,8 +194,8 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
       frame = 0;
     };
 
-    const letters = (draw: (ch: string, x: number, y: number, i: number) => void, l: Layout) => {
-      ctx.font = `600 ${l.size}px ${font}`;
+    const letters = (draw: (ch: string, x: number, y: number, i: number) => void, l: Layout, c = ctx) => {
+      c.font = `600 ${l.size}px ${font}`;
       WORD.forEach((ch, i) => draw(ch, l.xs[i], l.y, i));
     };
 
@@ -220,19 +224,24 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
 
       // 2. 輪郭線。破線の1本目を伸ばして、自分で描かれていくように見せる
       if (drawP > 0) {
-        ctx.globalAlpha = 0.85 * fadeIn;
         const ink = Math.round(20 + 224 * fillP); // 幕の上では黒、開いた写真の上では白
-        ctx.strokeStyle = `rgb(${ink}, ${ink}, ${ink})`;
-        ctx.lineWidth = 3.2; // 内側の半分は次のくり抜きで消える
-        ctx.lineJoin = "round";
+        lineCtx.clearRect(0, 0, w, h);
+        lineCtx.strokeStyle = `rgb(${ink}, ${ink}, ${ink})`;
+        lineCtx.lineWidth = 5; // 内側の半分は下で消す
+        lineCtx.lineJoin = "round";
         const span = 1 - LETTER_STAGGER * (WORD.length - 1);
         letters((ch, x, y, i) => {
           const p = clamp01((drawP - i * LETTER_STAGGER) / span);
           if (p <= 0) return;
-          ctx.setLineDash(p >= 1 ? [] : [smooth(p) * l.size * DASH, 1e7]);
-          ctx.strokeText(ch, x, y);
-        }, l);
-        ctx.setLineDash([]);
+          lineCtx.setLineDash(p >= 1 ? [] : [smooth(p) * l.size * DASH, 1e7]);
+          lineCtx.strokeText(ch, x, y);
+        }, l, lineCtx);
+        // 画どうしが重なる所の内側の線を消し、外側の輪郭だけを残す
+        lineCtx.globalCompositeOperation = "destination-out";
+        letters((ch, x, y) => lineCtx.fillText(ch, x, y), l, lineCtx);
+        lineCtx.globalCompositeOperation = "source-over";
+        ctx.globalAlpha = fadeIn;
+        ctx.drawImage(line, 0, 0, w, h);
       }
 
       // 3. 文字の形に、幕も線もまとめてくり抜く。穴の下が写真
@@ -248,7 +257,7 @@ export default function KnockoutTextReveal({ params }: { params: ParamValues }) 
       if (fillP > 0) {
         ctx.globalAlpha = fillP * 0.88;
         ctx.fillStyle = PAPER;
-        ctx.shadowColor = "rgba(10, 10, 10, 0.55)";
+        ctx.shadowColor = "rgba(10, 10, 10, 0.3)";
         ctx.shadowBlur = l.size * 0.14 * (canvas.width / w);
         letters((ch, x, y) => ctx.fillText(ch, x, y), l);
         ctx.shadowColor = "transparent";

@@ -11,10 +11,10 @@ export const customCursor: MotionEntry = {
       key: "size",
       label: "size(カーソル径 px)",
       min: 8,
-      max: 80,
+      max: 120,
       step: 2,
-      default: 24,
-      desc: "カーソル円の直径。大きいほど存在感が出るが、邪魔にもなる。",
+      default: 64,
+      desc: "カーソル円の直径。文字の反転を見せるなら文字より大きめの60px前後、ふだん使いなら20〜30px。大きいほど存在感が出るが、邪魔にもなる。",
     },
     {
       key: "lerp",

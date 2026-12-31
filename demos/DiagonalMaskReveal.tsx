@@ -62,28 +62,9 @@ function Copy({ tone }: { tone: Tone }) {
     <div className={styles.copy} aria-hidden={tone === "photo" ? undefined : true}>
       <p className={styles.title}>
         <span className={styles.line}>
-          <span>あしたは、</span>
-        </span>
-        <span className={styles.line}>
           <span>どこへ行く？</span>
         </span>
       </p>
-      {tone !== "dark" && (
-        <span className={styles.arrow}>
-          <svg viewBox="0 0 187 181" aria-hidden>
-            <path d="M0 74H112L66 20L92 0L187 90L92 181L66 160L112 107H0Z" />
-          </svg>
-        </span>
-      )}
-      {tone === "dark" && (
-        <div className={styles.note}>
-          <p>
-            海でも、街でも。
-            <br />
-            気になる場所から。
-          </p>
-        </div>
-      )}
     </div>
   );
 }
@@ -137,7 +118,7 @@ export default function DiagonalMaskReveal({ params }: { params: ParamValues }) 
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.strokeStyle = "rgba(10, 10, 10, 0.24)";
+      ctx.strokeStyle = "rgba(10, 10, 10, 0.07)";
       ctx.lineWidth = 1;
       drawContours(ctx, w, h, clock);
     };
@@ -156,16 +137,10 @@ export default function DiagonalMaskReveal({ params }: { params: ParamValues }) 
       light.style.clipPath = `polygon(${right(topR)} 0, 100% 0, 100% 100%, ${right(Math.min(100, topR + slant))} 100%)`;
 
       const title = quartOut(clamp01((e - open * 0.7) / 0.85));
-      const arrow = quartOut(clamp01((e - open * 0.77) / 0.75));
-      const note = quartOut(clamp01((e - open * 0.8) / 0.65));
       const away = quadInOut(clamp01(p / 0.875));
       const set = (key: string, v: string) => frame.style.setProperty(key, v);
       set("--dmr-rise", pct((1 - title) * 100));
-      set("--dmr-arrow", pct((1 - arrow) * -101));
-      set("--dmr-note", pct((1 - note) * 60));
-      set("--dmr-note-o", note.toFixed(3));
       set("--dmr-up", away.toFixed(4));
-      set("--dmr-text", pct(quadInOut(p) * -50));
     };
 
     const show = (t: number) => {
@@ -282,9 +257,6 @@ export default function DiagonalMaskReveal({ params }: { params: ParamValues }) 
             <div className={styles.light} ref={lightRef} data-dmr-light="">
               <canvas className={styles.contours} ref={canvasRef} aria-hidden />
               <Copy tone="light" />
-            </div>
-            <div className={styles.rail} aria-hidden>
-              <i />
             </div>
             <div className={styles.card}>
               <button

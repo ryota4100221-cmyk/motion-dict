@@ -3,9 +3,31 @@
   "zoom": 1.2,
   "settle": 3600,
   "steps": [
-    { "do": "click", "sel": "button", "dur": 260 },
-    { "do": "move", "at": [0.62, 0.98], "dur": 160 },
-    { "do": "wait", "ms": 2900 },
-    { "do": "leave", "at": [0.62, 1.15], "dur": 100 }
-  ]
+    {
+      "do": "click",
+      "sel": "button",
+      "dur": 260
+    },
+    {
+      "do": "move",
+      "at": [
+        0.62,
+        0.98
+      ],
+      "dur": 160
+    },
+    {
+      "do": "wait",
+      "ms": 2900
+    },
+    {
+      "do": "leave",
+      "at": [
+        0.62,
+        1.15
+      ],
+      "dur": 100
+    }
+  ],
+  "posterAt": 2.84
 }

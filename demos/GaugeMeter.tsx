@@ -27,11 +27,9 @@ const EASINGS = [
   "linear",
 ];
 
-// 観察元(townhouse.dev の Pressure gauge)と同じ想定ユーザー数のプリセット
+// 観察元(townhouse.dev の Pressure gauge)の想定ユーザー数から、両端とその間の3つ
 const PRESETS = [
   { users: 1e3, label: "千人" },
-  { users: 1e4, label: "1万人" },
-  { users: 1e5, label: "10万人" },
   { users: 1e6, label: "100万人" },
   { users: 1e8, label: "1億人" },
 ];
@@ -39,13 +37,13 @@ const MIN = 1e3;
 const MAX = 1e8;
 const FAILS_AT = 2e6; // 危険域の始まり(赤い目盛り)
 
-// 目盛りの数字。log は1桁ごと、linear は等分
+// 目盛りの数字（出すのは両端だけ）。log は1桁ごと、linear は等分
 const LOG_TICKS = ["千", "1万", "10万", "100万", "1千万", "1億"];
 const LIN_TICKS = ["0", "2千万", "4千万", "6千万", "8千万", "1億"];
 
 const COUNT_MS = 800; // 数値のカウントアップ(観察元 useCountUp(…, 800))
 const IDLE_WAIT = 2400; // この時間操作が無ければ自走に戻る
-const IDLE_SCRIPT = [1e5, 1e6, 1e8, 1e4, 1e6, 1e3];
+const IDLE_SCRIPT = [1e6, 1e8, 1e3];
 const IDLE_HOLD = 1500;
 
 // SVGの座標系。12時を0degとして時計回りに角度を取る
@@ -80,8 +78,8 @@ export default function GaugeMeter({ params }: { params: ParamValues }) {
   const log = Math.round(params.scale) === 0;
   const easing = EASINGS[Math.round(params.easing)] ?? EASINGS[0];
 
-  const [users, setUsers] = useState(1e5);
-  const [shown, setShown] = useState(1e5);
+  const [users, setUsers] = useState(1e6);
+  const [shown, setShown] = useState(1e6);
 
   const touchedRef = useRef(false);
   // 最後に操作された時刻はrAFのtimeからだけ確定させる(performance.nowはlintで落ちる)
@@ -90,8 +88,8 @@ export default function GaugeMeter({ params }: { params: ParamValues }) {
   const nextStepRef = useRef(0);
 
   // カウントアップ: 目標が変わったら次のフレームの time を起点に旧表示値から数え直す
-  const countRef = useRef({ from: 1e5, to: 1e5, start: -1 });
-  const shownRef = useRef(1e5);
+  const countRef = useRef({ from: 1e6, to: 1e6, start: -1 });
+  const shownRef = useRef(1e6);
 
   const pick = (v: number) => {
     touchedRef.current = true;
@@ -143,12 +141,12 @@ export default function GaugeMeter({ params }: { params: ParamValues }) {
   const failing = users >= FAILS_AT;
 
   const failAngle = start + sweep * norm(FAILS_AT, log);
-  const fa = pt(failAngle, R - 11);
-  const fb = pt(failAngle, R + 11);
+  const fa = pt(failAngle, R - 7);
+  const fb = pt(failAngle, R + 7);
 
   const ticks = (log ? LOG_TICKS : LIN_TICKS).map((label, i, all) => {
     const deg = start + (sweep * i) / (all.length - 1);
-    return { label, deg, a: pt(deg, R - 10), b: pt(deg, R - 4), t: pt(deg, R + 23) };
+    return { label, deg, a: pt(deg, R - 17), b: pt(deg, R - 12), t: pt(deg, R + 23) };
   });
 
   const vars = {
@@ -171,7 +169,7 @@ export default function GaugeMeter({ params }: { params: ParamValues }) {
           aria-valuenow={users}
           aria-valuetext={`${users.toLocaleString("en-US")}人${failing ? "(上限超過)" : ""}`}
         >
-          <svg className={styles.svg} viewBox="0 0 240 200" aria-hidden>
+          <svg className={styles.svg} viewBox="12 18 216 184" aria-hidden>
             <path className={styles.track} d={arc(start, end, R)} />
             <path
               className={styles.arc}
@@ -179,12 +177,14 @@ export default function GaugeMeter({ params }: { params: ParamValues }) {
               pathLength={100}
               style={{ strokeDashoffset: 100 * (1 - n) }}
             />
-            {ticks.map((t) => (
+            {ticks.map((t, i) => (
               <g key={t.label}>
                 <line className={styles.tick} x1={t.a.x} y1={t.a.y} x2={t.b.x} y2={t.b.y} />
-                <text className={styles.tickLabel} x={t.t.x} y={t.t.y}>
-                  {t.label}
-                </text>
+                {(i === 0 || i === ticks.length - 1) && (
+                  <text className={styles.tickLabel} x={t.t.x} y={t.t.y}>
+                    {t.label}
+                  </text>
+                )}
               </g>
             ))}
             <line className={styles.limit} x1={fa.x} y1={fa.y} x2={fb.x} y2={fb.y} />
@@ -192,7 +192,7 @@ export default function GaugeMeter({ params }: { params: ParamValues }) {
               className={styles.needle}
               style={{ transform: `rotate(${angle}deg)`, transformOrigin: `${CX}px ${CY}px` }}
             >
-              <line x1={CX} y1={CY + 10} x2={CX} y2={CY - R + 14} />
+              <line x1={CX} y1={CY + 10} x2={CX} y2={CY - R + 22} />
             </g>
             <circle className={styles.hub} cx={CX} cy={CY} r={6} />
           </svg>

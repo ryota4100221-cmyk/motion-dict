@@ -40,7 +40,8 @@ export const rowExpand: MotionEntry = {
 
 - きっかけ: 行(帯＋キャプション全体)に mouseenter で開き、mouseleave で閉じる。タッチはその行のタップで開閉をトグル
 - 各行は「サムネイルを横に並べた帯」＋「その下のキャプション(タイトル/分類)」の2段構成にする
-- 行にホバーしたら、その行の帯の高さを {{grow}} 倍にする。サムネイルは height: 100% + aspect-ratio で幅を自動追従させ、動かす値を高さ1つに絞る
+- 行にホバーしたら、その行の帯の高さを {{grow}} 倍にする。サムネイルは height: 100% + aspect-ratio で幅を自動追従させ、動かす値を高さ1つに絞る。写真は帯の幅より多めに並べ、余りは帯の overflow: hidden で右端を切ってそろえる
+- 開いている行がある間、ほかの行は opacity 0.45 に薄くする(0.3s)
 - キャプションの扱いは「{{swallow}}」にする。飲み込む＝max-height・margin-top・opacity を 0 に畳み、空いた高さ(キャプション行＋上マージン)をそのまま帯の高さへ足す／残す＝キャプションは畳まず表示したままにする
 - 遷移は height / max-height / margin-top / opacity を {{duration}}s の cubic-bezier(0.22, 1, 0.36, 1) で(0.4sなら最初の0.1秒で7割開く強い減速。ただの ease-out では印象が鈍る)。transform: scale() は使わない(隣の行に重なり、文字がぼける)
 - 行の高さが変わるのは意図したリフローなので、リスト要素を contain: layout で囲い、再計算をリストの中だけに閉じる

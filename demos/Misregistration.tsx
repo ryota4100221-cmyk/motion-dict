@@ -114,7 +114,7 @@ export default function Misregistration({ params }: { params: ParamValues }) {
             <p className={styles.word}>{WORD}</p>
             <Marks />
           </div>
-          {/* 2枚目の版：同じ墨を半分の濃さで刷り重ね、ずらす */}
+          {/* 2枚目の版：ライムのインクを multiply で刷り重ね、ずらす */}
           <div
             className={`${styles.plate} ${styles.second}`}
             ref={plateRef}

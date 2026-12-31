@@ -118,7 +118,9 @@ export default function DirectionalHover({ params }: { params: ParamValues }) {
                 ...(reduce ? { transform: "translate(0%,0%)", opacity: 0.22 } : null),
               }}
               aria-hidden
-            />
+            >
+              <span className={styles.onPhoto}>{label}</span>
+            </span>
             <span className={styles.label}>{label}</span>
           </button>
         ))}

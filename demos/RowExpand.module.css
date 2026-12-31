@@ -1,7 +1,7 @@
 .list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 16px;
   width: min(456px, 88%);
   /* 行の高さが動く演出なので、レイアウト再計算を一覧の中に閉じ込める */
   contain: layout;
@@ -10,6 +10,12 @@
 .row {
   cursor: pointer;
   user-select: none;
+  transition: opacity 0.3s;
+}
+
+/* どれかが開いている間、開いていない行は薄くして主役を1つにする */
+.row[data-dim] {
+  opacity: 0.45;
 }
 
 /* 動かすのはこの帯の height だけ。サムネイルは高さに追従させる */
@@ -18,6 +24,7 @@
   align-items: stretch;
   gap: 6px;
   overflow: hidden;
+  border-radius: 10px;
   transition-property: height;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   will-change: height;
@@ -39,7 +46,7 @@
   display: flex;
   justify-content: space-between;
   overflow: hidden;
-  font-family: var(--font-mono), monospace;
+  font-family: var(--font-sans), sans-serif;
   font-size: 16px;
   line-height: 22px;
   letter-spacing: 0;

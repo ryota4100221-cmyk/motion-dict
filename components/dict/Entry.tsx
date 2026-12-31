@@ -56,6 +56,7 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
   const [ready, setReady] = useState(false);
   const [vid, setVid] = useState(false);
   const [boot, setBoot] = useState(false);
+  const [full, setFull] = useState(false); // つまみの説明を全文で出すか（既定は1行）
   const [note, setNote] = useState(0); // 説明を出しているつまみ（PC は1つずつ・スマホは全部）
   const [hint, setHint] = useState("");
   const [target, setTarget] = useState("");
@@ -194,7 +195,7 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
           </div>
         </div>
         <p className="en-tip"><b>{/^操作不要|^自動/.test(hint) ? "自動で動きます" : "触れます"}</b>{plain(hint).replace(/^操作不要[(（]?(.*?)[)）]?$/, "$1").replace(/^(PC|操作)\s*[:：]\s*/, "")}</p>
-        <div className="en-p" data-in="">
+        <div className="en-p" data-in="" data-full={full || undefined}>
           {d.params.map((p, pi) => {
             const [k, j] = label(p.label), u = p.options ? "" : unitOf(j || p.label), v = vals[p.key];
             return (
@@ -210,6 +211,7 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
               </div>
             );
           })}
+          <button type="button" className="lnk pr-f" aria-expanded={full} onClick={() => setFull(!full)}>{full ? "説明をたたむ" : "つまみの説明をすべて見る"}</button>
           <button type="button" className="lnk pr-r" onClick={reset} disabled={!dirty}>数値をもとにもどす</button>
         </div>
       </div>

@@ -20,10 +20,8 @@
   align-items: center;
   justify-content: center;
   gap: 1.944vw;
-  background: rgba(239, 239, 239, 0.86);
-  /* 下の写真の色が薄い橙に見えないよう、覆っている間は無彩色にする */
-  -webkit-backdrop-filter: grayscale(1);
-  backdrop-filter: grayscale(1);
+  /* 無地で覆い、端末の回転だけを見せる。下の写真は向きを直した時に現れる */
+  background: var(--stage);
   text-align: center;
   transition:
     opacity 0.36s,

@@ -84,19 +84,14 @@ export default function ZoomThrough({ params }: { params: ParamValues }) {
         .filter(Boolean)
         .join(" ")}
     >
-      <span className={p === "B" ? styles.labelB : styles.label}>{p === "B" ? "朝のコーヒー" : "海の見える町"}</span>
-      <div className={styles.tiles}>
-        {[0, 1].map((i) => (
-          <button
-            key={i}
-            className={p === "B" ? `${styles.tile} ${styles.tileB}` : styles.tile}
-            onClick={top ? play : undefined}
-            tabIndex={top ? 0 : -1}
-            disabled={top && busy}
-            aria-label={`タイル${i + 1}へズームして遷移`}
-          />
-        ))}
-      </div>
+      <span className={styles.label}>{p === "B" ? "朝のコーヒー" : "海の見える町"}</span>
+      <button
+        className={p === "B" ? `${styles.tile} ${styles.tileB}` : styles.tile}
+        onClick={top ? play : undefined}
+        tabIndex={top ? 0 : -1}
+        disabled={top && busy}
+        aria-label="写真へズームして遷移"
+      />
     </div>
   );
 
