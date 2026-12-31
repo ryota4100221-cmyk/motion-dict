@@ -1,5 +1,5 @@
 // 見出しの演技（titleAct）の「型」の一覧と、項目データへの展開（2026-10-26）。
-// 詳細の見出し（components/site/EntryTitle.tsx）と一覧のカード名（components/site/MotionDictionaryV2.tsx の写し）は、
+// 詳細の見出し（components/site/EntryTitle.tsx）と一覧のカード名は、
 // 演技を slug → 関数の対応表 SPEC で持つ。型＝SPEC のキー（既存項目の slug）か "C:<章>"（章扉と同じ演技）。
 // 新項目は content の titleAct で「どの型を・どの値で」演じるかを指定する（表に無い項目が章扉の演技に落ちないように）。
 // Node 側（export-entries-json / validate-content）だけが使う。Framer のコードファイルは import できないので、

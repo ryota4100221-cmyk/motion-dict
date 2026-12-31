@@ -39,7 +39,7 @@ export default function StageBare({
     const t = setTimeout(() => {
       player.current?.abort();
       player.current = playSpec(spec);
-    }, Math.min(spec.settle ?? 600, 900));
+    }, Math.min(spec.settle ?? 450, 450));
     return () => clearTimeout(t);
   }, [gen, spec]);
 
@@ -59,7 +59,7 @@ export default function StageBare({
       if (d.replay) {
         if (timer.current) clearTimeout(timer.current);
         player.current?.abort();
-        timer.current = setTimeout(() => { pendingPlay.current = true; setGen((g) => g + 1); }, 350);
+        timer.current = setTimeout(() => { pendingPlay.current = true; setGen((g) => g + 1); }, 140);
       }
     };
     // 「▶ 動きを再生」：値は変えずに頭から台本を流す

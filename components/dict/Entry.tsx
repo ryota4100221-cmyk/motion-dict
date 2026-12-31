@@ -56,6 +56,7 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
   const [ready, setReady] = useState(false);
   const [vid, setVid] = useState(false);
   const [boot, setBoot] = useState(false);
+  const [note, setNote] = useState(0); // 説明を出しているつまみ（PC は1つずつ・スマホは全部）
   const [hint, setHint] = useState("");
   const [target, setTarget] = useState("");
   const [copied, setCopied] = useState<"" | "ok" | "ng">("");
@@ -176,7 +177,7 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
         // 左の余白で回しても、右の文章が進む
         const l = e.currentTarget, r = l.nextElementSibling as HTMLElement;
         if (over && l.scrollHeight - l.clientHeight < 40) r.scrollTop += e.deltaY;
-      }} style={{ "--need": d.params.length > 2 ? "400px" : "270px" } as React.CSSProperties}>
+      }} style={{ "--need": d.params.length > 2 ? "320px" : "230px" } as React.CSSProperties}>
         <div className="en-bar">
           <a href={`${BASE}/`} onClick={(e) => { if (over && !e.metaKey && !e.ctrlKey) { e.preventDefault(); onClose?.(); } }}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5" /></svg>
@@ -198,10 +199,10 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
         </div>
         <p className="en-tip"><b>{/^操作不要|^自動/.test(hint) ? "自動で動きます" : "触れます"}</b>{plain(hint).replace(/^操作不要[(（]?(.*?)[)）]?$/, "$1").replace(/^(PC|操作)\s*[:：]\s*/, "")}</p>
         <div className="en-p" data-in="">
-          {d.params.map((p) => {
+          {d.params.map((p, pi) => {
             const [k, j] = label(p.label), u = p.options ? "" : unitOf(j || p.label), v = vals[p.key];
             return (
-              <div key={p.key} className="pr">
+              <div key={p.key} className="pr" data-on={pi === note || undefined} onPointerEnter={() => setNote(pi)} onFocus={() => setNote(pi)}>
                 <div className="pr-h"><span>{(u ? j.replace(new RegExp(`\\s*${u}$`), "") : j) || k}</span><code>{k}</code>{p.options ? null : <output>{fmt(p, v)}<small>{u}</small></output>}</div>
                 {p.options ? (
                   <div className="pr-o" role="group" aria-label={p.label}>{p.options.map((o, i) => <button key={o} type="button" aria-pressed={Math.round(v) === i} onClick={() => { set(p.key, i); tell("release", now.current); }}>{o}</button>)}</div>

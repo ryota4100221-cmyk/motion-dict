@@ -11,8 +11,8 @@ export const fold = (s: string) =>
 // 辞典の側に無い言い方 → ある言い方
 const SAME: [RegExp, string][] = [
   [/バネ|ばね|弾力|spring/i, "スプリング ぷるん"], [/メニュー/, "ドロワー ハンバーガー"], [/横から|よこから|脇から/, "ドロワー スライド 横から出る"], [/下から/, "ボトムシート 下から出てくる"],
-  [/タイプ|打ち込/, "タイプライター カタカタ"], [/1文字|一文字|１文字/, "タイプライター 分割テキスト 1文字ずつ"], [/数字.*(増|上が)|増え/, "カウントアップ"], [/もくもく|けむり|煙/, "霧 もやもや"],
-  [/読み込み|待ち時間|ローディング/, "ローディング"], [/ページ.*(切|遷移)|画面.*切/, "遷移 ワイプ"], [/拡大|大きく/, "ズーム 拡大"], [/スクロール.*(出|現)/, "スクロールフェードイン"], [/マウス|カーソル/, "カーソル"], [/吸い/, "マグネティック"],
+  [/タイプ|打ち込/, "タイプライター カタカタ"], [/1文字|一文字|１文字/, "タイプライター 分割テキスト 1文字ずつ"], [/数字.*(増|上が|パラ|変)|増え/, "カウントアップ オドメーター"], [/もくもく|けむり|煙/, "霧 もやもや"],
+  [/読み込み|読込|待ち時間|ローディング|くるくる/, "ローディング スピナー"], [/ページ.*(切|遷移)|画面.*切/, "遷移 ワイプ"], [/拡大|大きく/, "ズーム 拡大"], [/スクロール.*(出|現)/, "スクロールフェードイン"], [/マウス|カーソル/, "カーソル"], [/吸い/, "マグネティック"], [/タブ/, "タブ"], [/へこ|凹/, "プレスフィードバック"],
 ];
 const grams = (s: string) => { const o = new Set<string>(); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; };
 
@@ -33,7 +33,7 @@ function word(k: Index[number], q: string): number {
   if (k.ja.includes(q) || k.en.includes(q)) return 85;
   if (k.alias.includes(q)) return 80;
   if (k.alias.some((a) => a.startsWith(q))) return 70;
-  if (k.alias.some((a) => a.includes(q) || (q.length > 2 && a.length > 2 && q.includes(a)))) return 60;
+  if (k.alias.some((a) => a.includes(q))) return 60;
   return k.lede.includes(q) ? 30 : 0;
 }
 
@@ -52,13 +52,15 @@ export function search({ list, df }: ReturnType<typeof buildIndex>, raw: string)
     for (const k of list) {
       let s = 0;
       for (const g of gs) { const w = Math.log(list.length / (df.get(g) ?? list.length)); if (k.strong.has(g)) s += w * 1.6; else if (k.weak.has(g)) s += w * 0.7; }
-      for (const w of more) if (k.ja.includes(w) || k.alias.includes(w)) s += 7;
+      for (const w of more) if (k.ja.includes(w) || k.alias.includes(w)) s += 10;
+      for (const a of k.alias) if (a.length > 2 && q.includes(a)) s += 5;
       for (const p of parts) if (parts.length > 1 && p.length > 1 && word(k, p) >= 60) s += 7;
       if (s && feel.includes(k.r.feel[0])) s += 2;
       if (s) near.push([k.r, s]);
     }
+    const ascii = /^[\x20-\x7e]+$/.test(q);
     const top = Math.max(0, ...near.map((x) => x[1]));
-    if (top > 5) for (const [r, s] of near.sort((a, b) => b[1] - a[1]).slice(0, 12)) if (s >= top * 0.5 && !score.has(r)) score.set(r, s);
+    if (top > 5 && !(ascii && score.size)) for (const [r, s] of near.sort((a, b) => b[1] - a[1]).slice(0, 12)) if ((s >= top * 0.5 || (score.size < 4 && s >= top * 0.3)) && !score.has(r)) score.set(r, s);
   }
   return [...score].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
 }

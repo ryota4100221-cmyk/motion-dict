@@ -112,7 +112,7 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
   }, []);
   const pickFeel = (id: string) => { snap(); const v = feel === id ? "" : id; setFeel(v); setHand(null); url({ q, feel: v, place }); toTop(true); };
   const pickPlace = (v: string) => { snap(); setPlace(v); url({ q, feel, place: v }); toTop(true); };
-  const type = (v: string) => { snap(); setQ(v); if (v) { setFeel(""); setHand(null); } url({ q: v, feel: v ? "" : feel, place }); toTop(); };
+  const type = (v: string) => { snap(); setQ(v); if (v) { setFeel(""); setHand(null); } url({ q: v, feel: v ? "" : feel, place }); toTop(!!v); };
   const firstTile = () => { const a = wall.current?.querySelector<HTMLElement>("a.t"); a?.focus({ preventScroll: true }); };
   const submit = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.nativeEvent.isComposing || (e.key !== "Enter" && e.key !== "ArrowDown")) return;
@@ -176,7 +176,7 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
   }, [open]);
   const near = open ? (() => { const i = order.indexOf(open.slug); return i < 0 ? null : { prev: order[(i - 1 + order.length) % order.length], next: order[(i + 1) % order.length] }; })() : null;
 
-  const head = dq ? <><b>{dq}</b> の動き</> : hand ? <><b>{hand.word}</b> に近い動き</> : feel ? feelOf(feel).ja : null;
+  const head = dq ? <><b>{dq}</b> <em>の動き</em></> : hand ? <><b>{hand.word}</b> <em>に近い動き</em></> : feel ? feelOf(feel).ja : null;
   return (
     <>
       <div inert={!!open}>
@@ -227,7 +227,7 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
                   <p>{f.line}</p>
                   <span>{all.length}</span>
                 </div>
-                <div className={gi % 2 ? "grid grid-r" : "grid"}>{show.map((r, i) => <Tile key={r.slug} r={r} first={!gi && i < 5} big={!i && show.length > 4} />)}</div>
+                <div className={["grid", "grid grid-r", "grid grid-w"][gi % 3]}>{show.map((r, i) => <Tile key={r.slug} r={r} first={!gi && i < 5} big={!i && show.length > 4} />)}</div>
                 {rest.length ? (
                   <div className="rest">
                     <p>ほかの「{f.ja}」</p>

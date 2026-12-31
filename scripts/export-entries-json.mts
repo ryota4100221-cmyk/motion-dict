@@ -40,7 +40,7 @@ console.log(`wrote ${rows.length} entries -> public/entries.json`);
 // v2（2026-10-24〜）：録画v2の動画・ポスター（public/v2/）を指す一覧。
 // 旧 entries.json は現行本番の一覧が読んでいるので、そのまま残す。
 const metaOf = (slug: string) => { try { return JSON.parse(readFileSync(path.join(REPO, `public/v2/meta/${slug}.json`), "utf8")); } catch { return {}; } };
-// 2026-10-26：一覧のコード（MotionDictionaryV2）が slug 別の定数で持っていた値を、項目ごとにここへ載せる。
+// 2026-10-26：一覧のコードが slug 別の定数で持っていた値を、項目ごとにここへ載せる。
 //   titleAct＝カード名・実演面の演技／aliases＝検索の別名／defaults＝演技の値（params の初期値）
 //   dim＝ポスターの明るさ補正（scripts/poster-derive.py が public/v2/derived/<slug>.json に作る）
 //   lqip＝ポスターの下地は別ファイル public/v2/lqip.json（{slug: base64}）。下地は197件で gzip 約60KB あり、
@@ -70,7 +70,7 @@ writeFileSync(path.join(REPO, "public/entries-v2.json"), JSON.stringify(rowsV2))
 writeFileSync(path.join(REPO, "public/v2/lqip.json"), JSON.stringify(Object.fromEntries(rows.map((r) => [r.slug, derivedOf(r.slug).lqip]).filter((x) => x[1]))));
 if (stale.length) console.warn(`[warn] 下地（public/v2/derived）を作り直す項目 ${stale.length}件: ${stale.join(", ")}\n       → python3 scripts/poster-derive.py <slug>`);
 
-// 詳細ページの「触って数値を決める」部品(Framer code component EntryLab)用に、
+// 詳細ページの「触って数値を決める」部品用に、
 // 1項目ずつのJSONを public/entry/<slug>.json へ。スライダー定義・プロンプト雛形・
 // 関連項目・一覧順の前後を持つ。前後は一覧と同じ並び(カテゴリ順)で端はループ。
 mkdirSync(path.join(REPO, "public/entry"), { recursive: true });
