@@ -7,7 +7,7 @@ import type { ParamValues } from "@/lib/types";
 import styles from "./ScrollFadeIn.module.css";
 
 const CARDS = [
-  { label: "観覧車のある街", photo: "photo-03" },
+  { label: "水色のバンの旅", photo: "photo-06" },
   { label: "海と島の一日", photo: "photo-18" },
   { label: "赤い机のコーヒー", photo: "photo-07" },
   { label: "チューリップの春", photo: "photo-16" },

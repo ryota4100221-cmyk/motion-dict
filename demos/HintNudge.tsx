@@ -21,7 +21,7 @@ function useReducedMotion(): boolean {
 }
 
 const CARDS = [
-  { label: "観覧車", photo: "photo-03" },
+  { label: "パイナップル", photo: "photo-02" },
   { label: "コーヒー", photo: "photo-07" },
   { label: "海と島", photo: "photo-18" },
   { label: "オレンジ", photo: "photo-12" },

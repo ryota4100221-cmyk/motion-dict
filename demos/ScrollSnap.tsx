@@ -9,7 +9,7 @@ const STRICTNESS = ["mandatory", "proximity"] as const;
 const ALIGN = ["start", "center"] as const;
 
 const SECTIONS = [
-  { label: "観覧車に乗る", photo: "photo-03" },
+  { label: "庭を歩く", photo: "photo-17" },
   { label: "くらげを見る", photo: "photo-08" },
   { label: "みかんを摘む", photo: "photo-12" },
   { label: "島へわたる", photo: "photo-18" },

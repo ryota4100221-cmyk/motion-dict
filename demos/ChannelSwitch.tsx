@@ -21,7 +21,7 @@ function useReducedMotion(): boolean {
 
 // 2枚の画面を交互に映す(始まりと終わりが同じ状態になる)
 const CHANNELS = [
-  { ch: "3", src: "/motion-dict/demo/photo-03.jpg", title: "週末の遊園地" },
+  { ch: "3", src: "/motion-dict/demo/photo-06.jpg", title: "週末のバン旅" },
   { ch: "8", src: "/motion-dict/demo/photo-08.jpg", title: "くらげの水槽" },
 ];
 const HOLD = 1800; // 次の自動切り替えまでの静止(ms)

@@ -23,7 +23,7 @@ function useReducedMotion(): boolean {
 
 // リンクと対応するプレビュー画像(用意済みダミー)
 const ITEMS = [
-  { label: "遊園地", src: "/motion-dict/demo/photo-03.jpg" },
+  { label: "花の庭", src: "/motion-dict/demo/photo-17.jpg" },
   { label: "水族館", src: "/motion-dict/demo/photo-08.jpg" },
   { label: "島めぐり", src: "/motion-dict/demo/photo-18.jpg" },
 ];

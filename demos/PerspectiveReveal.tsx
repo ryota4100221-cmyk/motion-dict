@@ -7,7 +7,7 @@ import type { ParamValues } from "@/lib/types";
 import styles from "./PerspectiveReveal.module.css";
 
 const CARDS = [
-  { label: "観覧車", photo: "03" },
+  { label: "紫の花", photo: "17" },
   { label: "古いくるま", photo: "11" },
   { label: "みかん畑", photo: "12" },
   { label: "山の朝", photo: "15" },

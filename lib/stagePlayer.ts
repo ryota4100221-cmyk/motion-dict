@@ -133,6 +133,15 @@ export function playSpec(spec: RecSpec, opts: { cursor?: boolean } = {}) {
     if (s.at) return P(s.at);
     return [W() / 2, H() / 2];
   };
+  // ボタンの真ん中に点を置くと字が読めない。字の下・右寄りを押す（ボタンから外れるなら真ん中のまま）。scripts/record-v2.cjs と同じ決まり
+  const aim = (p: Pt): Pt => {
+    const q = "button,a,label,[role=button],[role=tab]";
+    const b = document.elementFromPoint(p[0], p[1])?.closest(q);
+    const r = b?.getBoundingClientRect();
+    if (!b || !r || r.height > (r.width > r.height * 2.4 ? 140 : 90) || r.height < 24) return p;
+    const to: Pt = r.width > r.height * 1.6 ? [r.right - r.height / 2, r.top + r.height * 0.9] : [r.left + r.width * 0.8, r.top + r.height * 0.8];
+    return document.elementFromPoint(to[0], to[1])?.closest(q) === b ? to : p;
+  };
   const outside = (p: Pt) => p[0] < 0 || p[0] > W() || p[1] < 0 || p[1] > H();
 
   const glide = async (raw: Pt, d: number) => {
@@ -198,7 +207,7 @@ export function playSpec(spec: RecSpec, opts: { cursor?: boolean } = {}) {
           moveTo([c[0] + Math.cos(t) * r, c[1] + Math.sin(t) * r * ry]);
         });
       } else if (d === "click") {
-        const c = target(s);
+        const c = aim(target(s));
         await glide(c, s.dur || 450);
         press(c);
         await wait(90);

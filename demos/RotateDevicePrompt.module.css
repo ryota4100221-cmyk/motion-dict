@@ -2,11 +2,11 @@
   overflow: hidden;
 }
 
-/* 覆いの下の本文(photo-03 観覧車)。写真は舞台いっぱいに敷き、色は付けない */
+/* 覆いの下の本文(photo-12 オレンジの木)。写真は舞台いっぱいに敷き、色は付けない */
 .plate {
   position: absolute;
   inset: 0;
-  background-image: url("/motion-dict/demo/photo-03.jpg");
+  background-image: url("/motion-dict/demo/photo-12.jpg");
   background-size: cover;
   background-position: center;
 }
@@ -71,7 +71,7 @@
   position: absolute;
   inset: 0.833vw 0.833vw 2.917vw;
   border-radius: 1.389vw;
-  background-image: url("/motion-dict/demo/photo-03.jpg");
+  background-image: url("/motion-dict/demo/photo-12.jpg");
   background-size: cover;
   background-position: center;
 }

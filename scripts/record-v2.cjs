@@ -51,6 +51,15 @@ async function target(page, s) {
   if (s.at) return P(s.at);
   return [W / 2, H / 2];
 }
+// ボタンの真ん中に点を置くと字が読めない。字の下・右寄りを押す（ボタンから外れるなら真ん中のまま）。lib/stagePlayer.ts と同じ決まり
+const aim = (page, c) => page.evaluate((p) => {
+  const q = "button,a,label,[role=button],[role=tab]";
+  const b = document.elementFromPoint(p[0], p[1])?.closest(q);
+  const r = b?.getBoundingClientRect();
+  if (!b || !r || r.height > (r.width > r.height * 2.4 ? 140 : 90) || r.height < 24) return p;
+  const to = r.width > r.height * 1.6 ? [r.right - r.height / 2, r.top + r.height * 0.9] : [r.left + r.width * 0.8, r.top + r.height * 0.8];
+  return document.elementFromPoint(to[0], to[1])?.closest(q) === b ? to : p;
+}, c);
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 // 画面外の座標へ動かしてもマウスイベントは発火しない（実測）。目標は画面内の端に丸め、
 // 「画面外へ出た」ことは疑似カーソルを消して表す（＝hover は端で確実に外れる）。
@@ -103,7 +112,7 @@ async function runSteps(page, steps) {
         await page.waitForTimeout(70);
       }
     }
-    else if (d === "click") { const c = await target(page, s); await glide(page, c, s.dur || 450); await page.mouse.down(); await page.waitForTimeout(90); await page.mouse.up(); }
+    else if (d === "click") { const c = await aim(page, await target(page, s)); await glide(page, c, s.dur || 450); await page.mouse.down(); await page.waitForTimeout(90); await page.mouse.up(); }
     else if (d === "drag") {
       const a = s.fromSel ? await center(page, s.fromSel) : P(s.from); const b = s.toSel ? await center(page, s.toSel) : P(s.to);
       await glide(page, a, s.pre ?? 400); await page.mouse.down(); await glide(page, b, s.dur || 900); await page.mouse.up();

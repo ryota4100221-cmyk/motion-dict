@@ -63,7 +63,7 @@ export default function SkeletonShimmer({ params }: { params: ParamValues }) {
           <>
             <div className={styles.row}>
               <img
-                src="/motion-dict/demo/photo-03.jpg"
+                src="/motion-dict/demo/photo-11.jpg"
                 alt=""
                 className={`${styles.photo} ${styles.avatar}`}
               />

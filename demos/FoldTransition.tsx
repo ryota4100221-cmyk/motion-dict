@@ -14,9 +14,9 @@ const FOLIOS = [
     note: "甘い香りが、食べごろの合図。",
   },
   {
-    src: "/motion-dict/demo/photo-03.jpg",
-    title: "休日の遊園地",
-    note: "夕方の観覧車が、おすすめ。",
+    src: "/motion-dict/demo/photo-11.jpg",
+    title: "古い車の広場",
+    note: "日曜の朝に、集まります。",
   },
 ];
 
