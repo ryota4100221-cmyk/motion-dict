@@ -69,9 +69,17 @@ const run = (cmd: string, opts: any = {}) => execSync(cmd, { cwd: REPO, stdio: "
   //      下地は public/v2/lqip.json に出る（content の titleAct・aliases は validate-content が必須にしている）
   run(`npx --yes tsx ${path.join(REPO, "scripts/export-entries-json.mts")}`);
 
+  // 2.7) SNSでシェアしたときの画像（OGP・1200×630）。entries-v2.json の名前とポスターから作る。失敗は非致命（ページは見本の絵で代える）
+  let ogp = false;
+  if (v2ok) {
+    try { execFileSync("node", [path.join(REPO, "scripts/og.cjs"), slug], { cwd: REPO, stdio: "inherit", env: { ...process.env, MONACA_PW_PATH: PW_PATH } }); ogp = true; }
+    catch (err) { console.error("[ogp] failed (non-fatal):", (err as Error).message); }
+  }
+
   // 3) 動画・ポスター・entries.json をpush
   run(`git add public/videos/${slug}.mp4 public/posters/${slug}.jpg public/entries.json public/entries-v2.json public/entry public/v2/lqip.json`);
   if (v2ok) run(`git add public/v2/videos/${slug}.mp4 public/v2/posters/${slug}.jpg public/v2/meta/${slug}.json public/rec/${slug}.json`);
+  if (ogp) run(`git add public/v2/og/${slug}.jpg`);
   if (derived) run(`git add public/v2/derived/${slug}.json`);
   run(`git add -A rec`);
   try { run(`git commit -q -m "video: ${slug} ループ動画＋ポスター＋一覧（毎朝同期）"`); run(`git push origin main`); }

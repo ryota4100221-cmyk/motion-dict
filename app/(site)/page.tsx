@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: `${SITE_URL}/` },
-  openGraph: { title, description, url: `${SITE_URL}/`, siteName: SITE_NAME, locale: "ja_JP", type: "website", images: [`${SITE_URL}/og-site.png`] },
+  openGraph: { title, description, url: `${SITE_URL}/`, siteName: SITE_NAME, locale: "ja_JP", type: "website", images: [{ url: `${SITE_URL}/og.png`, width: 2400, height: 1260, alt: "あの動きを、AIに伝わる言葉に。動きの伝え方辞典" }] },
 };
 
 export default function Home() {

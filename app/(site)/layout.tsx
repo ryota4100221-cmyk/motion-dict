@@ -8,7 +8,7 @@ const live = process.env.SITE_LIVE === "1";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   robots: live ? { index: true, follow: true, "max-image-preview": "large" } : { index: false, follow: false },
-  icons: { icon: `${BASE}/icon-site.png`, apple: `${BASE}/icon-site.png` },
+  icons: { icon: `${BASE}/icon.png`, apple: `${BASE}/apple-icon.png` },
   openGraph: { siteName: SITE_NAME, locale: "ja_JP", type: "website" },
   twitter: { card: "summary_large_image" },
 };

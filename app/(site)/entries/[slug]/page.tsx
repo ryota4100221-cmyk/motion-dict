@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import About from "@/components/dict/About";
@@ -16,11 +17,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!e) return {};
   const title = `${e.nameJa} — ${SITE_NAME}`;
   const url = `${SITE_URL}/entries/${slug}/`;
+  // OGP は scripts/og.cjs が作る。まだ無い項目は見本の絵で代える
+  const og = existsSync(`public/v2/og/${slug}.jpg`) ? { url: `${SITE_URL}/v2/og/${slug}.jpg`, width: 1200, height: 630 } : { url: `${SITE_URL}/v2/posters/${slug}.jpg`, width: 1440, height: 810 };
   return {
     title,
     description: e.lede,
     alternates: { canonical: url },
-    openGraph: { title, description: e.lede, url, siteName: SITE_NAME, locale: "ja_JP", type: "article", images: [`${SITE_URL}/v2/posters/${slug}.jpg`] },
+    openGraph: { title, description: e.lede, url, siteName: SITE_NAME, locale: "ja_JP", type: "article", images: [{ ...og, alt: `${e.nameJa}の見本` }] },
   };
 }
 

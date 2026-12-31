@@ -136,6 +136,8 @@ Slack通知には以下を含める:
 - 一覧の下地（96×54 の縮小画像）と暗いポスターの明るさ補正は、ポスターから **`scripts/poster-derive.py` が作る**（`sync-to-framer.mts` が録画の後に自動で流す）。
   ポスターを手で撮り直したときは `python3 scripts/poster-derive.py <slug> && npx tsx scripts/export-entries-json.mts` を流す（流し忘れは export が警告する）。
 
+- SNSでシェアしたときの画像（`public/v2/og/<slug>.jpg`）は `sync-to-framer.mts` が `scripts/og.cjs` で自動で作る（手作業なし）。ポスターや項目名を後から直した日は `node scripts/og.cjs <slug>` を流す。
+
 ### D. 新しい欄 `titleAct`（見出しの演技）
 詳細ページの見出し（h1）と一覧のカード名は、**その項目の動きを文字で演じる**。演技は Framer のコード（`components/site/EntryTitle.tsx` の対応表 `SPEC`）にある**既存の型**から選ぶ。
 新しい型は作らない（コードを触らない）。**見出しの文字で演じられる、いちばん近い型**を選び、値の対応を書く。
