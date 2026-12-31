@@ -1,7 +1,7 @@
 "use client";
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import { FEELS, feelOf, type Reading } from "@/lib/feel";
-import { BASE, entryHref, PLACES, posterOf, videoOf } from "@/lib/site";
+import { BASE, cardSet, entryHref, entryTitle, PLACES, posterOf, videoOf } from "@/lib/site";
 import { buildIndex, fold, search } from "@/lib/search";
 import type { Full, Row } from "@/lib/siteData";
 import Entry from "./Entry";
@@ -12,6 +12,7 @@ const slugIn = (path: string) => path.match(/\/entries\/([a-z0-9-]+)/)?.[1] ?? "
 
 const vars = (r: { dim: number; zoom: number }) => ({ ...(r.dim ? { "--lift": r.dim } : {}), ...(r.zoom > 1 ? { "--z": r.zoom } : {}) }) as React.CSSProperties;
 const short = (s: string) => s.replace(/[（(].*$/, "");
+const CARD = "(max-width:899px) 46vw, 352px";
 const SHOW = 6; // 仲間ごとに最初に見せる数。残りはその場で開く
 
 function Tile({ r, first }: { r: Row; first?: boolean }) {
@@ -19,7 +20,7 @@ function Tile({ r, first }: { r: Row; first?: boolean }) {
     <a className="t" href={entryHref(r.slug)} data-s={r.slug} data-v={videoOf(r.slug)} data-at={r.at} style={vars(r)}>
       <span className="t-v">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={posterOf(r.slug)} alt="" width={1440} height={810} loading={first ? "eager" : "lazy"} decoding={first ? "sync" : "async"} />
+        <img src={posterOf(r.slug)} srcSet={r.big ? undefined : cardSet(r.slug)} sizes={CARD} alt="" width={1440} height={810} loading={first ? "eager" : "lazy"} decoding={first ? "sync" : "async"} />
       </span>
       <span className="t-n">{short(r.ja)}</span>
       <span className="t-f">{r.word}</span>
@@ -161,7 +162,7 @@ export default function Dictionary({ rows, samples }: { rows: Row[]; samples: Sa
     load(s).then((d) => {
       if (how !== "none") history.pushState({ ...history.state, md: (history.state?.md ?? 0) + 1 }, "", entryHref(s)); // md＝一覧から何項目ぶん進んだか
       setOpen(d);
-      document.title = `${d.ja} — 動きの伝え方辞典`;
+      document.title = entryTitle(d.ja, d.en);
     }).catch(() => { location.href = entryHref(s); });
   }, [load]);
   const opener = useRef<HTMLElement | null>(null);

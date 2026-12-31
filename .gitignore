@@ -42,3 +42,6 @@ next-env.d.ts
 
 # Local Netlify folder
 .netlify
+
+# 更新日（build-site.sh が毎回作る）
+/.dates.json

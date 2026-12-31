@@ -1,5 +1,5 @@
 // 辞典サイトの画面が読むデータ（ビルド時だけ）。元は content/ と、毎朝の書き出し public/entries-v2.json・public/entry/<slug>.json
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { entries } from "@/content";
 import type { DemoParam, TitleAct } from "./types";
@@ -10,8 +10,8 @@ const read = (p: string) => JSON.parse(readFileSync(path.join(process.cwd(), "pu
 
 type Raw = { slug: string; category: string; nameJa: string; nameEn: string; lede: string; poster: string; video: string; posterAt: number; aliases?: string[]; dim?: number; zoom?: number; ink?: number };
 /** 一覧の1件（ブラウザへ渡すので軽く。動画とポスターの場所は slug から決まる） */
-export type Row = { slug: string; cat: string; ja: string; en: string; lede: string; at: number; alias: string[]; dim: number; feel: string[]; word: string; zoom: number; ink: number };
-export type Mini = Pick<Row, "slug" | "ja" | "at" | "dim" | "word" | "zoom">;
+export type Row = { slug: string; cat: string; ja: string; en: string; lede: string; at: number; alias: string[]; dim: number; feel: string[]; word: string; zoom: number; ink: number; big?: 1 };
+export type Mini = Pick<Row, "slug" | "ja" | "at" | "dim" | "word" | "zoom" | "big">;
 /** 項目ページの全部。単独のページと、一覧の上に開く見開きの両方が使う */
 export type Full = Row & {
   params: DemoParam[]; prompt: string; titleAct?: TitleAct;
@@ -23,8 +23,9 @@ let cache: Row[] | null = null;
 export const rows = (): Row[] =>
   (cache ??= local(read("entries-v2.json") as Raw[]).map((e) => ({
     slug: e.slug, cat: e.category, ja: e.nameJa, en: e.nameEn, lede: e.lede, at: e.posterAt || 0, alias: e.aliases ?? [], dim: e.dim ?? 0, feel: feels(e.aliases), word: wordOf(e.aliases), zoom: e.zoom ?? 1, ink: e.ink ?? 0,
+    ...(existsSync(path.join(process.cwd(), "public/v2/thumbs", `${e.slug}.webp`)) ? {} : { big: 1 as const }), // 小さい絵がまだ無い項目は元の絵を使う
   })));
-const mini = (r: Row): Mini => ({ slug: r.slug, ja: r.ja, at: r.at, dim: r.dim, word: r.word, zoom: r.zoom });
+const mini = (r: Row): Mini => ({ slug: r.slug, ja: r.ja, at: r.at, dim: r.dim, word: r.word, zoom: r.zoom, ...(r.big ? { big: r.big } : {}) });
 
 export function full(slug: string): Full {
   const all = rows();
@@ -49,8 +50,11 @@ export function full(slug: string): Full {
   };
 }
 
-/** ビルドした日（日本時間）。毎朝の更新でビルドし直すので、そのまま「版」の日付になる */
-export const builtOn = () => {
-  const [y, m, d] = new Date().toLocaleDateString("en-CA", { timeZone: "Asia/Tokyo" }).split("-");
-  return { iso: `${y}-${m}-${d}`, dot: `${y}年${+m}月${+d}日` };
+/** 初めて載せた日・最後に直した日（scripts/dates.mjs が git の履歴から出す。無ければ空） */
+let days: Record<string, { pub: string; mod: string }> | null = null;
+export const dateOf = (slug: string): { pub?: string; mod?: string } => {
+  if (!days) { try { days = JSON.parse(readFileSync(path.join(process.cwd(), ".dates.json"), "utf8")); } catch { days = {}; } }
+  return days![slug.replace(/-/g, "")] ?? {};
 };
+export const latest = (l: { slug: string }[]) => l.map((r) => dateOf(r.slug).mod ?? "").sort().pop() || undefined;
+export const jaDate = (iso: string) => { const [y, m, d] = iso.split("-"); return `${y}年${+m}月${+d}日`; };

@@ -21,6 +21,8 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public", 
 POST = os.path.join(ROOT, "posters")
 OUT = os.path.join(ROOT, "derived")
 os.makedirs(OUT, exist_ok=True)
+THUMB = os.path.join(ROOT, "thumbs")  # 一覧のカード用の小さい絵（720×405 WebP）。カードは大きくても幅350pxほど
+os.makedirs(THUMB, exist_ok=True)
 
 
 def framing(slug):
@@ -49,6 +51,7 @@ def derive(slug):
     p = os.path.join(POST, slug + ".jpg")
     raw = open(p, "rb").read()
     src = Image.open(io.BytesIO(raw)).convert("RGB")
+    src.resize((720, 405), Image.LANCZOS).save(os.path.join(THUMB, slug + ".webp"), "WEBP", quality=78, method=6)
     lum = np.asarray(src.convert("L"), dtype=np.float32)
     mean, p99 = float(lum.mean()), float(np.percentile(lum, 99))
     dim = 0.0

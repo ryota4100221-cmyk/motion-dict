@@ -4,7 +4,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type PointerEvent } from "react";
 import EntryTitle from "@/components/site/EntryTitle";
 import { feelOf } from "@/lib/feel";
-import { BASE, entryHref, PLACES, posterOf, videoOf } from "@/lib/site";
+import { BASE, cardSet, entryHref, feelHref, placeHref, PLACES, posterOf, videoOf } from "@/lib/site";
 import type { Full, Mini } from "@/lib/siteData";
 import type { DemoParam } from "@/lib/types";
 
@@ -165,7 +165,7 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
   const card = (m: Mini) => (
     <a key={m.slug} className="t" href={entryHref(m.slug)} onClick={nav(m.slug)} style={{ ...(m.dim ? { "--lift": m.dim } : {}), ...(m.zoom > 1 ? { "--z": m.zoom } : {}) } as React.CSSProperties}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <span className="t-v"><img src={posterOf(m.slug)} alt="" width={1440} height={810} loading="lazy" decoding="async" /></span>
+      <span className="t-v"><img src={posterOf(m.slug)} srcSet={m.big ? undefined : cardSet(m.slug)} sizes="(max-width:899px) 44vw, 240px" alt="" width={1440} height={810} loading="lazy" decoding="async" /></span>
       <span className="t-n">{m.ja.replace(/[（(].*$/, "")}</span>
       <span className="t-f">{m.word}</span>
     </a>
@@ -180,8 +180,8 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
           </a>
           <b className="pc">動きの伝え方辞典</b>
           <span>
-            <a href={entryHref(prev)} onClick={nav(prev)} aria-label="前の動き">前へ</a>
-            <a href={entryHref(next)} onClick={nav(next)} aria-label="次の動き">次へ</a>
+            <a href={entryHref(prev)} onClick={nav(prev)} aria-label="前へ（前の動き）">前へ</a>
+            <a href={entryHref(next)} onClick={nav(next)} aria-label="次へ（次の動き）">次へ</a>
           </span>
         </div>
       <div className="en-l">
@@ -189,7 +189,7 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
           {boot ? <iframe ref={frame} src={`${BASE}/stage/${d.slug}/`} title={`${d.ja}のデモ（触れます）`} /> : null}
           <div className="en-rec" data-off={showLive || undefined}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={posterOf(d.slug)} alt={`${d.ja}のデモ`} width={1440} height={810} />
+            <img src={posterOf(d.slug)} srcSet={d.big ? undefined : cardSet(d.slug)} sizes="(max-width:899px) 100vw, 780px" fetchPriority="high" alt={`${d.ja}の見本`} width={1440} height={810} />
             <video ref={video} src={videoOf(d.slug)} muted loop playsInline preload="auto" aria-hidden="true" data-on={vid || undefined}
               onLoadedMetadata={(e) => { if (d.at) e.currentTarget.currentTime = d.at; }} onPlaying={() => requestAnimationFrame(() => setVid(true))} />
           </div>
@@ -218,7 +218,7 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
 
       <div className="en-r" data-in="side">
         <header className="en-h">
-          <p className="en-k"><a href={`${BASE}/?feel=${d.feel[0]}`}>{feelOf(d.feel[0]).ja}</a><a href={`${BASE}/?cat=${d.cat}`}>{PLACES[d.cat] ?? d.cat}</a></p>
+          <p className="en-k"><a href={feelHref(d.feel[0])}>{feelOf(d.feel[0]).ja}</a><a href={placeHref(d.cat)}>{PLACES[d.cat] ?? d.cat}</a></p>
           <EntryTitle slug={d.slug} nameJa={d.ja} nameEn={d.en.split(" / ")[0]} category={d.cat} paramsJson={JSON.stringify(d.params)} titleAct={d.titleAct} />
           <p className="en-a">{[...d.en.split(" / ").slice(1), ...d.alias].map((a) => <span key={a}>{a}</span>)}</p>
           <p className="en-lede">{plain(d.lede)}</p>

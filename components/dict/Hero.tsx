@@ -2,7 +2,7 @@
 // トップの最初の画面：何ができるサイトかを1行で言い、言葉か手で探しはじめられる。下の面に「言い方が変わると、こう変わる」の例を1つ見せる。
 import { useEffect, useRef, useState } from "react";
 import type { Reading } from "@/lib/feel";
-import { entryHref, posterOf, videoOf } from "@/lib/site";
+import { cardSet, entryHref, posterOf, videoOf } from "@/lib/site";
 import Pad from "./Pad";
 
 export type Sample = { slug: string; ja: string; word: string; ng: string; ok: string; at: number };
@@ -50,8 +50,8 @@ export default function Hero({ hand, setHand, count, samples, hits, onSearch, on
             <a className="demo-v" href={entryHref(s.slug)} data-s={s.slug} aria-label={`${s.ja}を見る`}>
               <span className="t-v">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={posterOf(s.slug)} alt={`${s.ja}の見本`} width={1440} height={810} />
-                <video key={s.slug} ref={video} src={videoOf(s.slug)} poster={posterOf(s.slug)} muted loop playsInline preload="metadata" aria-hidden="true" onLoadedMetadata={(e) => { if (s.at) e.currentTarget.currentTime = s.at; }} onPlaying={(e) => e.currentTarget.classList.add("on")} />
+                <img src={posterOf(s.slug)} srcSet={cardSet(s.slug)} sizes="(max-width:899px) 94vw, 576px" alt={`${s.ja}の見本`} width={1440} height={810} />
+                <video key={s.slug} ref={video} src={videoOf(s.slug)} muted loop playsInline preload="metadata" aria-hidden="true" onLoadedMetadata={(e) => { if (s.at) e.currentTarget.currentTime = s.at; }} onPlaying={(e) => e.currentTarget.classList.add("on")} />
               </span>
             </a>
             <div className="demo-w">

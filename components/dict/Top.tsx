@@ -4,7 +4,7 @@ export default function Top() {
   return (
     <header className="top">
       <a className="top-l" href={`${BASE}/`}>動きの伝え方辞典</a>
-      <nav><a href="#list">一覧</a><a className="top-m" href="https://monakadesign.com" target="_blank" rel="noopener">monaka design.</a></nav>
+      <nav><a href={`${BASE}/#list`}>一覧</a><a href={`${BASE}/guide/`}>伝え方</a><a className="top-m" href="https://monakadesign.com" target="_blank" rel="noopener">monaka design.</a></nav>
     </header>
   );
 }

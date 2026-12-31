@@ -2,6 +2,7 @@
 # サイトの書き出し。SITE_LIVE=1 なら独自ドメイン（motion-dict.monakadesign.com・直下・検索に出す）、無ければプレビュー（/motion-dict・noindex）
 set -euo pipefail
 cd "$(dirname "$0")/.."
+node scripts/dates.mjs
 if [ "${SITE_LIVE:-}" = "1" ]; then
   export NEXT_PUBLIC_BASE_PATH=""
   npx next build

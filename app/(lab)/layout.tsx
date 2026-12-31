@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 const mono = IBM_Plex_Mono({
@@ -10,10 +11,8 @@ const mono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://motion-dict.framer.website"),
-  // 正面(canonical)は Framer 本番(motion-dict.framer.website)に一本化。
-  // この GH Pages(Next)サイトは動画・デモ配信の倉庫として残すが、
-  // 検索重複を避けるため noindex にする(2026-07-23)。
+  metadataBase: new URL(SITE_URL),
+  // 裸の見本（項目ページの中に入れる・録画する）。項目ページと中身が重なるので検索には出さない
   robots: { index: false, follow: false },
   title: {
     default: "動きの伝え方辞典 — monaka design.",

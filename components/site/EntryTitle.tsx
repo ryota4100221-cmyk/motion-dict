@@ -228,7 +228,7 @@ function fullJpLoaded(): boolean {
     try {
         let ok = false
         ;(document as any).fonts.forEach((f: FontFace) => {
-            if (f.family.replace(/["']/g, "") === "Noto Sans JP" && String(f.weight) === "600" && f.status === "loaded") ok = true
+            if (f.family.replace(/["']/g, "") === "Noto Sans JP" && /600/.test(String(f.weight)) && f.status === "loaded") ok = true
         })
         return ok
     } catch {
