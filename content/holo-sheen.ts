@@ -48,7 +48,7 @@ export const holoSheen: MotionEntry = {
 
 - きっかけ: 虹色の膜は操作不要でページ表示直後から流れ続ける。照り返しだけがカード上の pointermove に付いてきて、pointerleave / pointercancel で消える
 - カードの上に pointer-events: none のオーバーレイを1枚重ね、mix-blend-mode: screen、opacity: {{intensity}} にする
-- オーバーレイの背景は linear-gradient({{angle}}deg, transparent 28%, 白20% 43%, シアン(120,255,230)28% 50%, ピンク(255,150,220)18% 57%, transparent 72%)、background-size: 260% 260%
+- オーバーレイの背景は linear-gradient({{angle}}deg, transparent 28%, 黄(255,236,110)70% 38%, 水色(90,255,220)85% 46%, 青(110,150,255)85% 54%, ピンク(255,110,210)80% 62%, transparent 72%)、background-size: 260% 100%
 - @keyframes で background-position を 130% 0 → -130% 0 へ(x だけ動かす) {{period}}s の linear で無限ループさせる(虹色の膜が斜めに流れ続ける)
 - オーバーレイの ::after に radial-gradient({{glare}}px {{glare}}px at var(--gx) var(--gy), 白30%, transparent 60%) を置き、opacity は var(--glow) で制御する
 - pointermove でカード内の相対位置(%)を --gx / --gy に、--glow を 1 に書き込む。pointerleave で --glow を 0 に戻し、opacity は 0.25s で遷移させる
@@ -60,7 +60,7 @@ export const holoSheen: MotionEntry = {
     why: "「キラキラ」では膜か粒か光の帯かが決まらない。白い帯が一度走るだけのシャインや、hue-rotate で全体の色相がぐるぐる回る安っぽい実装、パーティクルの星が散る実装が返ってくる。",
   },
   okExample: {
-    say: "「holographic sheenを実装。screen合成・opacity 0.6のオーバーレイに115degのシアン/ピンクのグラデーション、background-size 260%で5.5s linearに流す。::afterに半径120pxの照り返しを--gx/--gyで追従、reduced-motionは膜を止めて照り返しだけ残す」",
+    say: "「holographic sheenを実装。screen合成・opacity 0.6のオーバーレイに115degの黄/水色/青/ピンクのグラデーション、background-size 260%で5.5s linearに流す。::afterに半径120pxの照り返しを--gx/--gyで追従、reduced-motionは膜を止めて照り返しだけ残す」",
     why: "色(白ではなく虹色の2色)・合成モード・流れる速度と、カーソル追従の照り返しという2層構造まで指定している。screen の一言で、下の絵柄を残したまま明るい部分だけが虹色に光る。",
   },
   vocab: [
