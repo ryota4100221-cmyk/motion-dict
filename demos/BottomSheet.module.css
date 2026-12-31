@@ -34,7 +34,7 @@
   padding: 4px 10px;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
   background: rgba(10, 10, 10, 0.62);
   user-select: none;
@@ -43,7 +43,7 @@
 .openBtn {
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   color: var(--sumi);
   background: var(--paper);
   border: 0;
@@ -146,7 +146,7 @@
 .title {
   font-family: var(--font-mono), monospace;
   font-size: 13px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
@@ -154,7 +154,7 @@
   margin-right: auto;
   font-family: var(--font-mono), monospace;
   font-size: 9px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   color: var(--sumi-soft);
 }
 
@@ -196,7 +196,7 @@
 .num {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   color: var(--sumi-soft);
 }
 
@@ -213,6 +213,6 @@
 .note {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   color: var(--sumi-soft);
 }

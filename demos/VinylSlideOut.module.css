@@ -83,7 +83,7 @@
     ),
     repeating-radial-gradient(circle, #0d0b0c 0 1px, #2a2627 1px 2px);
   box-shadow:
-    0 0 0 1px rgba(233, 233, 227, 0.16),
+    0 0 0 1px rgba(232, 232, 232, 0.16),
     0 8px 24px rgba(0, 0, 0, 0.55);
   will-change: transform;
 }
@@ -139,8 +139,8 @@
 .side {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(216, 212, 200, 0.5);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.5);
   transition: color 0.3s;
 }
 

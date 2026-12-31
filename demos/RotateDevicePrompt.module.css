@@ -37,12 +37,12 @@
 .badge {
   margin: 0;
   padding: 3px 10px;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 99px;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
 }
 
 .graphic {
@@ -59,7 +59,7 @@
   display: block;
   width: 52px;
   height: 92px;
-  border: 3px solid rgba(233, 233, 227, 0.92);
+  border: 3px solid rgba(232, 232, 232, 0.92);
   border-radius: 11px;
   transform-origin: 50% 50%;
   will-change: transform;
@@ -74,7 +74,7 @@
   height: 5px;
   margin-left: -2.5px;
   border-radius: 50%;
-  background: rgba(233, 233, 227, 0.72);
+  background: rgba(232, 232, 232, 0.72);
 }
 
 /* 画面の中身＝本文の写真の縮図。縦長の画面に入れて「どちらが上か」を見せる */
@@ -122,7 +122,7 @@
 
 .title {
   margin: 4px 0 0;
-  color: rgba(233, 233, 227, 0.95);
+  color: rgba(232, 232, 232, 0.95);
   font-size: 20px;
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -130,7 +130,7 @@
 
 .text {
   margin: 0;
-  color: rgba(233, 233, 227, 0.6);
+  color: rgba(232, 232, 232, 0.6);
   font-size: 12px;
   line-height: 1.5;
 }
@@ -138,20 +138,20 @@
 .doneBtn {
   margin-top: 6px;
   padding: 8px 18px;
-  border: 1px solid rgba(233, 233, 227, 0.35);
+  border: 1px solid rgba(232, 232, 232, 0.35);
   border-radius: 2px;
   background: transparent;
   color: var(--code-fg);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   cursor: pointer;
   touch-action: manipulation;
   transition: border-color 0.2s;
 }
 
 .doneBtn:hover {
-  border-color: rgba(233, 233, 227, 0.7);
+  border-color: rgba(232, 232, 232, 0.7);
 }
 
 .doneBtn:focus-visible {

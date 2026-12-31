@@ -178,7 +178,7 @@ export default function AsciiEffect({ params }: { params: ParamValues }) {
           const ch = ramp[Math.min(ramp.length - 1, Math.floor(l * ramp.length))];
           if (ch === " ") continue;
           ctx.fillStyle =
-            l > 0.8 ? "#a5e02e" : `rgba(216, 212, 200, ${(0.18 + l * 0.82).toFixed(2)})`;
+            l > 0.8 ? "#a5e02e" : `rgba(212, 212, 212, ${(0.18 + l * 0.82).toFixed(2)})`;
           ctx.fillText(ch, c * cellW + cellW / 2, r * cellH + cellH / 2);
         }
       }

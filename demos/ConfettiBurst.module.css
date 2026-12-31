@@ -28,7 +28,7 @@
   position: relative;
   font-family: var(--font-mono), monospace;
   font-size: 13px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.02em;
   font-weight: 600;
   user-select: none;
   pointer-events: none;

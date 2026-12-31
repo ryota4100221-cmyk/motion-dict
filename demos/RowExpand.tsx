@@ -76,7 +76,7 @@ export default function RowExpand({ params }: { params: ParamValues }) {
                   <span
                     key={j}
                     className={styles.thumb}
-                    style={{ background: `rgba(233, 233, 227, ${t})` }}
+                    style={{ background: `rgba(232, 232, 232, ${t})` }}
                     aria-hidden
                   />
                 ))}

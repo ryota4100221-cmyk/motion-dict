@@ -9,8 +9,8 @@
 .caption {
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.22em;
-  color: rgba(233, 233, 227, 0.45);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.45);
 }
 
 .row {
@@ -29,11 +29,11 @@
   padding: 22px 30px;
   font-family: var(--font-mono), monospace;
   font-size: 14px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   line-height: 1;
   cursor: pointer;
-  background: rgba(244, 244, 241, 0.16);
+  background: rgba(244, 244, 244, 0.16);
   color: var(--paper);
   will-change: clip-path;
 }

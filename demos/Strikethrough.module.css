@@ -49,9 +49,9 @@
 .note {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   line-height: 1.6;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   white-space: nowrap;
 }
 
@@ -135,10 +135,10 @@
   transform: translateX(-50%);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
   background: transparent;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 2px;
   padding: 8px 18px;
   cursor: pointer;
@@ -146,7 +146,7 @@
 }
 
 .replay:hover {
-  border-color: rgba(233, 233, 227, 0.6);
+  border-color: rgba(232, 232, 232, 0.6);
 }
 
 .replay:focus-visible {

@@ -20,7 +20,7 @@
   font-size: min(42cqh, 24cqw);
   line-height: 1;
   letter-spacing: -0.02em;
-  color: #e9e9e3;
+  color: #e8e8e8;
   user-select: none;
 }
 
@@ -39,7 +39,7 @@
   width: 0.56em;
   height: 0.56em;
   border-radius: 50%;
-  background: #e9e9e3;
+  background: #e8e8e8;
   overflow: hidden;
 }
 
@@ -66,8 +66,8 @@
   gap: 8px;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
-  color: rgba(233, 233, 227, 0.58);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.58);
 }
 
 /* ライムは印だけ */

@@ -6,12 +6,12 @@
   gap: 44px 52px;
   width: min(560px, 100%);
   padding: 48px 32px;
-  border: 1px solid rgba(233, 233, 227, 0.14);
+  border: 1px solid rgba(232, 232, 232, 0.14);
   border-radius: 18px;
   /* 貼られている面。めくれた跡にこの面がのぞく */
   background:
-    radial-gradient(rgba(233, 233, 227, 0.07) 1px, transparent 1.5px) 0 0 / 14px 14px,
-    #161615;
+    radial-gradient(rgba(232, 232, 232, 0.07) 1px, transparent 1.5px) 0 0 / 14px 14px,
+    #161616;
 }
 
 .sticker {
@@ -87,7 +87,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   user-select: none;
 }
 

@@ -23,13 +23,13 @@
   width: min(320px, 80vw);
   height: 200px;
   padding: 20px 22px;
-  border: 1px solid rgba(233, 233, 227, 0.22);
+  border: 1px solid rgba(232, 232, 232, 0.22);
   transform: translate(-50%, -72%);
   pointer-events: none;
 }
 
 .folio {
-  color: rgba(233, 233, 227, 0.6);
+  color: rgba(232, 232, 232, 0.6);
   font-size: 11px;
   letter-spacing: 0.14em;
 }
@@ -38,7 +38,7 @@
 .ruleShort {
   display: block;
   height: 1px;
-  background: rgba(233, 233, 227, 0.18);
+  background: rgba(232, 232, 232, 0.18);
 }
 
 .ruleShort {
@@ -111,7 +111,7 @@
 }
 
 .waxBody {
-  fill: rgb(233, 233, 227);
+  fill: rgb(232, 232, 232);
 }
 
 .waxInner {
@@ -157,7 +157,7 @@
 }
 
 .ringTrack {
-  stroke: rgba(233, 233, 227, 0.14);
+  stroke: rgba(232, 232, 232, 0.14);
 }
 
 .ringFill {
@@ -173,7 +173,7 @@
   position: absolute;
   inset: -45%;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(233, 233, 227, 0.75), rgba(233, 233, 227, 0.2) 45%, transparent 72%);
+  background: radial-gradient(closest-side, rgba(232, 232, 232, 0.75), rgba(232, 232, 232, 0.2) 45%, transparent 72%);
   opacity: 0;
   transform: scale(0.6);
   pointer-events: none;
@@ -197,7 +197,7 @@
 .note {
   margin: 0;
   min-height: 1.4em;
-  color: rgba(233, 233, 227, 0.78);
+  color: rgba(232, 232, 232, 0.78);
   font-size: 13px;
   letter-spacing: 0.04em;
 }

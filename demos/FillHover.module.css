@@ -7,7 +7,7 @@
   background: transparent;
   font-family: var(--font-mono), monospace;
   font-size: 13px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   cursor: pointer;
   user-select: none;
 }

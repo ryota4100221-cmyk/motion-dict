@@ -18,15 +18,15 @@
   gap: 12px;
   margin-bottom: 12px;
   padding-bottom: 8px;
-  border-bottom: 1px solid rgba(233, 233, 227, 0.24);
+  border-bottom: 1px solid rgba(232, 232, 232, 0.24);
 }
 
 .label {
   margin: 0;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   white-space: nowrap;
   overflow: hidden;
@@ -36,9 +36,9 @@
 .replay {
   flex: 0 0 auto;
   padding: 5px 12px;
-  border: 1px solid rgba(233, 233, 227, 0.32);
+  border: 1px solid rgba(232, 232, 232, 0.32);
   background: rgba(10, 10, 10, 0.5);
-  color: rgba(233, 233, 227, 0.85);
+  color: rgba(232, 232, 232, 0.85);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
   cursor: pointer;
@@ -47,7 +47,7 @@
 
 .replay:hover {
   border-color: var(--ai);
-  color: rgba(233, 233, 227, 1);
+  color: rgba(232, 232, 232, 1);
 }
 
 .replay:focus-visible {
@@ -76,9 +76,9 @@
   align-items: center;
   gap: 12px;
   padding: 0 14px;
-  border: 1px solid rgba(233, 233, 227, 0.1);
+  border: 1px solid rgba(232, 232, 232, 0.1);
   border-radius: 6px;
-  background: rgba(233, 233, 227, 0.04);
+  background: rgba(232, 232, 232, 0.04);
   will-change: transform, opacity;
 }
 
@@ -87,13 +87,13 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: rgba(233, 233, 227, 0.22);
+  background: rgba(232, 232, 232, 0.22);
 }
 
 .name {
   flex: 1 1 auto;
   min-width: 0;
-  color: rgba(233, 233, 227, 0.82);
+  color: rgba(232, 232, 232, 0.82);
   font-size: 13px;
   white-space: nowrap;
   overflow: hidden;
@@ -105,7 +105,7 @@
   flex: 0 0 auto;
   height: 4px;
   border-radius: 99px;
-  background: rgba(233, 233, 227, 0.16);
+  background: rgba(232, 232, 232, 0.16);
 }
 
 /* 自分の行：追い抜くときに他の行の上を通るので前面に。印(枠と点)だけライム */
@@ -117,7 +117,7 @@
 }
 
 .mine .name {
-  color: rgba(233, 233, 227, 0.98);
+  color: rgba(232, 232, 232, 0.98);
   font-weight: 600;
 }
 
@@ -130,7 +130,7 @@
   min-width: 34px;
   padding: 2px 8px;
   border-radius: 99px;
-  background: rgba(233, 233, 227, 0.92);
+  background: rgba(232, 232, 232, 0.92);
   color: #111;
   font-family: var(--font-mono), monospace;
   font-size: 11px;

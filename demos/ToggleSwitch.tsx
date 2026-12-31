@@ -37,7 +37,7 @@ export default function ToggleSwitch({ params }: { params: ParamValues }) {
 
   // ノブ移動と色遷移を同じdurationで同期させる(色はease-outのまま)
   const trackStyle: CSSProperties = {
-    background: on ? "var(--ai)" : "#2b2b26",
+    background: on ? "var(--ai)" : "#2a2a2a",
     transition: reduce ? "none" : `background-color ${duration}s ease-out`,
   };
 

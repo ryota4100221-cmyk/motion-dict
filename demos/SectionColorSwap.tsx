@@ -9,7 +9,7 @@ import styles from "./SectionColorSwap.module.css";
 const SECTIONS = [
   { label: "Chapter 01", color: "#111114" },
   { label: "Chapter 02", color: "#1d2810" },
-  { label: "Chapter 03", color: "#2a2118" },
+  { label: "Chapter 03", color: "#232323" },
   { label: "Chapter 04", color: "#0f1f22" },
 ];
 

@@ -4,7 +4,7 @@
   align-items: center;
   gap: 14px;
   padding: 14px 22px;
-  border: 1px solid rgba(216, 212, 200, 0.18);
+  border: 1px solid rgba(212, 212, 212, 0.18);
   border-radius: 999px;
   background: transparent;
   color: var(--code-fg);
@@ -66,8 +66,8 @@
 .label {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
-  color: rgba(233, 233, 227, 0.7);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.7);
 }
 
 /* JSのフォールバック(初回描画時など)としてCSS側でも止める */

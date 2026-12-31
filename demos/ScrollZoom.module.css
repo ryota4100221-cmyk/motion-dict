@@ -21,9 +21,9 @@
 .card {
   flex: none;
   height: 96px;
-  border: 1px solid rgba(216, 212, 200, 0.22);
+  border: 1px solid rgba(212, 212, 212, 0.22);
   border-radius: 4px;
-  background: rgba(216, 212, 200, 0.05);
+  background: rgba(212, 212, 212, 0.05);
   padding: 16px 20px;
   display: flex;
   flex-direction: column;
@@ -33,7 +33,7 @@
 .cardLabel {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
 }
 
@@ -42,7 +42,7 @@
   height: 6px;
   width: 52%;
   border-radius: 3px;
-  background: rgba(216, 212, 200, 0.14);
+  background: rgba(212, 212, 212, 0.14);
 }
 
 /* 画像フレーム。overflow: clip ではみ出しを描画だけ断つ(hiddenと違いstickyを殺さない) */
@@ -52,7 +52,7 @@
   height: 200px;
   border-radius: 4px;
   overflow: clip;
-  border: 1px solid rgba(216, 212, 200, 0.22);
+  border: 1px solid rgba(212, 212, 212, 0.22);
 }
 
 /* 写真(/demo/photo-01.jpg)。拡縮はこの面にかかる */
@@ -72,7 +72,7 @@
   left: 14px;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.16em;
-  color: rgba(216, 212, 200, 0.7);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.7);
   pointer-events: none;
 }

@@ -4,7 +4,7 @@
 .table {
   position: absolute;
   inset: 0;
-  background: #0d0a08;
+  background: #0b0b0b;
   container-type: size;
 }
 
@@ -28,7 +28,7 @@
   grid-template-columns: repeat(5, 1fr);
   gap: 1.1cqw;
   padding: 3.2cqw 1.1cqw;
-  background: linear-gradient(to bottom, #17110d 0%, #1d1611 50%, #17110d 100%);
+  background: linear-gradient(to bottom, #121212 0%, #181818 50%, #121212 100%);
   box-shadow: 0 1.6cqw 3.6cqw rgba(0, 0, 0, 0.35);
 }
 
@@ -41,7 +41,7 @@
   height: 1.3cqw;
   background-image: radial-gradient(
     closest-side,
-    rgba(233, 233, 227, 0.16) 70%,
+    rgba(232, 232, 232, 0.16) 70%,
     transparent 100%
   );
   background-size: 2.4cqw 1.3cqw;
@@ -75,14 +75,14 @@
   left: 3%;
   bottom: calc(100% + 0.7cqw);
   letter-spacing: 0.12em;
-  color: rgba(233, 233, 227, 0.55);
+  color: rgba(232, 232, 232, 0.55);
 }
 
 .edge {
   left: 55%;
   top: calc(100% + 0.7cqw);
   letter-spacing: 0.3em;
-  color: rgba(233, 233, 227, 0.4);
+  color: rgba(232, 232, 232, 0.4);
 }
 
 /* 狭い舞台では番号だけ残す */
@@ -103,7 +103,7 @@
   border: 0;
   border-radius: 3px;
   overflow: hidden;
-  background: #0f0b09;
+  background: #0c0c0c;
   cursor: pointer;
   touch-action: manipulation;
 }
@@ -175,7 +175,7 @@
   right: 16px;
   bottom: 10px;
   padding: 6px 14px;
-  border: 1px solid rgba(216, 212, 200, 0.4);
+  border: 1px solid rgba(212, 212, 212, 0.4);
   border-radius: 2px;
   background: transparent;
   color: var(--code-fg);
@@ -186,7 +186,7 @@
 }
 
 .btn:hover {
-  background: rgba(216, 212, 200, 0.1);
+  background: rgba(212, 212, 212, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -31,13 +31,13 @@
 }
 
 .figure:focus-visible {
-  outline: 2px dashed rgba(233, 233, 227, 0.5);
+  outline: 2px dashed rgba(232, 232, 232, 0.5);
   outline-offset: 4px;
 }
 
 .limb {
   fill: none;
-  stroke: rgba(233, 233, 227, 0.86);
+  stroke: rgba(232, 232, 232, 0.86);
   stroke-width: 3;
   stroke-linecap: round;
 }
@@ -46,17 +46,17 @@
 .head,
 .hand {
   fill: #161616;
-  stroke: rgba(233, 233, 227, 0.86);
+  stroke: rgba(232, 232, 232, 0.86);
   stroke-width: 2.4;
 }
 
 .eye {
-  fill: rgba(233, 233, 227, 0.92);
+  fill: rgba(232, 232, 232, 0.92);
 }
 
 .mouth {
   fill: none;
-  stroke: rgba(233, 233, 227, 0.86);
+  stroke: rgba(232, 232, 232, 0.86);
   stroke-width: 2;
   stroke-linecap: round;
 }
@@ -76,15 +76,15 @@
   display: flex;
   justify-content: space-between;
   padding-top: 12px;
-  border-top: 1px solid rgba(233, 233, 227, 0.32);
+  border-top: 1px solid rgba(232, 232, 232, 0.32);
   pointer-events: none;
 }
 
 .label {
-  color: rgba(233, 233, 227, 0.5);
+  color: rgba(232, 232, 232, 0.5);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
 }
 
 .status {
@@ -97,10 +97,10 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
 }
 
 /* 挨拶している間だけライムで塗る印 */
@@ -108,7 +108,7 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  border: 1.5px solid rgba(233, 233, 227, 0.45);
+  border: 1.5px solid rgba(232, 232, 232, 0.45);
 }
 
 .markOn {

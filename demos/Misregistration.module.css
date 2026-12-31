@@ -23,7 +23,7 @@
   align-items: center;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   color: var(--sumi-soft);
 }
 

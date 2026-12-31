@@ -1,7 +1,7 @@
 .spawnBtn {
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   padding: 12px 24px;
   background: transparent;
   color: var(--ai);
@@ -34,12 +34,12 @@
   align-items: center;
   gap: 10px;
   padding: 0 14px;
-  background: #1d1d19;
-  border: 1px solid rgba(233, 233, 227, 0.16);
+  background: #1d1d1d;
+  border: 1px solid rgba(232, 232, 232, 0.16);
   border-radius: 8px;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
   will-change: transform, opacity;
 }

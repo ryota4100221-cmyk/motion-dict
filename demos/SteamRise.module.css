@@ -28,7 +28,7 @@
   width: 200px;
   height: 120px;
   fill: none;
-  stroke: rgba(233, 233, 227, 0.62);
+  stroke: rgba(232, 232, 232, 0.62);
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -108,8 +108,8 @@
   margin: 0;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
-  color: rgba(233, 233, 227, 0.62);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.62);
 }
 
 .captionJa {
@@ -124,8 +124,8 @@
   margin: 0;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
-  color: rgba(233, 233, 227, 0.55);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.55);
 }
 
 /* reduced-motion: 描き切った状態で静止 */

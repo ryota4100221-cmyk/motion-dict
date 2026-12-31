@@ -2,9 +2,9 @@
 .card {
   width: min(360px, 86%);
   padding: 20px 22px 16px;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 18px;
-  background: rgba(233, 233, 227, 0.03);
+  background: rgba(232, 232, 232, 0.03);
 }
 
 .head {
@@ -16,19 +16,19 @@
 .eyebrow {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: rgba(233, 233, 227, 0.58);
+  color: rgba(232, 232, 232, 0.58);
 }
 
 .replay {
   padding: 4px 12px;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 999px;
   background: transparent;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   cursor: pointer;
 }
 
@@ -68,7 +68,7 @@
   position: relative;
   flex: 1;
   border-radius: 6px;
-  background: rgba(233, 233, 227, 0.06);
+  background: rgba(232, 232, 232, 0.06);
 }
 
 .fill {
@@ -124,7 +124,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 10px;
   text-align: center;
-  color: rgba(233, 233, 227, 0.55);
+  color: rgba(232, 232, 232, 0.55);
 }
 
 /* JSのフォールバック(初回描画時など)としてCSS側でも止める */

@@ -12,14 +12,14 @@
 }
 
 .eyebrow {
-  color: rgba(233, 233, 227, 0.55);
+  color: rgba(232, 232, 232, 0.55);
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.02em;
 }
 
 .title {
-  color: rgba(233, 233, 227, 0.85);
+  color: rgba(232, 232, 232, 0.85);
   font-size: 34px;
   letter-spacing: 0.02em;
 }
@@ -30,7 +30,7 @@
   left: 24px;
   right: 24px;
   bottom: 44px;
-  border-top: 1px dashed rgba(233, 233, 227, 0.24);
+  border-top: 1px dashed rgba(232, 232, 232, 0.24);
   pointer-events: none;
 }
 
@@ -52,7 +52,7 @@
   display: block;
   width: 34px;
   height: 52px;
-  border: 2px solid rgba(233, 233, 227, 0.75);
+  border: 2px solid rgba(232, 232, 232, 0.75);
   border-radius: 17px;
   will-change: transform;
 }
@@ -71,8 +71,8 @@
 }
 
 .label {
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   font-family: var(--font-mono), monospace;
   font-size: 9px;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.02em;
 }

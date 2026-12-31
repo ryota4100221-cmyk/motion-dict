@@ -13,8 +13,8 @@
   width: 128px;
   height: 128px;
   overflow: hidden;
-  border: 1px solid rgba(216, 212, 200, 0.4);
-  background: rgba(216, 212, 200, 0.04);
+  border: 1px solid rgba(212, 212, 212, 0.4);
+  background: rgba(212, 212, 212, 0.04);
   cursor: pointer;
 }
 
@@ -64,8 +64,8 @@
   left: 7px;
   font-family: var(--font-mono), monospace;
   font-size: 9px;
-  letter-spacing: 0.1em;
-  color: rgba(216, 212, 200, 0.42);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.42);
 }
 
 .ground {
@@ -74,7 +74,7 @@
   right: 8%;
   bottom: 10%;
   height: 1px;
-  background: rgba(216, 212, 200, 0.22);
+  background: rgba(212, 212, 212, 0.22);
 }
 
 .ball {
@@ -88,15 +88,15 @@
 .caption {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(216, 212, 200, 0.5);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.5);
 }
 
 /* 帯の全景(コンタクトシート)。窓と同じ絵が並んでいることを見せる */
 .sheet {
   display: flex;
   width: 100%;
-  border: 1px dashed rgba(216, 212, 200, 0.2);
+  border: 1px dashed rgba(212, 212, 212, 0.2);
 }
 
 .sheetCel {
@@ -105,7 +105,7 @@
 }
 
 .sheetCel + .sheetCel {
-  border-left: 1px solid rgba(216, 212, 200, 0.14);
+  border-left: 1px solid rgba(212, 212, 212, 0.14);
 }
 
 .sheetCel .no {

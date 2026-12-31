@@ -6,7 +6,7 @@
 .stage [data-md-hint] {
   padding: 8px 10px;
   background: #0a0a0a;
-  color: #f4f4f1;
+  color: #f4f4f4;
 }
 
 .field {
@@ -37,7 +37,7 @@
   margin: 0;
   padding: 0.75em 0.95em;
   background: #0a0a0a;
-  color: #f4f4f1;
+  color: #f4f4f4;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
   line-height: 1.2;
@@ -46,7 +46,7 @@
 }
 
 .light {
-  background: #f4f4f1;
+  background: #f4f4f4;
   color: #0a0a0a;
 }
 
@@ -113,7 +113,7 @@
   bottom: 11.6cqh;
   left: 1.6cqw;
   margin: 0;
-  color: #f4f4f1;
+  color: #f4f4f4;
   font-family: var(--font-display), sans-serif;
   font-size: min(13.6cqw, 21.8cqh);
   font-weight: 900;
@@ -170,9 +170,9 @@
   top: 3.4cqh;
   right: 2.2cqw;
   padding: 0.8em 1em;
-  border: 1px solid #f4f4f1;
+  border: 1px solid #f4f4f4;
   background: #0a0a0a;
-  color: #f4f4f1;
+  color: #f4f4f4;
   font-family: var(--font-mono), monospace;
   font-size: 12px;
   line-height: 1.2;
@@ -180,7 +180,7 @@
 }
 
 .replay:hover {
-  background: #f4f4f1;
+  background: #f4f4f4;
   color: #0a0a0a;
 }
 

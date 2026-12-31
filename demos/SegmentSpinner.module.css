@@ -37,7 +37,7 @@
 
 /* 紙の札。白地用の --line は暗い舞台で見えないので、紙色と墨の線を直に書く */
 .paper {
-  fill: #f2eee6;
+  fill: #eeeeee;
   stroke: #0a0a0a;
   stroke-width: 1.5;
 }
@@ -57,10 +57,10 @@
 
 .caption {
   margin: 0;
-  color: rgba(233, 233, 227, 0.72);
+  color: rgba(232, 232, 232, 0.72);
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
 }
 
 /* 文末の3点：1.6s で step-end に1つずつ足す(観察元の loading-dot) */
@@ -102,10 +102,10 @@
   bottom: 12px;
   z-index: 3;
   padding: 8px 18px;
-  border: 1px solid rgba(233, 233, 227, 0.5);
+  border: 1px solid rgba(232, 232, 232, 0.5);
   border-radius: 999px;
   background: rgba(10, 10, 10, 0.86);
-  color: #ebebe6;
+  color: #eaeaea;
   font-family: var(--font-sans), sans-serif;
   font-size: 13px;
   letter-spacing: 0.04em;

@@ -9,7 +9,7 @@
   position: relative;
   overflow: hidden;
   height: 110px;
-  border: 1px solid rgba(216, 212, 200, 0.28);
+  border: 1px solid rgba(212, 212, 212, 0.28);
   background: transparent;
   cursor: pointer;
   display: flex;
@@ -37,7 +37,7 @@
   z-index: 2;
   font-family: var(--font-mono), monospace;
   font-size: 15px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
   mix-blend-mode: difference;
   pointer-events: none;

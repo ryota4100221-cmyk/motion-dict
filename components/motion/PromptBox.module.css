@@ -26,10 +26,10 @@
   right: 12px;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   background: transparent;
   color: var(--code-fg);
-  border: 1px solid rgba(216, 212, 200, 0.35);
+  border: 1px solid rgba(212, 212, 212, 0.35);
   border-radius: var(--radius);
   padding: 6px 12px;
   cursor: pointer;

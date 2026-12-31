@@ -13,9 +13,9 @@
   border-radius: 2px;
   overflow: clip;
   background:
-    linear-gradient(180deg, transparent 55%, rgba(13, 13, 12, 0.6) 100%),
+    linear-gradient(180deg, transparent 55%, rgba(13, 13, 13, 0.6) 100%),
     url("/motion-dict/demo/photo-11.jpg") center / cover,
-    #191917;
+    #191919;
 }
 
 .title {
@@ -24,8 +24,8 @@
   bottom: 12px;
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.2em;
-  color: rgba(233, 233, 227, 0.85);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.85);
 }
 
 /* 200%サイズ(inset: -50%)で敷き、transformで飛ばしても端が露出しないようにする */
@@ -42,6 +42,6 @@
   margin-top: 10px;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(216, 212, 200, 0.6);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.6);
 }

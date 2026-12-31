@@ -17,7 +17,7 @@
 .btn {
   min-width: 260px;
   padding: 16px 30px;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 999px;
   background: transparent;
   overflow: clip;
@@ -25,7 +25,7 @@
   font-size: 20px;
   font-weight: 500;
   letter-spacing: 0.01em;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;

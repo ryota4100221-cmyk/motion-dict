@@ -40,14 +40,14 @@
   font-family: var(--font-mono), monospace;
   font-size: 10px;
   line-height: 13px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   transition-property: max-height, margin-top, opacity;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
   will-change: max-height, opacity;
 }
 
 .meta {
-  color: rgba(233, 233, 227, 0.34);
+  color: rgba(232, 232, 232, 0.34);
 }

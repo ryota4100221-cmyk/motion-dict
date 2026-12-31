@@ -29,7 +29,7 @@ function drawFrame(
   const angle = (frame / TOTAL) * Math.PI * 2;
 
   // 接地面の楕円
-  ctx.strokeStyle = "rgba(216, 212, 200, 0.14)";
+  ctx.strokeStyle = "rgba(212, 212, 212, 0.14)";
   ctx.lineWidth = 1;
   ctx.beginPath();
   ctx.ellipse(cx, cy, radius, radius * 0.34, 0, 0, Math.PI * 2);
@@ -48,14 +48,14 @@ function drawFrame(
     ctx.fillStyle =
       i === 0
         ? `rgba(165, 224, 46, ${0.35 + depth * 0.65})`
-        : `rgba(216, 212, 200, ${0.12 + depth * 0.7})`;
+        : `rgba(212, 212, 212, ${0.12 + depth * 0.7})`;
     ctx.fill();
 
     // 手前の点だけ床への影を落とす
     if (depth > 0.5) {
       ctx.beginPath();
       ctx.ellipse(x, cy + radius * 0.46, r * 1.2, r * 0.3, 0, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(216, 212, 200, ${(depth - 0.5) * 0.16})`;
+      ctx.fillStyle = `rgba(212, 212, 212, ${(depth - 0.5) * 0.16})`;
       ctx.fill();
     }
   }
@@ -65,7 +65,7 @@ function drawFrame(
   const stripY = h - 56;
   const stripX = 24;
   const stripW = w - 48;
-  ctx.strokeStyle = "rgba(216, 212, 200, 0.16)";
+  ctx.strokeStyle = "rgba(212, 212, 212, 0.16)";
   ctx.beginPath();
   ctx.moveTo(stripX, stripY);
   ctx.lineTo(stripX + stripW, stripY);
@@ -73,7 +73,7 @@ function drawFrame(
 
   for (let i = 0; i < TOTAL; i += 4) {
     const x = stripX + (i / (TOTAL - 1)) * stripW;
-    ctx.fillStyle = "rgba(216, 212, 200, 0.2)";
+    ctx.fillStyle = "rgba(212, 212, 212, 0.2)";
     ctx.fillRect(x, stripY - 4, 1, 8);
   }
 

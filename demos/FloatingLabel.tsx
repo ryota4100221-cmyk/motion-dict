@@ -32,7 +32,7 @@ export default function FloatingLabel({ params }: { params: ParamValues }) {
     transform: floated
       ? `translateY(-${params.rise}px) scale(${params.scale})`
       : "translateY(0) scale(1)",
-    color: floated ? "var(--ai)" : "rgba(216, 212, 200, 0.55)",
+    color: floated ? "var(--ai)" : "rgba(212, 212, 212, 0.55)",
     // reduced-motion時はアニメーションなしで即時切り替え
     transitionDuration: reduce ? "0s" : `${params.duration}s`,
   };

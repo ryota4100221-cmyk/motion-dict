@@ -24,13 +24,13 @@
   font-size: 54px;
   line-height: 1.05;
   letter-spacing: 0.02em;
-  color: rgba(216, 212, 200, 0.85);
+  color: rgba(212, 212, 212, 0.85);
   white-space: nowrap;
   user-select: none;
 }
 
 .rowDim {
-  color: rgba(216, 212, 200, 0.28);
+  color: rgba(212, 212, 212, 0.28);
 }
 
 .rowAccent {

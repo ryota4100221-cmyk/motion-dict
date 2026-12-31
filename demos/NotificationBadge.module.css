@@ -16,8 +16,8 @@
   height: 60px;
   padding: 0;
   background: transparent;
-  color: rgba(233, 233, 227, 0.82);
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  color: rgba(232, 232, 232, 0.82);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 12px;
   cursor: pointer;
   transition: scale 0.2s cubic-bezier(0.5, 1, 0.89, 1);
@@ -170,8 +170,8 @@
 .send {
   padding: 10px 18px;
   background: transparent;
-  color: rgba(233, 233, 227, 0.62);
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  color: rgba(232, 232, 232, 0.62);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 999px;
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -180,8 +180,8 @@
 }
 
 .send:hover {
-  color: rgba(233, 233, 227, 0.86);
-  border-color: rgba(233, 233, 227, 0.45);
+  color: rgba(232, 232, 232, 0.86);
+  border-color: rgba(232, 232, 232, 0.45);
 }
 
 @media (prefers-reduced-motion: reduce) {

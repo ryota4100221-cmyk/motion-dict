@@ -3,7 +3,7 @@
   position: relative;
   width: min(300px, 80%);
   height: 190px;
-  border: 1px solid rgba(216, 212, 200, 0.25);
+  border: 1px solid rgba(212, 212, 212, 0.25);
   border-radius: 2px;
   overflow: hidden;
   display: flex;

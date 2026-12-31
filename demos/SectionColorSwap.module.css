@@ -24,9 +24,9 @@
 .card {
   flex: none;
   min-height: 240px;
-  border: 1px solid rgba(216, 212, 200, 0.2);
+  border: 1px solid rgba(212, 212, 212, 0.2);
   border-radius: 4px;
-  background: rgba(216, 212, 200, 0.04);
+  background: rgba(212, 212, 212, 0.04);
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
@@ -36,7 +36,7 @@
 .cardLabel {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
 }
 
@@ -54,8 +54,8 @@
 .cardHex {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(216, 212, 200, 0.55);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.55);
 }
 
 .cardLine {
@@ -63,5 +63,5 @@
   height: 6px;
   width: 56%;
   border-radius: 3px;
-  background: rgba(216, 212, 200, 0.14);
+  background: rgba(212, 212, 212, 0.14);
 }

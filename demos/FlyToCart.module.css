@@ -42,7 +42,7 @@
 .cartGlyph {
   font-family: var(--font-mono), monospace;
   font-size: 9px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   color: rgba(228, 245, 189, 0.7);
   user-select: none;
 }
@@ -98,8 +98,8 @@
 .name {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.1em;
-  color: rgba(216, 212, 200, 0.75);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.75);
   user-select: none;
 }
 

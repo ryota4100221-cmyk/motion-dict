@@ -11,15 +11,15 @@
 
 .folio {
   margin: 0;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
 }
 
 .sub {
   margin: 6px 0 0;
-  color: rgba(233, 233, 227, 0.55);
+  color: rgba(232, 232, 232, 0.55);
   font-size: 12px;
 }
 
@@ -38,19 +38,19 @@
   align-items: center;
   gap: 8px;
   padding: 10px 16px;
-  border: 1px solid rgba(233, 233, 227, 0.28);
-  background: rgba(233, 233, 227, 0.06);
-  color: rgba(233, 233, 227, 0.82);
+  border: 1px solid rgba(232, 232, 232, 0.28);
+  background: rgba(232, 232, 232, 0.06);
+  color: rgba(232, 232, 232, 0.82);
   font-family: var(--font-mono), monospace;
   font-size: 13px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   will-change: transform;
 }
 
 .striker {
-  border-color: rgba(233, 233, 227, 0.55);
-  color: rgba(233, 233, 227, 0.98);
+  border-color: rgba(232, 232, 232, 0.55);
+  color: rgba(232, 232, 232, 0.98);
 }
 
 /* 突き手の印だけライム */
@@ -67,9 +67,9 @@
   bottom: 52px;
   transform: translateX(-50%);
   padding: 8px 16px;
-  border: 1px solid rgba(233, 233, 227, 0.32);
+  border: 1px solid rgba(232, 232, 232, 0.32);
   background: rgba(10, 10, 10, 0.5);
-  color: rgba(233, 233, 227, 0.85);
+  color: rgba(232, 232, 232, 0.85);
   font-family: var(--font-mono), monospace;
   font-size: 12px;
   cursor: pointer;

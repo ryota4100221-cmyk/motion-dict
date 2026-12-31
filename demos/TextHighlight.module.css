@@ -22,8 +22,8 @@
 .kicker {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.2em;
-  color: rgba(216, 212, 200, 0.4);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.4);
 }
 
 .line {
@@ -37,7 +37,7 @@
 
 /* 下層 = 塗られる前の薄い文字 */
 .base {
-  color: rgba(216, 212, 200, 0.16);
+  color: rgba(212, 212, 212, 0.16);
 }
 
 /* 上層 = 本来の文字色。clip-pathの右側を100%→0%にして左から開く */
@@ -56,7 +56,7 @@
 .tail {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.18em;
-  color: rgba(216, 212, 200, 0.35);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.35);
   padding-top: 48px;
 }

@@ -21,7 +21,7 @@ function useReducedMotion(): boolean {
 }
 
 // 網点の素になるインクの色。基準の版と、版ズレで左右にはみ出す2色
-const INK = "#e9e9e3";
+const INK = "#e8e8e8";
 const PLATE_A = "#a5e02e"; // --ai
 const PLATE_B = "#2ea5e0";
 

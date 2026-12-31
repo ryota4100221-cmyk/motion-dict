@@ -4,7 +4,7 @@
   justify-content: center;
   width: min(320px, 78vw);
   height: 150px;
-  border: 1px solid rgba(216, 212, 200, 0.16);
+  border: 1px solid rgba(212, 212, 212, 0.16);
   border-radius: 6px;
   background: radial-gradient(120% 100% at 50% 50%, #0d1210 0%, #050706 72%);
   cursor: pointer;
@@ -22,7 +22,7 @@
 .sign {
   font-family: var(--font-mono), monospace;
   font-size: 40px;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.02em;
   /* letter-spacingは最後の1字の後ろにも入る。その分だけ左へ戻して中央に見せる */
   margin-right: -0.24em;
   color: #f4fff8;

@@ -44,15 +44,15 @@
   width: min(560px, 86%);
   height: 1px;
   margin-top: -12px;
-  background: rgba(233, 233, 227, 0.24);
+  background: rgba(232, 232, 232, 0.24);
 }
 
 .caption {
   margin: 0;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
-  color: rgba(233, 233, 227, 0.55);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.55);
 }
 
 @media (prefers-reduced-motion: reduce) {

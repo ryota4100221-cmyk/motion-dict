@@ -37,7 +37,7 @@
 .plate {
   position: relative;
   background: #0f110d;
-  border: 1px solid rgba(216, 212, 200, 0.18);
+  border: 1px solid rgba(212, 212, 212, 0.18);
   overflow: hidden;
 }
 
@@ -73,8 +73,8 @@
   margin-top: 8px;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(216, 212, 200, 0.6);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.6);
 }
 
 .in {
@@ -124,7 +124,7 @@
   left: 2px;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
   color: var(--ai);
   pointer-events: none;
 }

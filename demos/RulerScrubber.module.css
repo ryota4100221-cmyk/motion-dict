@@ -25,7 +25,7 @@
 .unit {
   font-size: 12px;
   letter-spacing: 0.16em;
-  color: rgba(233, 233, 227, 0.55);
+  color: rgba(232, 232, 232, 0.55);
 }
 
 /* 目盛が流れる窓。左右端はmaskで溶かし「まだ先がある」を出す */
@@ -71,7 +71,7 @@
   display: block;
   width: 1px;
   height: 9px;
-  background: rgba(233, 233, 227, 0.35);
+  background: rgba(232, 232, 232, 0.35);
   /* 上端を揃えたまま下へ伸ばす。centerだと目盛の頭が波打つ */
   transform-origin: center top;
   will-change: transform;
@@ -79,16 +79,16 @@
 
 .major .line {
   height: 18px;
-  background: rgba(233, 233, 227, 0.62);
+  background: rgba(232, 232, 232, 0.62);
 }
 
 .label {
   margin-top: 5px;
   font-family: var(--font-mono), monospace;
   font-size: 9px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   white-space: nowrap;
-  color: rgba(233, 233, 227, 0.55);
+  color: rgba(232, 232, 232, 0.55);
 }
 
 /* 読み取り位置の針。ここだけアクセント色に置いて視線を集める */

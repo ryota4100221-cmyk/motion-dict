@@ -55,9 +55,9 @@
   padding: 5px 10px;
   font-size: 12px;
   letter-spacing: 0.06em;
-  color: rgba(233, 233, 227, 0.82);
-  background: rgba(233, 233, 227, 0.1);
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  color: rgba(232, 232, 232, 0.82);
+  background: rgba(232, 232, 232, 0.1);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 999px;
   white-space: nowrap;
 }
@@ -95,8 +95,8 @@
   height: 52px;
   padding: 0;
   color: var(--ai);
-  background: rgba(233, 233, 227, 0.08);
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  background: rgba(232, 232, 232, 0.08);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 50%;
   overflow: hidden;
   cursor: pointer;

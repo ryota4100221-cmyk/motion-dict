@@ -16,7 +16,7 @@
   padding: 0;
   border: 0;
   border-radius: 999px;
-  background: rgba(233, 233, 227, 0.92);
+  background: rgba(232, 232, 232, 0.92);
   color: var(--sumi);
   font: inherit;
   font-size: 15px;
@@ -90,7 +90,7 @@
   margin: 0;
   font-size: 12px;
   letter-spacing: 0.12em;
-  color: rgba(233, 233, 227, 0.55);
+  color: rgba(232, 232, 232, 0.55);
 }
 
 @keyframes fadeIn {

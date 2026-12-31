@@ -2,10 +2,10 @@
   position: relative;
   font-family: var(--font-mono), monospace;
   font-size: clamp(18px, 4.5vw, 26px);
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
   padding-bottom: 6px;
-  border-bottom: 1px dashed rgba(233, 233, 227, 0.4);
+  border-bottom: 1px dashed rgba(232, 232, 232, 0.4);
   cursor: default;
   user-select: none;
 }
@@ -18,7 +18,7 @@
   transform-origin: 50% 100%;
   white-space: nowrap;
   padding: 8px 14px;
-  background: #1d1d19;
+  background: #1d1d1d;
   border: 1px solid var(--ai);
   border-radius: 6px;
   font-size: 11px;
@@ -36,7 +36,7 @@
   left: 50%;
   width: 8px;
   height: 8px;
-  background: #1d1d19;
+  background: #1d1d1d;
   border-right: 1px solid var(--ai);
   border-bottom: 1px solid var(--ai);
   transform: translateX(-50%) rotate(45deg);

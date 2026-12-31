@@ -21,7 +21,7 @@ function useReducedMotion(): boolean {
 }
 
 // 打った粒の色と、打たなかったマスに残る地の色(枠の背景と同じ墨)
-const INK = "#e9e9e3";
+const INK = "#e8e8e8";
 const GROUND = "#0a0a0a";
 
 // noiseモードで粒を引き直す間隔(ms)。毎フレーム引くと目に痛いので粗く刻む
@@ -63,7 +63,7 @@ function drawPhoto(ctx: CanvasRenderingContext2D, photo: HTMLImageElement, w: nu
 
 // 文字は写真の上にも残す。べたの文字は「階調のない面」の対比として効く
 function drawLabel(ctx: CanvasRenderingContext2D, w: number, h: number) {
-  ctx.fillStyle = "#f2f2ee";
+  ctx.fillStyle = "#f2f2f2";
   ctx.textAlign = "left";
   ctx.textBaseline = "alphabetic";
   ctx.font = `700 ${Math.round(h * 0.13)}px ui-sans-serif, system-ui, sans-serif`;
@@ -76,7 +76,7 @@ function drawSource(ctx: CanvasRenderingContext2D, w: number, h: number) {
   const sky = ctx.createLinearGradient(0, 0, 0, h);
   sky.addColorStop(0, "#0d0d0f");
   sky.addColorStop(0.62, "#8f8f96");
-  sky.addColorStop(1, "#f2f2ee");
+  sky.addColorStop(1, "#f2f2f2");
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, w, h);
 

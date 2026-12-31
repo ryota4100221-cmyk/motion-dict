@@ -11,7 +11,7 @@
   display: flex;
   gap: 4px;
   padding: 5px;
-  border: 1px solid rgba(216, 212, 200, 0.22);
+  border: 1px solid rgba(212, 212, 212, 0.22);
   border-radius: 999px;
   background: var(--code-bg);
 }
@@ -23,8 +23,8 @@
   background: transparent;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
-  color: rgba(233, 233, 227, 0.5);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.5);
   cursor: pointer;
   transition: color 0.2s, background-color 0.2s;
   user-select: none;
@@ -39,7 +39,7 @@
 .panel {
   position: absolute;
   left: 0;
-  border: 1px solid rgba(216, 212, 200, 0.22);
+  border: 1px solid rgba(212, 212, 212, 0.22);
   border-radius: 14px;
   background: var(--code-bg);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
@@ -68,8 +68,8 @@
 .link {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.1em;
-  color: rgba(233, 233, 227, 0.62);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.62);
   white-space: nowrap;
   user-select: none;
 }

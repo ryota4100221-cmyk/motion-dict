@@ -22,7 +22,7 @@ function useReducedMotion(): boolean {
 }
 
 const INK = "#0a0a0a";
-const PAPER = "#f4f4f1";
+const PAPER = "#f4f4f4";
 // 登場の始点。ここから params.cell まで引く
 const START_CELL = 150;
 const CHAR_DELAY = 0.1;

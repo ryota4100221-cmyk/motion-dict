@@ -17,7 +17,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px dashed rgba(233, 233, 227, 0.24);
+  border: 1px dashed rgba(232, 232, 232, 0.24);
 }
 
 /* 外枠のリング。aperture→1へ開く */
@@ -25,7 +25,7 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  border: 1px solid rgba(233, 233, 227, 0.62);
+  border: 1px solid rgba(232, 232, 232, 0.62);
   transform: scale(var(--cs-aperture));
   animation-name: ringOpen;
   animation-timing-function: ease-out;
@@ -87,8 +87,8 @@
   margin-top: 12px;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(233, 233, 227, 0.58);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.58);
   text-align: center;
 }
 

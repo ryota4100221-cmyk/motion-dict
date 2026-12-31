@@ -16,14 +16,14 @@
   display: flex;
   justify-content: space-between;
   padding-top: 12px;
-  border-top: 1px solid rgba(233, 233, 227, 0.32);
+  border-top: 1px solid rgba(232, 232, 232, 0.32);
 }
 
 .label {
-  color: rgba(233, 233, 227, 0.5);
+  color: rgba(232, 232, 232, 0.5);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
 }
 
 .hole {
@@ -40,7 +40,7 @@
   inset: 0;
   border-radius: 50%;
   background: #050505;
-  box-shadow: 0 0 0 1px rgba(233, 233, 227, 0.32);
+  box-shadow: 0 0 0 1px rgba(232, 232, 232, 0.32);
 }
 
 /* 顔の箱の下端＝穴の中心線。顔はこの箱の外(下)へは描かれない */
@@ -69,17 +69,17 @@
 .skull,
 .ear {
   fill: #161616;
-  stroke: rgba(233, 233, 227, 0.86);
+  stroke: rgba(232, 232, 232, 0.86);
   stroke-width: 2;
 }
 
 .eye {
-  fill: rgba(233, 233, 227, 0.92);
+  fill: rgba(232, 232, 232, 0.92);
 }
 
 .mouth {
   fill: none;
-  stroke: rgba(233, 233, 227, 0.86);
+  stroke: rgba(232, 232, 232, 0.86);
   stroke-width: 2;
   stroke-linecap: round;
 }
@@ -101,13 +101,13 @@
 
 .paw ellipse {
   fill: #161616;
-  stroke: rgba(233, 233, 227, 0.86);
+  stroke: rgba(232, 232, 232, 0.86);
   stroke-width: 2;
 }
 
 .paw path {
   fill: none;
-  stroke: rgba(233, 233, 227, 0.6);
+  stroke: rgba(232, 232, 232, 0.6);
   stroke-width: 1.6;
   stroke-linecap: round;
 }
@@ -192,10 +192,10 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
 }
 
 /* 顔を出している間だけライムで塗る印 */
@@ -203,7 +203,7 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  border: 1.5px solid rgba(233, 233, 227, 0.45);
+  border: 1.5px solid rgba(232, 232, 232, 0.45);
 }
 
 .markOn {
@@ -218,8 +218,8 @@
   transform: translateX(-50%);
   padding: 9px 18px;
   background: transparent;
-  color: rgba(233, 233, 227, 0.62);
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  color: rgba(232, 232, 232, 0.62);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 999px;
   font-size: 13px;
   letter-spacing: 0.04em;
@@ -229,8 +229,8 @@
 }
 
 .replay:hover {
-  color: rgba(233, 233, 227, 0.86);
-  border-color: rgba(233, 233, 227, 0.45);
+  color: rgba(232, 232, 232, 0.86);
+  border-color: rgba(232, 232, 232, 0.45);
 }
 
 .replay:focus-visible {

@@ -78,7 +78,7 @@
 .label {
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   color: var(--sumi);
   user-select: none;
   white-space: nowrap;

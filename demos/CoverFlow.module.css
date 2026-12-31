@@ -47,8 +47,8 @@
   justify-content: space-between;
   padding: 12px;
   background: var(--cover);
-  border: 1px solid rgba(233, 233, 227, 0.24);
-  color: rgba(233, 233, 227, 0.9);
+  border: 1px solid rgba(232, 232, 232, 0.24);
+  color: rgba(232, 232, 232, 0.9);
   font-family: var(--font-mono), monospace;
   text-align: left;
 }
@@ -103,7 +103,7 @@
   background: linear-gradient(
     to right,
     transparent,
-    rgba(233, 233, 227, 0.24) 50%,
+    rgba(232, 232, 232, 0.24) 50%,
     transparent
   );
   pointer-events: none;

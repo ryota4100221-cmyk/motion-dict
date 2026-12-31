@@ -22,7 +22,7 @@
   top: 24px; /* 実際の値はJSが top + 順番 × peek で上書きする */
   flex: none;
   height: 190px;
-  border: 1px solid rgba(216, 212, 200, 0.22);
+  border: 1px solid rgba(212, 212, 212, 0.22);
   border-radius: 4px;
   /* 積層するので背景は不透明に(半透明だと奥のカードが透けて汚れる)。
      写真はJSがinlineでbackground-imageに敷く(暗幕グラデーション+写真) */
@@ -44,7 +44,7 @@
 .cardLabel {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
 }
 
@@ -64,7 +64,7 @@
   height: 6px;
   width: 56%;
   border-radius: 3px;
-  background: rgba(233, 233, 227, 0.32);
+  background: rgba(232, 232, 232, 0.32);
 }
 
 .tail {
@@ -79,6 +79,6 @@
 .tailLabel {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(216, 212, 200, 0.45);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.45);
 }

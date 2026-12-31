@@ -71,7 +71,7 @@
   padding: 0;
   border: none;
   border-radius: 50%;
-  background: rgba(216, 212, 200, 0.3);
+  background: rgba(212, 212, 212, 0.3);
   cursor: pointer;
   transition: background 0.2s;
 }

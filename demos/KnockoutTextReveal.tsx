@@ -24,7 +24,7 @@ const WORD = "0250".split("");
 const CAPTION = "entry · plate & glossary".split("");
 const FONT = '"Times New Roman", Times, serif';
 const COVER = "#0a0a0a";
-const PAPER = "#f4f4f1";
+const PAPER = "#f4f4f4";
 
 // 秒。くり抜きは線が描き終わる 0.95s 前から始める
 const FADE_IN = 0.6;
@@ -80,9 +80,9 @@ function drawVeil(c: CanvasRenderingContext2D, w: number, h: number, t: number) 
     w / 2 + fx * half,
     h / 2 + fy * half
   );
-  g.addColorStop(0, "rgba(244, 244, 241, 1)");
-  g.addColorStop(0.4, "rgba(244, 244, 241, 0.68)");
-  g.addColorStop(1, "rgba(244, 244, 241, 0.2)");
+  g.addColorStop(0, "rgba(244, 244, 244, 1)");
+  g.addColorStop(0.4, "rgba(244, 244, 244, 0.68)");
+  g.addColorStop(1, "rgba(244, 244, 244, 0.2)");
   c.strokeStyle = g;
   c.lineWidth = 0.7;
 

@@ -60,7 +60,7 @@
 }
 
 .button:hover {
-  background: rgba(216, 212, 200, 0.1);
+  background: rgba(212, 212, 212, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {

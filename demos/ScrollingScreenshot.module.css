@@ -22,8 +22,8 @@
   margin-bottom: 8px;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(216, 212, 200, 0.6);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.6);
   white-space: nowrap;
 }
 
@@ -33,8 +33,8 @@
 
 .window {
   position: relative;
-  background: #1a1a18;
-  border: 1px solid rgba(216, 212, 200, 0.22);
+  background: #1a1a1a;
+  border: 1px solid rgba(212, 212, 212, 0.22);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
 }
 
@@ -44,20 +44,20 @@
   gap: 5px;
   height: 18px;
   padding: 0 8px;
-  border-bottom: 1px solid rgba(216, 212, 200, 0.16);
+  border-bottom: 1px solid rgba(212, 212, 212, 0.16);
 }
 .chrome i {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: rgba(216, 212, 200, 0.35);
+  background: rgba(212, 212, 212, 0.35);
 }
 .chrome span {
   margin-left: 8px;
   font-family: var(--font-mono), monospace;
   font-size: 8px;
-  letter-spacing: 0.1em;
-  color: rgba(216, 212, 200, 0.5);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.5);
 }
 
 /* 見える窓。固定の16:10で、はみ出したページを切り落とす */
@@ -103,7 +103,7 @@
 }
 .nav span {
   font-family: var(--font-mono), monospace;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   color: var(--sumi-soft);
 }
 
@@ -124,7 +124,7 @@
 .heroText small {
   font-family: var(--font-mono), monospace;
   font-size: 2.4cqi;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
 }
 .heroText strong {
   font-size: 6.4cqi;
@@ -166,7 +166,7 @@
   margin-top: 1.4cqi;
   font-family: var(--font-mono), monospace;
   font-size: 2.2cqi;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
   color: var(--sumi-soft);
 }
 
@@ -211,10 +211,10 @@
   gap: 2cqi;
   padding: 5cqi 4.5cqi 6cqi;
   background: var(--sumi);
-  color: rgba(244, 244, 241, 0.8);
+  color: rgba(244, 244, 244, 0.8);
   font-family: var(--font-mono), monospace;
   font-size: 2.4cqi;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
 }
 /* ライムは印だけ:ページの最後に着いたことを示す点 */
 .mark {
@@ -231,7 +231,7 @@
   bottom: 4px;
   right: -10px;
   width: 3px;
-  background: rgba(216, 212, 200, 0.14);
+  background: rgba(212, 212, 212, 0.14);
 }
 .thumb {
   width: 100%;

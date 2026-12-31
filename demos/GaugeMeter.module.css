@@ -27,7 +27,7 @@
 
 .track {
   fill: none;
-  stroke: rgba(233, 233, 227, 0.16);
+  stroke: rgba(232, 232, 232, 0.16);
   stroke-width: 10;
   stroke-linecap: round;
 }
@@ -49,13 +49,13 @@
 }
 
 .tick {
-  stroke: rgba(233, 233, 227, 0.45);
+  stroke: rgba(232, 232, 232, 0.45);
   stroke-width: 1.5;
   stroke-linecap: round;
 }
 
 .tickLabel {
-  fill: rgba(233, 233, 227, 0.55);
+  fill: rgba(232, 232, 232, 0.55);
   font-family: var(--font-mono), monospace;
   font-size: 9px;
   letter-spacing: 0.02em;
@@ -111,7 +111,7 @@
 .unit {
   font-size: 12px;
   letter-spacing: 0.06em;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
 }
 
 .failing .unit {
@@ -129,10 +129,10 @@
   min-width: 48px;
   min-height: 36px;
   padding: 0 12px;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 999px;
   background: transparent;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   font-family: var(--font-mono), monospace;
   font-size: 13px;
   cursor: pointer;

@@ -2,7 +2,7 @@
   position: relative;
   width: min(280px, 72%);
   height: 176px;
-  border: 1px solid rgba(216, 212, 200, 0.25);
+  border: 1px solid rgba(212, 212, 212, 0.25);
   border-radius: 2px;
   overflow: hidden;
   cursor: pointer;
@@ -40,8 +40,8 @@
   background: rgba(10, 10, 10, 0.42);
   font-family: var(--font-mono), monospace;
   font-size: 17px;
-  letter-spacing: 0.24em;
-  color: rgba(240, 238, 230, 0.92);
+  letter-spacing: 0.02em;
+  color: rgba(238, 238, 238, 0.92);
   user-select: none;
 }
 

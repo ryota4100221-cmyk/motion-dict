@@ -3,7 +3,7 @@
   width: 260px;
   padding: 22px 24px 30px;
   background: #141414;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 2px;
   cursor: pointer;
   user-select: none;
@@ -13,8 +13,8 @@
 .docHead {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.2em;
-  color: rgba(233, 233, 227, 0.62);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.62);
 }
 
 .docLines {
@@ -28,7 +28,7 @@
   display: block;
   height: 1px;
   width: 100%;
-  background: rgba(233, 233, 227, 0.24);
+  background: rgba(232, 232, 232, 0.24);
 }
 
 .short {
@@ -61,7 +61,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
 }
 
 .sealBar {
@@ -74,5 +74,5 @@
 .sealDate {
   font-family: var(--font-mono), monospace;
   font-size: 9px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
 }

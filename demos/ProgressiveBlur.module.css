@@ -18,7 +18,7 @@
   flex: none;
   font-family: var(--font-mono), monospace;
   font-size: 13px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
 }
 

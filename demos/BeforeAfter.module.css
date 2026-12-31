@@ -36,13 +36,13 @@
   top: 8px;
   font-family: var(--font-mono), monospace;
   font-size: 9px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.02em;
   pointer-events: none;
 }
 
 .tagBefore {
   left: 10px;
-  color: rgba(233, 233, 227, 0.75);
+  color: rgba(232, 232, 232, 0.75);
 }
 
 .tagAfter {

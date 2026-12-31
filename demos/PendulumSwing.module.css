@@ -15,7 +15,7 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: rgba(233, 233, 227, 0.24);
+  background: rgba(232, 232, 232, 0.24);
 }
 
 .slot {
@@ -48,9 +48,9 @@
   align-items: flex-end;
   justify-content: center;
   background: #141414;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 14px 14px 6px 6px;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   font: inherit;
   cursor: pointer;
   /* 回転の中心はタグの中ではなく、上辺から pivot px 上の吊り点 */
@@ -77,7 +77,7 @@
   left: calc(50% - 0.5px);
   width: 1px;
   height: calc(var(--pivot) + 14px);
-  background: rgba(233, 233, 227, 0.55);
+  background: rgba(232, 232, 232, 0.55);
   pointer-events: none;
 }
 
@@ -90,7 +90,7 @@
   margin-left: -5.5px;
   border-radius: 50%;
   background: var(--sumi);
-  border: 1.5px solid rgba(233, 233, 227, 0.55);
+  border: 1.5px solid rgba(232, 232, 232, 0.55);
   pointer-events: none;
 }
 
@@ -102,5 +102,5 @@
   font-family: var(--font-mono), monospace;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
 }

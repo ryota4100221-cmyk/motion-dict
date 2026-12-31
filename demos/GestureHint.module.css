@@ -27,12 +27,12 @@
   display: flex;
   align-items: flex-end;
   padding: 10px;
-  border: 1px solid rgba(233, 233, 227, 0.24);
-  background: rgba(233, 233, 227, 0.06);
-  color: rgba(233, 233, 227, 0.55);
+  border: 1px solid rgba(232, 232, 232, 0.24);
+  background: rgba(232, 232, 232, 0.06);
+  color: rgba(232, 232, 232, 0.55);
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.02em;
 }
 
 .target {
@@ -43,7 +43,7 @@
   height: 44px;
   margin: -22px 0 0 -22px;
   border-radius: 50%;
-  border: 1px solid rgba(233, 233, 227, 0.45);
+  border: 1px solid rgba(232, 232, 232, 0.45);
   background: rgba(10, 10, 10, 0.55);
   pointer-events: none;
 }
@@ -272,7 +272,7 @@
   color: var(--code-fg);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   pointer-events: none;
 }
 

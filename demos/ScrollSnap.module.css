@@ -16,9 +16,9 @@
 .section {
   height: 78%;
   margin: 16px 24px;
-  border: 1px solid rgba(216, 212, 200, 0.22);
+  border: 1px solid rgba(212, 212, 212, 0.22);
   border-radius: 4px;
-  background: rgba(216, 212, 200, 0.05);
+  background: rgba(212, 212, 212, 0.05);
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
@@ -28,7 +28,7 @@
 .sectionLabel {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
 }
 
@@ -48,5 +48,5 @@
   height: 6px;
   width: 56%;
   border-radius: 3px;
-  background: rgba(216, 212, 200, 0.14);
+  background: rgba(212, 212, 212, 0.14);
 }

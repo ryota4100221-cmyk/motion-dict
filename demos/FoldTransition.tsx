@@ -96,7 +96,7 @@ export default function FoldTransition({ params }: { params: ParamValues }) {
     "--ft-fold": `${fold}s`,
     "--ft-unfold": `${unfold}s`,
     "--ft-hold": `${HOLD}s`,
-    "--ft-shade": `rgba(55, 53, 45, ${(shade / 100).toFixed(2)})`,
+    "--ft-shade": `rgba(53, 53, 53, ${(shade / 100).toFixed(2)})`,
   } as CSSProperties;
 
   const leafClass = (side: "left" | "right") =>

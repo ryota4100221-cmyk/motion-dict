@@ -10,7 +10,7 @@
   margin: 0;
   font-size: 13px;
   letter-spacing: 0.06em;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
 }
 
 .row {
@@ -35,7 +35,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: rgba(233, 233, 227, 0.45);
+  color: rgba(232, 232, 232, 0.45);
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
   /* 観察元: transition: color .15s, transform .15s */
@@ -79,8 +79,8 @@
   min-width: 6.5em;
   font-family: var(--font-mono), monospace;
   font-size: 14px;
-  letter-spacing: 0.04em;
-  color: rgba(233, 233, 227, 0.62);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.62);
   user-select: none;
 }
 
@@ -88,8 +88,8 @@
   margin: 0;
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.06em;
-  color: rgba(233, 233, 227, 0.55);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.55);
   font-variant-numeric: tabular-nums;
 }
 

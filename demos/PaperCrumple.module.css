@@ -12,7 +12,7 @@
   width: 44px;
   height: 30px;
   margin-left: -22px;
-  border: 1px solid rgba(233, 233, 227, 0.32);
+  border: 1px solid rgba(232, 232, 232, 0.32);
   border-top: none;
   border-radius: 0 0 6px 6px;
   pointer-events: none;
@@ -25,7 +25,7 @@
   left: -6px;
   right: -6px;
   height: 1px;
-  background: rgba(233, 233, 227, 0.32);
+  background: rgba(232, 232, 232, 0.32);
 }
 
 /* 紙と行き先をまとめて中央に寄せるため、toss の半分だけ左へずらす */
@@ -40,7 +40,7 @@
   color: var(--sumi);
   font-family: var(--font-mono), monospace;
   font-size: 9px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
   cursor: pointer;
   user-select: none;
   -webkit-tap-highlight-color: transparent;
@@ -126,12 +126,12 @@
   top: 14px;
   right: 14px;
   padding: 7px 12px;
-  border: 1px solid rgba(233, 233, 227, 0.32);
+  border: 1px solid rgba(232, 232, 232, 0.32);
   background: transparent;
-  color: rgba(233, 233, 227, 0.86);
+  color: rgba(232, 232, 232, 0.86);
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   cursor: pointer;
 }
 

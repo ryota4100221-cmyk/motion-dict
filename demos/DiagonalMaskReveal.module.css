@@ -5,7 +5,7 @@
 
 .stage [data-md-hint] {
   left: calc(clamp(20px, 5.4%, 78px) + 14px);
-  color: #f4f4f1;
+  color: #f4f4f4;
   text-shadow: 0 0 6px #0a0a0a;
 }
 
@@ -57,17 +57,17 @@
 }
 
 .photoCopy {
-  color: #f4f4f1;
+  color: #f4f4f4;
 }
 
 .dark {
   background: #0a0a0a;
-  color: #8f8f88;
+  color: #8e8e8e;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
 
 .light {
-  background: #d6d6cf;
+  background: #d5d5d5;
   color: #0a0a0a;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
 }
@@ -169,8 +169,8 @@
   bottom: 1.6cqh;
   left: 1cqw;
   width: clamp(14px, 4.3cqw, 62px);
-  background: #2b2b28;
-  color: #f4f4f1;
+  background: #2b2b2b;
+  color: #f4f4f4;
   font-family: var(--font-mono), monospace;
   font-size: clamp(8px, 0.75cqw, 11px);
 }
@@ -205,7 +205,7 @@
   bottom: 2cqh;
   width: 23cqw;
   padding: 1.5cqw;
-  background: #f4f4f1;
+  background: #f4f4f4;
   color: #0a0a0a;
 }
 
@@ -226,7 +226,7 @@
   padding: 0.85em;
   border: 0;
   background: #0a0a0a;
-  color: #f4f4f1;
+  color: #f4f4f4;
   font-family: var(--font-mono), monospace;
   font-size: clamp(10px, 0.85cqw, 13px);
   cursor: pointer;

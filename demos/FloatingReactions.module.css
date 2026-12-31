@@ -99,7 +99,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
   user-select: none;
 }

@@ -3,7 +3,7 @@
 }
 
 .stage [data-md-hint] {
-  color: #f4f4f1;
+  color: #f4f4f4;
   text-shadow: 0 0 6px #0a0a0a;
 }
 
@@ -32,7 +32,7 @@
   padding: 0.7em 0.95em;
   border: 0;
   background: #0a0a0a;
-  color: #f4f4f1;
+  color: #f4f4f4;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
   line-height: 1.2;
@@ -40,7 +40,7 @@
 }
 
 .replay:hover {
-  background: #f4f4f1;
+  background: #f4f4f4;
   color: #0a0a0a;
 }
 

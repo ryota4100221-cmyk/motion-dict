@@ -33,6 +33,6 @@
 .axis {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.12em;
-  color: rgba(233, 233, 227, 0.5);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.5);
 }

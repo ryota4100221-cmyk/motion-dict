@@ -33,7 +33,7 @@
 }
 
 .rim {
-  fill: rgba(233, 233, 227, 0.92);
+  fill: rgba(232, 232, 232, 0.92);
 }
 
 .seg[data-tone="a"] {
@@ -41,11 +41,11 @@
 }
 
 .seg[data-tone="b"] {
-  fill: #1c1c1a;
+  fill: #1c1c1c;
 }
 
 .seg[data-tone="c"] {
-  fill: rgba(233, 233, 227, 0.45);
+  fill: rgba(232, 232, 232, 0.45);
 }
 
 .label {
@@ -61,7 +61,7 @@
 }
 
 .label[data-tone="b"] {
-  fill: rgba(233, 233, 227, 0.92);
+  fill: rgba(232, 232, 232, 0.92);
 }
 
 .peg {
@@ -69,7 +69,7 @@
 }
 
 .hubOuter {
-  fill: rgba(233, 233, 227, 0.92);
+  fill: rgba(232, 232, 232, 0.92);
 }
 
 .hubInner,
@@ -95,7 +95,7 @@
 }
 
 .pointer path {
-  stroke: rgba(233, 233, 227, 0.92);
+  stroke: rgba(232, 232, 232, 0.92);
   stroke-width: 2.5;
   stroke-linejoin: round;
 }
@@ -112,7 +112,7 @@
   font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: rgba(233, 233, 227, 0.92);
+  color: rgba(232, 232, 232, 0.92);
 }
 
 .btn {
@@ -148,7 +148,7 @@
   min-height: 1.4em;
   font-size: 13px;
   letter-spacing: 0.06em;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
 }
 
 @keyframes flash {

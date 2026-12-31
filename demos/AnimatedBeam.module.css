@@ -10,7 +10,7 @@
 /* 接続線そのもの。動かさず、ビームの下敷きとして常に見えている */
 .base {
   fill: none;
-  stroke: rgba(233, 233, 227, 0.2);
+  stroke: rgba(232, 232, 232, 0.2);
   stroke-width: 1;
 }
 
@@ -33,7 +33,7 @@
 
 .node {
   fill: #0d0d0d;
-  stroke: rgba(233, 233, 227, 0.45);
+  stroke: rgba(232, 232, 232, 0.45);
   stroke-width: 1;
   cursor: pointer;
   transition:
@@ -50,13 +50,13 @@
 
 .hub {
   fill: var(--ai);
-  stroke: rgba(233, 233, 227, 0.6);
+  stroke: rgba(232, 232, 232, 0.6);
   stroke-width: 1;
 }
 
 /* reduced-motion: 光は走らせず、線を少し明るい静止線にする */
 .still .base {
-  stroke: rgba(233, 233, 227, 0.4);
+  stroke: rgba(232, 232, 232, 0.4);
 }
 
 @media (prefers-reduced-motion: reduce) {

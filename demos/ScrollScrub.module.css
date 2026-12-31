@@ -21,7 +21,7 @@
   align-items: baseline;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   pointer-events: none;
 }
 

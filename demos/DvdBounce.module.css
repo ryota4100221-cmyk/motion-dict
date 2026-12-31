@@ -45,7 +45,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.02em;
   text-indent: 0.24em;
   color: currentColor;
   transform-origin: center;
@@ -73,8 +73,8 @@
   margin: 0;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(216, 212, 200, 0.45);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.45);
   pointer-events: none;
 }
 

@@ -17,7 +17,7 @@
   border-radius: 4px;
   /* ステージ(--sumi)より一段明るい機械式タイル */
   background: #16161b;
-  box-shadow: inset 0 0 0 1px rgba(233, 233, 227, 0.05);
+  box-shadow: inset 0 0 0 1px rgba(232, 232, 232, 0.05);
   overflow: hidden;
   /* フラップのrotateXを奥行きつきで見せる */
   perspective: 600px;

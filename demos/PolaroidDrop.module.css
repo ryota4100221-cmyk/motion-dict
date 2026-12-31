@@ -42,8 +42,8 @@
 .polaroid {
   margin: 0;
   padding: 6% 6% 0;
-  background: #fbf8f2;
-  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(46, 33, 28, 0.06);
+  background: #f8f8f8;
+  box-shadow: 0 3px 9px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(36, 36, 36, 0.06);
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   touch-action: manipulation;
@@ -52,7 +52,7 @@
 /* 持ち上げたら着地角度を打ち消してまっすぐにし、影を深くする */
 .lifted {
   transform: rotate(calc(var(--pd-r, 0deg) * -1)) scale(1.07);
-  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(46, 33, 28, 0.06);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(36, 36, 36, 0.06);
 }
 
 .photo {
@@ -67,8 +67,8 @@
   padding: 0.7em 0 0.9em;
   font-family: var(--font-mono), monospace;
   font-size: clamp(7px, 1.1vw, 13px);
-  letter-spacing: 0.06em;
-  color: #2e211c;
+  letter-spacing: 0.02em;
+  color: #242424;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -86,7 +86,7 @@
   right: 16px;
   bottom: 10px;
   padding: 6px 14px;
-  border: 1px solid rgba(216, 212, 200, 0.4);
+  border: 1px solid rgba(212, 212, 212, 0.4);
   border-radius: 2px;
   background: transparent;
   color: var(--code-fg);
@@ -97,7 +97,7 @@
 }
 
 .btn:hover {
-  background: rgba(216, 212, 200, 0.1);
+  background: rgba(212, 212, 212, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {

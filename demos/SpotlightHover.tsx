@@ -60,8 +60,8 @@ export default function SpotlightHover({ params }: { params: ParamValues }) {
       const hardStop = (1 - p.softness) * 100;
       light.style.background =
         `radial-gradient(circle ${p.radius}px at ${target.x}px ${target.y}px, ` +
-        `rgba(233, 230, 223, 0.14) 0%, ` +
-        `rgba(233, 230, 223, 0.14) ${hardStop.toFixed(0)}%, ` +
+        `rgba(230, 230, 230, 0.14) 0%, ` +
+        `rgba(230, 230, 230, 0.14) ${hardStop.toFixed(0)}%, ` +
         `transparent 100%)`;
       light.style.opacity = visible ? "1" : "0";
     });

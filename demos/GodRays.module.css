@@ -60,8 +60,8 @@
   bottom: 14px;
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.22em;
-  color: rgba(233, 233, 227, 0.86);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.86);
 }
 
 /* 回転だけ止め、静止した光条としては残す */
@@ -75,6 +75,6 @@
   margin-top: 10px;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(216, 212, 200, 0.6);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.6);
 }

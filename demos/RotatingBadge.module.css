@@ -17,7 +17,7 @@
 .ringText {
   font-family: var(--font-mono), monospace;
   font-size: 8.5px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
   fill: var(--code-fg);
 }
 

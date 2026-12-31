@@ -24,7 +24,7 @@
 }
 
 .sky:focus-visible {
-  outline: 2px dashed rgba(233, 233, 227, 0.5);
+  outline: 2px dashed rgba(232, 232, 232, 0.5);
   outline-offset: 4px;
 }
 
@@ -65,7 +65,7 @@
 /* 翼の弧を、根元の線(下端)を軸に上下へ裏返す。scaleY 1 → -0.55 を往復 */
 .wing {
   fill: none;
-  stroke: rgba(233, 233, 227, 0.88);
+  stroke: rgba(232, 232, 232, 0.88);
   stroke-width: 1.1;
   stroke-linecap: round;
   stroke-linejoin: round;
@@ -114,15 +114,15 @@
   display: flex;
   justify-content: space-between;
   padding-top: 12px;
-  border-top: 1px solid rgba(233, 233, 227, 0.32);
+  border-top: 1px solid rgba(232, 232, 232, 0.32);
   pointer-events: none;
 }
 
 .label {
-  color: rgba(233, 233, 227, 0.5);
+  color: rgba(232, 232, 232, 0.5);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
 }
 
 .status {
@@ -135,10 +135,10 @@
   align-items: center;
   gap: 8px;
   margin: 0;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
 }
 
 /* 空に群れがいる間だけライムで塗る印 */
@@ -146,7 +146,7 @@
   width: 8px;
   height: 8px;
   border-radius: 999px;
-  border: 1.5px solid rgba(233, 233, 227, 0.45);
+  border: 1.5px solid rgba(232, 232, 232, 0.45);
 }
 
 .markOn {

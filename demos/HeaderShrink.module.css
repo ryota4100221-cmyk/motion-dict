@@ -19,7 +19,7 @@
   justify-content: space-between;
   padding: 0 18px;
   background: rgba(10, 10, 10, 0.92);
-  border-bottom: 1px solid rgba(216, 212, 200, 0.22);
+  border-bottom: 1px solid rgba(212, 212, 212, 0.22);
   transition-property: height;
   transition-timing-function: ease;
   will-change: height;
@@ -42,8 +42,8 @@
   gap: 16px;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.14em;
-  color: rgba(216, 212, 200, 0.5);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.5);
   user-select: none;
 }
 
@@ -58,9 +58,9 @@
 .card {
   flex: none;
   height: 96px;
-  border: 1px solid rgba(216, 212, 200, 0.18);
+  border: 1px solid rgba(212, 212, 212, 0.18);
   border-radius: 4px;
-  background: rgba(216, 212, 200, 0.05);
+  background: rgba(212, 212, 212, 0.05);
   padding: 18px 20px;
   display: flex;
   flex-direction: column;
@@ -70,7 +70,7 @@
 .cardLabel {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
 }
 
@@ -79,7 +79,7 @@
   height: 6px;
   width: 60%;
   border-radius: 3px;
-  background: rgba(216, 212, 200, 0.14);
+  background: rgba(212, 212, 212, 0.14);
 }
 
 /* 発火位置を示すガイド線。スクロールと一緒に流れる */
@@ -99,6 +99,6 @@
   top: -16px;
   font-family: var(--font-mono), monospace;
   font-size: 9px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   color: var(--ai);
 }

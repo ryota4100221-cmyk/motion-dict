@@ -42,21 +42,21 @@
 /* backdrop-filter非対応環境向けフォールバック(不透明度を上げて可読性を確保) */
 @supports not (backdrop-filter: blur(1px)) {
   .panel {
-    background: rgba(20, 20, 18, 0.72);
+    background: rgba(20, 20, 20, 0.72);
   }
 }
 
 .panelTitle {
   font-family: var(--font-mono), monospace;
   font-size: 13px;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
 }
 
 .panelSub {
   font-size: 10px;
   letter-spacing: 0.1em;
-  color: rgba(233, 233, 227, 0.6);
+  color: rgba(232, 232, 232, 0.6);
 }
 
 /* r7（2026-10-25）：写真が主役のデモは舞台いっぱいに敷く。

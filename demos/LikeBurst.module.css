@@ -14,8 +14,8 @@
   min-height: 64px;
   padding: 8px 22px 8px 14px;
   background: transparent;
-  color: rgba(233, 233, 227, 0.62);
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  color: rgba(232, 232, 232, 0.62);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 999px;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
@@ -155,7 +155,7 @@
 .count {
   font-family: var(--font-mono), monospace;
   font-size: 15px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
   user-select: none;
 }

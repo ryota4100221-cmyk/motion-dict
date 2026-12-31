@@ -1,26 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Noto_Sans_JP, Zen_Kaku_Gothic_New } from "next/font/google";
+import { IBM_Plex_Mono } from "next/font/google";
 import "../globals.css";
-
-// ディスプレイ用の極太ゴシック(見出し・見出し語)
-const display = Noto_Sans_JP({
-  weight: ["700", "900"],
-  subsets: ["latin"],
-  variable: "--font-display",
-  preload: false,
-});
-
-const sans = Zen_Kaku_Gothic_New({
-  weight: ["400", "500", "700"],
-  subsets: ["latin"],
-  variable: "--font-sans",
-  preload: false,
-});
 
 const mono = IBM_Plex_Mono({
   weight: ["400", "500"],
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-code",
   preload: false,
 });
 
@@ -47,7 +32,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#F4F4F1",
+  themeColor: "#0a0a0a",
 };
 
 export default function RootLayout({
@@ -57,7 +42,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="ja">
-      <body className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" />
+      </head>
+      <body className={mono.variable}>
         {children}
       </body>
     </html>

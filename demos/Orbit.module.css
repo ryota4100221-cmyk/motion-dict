@@ -57,7 +57,7 @@
   top: 0;
   width: calc(2 * var(--ob-r));
   height: calc(2 * var(--ob-r) * var(--ob-t));
-  border: 1px dashed rgba(233, 233, 227, 0.2);
+  border: 1px dashed rgba(232, 232, 232, 0.2);
   border-radius: 50%;
   transform: translate(-50%, -50%) rotate(var(--ob-start));
 }
@@ -105,7 +105,7 @@
   align-items: center;
   gap: 4px;
   padding: 6px;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 100vh;
   background: var(--sumi);
   color: var(--code-fg);
@@ -145,7 +145,7 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: rgba(233, 233, 227, 0.08);
+  background: rgba(232, 232, 232, 0.08);
 }
 
 .label {
@@ -154,10 +154,10 @@
   height: 32px;
   padding: 0 14px;
   border-radius: 100vh;
-  background: rgba(233, 233, 227, 0.08);
+  background: rgba(232, 232, 232, 0.08);
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 

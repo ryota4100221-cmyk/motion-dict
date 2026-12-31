@@ -26,7 +26,7 @@
   font-family: var(--font-mono), monospace;
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   color: var(--sumi);
 }
@@ -45,7 +45,7 @@
   height: 12px;
   border-radius: 999px;
   overflow: clip;
-  background: #1b1b18;
+  background: #1b1b1b;
 }
 
 /* 縞を敷いた内側トラック。左へ1周期ぶん伸ばしてあるので、
@@ -89,8 +89,8 @@
 .caption {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(216, 212, 200, 0.6);
+  letter-spacing: 0.02em;
+  color: rgba(212, 212, 212, 0.6);
 }
 
 /* 流れを止め、静止した縞としてだけ残す。「注意」「処理中」は柄と色で伝わる */

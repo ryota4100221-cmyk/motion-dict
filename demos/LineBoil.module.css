@@ -49,7 +49,7 @@
   display: inline-block;
   font-family: var(--font-mono), monospace;
   font-size: 13px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 
@@ -85,8 +85,8 @@
 .caption {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(233, 233, 227, 0.6);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.6);
 }
 
 .button:focus-visible {

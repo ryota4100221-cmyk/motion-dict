@@ -35,9 +35,9 @@
   background: linear-gradient(
     90deg,
     transparent,
-    rgba(233, 233, 227, 0.35) 22%,
+    rgba(232, 232, 232, 0.35) 22%,
     var(--ai) 50%,
-    rgba(233, 233, 227, 0.35) 78%,
+    rgba(232, 232, 232, 0.35) 78%,
     transparent
   );
   transform-origin: left center;

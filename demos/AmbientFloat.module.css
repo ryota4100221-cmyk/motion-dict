@@ -19,8 +19,8 @@
   position: absolute;
   /* left/top は中心基準。translate(-50%, -50%) は浮遊アニメ側でも維持する */
   transform: translate(-50%, -50%);
-  border: 1px solid rgba(233, 233, 227, 0.24);
-  background: rgba(233, 233, 227, 0.06);
+  border: 1px solid rgba(232, 232, 232, 0.24);
+  background: rgba(232, 232, 232, 0.06);
   will-change: transform;
 }
 

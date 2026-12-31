@@ -25,7 +25,7 @@
   width: 50%;
   height: 100%;
   background: var(--sumi);
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
 }
 
 .left {
@@ -124,7 +124,7 @@
   bottom: 0;
   left: 50%;
   width: 1px;
-  background: rgba(233, 233, 227, 0.24);
+  background: rgba(232, 232, 232, 0.24);
   pointer-events: none;
   z-index: 10;
 }
@@ -149,7 +149,7 @@
   display: block;
   height: 3px;
   border-radius: 2px;
-  background: rgba(233, 233, 227, 0.24);
+  background: rgba(232, 232, 232, 0.24);
 }
 
 .folio {
@@ -169,10 +169,10 @@
   padding: 8px 14px;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
   background: transparent;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 999px;
   cursor: pointer;
   touch-action: manipulation;
@@ -188,8 +188,8 @@
   text-align: center;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(233, 233, 227, 0.6);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.6);
 }
 
 .fade {

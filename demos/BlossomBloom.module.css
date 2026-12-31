@@ -22,7 +22,7 @@
 /* 枝(静止した線画) */
 .wood path {
   fill: none;
-  stroke: rgba(233, 233, 227, 0.42);
+  stroke: rgba(232, 232, 232, 0.42);
   stroke-linecap: round;
 }
 
@@ -48,7 +48,7 @@
 }
 
 .bud path {
-  fill: rgba(233, 233, 227, 0.78);
+  fill: rgba(232, 232, 232, 0.78);
 }
 
 .bloom {
@@ -56,7 +56,7 @@
 }
 
 .petal {
-  fill: rgba(240, 240, 234, 0.92);
+  fill: rgba(239, 239, 239, 0.92);
   stroke: rgba(20, 20, 20, 0.35);
   stroke-width: 0.8;
 }
@@ -67,7 +67,7 @@
 }
 
 .budOnly {
-  fill: rgba(233, 233, 227, 0.7);
+  fill: rgba(232, 232, 232, 0.7);
 }
 
 /* 出典(kigo.studio の bud-open / blossom-open)どおり */
@@ -104,8 +104,8 @@
   margin: 0;
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.08em;
-  color: rgba(233, 233, 227, 0.62);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.62);
 }
 
 .captionJa {
@@ -118,13 +118,13 @@
   top: 12px;
   right: 16px;
   padding: 8px 14px;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 999px;
   background: rgba(10, 10, 10, 0.4);
-  color: rgba(233, 233, 227, 0.86);
+  color: rgba(232, 232, 232, 0.86);
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
   cursor: pointer;
 }
 

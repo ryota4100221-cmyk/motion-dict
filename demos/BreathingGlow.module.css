@@ -44,9 +44,9 @@
 .label {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
 }
 
 .card {
@@ -65,7 +65,7 @@
 .badge {
   font-family: var(--font-mono), monospace;
   font-size: 9px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ai);
 }
@@ -79,7 +79,7 @@
 .price {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  color: rgba(233, 233, 227, 0.55);
+  color: rgba(232, 232, 232, 0.55);
 }
 
 /* sine in-out: 両端でゆっくり切り返すので、点滅ではなく呼吸に見える */
@@ -122,8 +122,8 @@
 .caption {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(233, 233, 227, 0.6);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.6);
 }
 
 /* ループを止め、光彩を中間の強さで静止させる */

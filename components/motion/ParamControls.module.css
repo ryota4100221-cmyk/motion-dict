@@ -14,7 +14,7 @@
 .ctrl label {
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
 }
 
 .val {

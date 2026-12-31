@@ -31,7 +31,7 @@
 .chip {
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.02em;
   border-radius: 8px;
   padding: 16px 22px;
   /* 変形の基準は接地面側。center のままだと潰れたときに床へめり込む */
@@ -46,22 +46,22 @@
 
 /* 比較用は主役より落として、目が正解側へ行くようにする */
 .ng {
-  color: rgba(233, 233, 227, 0.62);
-  background: rgba(233, 233, 227, 0.14);
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  color: rgba(232, 232, 232, 0.62);
+  background: rgba(232, 232, 232, 0.14);
+  border: 1px solid rgba(232, 232, 232, 0.24);
 }
 
 .ground {
   width: 150px;
   height: 1px;
-  background: rgba(233, 233, 227, 0.28);
+  background: rgba(232, 232, 232, 0.28);
 }
 
 .label {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.05em;
-  color: rgba(233, 233, 227, 0.55);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.55);
 }
 
 @media (max-width: 560px) {

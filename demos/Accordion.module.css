@@ -1,12 +1,12 @@
 .frame {
   width: min(320px, 84%);
-  border: 1px solid rgba(216, 212, 200, 0.25);
+  border: 1px solid rgba(212, 212, 212, 0.25);
   border-radius: 2px;
   background: var(--code-bg);
 }
 
 .item {
-  border-bottom: 1px solid rgba(216, 212, 200, 0.18);
+  border-bottom: 1px solid rgba(212, 212, 212, 0.18);
 }
 
 .item:last-child {
@@ -23,7 +23,7 @@
   border: none;
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
   cursor: pointer;
   text-align: left;
@@ -53,5 +53,5 @@
   padding: 0 14px 14px;
   font-size: 11px;
   line-height: 1.8;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
 }

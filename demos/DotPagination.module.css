@@ -16,7 +16,7 @@
   aspect-ratio: 4 / 3;
   border-radius: 6px;
   background: var(--sumi);
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   cursor: grab;
   touch-action: pan-y;
 }
@@ -40,7 +40,7 @@
 .cap {
   font-size: 12px;
   letter-spacing: 0.2em;
-  color: rgba(233, 233, 227, 0.55);
+  color: rgba(232, 232, 232, 0.55);
 }
 
 .bar {
@@ -53,10 +53,10 @@
   width: 28px;
   height: 28px;
   padding: 0;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   border-radius: 50%;
   background: transparent;
-  color: rgba(233, 233, 227, 0.62);
+  color: rgba(232, 232, 232, 0.62);
   font-size: 18px;
   line-height: 1;
   cursor: pointer;
@@ -110,7 +110,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(233, 233, 227, 0.45);
+  background: rgba(232, 232, 232, 0.45);
   transition: background-color 0.15s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

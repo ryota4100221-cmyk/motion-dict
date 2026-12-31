@@ -50,6 +50,6 @@
 .num {
   font-family: var(--font-mono), monospace;
   font-size: 22px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
 }

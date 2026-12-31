@@ -13,9 +13,9 @@
 .caption {
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
-  color: rgba(233, 233, 227, 0.5);
+  color: rgba(232, 232, 232, 0.5);
 }
 
 /* ピルを置く帯。ピルはこの中でabsoluteにして、幅の変化をタイルの外へ波及させない */
@@ -46,10 +46,10 @@
   justify-content: center;
   border-radius: 999px;
   overflow: hidden;
-  background: rgba(244, 244, 241, 0.14);
-  border: 0.5px solid rgba(244, 244, 241, 0.35);
+  background: rgba(244, 244, 244, 0.14);
+  border: 0.5px solid rgba(244, 244, 244, 0.35);
   box-shadow:
-    inset 0 0.5px 1px rgba(244, 244, 241, 0.3),
+    inset 0 0.5px 1px rgba(244, 244, 244, 0.3),
     0 2px 6px rgba(10, 10, 10, 0.2);
   -webkit-backdrop-filter: blur(6px) saturate(120%);
   backdrop-filter: blur(6px) saturate(120%);
@@ -59,7 +59,7 @@
 .label {
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   white-space: nowrap;
   color: var(--paper);
 }

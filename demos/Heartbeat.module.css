@@ -50,7 +50,7 @@
   display: flex;
   gap: 14px;
   padding: 12px 18px;
-  border: 1px solid rgba(233, 233, 227, 0.18);
+  border: 1px solid rgba(232, 232, 232, 0.18);
   border-radius: 999px;
   cursor: pointer;
   touch-action: manipulation;
@@ -68,7 +68,7 @@
   width: 24px;
   height: 24px;
   fill: none;
-  stroke: rgba(233, 233, 227, 0.55);
+  stroke: rgba(232, 232, 232, 0.55);
   stroke-width: 1.4;
   stroke-linejoin: round;
 }
@@ -93,8 +93,8 @@
 .caption {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
-  color: rgba(233, 233, 227, 0.6);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.6);
 }
 
 /* 拍のループを止め、等倍・光なしで静止。星→ハートの切り替えは残す */

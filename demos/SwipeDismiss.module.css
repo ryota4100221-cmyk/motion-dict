@@ -26,7 +26,7 @@
   top: 0;
   bottom: 0;
   width: 0;
-  border-left: 1px dashed rgba(233, 233, 227, 0.24);
+  border-left: 1px dashed rgba(232, 232, 232, 0.24);
 }
 
 .guide::before {
@@ -41,8 +41,8 @@
 .tag {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.14em;
-  color: rgba(233, 233, 227, 0.55);
+  letter-spacing: 0.02em;
+  color: rgba(232, 232, 232, 0.55);
   opacity: 0;
   pointer-events: none;
   white-space: nowrap;
@@ -73,7 +73,7 @@
   gap: 6px;
   padding: 14px 16px;
   border-radius: 10px;
-  border: 1px solid rgba(233, 233, 227, 0.24);
+  border: 1px solid rgba(232, 232, 232, 0.24);
   background: #171717;
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55);
   /* 後ろの札が前へ繰り上がるときだけ効かせる。先頭は.frontで切る */
@@ -99,7 +99,7 @@
   margin: 0;
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--ai);
 }
@@ -108,5 +108,5 @@
   margin: 0;
   font-size: 13px;
   line-height: 1.5;
-  color: rgba(233, 233, 227, 0.86);
+  color: rgba(232, 232, 232, 0.86);
 }

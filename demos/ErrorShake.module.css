@@ -13,8 +13,8 @@
   align-items: center;
   gap: 8px;
   padding: 6px 6px 6px 14px;
-  background: #1d1d19;
-  border: 1px solid rgba(233, 233, 227, 0.16);
+  background: #1d1d1d;
+  border: 1px solid rgba(232, 232, 232, 0.16);
   border-radius: 8px;
   will-change: transform;
   transition: border-color 0.15s;
@@ -30,7 +30,7 @@
   min-width: 0;
   font-family: var(--font-mono), monospace;
   font-size: 12px;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.02em;
   color: var(--code-fg);
   background: transparent;
   border: none;
@@ -39,13 +39,13 @@
 }
 
 .input::placeholder {
-  color: rgba(233, 233, 227, 0.35);
+  color: rgba(232, 232, 232, 0.35);
 }
 
 .submit {
   font-family: var(--font-mono), monospace;
   font-size: 11px;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.02em;
   padding: 8px 16px;
   background: transparent;
   color: var(--ai);
@@ -63,7 +63,7 @@
 .message {
   font-family: var(--font-mono), monospace;
   font-size: 10px;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.02em;
   color: var(--error);
   transition: opacity 0.15s;
   user-select: none;
