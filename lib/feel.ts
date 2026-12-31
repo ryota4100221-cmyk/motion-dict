@@ -5,15 +5,15 @@ export type Feel = { id: string; ja: string; line: string; re: RegExp };
 export const FEELS: Feel[] = [
   { id: "bounce", ja: "はねる", line: "落ちて、もどる。着地に重さが出る。", re: /ポン|ぽん|ぽよ|ポコ|バウンド|はね|跳ね|弾|ピョ|ぴょ|ひょこ|ひょっこ|ドン|コツン|ぷにっ|チャリン|ジャラ/ },
   { id: "sway", ja: "ゆれる", line: "行きすぎて、もどって、落ちつく。", re: /ゆら|ゆれ|揺|ぷるん|ぷる|ぶるん|ぶらぶら|びよん|ウェーブ|うね|波|ふるふる|ふりふり|モアレ|針/ },
-  { id: "shake", ja: "ふるえる", line: "小刻みに。注意をひく、こわれる。", re: /ぶるぶる|ガタ|ブル|ビリ|ザザ|ジジ|チカ|カクカク|グリッチ|ガクガク|びくっ|ぴくっ|振動|ノイズ|ビビ|ズンズン|ブツッ|ちょい/ },
-  { id: "spin", ja: "まわる", line: "軸をもって、向きを変える。", re: /くる|クル|ぐる|グル|回|サイコロ|スピン|ころ/ },
+  { id: "shake", ja: "ふるえる", line: "小刻みに。注意をひく、こわれる。", re: /ぶるぶる|ガタ|ブル|ビリ(?!ッ)|ザザ|ジジ|チカ|カクカク|グリッチ|ガクガク|びくっ|ぴくっ|振動|ノイズ|ビビ|ズンズン|ブツッ|ちょい/ },
+  { id: "spin", ja: "まわる", line: "軸をもって、向きを変える。", re: /(?<![てで])くる|クル|ぐる|グル|回|サイコロ|スピン|ころ/ },
   { id: "slide", ja: "すべる", line: "ひと息で、よこへ、うえへ。", re: /シュ|スーッ|スッ|スル|スライド|流れ|すべ|サッ|ビュン|ピュー|ひゅ|シャッ|走|スライス|横/ },
   { id: "follow", ja: "ついてくる", line: "少し遅れて、手を追いかける。", re: /ぬる|ついてくる|追|吸|磁石|視差|奥行|慣性|傾|カーソル|なぞ|残像|ぐりぐり|ぐいっ|グイッ|引っ|レンズ|ずらす|ドラッグ|目盛/ },
   { id: "float", ja: "うかぶ", line: "重さをなくして、ただよう。", re: /ふわ|フワ|浮|もや|漂|ぷか|舞|パラパラ|ひら(?!く)|しんしん|すや|ばさ|影/ },
   { id: "fade", ja: "にじむ", line: "いつのまにか、そこにいる。", re: /じわ|ジワ|ぼか|ぼわ|フェード|溶|ピント|にじ|満ち|ゆっくり|じんわり|グラデ|だんだん|透け/ },
-  { id: "open", ja: "ひらく", line: "かくれていたものが、出てくる。", re: /パカ|ぱか|パタ|ぱた|めく|ひらく|開|にゅ|にょ|ガバ|ペラ|ペロ|ぺり|折|カーテン|ワイプ|幕|めり|伸び|閉|出て|削|こす/ },
+  { id: "open", ja: "ひらく", line: "かくれていたものが、出てくる。", re: /パカ|ぱか|パタ|ぱた|めく|ひらく|開|ビリッ|もぎ|にゅ|にょ|ガバ|ペラ|ペロ|ぺり|折|カーテン|ワイプ|幕|めり|伸び|閉|出て|削|こす/ },
   { id: "glow", ja: "ひかる", line: "明るさだけで、目をあつめる。", re: /光|ピカ|キラ|点滅|点灯|メラ|ネオン|きら|輝|ぴか/ },
-  { id: "press", ja: "おす", line: "押した手ごたえを、返す。", re: /カチ|ぷく|押|ぷに|キュッ|ぎゅ|ピタ|ペタ|タップ|ポチ|止ま|トン|ぺこ|へこ|くっつ|パチ/ },
+  { id: "press", ja: "おす", line: "押した手ごたえを、返す。", re: /カチ|ぷく|押|ぷに|キュッ|ぎゅ|ピタ|ペタ|タップ|ポチ|止ま|(?<!ル)トン|ぺこ|へこ|くっつ|パチ/ },
   { id: "change", ja: "かわる", line: "数や形が、べつのものになる。", re: /カタ|パッ|切り替|入れ替|変|バラ|数字|カウント|シャッフル|打|文字|ドット|モザイク|コマ|進|ズーム|拡大|大きく|寄る|描|太|積|重な/ },
 ];
 const byId = Object.fromEntries(FEELS.map((f) => [f.id, f]));
@@ -120,7 +120,7 @@ export function readGesture(raw: Pt[]): Reading {
 
   if (n >= 3) {
     const half = ms / (n + 1);
-    if (half < 125) return { feel: "shake", word: range > 70 ? "ガタガタ" : "ぶるぶる", ms, text: `${axis}に±${px(swing)}、1回${sec(half)}の速さで${n + 1}回ふるわせる。合計${sec(ms)}` };
+    if (half < 160) return { feel: "shake", word: range > 70 ? "ガタガタ" : "ぶるぶる", ms, text: `${axis}に±${px(swing)}、1回${sec(half)}の速さで${n + 1}回ふるわせる。合計${sec(ms)}` };
     const low = ext.slice(1).filter((x, i) => x.v > ext[i].v).map((x) => x.v);
     if (vert && low.length > 1 && Math.max(...low) - Math.min(...low) < range * 0.25 && calm)
       return { feel: "bounce", word: "ポンポン", ms, text: `${px(range)}の高さから落として、${low.length - 1}回はねて止める。はねるたびに低くして、合計${sec(ms)}` };
@@ -130,6 +130,7 @@ export function readGesture(raw: Pt[]): Reading {
     const back = amp[amp.length - 1] / Math.max(...amp);
     if (vert && ext[1].v > ext[0].v) return { feel: "bounce", word: "ポンッ", ms, text: `${px(range)}落として、${n < 2 ? "1回だけ" : `${n}回`}はね返す。合計${sec(ms)}` };
     if (back < 0.5) return { feel: "sway", word: "ぷるん", ms, text: `${px(range)}動かし、行きすぎてから${px(amp[amp.length - 1])}もどして止める。合計${sec(ms)}` };
+    if (vert) return { feel: "bounce", word: "ぴょんっ", ms, text: `上へ${px(range)}とび上がって、もとの高さに着地する。合計${sec(ms)}` };
     return { feel: "sway", word: "ゆらっ", ms, text: `${axis}に${px(range)}、行ってもどる。合計${sec(ms)}` };
   }
   const end = b[b.length - 1], net = Math.hypot(end.x - b[0].x, end.y - b[0].y);
@@ -139,7 +140,11 @@ export function readGesture(raw: Pt[]): Reading {
   const total = b.reduce((p, _, i) => (i ? p + Math.hypot(b[i].x - b[i - 1].x, b[i].y - b[i - 1].y) : 0), 0);
   for (let i = 1; i < b.length; i++) { run += Math.hypot(b[i].x - b[i - 1].x, b[i].y - b[i - 1].y); if (run >= total / 2) { half = i; break; } }
   const f = half / (b.length - 1);
-  const ease = f < 0.42 ? "はじめは速く、終わりはゆっくり（ease-out）" : f > 0.58 ? "はじめはゆっくり、終わりは速く（ease-in）" : "ゆっくり出て、ゆっくり止まる（ease-in-out）";
+  // 等速＝どこを切っても、進んだ割合と時間の割合がほぼ同じ
+  let far = 0;
+  run = 0;
+  for (let i = 1; i < b.length; i++) { run += Math.hypot(b[i].x - b[i - 1].x, b[i].y - b[i - 1].y); far = Math.max(far, Math.abs(run / total - i / (b.length - 1))); }
+  const ease = far < 0.055 && ms > 250 ? "ずっと同じ速さ（linear）" : f < 0.42 ? "はじめは速く、終わりはゆっくり（ease-out）" : f > 0.58 ? "はじめはゆっくり、終わりは速く（ease-in）" : "ゆっくり出て、ゆっくり止まる（ease-in-out）";
   const text = `${to}へ${px(net)}、${sec(ms)}で動かす。${ease}`;
   // 進みながら、横に波打つ
   const side = vert ? xs : ys, sr = Math.min(w, h);
@@ -153,6 +158,7 @@ export function readGesture(raw: Pt[]): Reading {
     if (turns > 1) return { feel: "sway", word: "うねうね", ms, text: `${to}へ${px(net)}進みながら、${vert ? "よこ" : "たて"}に±${px(sr / 2)}、${Math.round(turns / 2)}回波打たせる。合計${sec(ms)}` };
   }
   if (total / Math.max(1, net) > 1.18) return { feel: "follow", word: "ぬるっと", ms, text: `曲がりながら${to}へ${px(net)}、${sec(ms)}で動かす。${ease}` };
+  if (vert && end.y > b[0].y && ms < 700 && f > 0.42) return { feel: "bounce", word: "ストン", ms, text };
   if (ms < 380) return { feel: "slide", word: "シュッ", ms, text };
   if (vert) return { feel: "float", word: "ふわっと", ms, text };
   return ms > 1300 ? { feel: "follow", word: "ぬるっと", ms, text } : { feel: "slide", word: "スーッ", ms, text };

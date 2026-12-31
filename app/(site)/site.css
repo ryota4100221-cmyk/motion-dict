@@ -56,9 +56,8 @@ h1,h2,h3,blockquote,.pad-lead,.pad-sub,.pad-t{word-break:auto-phrase}
 /* ── 帯 ── */
 .body{position:relative;background:var(--k)}
 .bar{position:sticky;top:0;z-index:20;height:var(--bar);display:flex;align-items:center;gap:20px;padding:0 var(--x);background:var(--w)}
-.bar-q{flex:0 0 250px;display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:24px;background:var(--g1)}
-.bar-q{transition:flex-basis .35s var(--out)}
-.bar-q:focus-within{flex-basis:400px;outline:3px solid var(--lime)}
+.bar-q{flex:0 0 280px;display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:24px;background:var(--g1)}
+.bar-q:focus-within{outline:3px solid var(--lime)}
 .bar-q input{flex:1;min-width:0;border:0;background:none;outline:0;font-size:16px;font-weight:700;-webkit-appearance:none;appearance:none}
 .bar-q input::placeholder{color:var(--g5);font-weight:400;font-size:13px;opacity:1}
 .bar-q svg{flex:none}
@@ -96,10 +95,10 @@ h1,h2,h3,blockquote,.pad-lead,.pad-sub,.pad-t{word-break:auto-phrase}
 .t-n::before{content:"";display:inline-block;width:0;height:9px;border-radius:50%;background:var(--lime);transition:width .25s var(--out),margin .25s var(--out);vertical-align:.02em}
 @media(hover:hover){.t:hover .t-n::before{width:9px;margin-right:8px}}
 .t:focus-visible{outline-offset:8px}
-.t-big{grid-column:span 2;grid-row:span 2;grid-template-rows:1fr auto;align-content:stretch;font-size:18px}
-.t-big .t-v{aspect-ratio:auto;height:100%}
+.t-big{grid-column:span 2;grid-row:span 2;font-size:26px;line-height:1.4}
+.t-big .t-v{margin-bottom:12px;--z:1!important}
 .grid-w .t-big{grid-column:1/-1;grid-row:auto}
-.grid-w .t-big .t-v{aspect-ratio:2/1;height:auto;--z:1!important}
+.grid-w .t-big .t-v{max-height:calc(100svh - 120px)}
 .grid-r{grid-auto-flow:dense}
 .grid-r .t-big{grid-column:-3/-1}
 .rest{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 20px;align-items:start;margin-top:56px}
@@ -299,7 +298,7 @@ input[type=range]:active::-webkit-slider-thumb{transform:scale(1.25)}
 .grid{--cols:2!important;gap:26px 12px}
 .t{display:block;font-size:13px}
 .t-big{grid-column:1/-1!important;grid-row:auto;font-size:16px}
-.t-big .t-v,.grid-w .t-big .t-v{aspect-ratio:16/9;height:auto}
+.t-big .t-v,.grid-w .t-big .t-v{max-height:none}
 .rest{grid-template-columns:1fr;gap:8px;margin-top:36px}
 .rest ul{grid-column:auto;gap:0 18px}
 .rest li a{padding:9px 0}

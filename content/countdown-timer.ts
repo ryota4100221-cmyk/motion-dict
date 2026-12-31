@@ -46,7 +46,7 @@ export const countdownTimer: MotionEntry = {
   ],
   promptTemplate: `オークションの出品一覧(写真・品名・残り時間の行が3つ)に countdown timer(締切の切迫を2段で伝えるカウントダウン)を実装してください。
 
-- きっかけ: 操作は要らない。setInterval(1000ms) で毎秒「締切時刻 − 現在時刻」を秒で数え直し、残り時間の表示を書き換える。残りが {{closingAt}}s 以下になったら時計の要素に is-closing、{{finalAt}}s 以下で is-final を付ける(classList.toggle で付け外しするだけ。0 以下で両方外して "終了" を出す)。デモでは3つの札を「残り2時間台」「{{closingAt}}s の2秒手前」「{{finalAt}}s の4秒手前」から始めて境目を越える瞬間を見せ、終わったら開始値へ戻してくり返す。「Restart countdown」ボタンで全部を開始値に戻す
+- きっかけ: 操作は要らない。setInterval(1000ms) で毎秒「締切時刻 − 現在時刻」を秒で数え直し、残り時間の表示を書き換える。残りが {{closingAt}}s 以下になったら時計の要素に is-closing、{{finalAt}}s 以下で is-final を付ける(classList.toggle で付け外しするだけ。0 以下で両方外して "終了" を出す)。「最初から」ボタンで全部を開始値に戻す
 - 表示は 時 / 分 / 秒 を2桁ゼロ埋めの区切り(数字の下に H M S の小さな単位、単位は 0.42em・opacity 0.55)。数字は font-variant-numeric: tabular-nums にして、秒が変わっても幅が揺れないようにする。数字自体にはアニメーションを付けない(書き換えるだけ)
 - is-closing: 時計だけに @keyframes(50% で opacity {{dim}})を {{period}}s ease-in-out infinite で掛ける。札全体や行の背景は動かさない
 - is-final: 同じアニメーションの animation-duration だけを {{period}}s の半分にし、文字色を #e0533d(赤)へ 0.2s で切り替える。行の状態ラベルも「Closing」(アクセント色)→「Final seconds」(同じ赤)に替える

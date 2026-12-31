@@ -46,7 +46,7 @@ export const squashStretch: MotionEntry = {
   ],
   promptTemplate: `要素のジャンプに squash and stretch(潰れと伸び)を実装してください。
 
-- きっかけ: 要素(デモはステージのどこでも)をクリック/タップするたびに1回跳ぶ。再生中に押したら頭から撃ち直す(Enter / Space でも同じ)
+- きっかけ: 要素をクリック/タップするたびに1回跳ぶ。再生中に押したら頭から撃ち直す(Enter / Space でも同じ)
 - 変形は非一様スケールで表現する。**体積保存**を守り、scaleY を s 倍にしたら scaleX は 1/s 倍にする(片方だけ動かさない)
 - 接地・跳び出しの瞬間: scaleY を {{squash}}% 縮め、scaleX をその逆数分だけ広げる
 - 上昇/落下の速度が最大の区間: scaleY を {{stretch}}% 伸ばし、scaleX をその逆数分だけ狭める

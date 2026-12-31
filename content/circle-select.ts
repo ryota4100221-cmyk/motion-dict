@@ -46,7 +46,7 @@ export const circleSelect: MotionEntry = {
   ],
   promptTemplate: `アンケートの選択肢に hand-drawn circle select(選んだ答えのまわりにペンで描いたような楕円が一筆で引かれる選択の印)を実装してください。
 
-- きっかけ: 選択肢(label で包んだ input[type=radio])の change(クリック・タップ・矢印キー)で、選んだ語の丸を1回描く。前に選んでいた語の丸は 120ms の opacity で消す。選んでいない語への mouseenter(キーボードは focus-visible)では同じ丸を不透明度 {{ghost}} で下書きし、離れたら消す。デモは2.4秒何も操作が無いと、次の選択肢を 0.6 秒下書きしてから選ぶ、を 1.6 秒ごとに左から順に繰り返す
+- きっかけ: 選択肢(label で包んだ input[type=radio])の change(クリック・タップ・矢印キー)で、選んだ語の丸を1回描く。前に選んでいた語の丸は 120ms の opacity で消す。選んでいない語への mouseenter(キーボードは focus-visible)では同じ丸を不透明度 {{ghost}} で下書きし、離れたら消す。
 - 丸は各選択肢の上に重ねた SVG の path 1本。楕円を書き出し右上(中心から -43°)から反時計回りに 360+{{overshoot}}° ぶん回して描き、半径を書き出し 0.97 倍→書き終わり 1.05 倍へ少しずつ広げて、通り越した書き終わりが書き出しの外側に重なるようにする
 - 丸は選択肢ごとに左右交互に {{tilt}}deg 傾ける(-{{tilt}}deg、+{{tilt}}deg×0.93、…)
 - 描画は path に pathLength="100" を付け、stroke-dasharray: 100 にして stroke-dashoffset を 100→0 へ {{duration}}s、cubic-bezier(0.34, 0.02, 0.22, 1) で動かす(書き出しで少し溜めてから回し、書き終わりはゆっくり止まる)。下書きと選択は別名の @keyframes にして、ホバーで下書きした語を選んだときも頭から描き直す

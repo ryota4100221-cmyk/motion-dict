@@ -8,7 +8,7 @@
   border-radius: 2px;
 }
 
-/* 写真(/demo/photo-03.jpg)。マスク(clip-path)だけが動く */
+/* 写真(/demo/photo-12.jpg)。マスク(clip-path)だけが動く */
 .img {
   position: absolute;
   inset: 0;

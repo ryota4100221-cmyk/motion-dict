@@ -29,7 +29,7 @@ export const splitScreen: MotionEntry = {
   ],
   promptTemplate: `ページ遷移に split screen transition を実装してください。
 
-- きっかけ: 遷移を起こす操作1回につき1回再生する(デモはページ面のどこをクリック/タップしても遷移。ボタンだけにしない)。再生中の操作は無視する
+- きっかけ: 遷移を起こす操作1回につき1回再生する。再生中の操作は無視する
 - 次のページを下の層に敷き、現在のページを2枚のパネルに分けて上に重ねる
 - 割れる方向は {{axis}}(verticalなら上下のパネルをtranslateYで、horizontalなら左右のパネルをtranslateXで逃がす)
 - 各パネルは overflow: hidden にし、中に元ページ全体をずらして入れる(継ぎ目で絵が繋がって見えるように)

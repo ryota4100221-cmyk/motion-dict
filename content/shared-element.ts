@@ -29,7 +29,7 @@ export const sharedElement: MotionEntry = {
   ],
   promptTemplate: `サムネイル→詳細画面の shared element transition をFLIPで実装してください。
 
-- きっかけ: サムネイル(デモでは画面のどこでも)をクリック/タップで詳細へ、もう一度クリックで一覧へ同じFLIPで戻る。再生中のクリックは無視する
+- きっかけ: サムネイルをクリック/タップで詳細へ、もう一度クリックで一覧へ同じFLIPで戻る。再生中のクリックは無視する
 - クリック直後、遷移前のサムネイルの位置とサイズを getBoundingClientRect で計測する(First)
 - レイアウトを詳細画面に切り替え、移動先のヒーロー要素の位置とサイズを計測する(Last)
 - FirstとLastの差分から translate と scale を逆算し、ヒーロー要素に「まだ元の位置にいる」ように見えるtransformを一旦かける(Invert)。ここまでを1フレーム内で終わらせる

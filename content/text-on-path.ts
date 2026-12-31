@@ -27,7 +27,7 @@ export const textOnPath: MotionEntry = {
     },
     {
       key: "length",
-      label: "length(スクロール距離 ステージ高の倍数)",
+      label: "length(スクロール距離 画面の高さの倍数)",
       min: 1,
       max: 6,
       step: 0.5,
@@ -42,7 +42,7 @@ export const textOnPath: MotionEntry = {
 - 見出しは <text><textPath href="#パスのid" text-anchor="start"> で組み、パスに沿わせる
 - スクロール進捗（0→1）を startOffset の % に写像し、70% から (70 - {{travel}})% まで動かす。単位は必ず%にしてパス長の実測に依存させない
 - 開始は 0% ではなく「見出しの先頭が画面端に掛かる位置」(ここでは70%)にする。空の弧だけが固定表示される瞬間を作らないため
-- セクションは position: sticky で画面に固定し、スクロール距離はステージ高の {{length}} 倍を確保する。固定を解く位置と送り終わりを一致させる
+- セクションは position: sticky で画面に固定し、スクロール距離は画面の高さの {{length}} 倍を確保する。固定を解く位置と送り終わりを一致させる
 - 更新は startOffset 属性のみ。text や path の d を毎フレーム書き換えたり、文字を1文字ずつ span に割って個別配置したりしない
 - 進捗＝固定区間のスクロール量 ÷ (固定区間の全長 − 画面高) を0〜1で求め、目標値 target に対して current += (target − current) × 0.18 を毎フレーム(rAF・60fps前提)かけてホイールの段差を均す。rAF で1フレーム1回だけ反映し、前フレームとの差が0.1%未満なら属性を書き戻さない
 - パスのidはコンポーネントごとにユニークにする（同じidが2つあると2枚目のtextPathが1枚目のパスを参照して重なる）

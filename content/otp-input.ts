@@ -46,7 +46,7 @@ export const otpInput: MotionEntry = {
   ],
   promptTemplate: `ログイン画面に OTP input(6桁の認証コード入力。1桁ずつ弾んで入り、6桁で照合して、合えば枠を束ねて閉じ、違えば首を振って空に戻す)を実装してください。
 
-- きっかけ: 6つの枠の上に重ねた1本の input(inputmode="numeric"・autocomplete="one-time-code"・maxlength 6)へのキー入力と貼り付けで、1桁増えるたびにその桁の登場を再生する。Backspace で最後の桁の退場を再生してから消す。6桁そろった 150ms 後に照合し、合否の動きを1回だけ再生する。デモでは「正しいコード」「違うコード」ボタンの click(タッチはタップ)で1桁ずつ 140ms 間隔で自動入力し、2.5秒何も入力されなければ同じ自動入力が違うコード→正しいコードの順に交互に走る
+- きっかけ: 6つの枠の上に重ねた1本の input(inputmode="numeric"・autocomplete="one-time-code"・maxlength 6)へのキー入力と貼り付けで、1桁増えるたびにその桁の登場を再生する。Backspace で最後の桁の退場を再生してから消す。6桁そろった 150ms 後に照合し、合否の動きを1回だけ再生する。
 - 枠は6つ並べ、数字は枠の中の span に入れる。input は透明にして枠全体に重ね、次に入る枠だけ縁を明るくしてキャレットを点滅させる
 - 1桁の登場: transform を translateY(4px) scale(0.95)・opacity 0 → 70% で translateY(-1px) scale(1.02)・opacity 1 → translateY(0) scale(1)。{{enterDuration}}s、cubic-bezier(0.34, 1.56, 0.64, 1)
 - 1桁の退場(Backspace): 登場の逆で、30% で translateY(-1px) scale(1.02) に一度膨らんでから translateY(4px) scale(0.95)・opacity 0。0.1s、cubic-bezier(0.36, 0, 0.66, -0.56)

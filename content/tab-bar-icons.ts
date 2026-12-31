@@ -37,7 +37,7 @@ export const tabBarIcons: MotionEntry = {
   ],
   promptTemplate: `下部のタブバーに animated tab bar icons(選んだタブのアイコンだけが、絵の意味どおりの小さな動きを1回する)を実装してください。
 
-- きっかけ: タブ(role="tab" の button)の click(タップ・Enter・Space を含む)と、タブ列での ← → キーで選択を移し、選ばれたタブのアイコンだけが動きを1回再生する(既に選ばれているタブを押し直しても再生しない)。デモは1.8秒何も操作が無いと、1.4秒ごとに右隣のタブへ選択を送り、最後のタブの次は最初に戻る
+- きっかけ: タブ(role="tab" の button)の click(タップ・Enter・Space を含む)と、タブ列での ← → キーで選択を移し、選ばれたタブのアイコンだけが動きを1回再生する(既に選ばれているタブを押し直しても再生しない)。
 - アイコンは viewBox 0 0 24 24 の線画 SVG で、動かす部品ごとに要素を分ける。どの部品も transform-box: fill-box にして、部品自身の箱を基準に動かす
 - 動きは選択を表す属性(aria-selected="true")に CSS の animation を掛けて起こし、どれも {{duration}}s・cubic-bezier(0.32, 0.72, 0, 1)(すっと動いて長く落ち着く)・animation-fill-mode: both・1回だけ。長さは下の値に倍率 {{amount}} を掛けたもの(単位は viewBox の単位)
 - 一覧(3本線): 1本目と3本目の線を translate 0 → 1.6(40%の位置)→ 0 で右へ押し、2本目の線は {{lag}}s 遅れて同じ動き。この線だけ緩急を cubic-bezier(0.65, 0, 0.35, 1) にする

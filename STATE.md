@@ -3,8 +3,8 @@
 <!-- checkpoint:begin -->
 - 状態: 判断待ち
 - 更新: 2026-12-31
-- いまここ: 全面刷新（対訳＝白は言葉・黒は動き・手ぶり検索）が ~/projects/motion-dict-site のブランチ renewal に完成。公開中のサイトは旧デザインのまま。
-- 次の一手: Ryota が手元で見る → 公開の合図 → renewal を main へ入れて push（push＝本番公開）
+- いまここ: 全面刷新＋見本251本の作り直し（日本語・色のある写真・大きい字）が ~/projects/motion-dict-site のブランチ renewal に完成。公開中のサイトは旧デザインのまま。
+- 次の一手: Ryota が iPhone で点検ページを開く＋手元で見る → 公開の合図 → renewal を main へ入れて push（push＝本番公開）
 - 所要: 15分
 - 待ち: Ryota
 <!-- checkpoint:end -->
@@ -15,7 +15,11 @@
 - 一覧の寄せ（zoom）・明るさ（dim）・絵の強さ（ink）は scripts/poster-derive.py が録画から測る＝自動追加でも手作業なし
 - 点検：`node .work/act2.cjs`（65件）・`npx tsx .work/feel.mts`・`npx tsx .work/s3.mts`（.work は git 外＝この Mac だけ）
 - 独立レビュー：見た目の平均 7.45→7.3→（総合1人）7.5／使いやすさ 6.5→7.3→（総合1人）7.0。受賞級には未達
-- 残り：見本の中身が英字・古書の写真で外枠と合わない（251本の作り直しになる）／iPhone 実機未確認／1/3 日曜3:15 の自動追加が新しい形で載るか
+- 見本251本を作り直した：決まり＝docs/DAILY_ENTRY_GUIDE.md の A・B（自動追加の SKILL.md も同じ決まりに書き換え済み・控え .bak-1231b）。目で見る道具＝`node scripts/demo-shot.cjs <png> <slug…>`（next dev -p 8842）
+- 撮り直し＝`MONACA_PW_PATH=~/projects/anime-demo/node_modules scripts/record-all-v2.sh http://localhost:8841/motion-dict <slug…>` → poster-derive.py → export-entries-json.mts → next build。一覧の静止画は rec の `posterAt`（動きの真っ最中の時刻）で決まる
+- 独立レビュー（見本の作り直し後）：7.5（D7.5/U7.0/C8.0/Co7.5）・見本と外側の一体感 7.5。その後に指摘9件を直した（採点し直しはしていない）
+- iPhone 実機：`node .work/serve.cjs 8841` と `node .work/phone.cjs` → 同じWi-Fiの iPhone で表示されたURL。結果は .work/phone/*.json（1つ目のUAが iPhone のものが実機。ほかは Mac 上の試し）
+- 残り：iPhone 実機（Ryota が開く）／1/3 日曜3:15 の自動追加が新しい形で載るか／同じ写真（観覧車）がまだ16本ほどで使われている／録画の擬似カーソルが小さいボタンの字に重なる
 
 ## 2026-12-31 Framer を抜ける（作業場所＝~/projects/motion-dict-site・ブランチ own-site → main へ push）
 - 画面＝app/(site)・部品＝components/site（framer/*.tsx の移植。Framer の口は framer-shim.tsx）・骨組みの寸法＝site.css（公開版の実測）・データ＝lib/siteData.ts

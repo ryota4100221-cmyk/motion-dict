@@ -46,7 +46,7 @@ export const clockHandSweep: MotionEntry = {
   ],
   promptTemplate: `「あとで見る」ボタンの時計アイコンに clock hand sweep(分針が一周して時間が進む絵を見せるアイコンの演出)を実装してください。
 
-- きっかけ: ボタン(button 要素)に pointerenter(マウスのみ)・focus-visible で、分針の一周とアイコンの pop を1回再生する(ホバーし直すたびに頭から)。click(タップ・Enter・Space)で保存／解除を切り替え、保存では分針と時針を正方向に、解除では逆方向に1回回す。デモは1.8秒何も操作が無いと、3つの行を上から保存→上から解除の順に1.2秒ごとに繰り返す
+- きっかけ: ボタン(button 要素)に pointerenter(マウスのみ)・focus-visible で、分針の一周とアイコンの pop を1回再生する(ホバーし直すたびに頭から)。click(タップ・Enter・Space)で保存／解除を切り替え、保存では分針と時針を正方向に、解除では逆方向に1回回す。
 - アイコンは viewBox 0 0 24 24 の SVG。円 cx=12 cy=12 r=10.77(線幅2.46)、分針は path "M11.94 11.61V5.49"、時針は path "M15.19 13.97L11.94 11.97"(どちらも線幅2.08・stroke-linecap: round)。針の回転軸は transform-box: view-box; transform-origin: 12px 12px(文字盤の中心)
 - 分針: rotate(0) → rotate({{laps}}×360deg) を {{duration}}s、delay 0.1s、cubic-bezier(0.2, 0.9, 1, 1)(走り出しが速く、終わりに向けて減速する)。周回は整数なので終わったら transform を外しても見た目は飛ばない。解除では -{{laps}}×360deg に回す
 - 時針: 保存で rotate(0) → rotate({{hourTurn}}deg)、解除で rotate({{hourTurn}}deg) → rotate(0) を、分針と同じ {{duration}}s・delay 0.1s・同じ cubic-bezier で回し、終わった角度にとどめる(保存中は時針が進んだまま＝状態が針の位置でも読める)

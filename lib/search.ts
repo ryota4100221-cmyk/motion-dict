@@ -50,17 +50,19 @@ export function search({ list, df }: ReturnType<typeof buildIndex>, raw: string)
     const feel = FEELS.filter((f) => f.re.test(raw)).map((f) => f.id);
     const near: [Row, number][] = [];
     for (const k of list) {
-      let s = 0;
-      for (const g of gs) { const w = Math.log(list.length / (df.get(g) ?? list.length)); if (k.strong.has(g)) s += w * 1.6; else if (k.weak.has(g)) s += w * 0.7; }
+      let s = 0, hit = 0;
+      for (const g of gs) { const w = Math.log(list.length / (df.get(g) ?? list.length)); if (k.strong.has(g)) { s += w * 1.6; hit++; } else if (k.weak.has(g)) { s += w * 0.7; hit++; } }
+      const seen = hit / gs.length, bare = s;
       for (const w of more) if (k.ja.includes(w) || k.alias.includes(w)) s += 10;
       for (const a of k.alias) if (a.length > 2 && q.includes(a)) s += 5;
       for (const p of parts) if (parts.length > 1 && p.length > 1 && word(k, p) >= 60) s += 7;
+      if (s === bare && seen < 0.34) continue; // 2文字がたまたま重なっただけのものは出さない
       if (s && feel.includes(k.r.feel[0])) s += 2;
       if (s) near.push([k.r, s]);
     }
     const ascii = /^[\x20-\x7e]+$/.test(q);
     const top = Math.max(0, ...near.map((x) => x[1]));
-    if (top > 5 && !(ascii && score.size)) for (const [r, s] of near.sort((a, b) => b[1] - a[1]).slice(0, 12)) if ((s >= top * 0.5 || (score.size < 4 && s >= top * 0.3)) && !score.has(r)) score.set(r, s);
+    if (top > 5 && !(ascii && score.size)) for (const [r, s] of near.sort((a, b) => b[1] - a[1]).slice(0, 12)) if ((s >= top * 0.5 || (score.size < 4 && s >= top * 0.42)) && !score.has(r)) score.set(r, s);
   }
   return [...score].sort((a, b) => b[1] - a[1]).map((x) => x[0]);
 }

@@ -47,7 +47,7 @@ export const channelSwitch: MotionEntry = {
   ],
   promptTemplate: `ページ(画面)の切り替えに channel switch transition(テレビのチャンネルを替えたように、砂嵐を挟んで映り変わる遷移)を実装してください。
 
-- きっかけ: 「チャンネルを変える」ボタンの click(タッチはタップ)で次の画面へ切り替える。デモでは操作が無くても1.8sごとに自動で切り替え、2枚の画面を交互に映す。切り替え中の click は無視する
+- きっかけ: 「チャンネルを変える」ボタンの click(タッチはタップ)で次の画面へ切り替える。切り替え中の click は無視する
 - 実ページで使うなら document.startViewTransition() で包み、::view-transition-old(root) / ::view-transition-new(root) に下のキーフレームを当て、::view-transition 自体の背景に砂嵐を敷く
 - 全体の長さは {{duration}}s。どの区間も補間せず、各キーフレームに easing: steps(1, end) を書いてコマで刻む(WAAPI の easing オプションは反復全体に掛かるので使わない)
 - 揺れの量 J = {{jitter}}%。傾きは J×1.2 deg まで

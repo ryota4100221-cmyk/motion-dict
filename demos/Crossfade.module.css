@@ -15,9 +15,9 @@
   will-change: opacity, transform;
 }
 
-/* 写真(01=photo-03.jpg / 02=photo-16.jpg) */
+/* 写真(01=photo-11.jpg / 02=photo-16.jpg) */
 .imgA {
-  background-image: url("/motion-dict/demo/photo-03.jpg");
+  background-image: url("/motion-dict/demo/photo-11.jpg");
   background-size: cover;
   background-position: center;
 }

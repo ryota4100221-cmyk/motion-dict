@@ -77,7 +77,7 @@ export default function ClipReveal({ params }: { params: ParamValues }) {
     <DemoStage hint="ボタンを押すと写真が開く">
       <div data-md-bleed="" className={styles.frame}>
         <img
-          src="/motion-dict/demo/photo-03.jpg"
+          src="/motion-dict/demo/photo-12.jpg"
           alt=""
           draggable={false}
           className={styles.img}

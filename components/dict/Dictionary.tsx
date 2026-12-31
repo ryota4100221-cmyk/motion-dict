@@ -224,7 +224,7 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
           <div className="wall" ref={wall} style={{ "--cols": wide } as React.CSSProperties} onClick={click} onPointerOver={warm} onFocus={warm}>
             {filtered || place ? (
               <div className="wall-h">
-                <p aria-live="polite"><strong>{head || PLACES[place]}</strong><span>{list.length}</span>{head && place ? <em>{PLACES[place]}</em> : null}</p>
+                <p aria-live="polite"><strong>{head || PLACES[place]}</strong><span>{feel && !dq ? list.filter((r) => r.feel[0] === feel).length : list.length}</span>{feel && !dq && list.some((r) => r.feel[0] !== feel) ? <em>＋近い動き{list.filter((r) => r.feel[0] !== feel).length}</em> : null}{head && place ? <em>{PLACES[place]}</em> : null}</p>
                 {hand ? <p className="wall-s">{hand.text}。</p> : feel && !dq ? <p className="wall-s">{feelOf(feel).line}</p> : null}
                 <button type="button" className="lnk" onClick={clear}>すべての動きにもどす</button>
               </div>

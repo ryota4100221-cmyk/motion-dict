@@ -47,7 +47,7 @@ export const rotateDevicePrompt: MotionEntry = {
   ],
   promptTemplate: `スマホで想定と逆の向きに開かれたときだけ出る全画面のオーバーレイに、rotate device prompt(端末を回すよう促すアニメーション)を実装してください。
 
-- きっかけ: matchMedia で向きを監視し、促す向き({{direction}})と逆の向きの間だけオーバーレイを表示して、操作不要で自動ループ再生する。向きが直ったら(change イベント)オーバーレイを opacity 0.36s で消し、ループも止める。デモでは「向きを変えました」ボタンの click で同じ消え方をする
+- きっかけ: matchMedia で向きを監視し、促す向き({{direction}})と逆の向きの間だけオーバーレイを表示して、操作不要で自動ループ再生する。向きが直ったら(change イベント)オーバーレイを opacity 0.36s で消し、ループも止める。
 - 促す向きは {{direction}}(to portrait=rotate(-90deg)の横倒しから rotate(0deg) へ起こす / to landscape=rotate(0deg)から rotate(-90deg) へ左に倒す)
 - 1周 {{duration}}s の無限ループ。正解の向きで静止する割合を {{hold}}% とし、残り(100−{{hold}})% を「最初の待ち 16% → 回す 40% → 戻す 28% → 最後の待ち 16%」に配分する({{hold}}=26 なら 0〜12% 待ち / 12→42% 回す / 42〜68% 静止 / 68→88% 戻す / 88〜100% 待ち)
 - 各区間の補間は cubic-bezier(0.4, 0, 0.2, 1)。キーフレームの offset は {{hold}} から計算するので、WAAPI の element.animate を使い、easing はオプションではなく各キーフレームに書く(オプションに書くと1周全体に1本しか掛からない)

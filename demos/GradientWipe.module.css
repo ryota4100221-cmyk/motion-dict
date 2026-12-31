@@ -14,9 +14,9 @@
   inset: 0;
 }
 
-/* 下の層(02=photo-03.jpg)。色味の違う写真にして、境目がどこまで進んだかを読ませる */
+/* 下の層(02=photo-08.jpg)。色味の違う写真にして、境目がどこまで進んだかを読ませる */
 .imgB {
-  background-image: url("/motion-dict/demo/photo-03.jpg");
+  background-image: url("/motion-dict/demo/photo-08.jpg");
   background-size: cover;
   background-position: center;
 }
