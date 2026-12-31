@@ -46,7 +46,7 @@ const metaOf = (slug: string) => { try { return JSON.parse(readFileSync(path.joi
 //   lqip＝ポスターの下地は別ファイル public/v2/lqip.json（{slug: base64}）。下地は197件で gzip 約60KB あり、
 //        一覧の表示を待たせる entries-v2.json（gzip 約40KB）に入れると3倍に膨らむ＝一覧は entries-v2.json の後に別に取る
 // 一覧はこの値を優先し、無ければ今の定数に戻る（＝ここに無い項目も今と同じに出る）
-const derivedOf = (slug: string): { lqip?: string; dim?: number; poster?: string } => { try { return JSON.parse(readFileSync(path.join(REPO, `public/v2/derived/${slug}.json`), "utf8")); } catch { return {}; } };
+const derivedOf = (slug: string): { lqip?: string; dim?: number; zoom?: number; ink?: number; poster?: string } => { try { return JSON.parse(readFileSync(path.join(REPO, `public/v2/derived/${slug}.json`), "utf8")); } catch { return {}; } };
 const posterHash = (slug: string) => { try { return createHash("sha1").update(readFileSync(path.join(REPO, `public/v2/posters/${slug}.jpg`))).digest("hex").slice(0, 12); } catch { return ""; } };
 const stale: string[] = [];
 const rowsV2 = rows.map((r) => {
@@ -63,6 +63,7 @@ const rowsV2 = rows.map((r) => {
     ...(e.aliases?.length ? { aliases: e.aliases } : {}),
     defaults: Object.fromEntries(e.params.map((p) => [p.key, p.default])),
     ...(typeof d.dim === "number" ? { dim: d.dim } : {}),
+    ...(typeof d.zoom === "number" ? { zoom: d.zoom, ink: d.ink } : {}),
   };
 });
 writeFileSync(path.join(REPO, "public/entries-v2.json"), JSON.stringify(rowsV2));

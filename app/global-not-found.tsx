@@ -6,11 +6,15 @@ export const metadata: Metadata = { title: "ページが見つかりません �
 export default function NotFound() {
   return (
     <html lang="ja">
+      <head>
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@400;700;800&display=swap" />
+      </head>
       <body>
-        <header className="s-top"><a href={`${BASE}/`}>← Motion dictionary</a><a href="https://monakadesign.com">monaka design.</a></header>
-        <main className="s-404">
-          <h1>この項目は見つかりませんでした</h1>
-          <p>URLが変わったか、まだ辞典に無い動きです。<br /><a href={`${BASE}/`}>一覧から探す</a></p>
+        <main className="nf">
+          <p aria-hidden="true">すかっ</p>
+          <h1>その動きは、見つかりませんでした</h1>
+          <a className="btn" href={`${BASE}/`}>すべての動きを見る</a>
         </main>
       </body>
     </html>

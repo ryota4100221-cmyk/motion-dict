@@ -8,3 +8,6 @@ export const entryHref = (slug: string) => `${BASE}/entries/${slug}/`;
 // 書き出し済みJSONに入っている倉庫の絶対URLを、同じサイトの中のパスに直す
 export const GH = "https://ryota4100221-cmyk.github.io/motion-dict";
 export const local = <T,>(v: T): T => JSON.parse(JSON.stringify(v).split(GH).join(BASE)) as T;
+export const posterOf = (slug: string) => `${BASE}/v2/posters/${slug}.jpg`;
+export const videoOf = (slug: string) => `${BASE}/v2/videos/${slug}.mp4`;
+export const PLACES: Record<string, string> = { hover: "ホバー", scroll: "スクロール", text: "文字", transition: "画面の切り替え", media: "画像・背景", ui: "ボタン・部品", loading: "読み込み", webgl: "WebGL" };

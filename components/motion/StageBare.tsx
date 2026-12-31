@@ -74,6 +74,10 @@ export default function StageBare({
     // 親（EntryLab）に「触られた」を知らせる＝録画の重ねを外してライブに切り替える。タッチは親から見えないため
     const touched = () => window.parent.postMessage({ type: "md:interact", slug }, "*");
     if (window.parent !== window) {
+      // 操作の説明は、埋め込みの中では隠して親に渡す（狭い画面で見本に重なって読めなかった）
+      const hint = document.querySelector("[data-md-hint]")?.textContent;
+      if (hint) window.parent.postMessage({ type: "md:hint", slug, text: hint }, "*");
+      document.documentElement.classList.add("md-embed");
       window.parent.postMessage({ type: "md:ready", slug }, "*");
       addEventListener("pointerdown", touched, true);
       addEventListener("wheel", touched, { capture: true, passive: true });
@@ -90,6 +94,7 @@ export default function StageBare({
   if (!Demo) return null;
   return (
     <div className={styles.bareFill}>
+      <style>{`.md-embed [data-md-hint]{display:none!important}`}</style>
       {spec?.zoom && spec.zoom !== 1 ? (
         <style>{`[data-md-stage] > *:not([data-md-hint]){zoom:${spec.zoom}}`}</style>
       ) : null}
