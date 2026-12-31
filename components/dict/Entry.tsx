@@ -76,9 +76,8 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
     if (r0 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       const s = stage.current!, r = s.getBoundingClientRect(), ease = "cubic-bezier(.2,.85,.2,1)";
       s.animate([{ transformOrigin: "0 0", transform: `translate(${r0.left - r.left}px,${r0.top - r.top}px) scale(${r0.width / r.width},${r0.height / r.height})` }, { transformOrigin: "0 0", transform: "none" }], { duration: 560, easing: ease });
-      el.animate([{ backgroundColor: "rgba(10,10,10,0)" }, { backgroundColor: "rgba(10,10,10,1)" }], { duration: 260, easing: "linear" });
-      const side = matchMedia("(min-width: 900px)").matches;
-      el.querySelectorAll<HTMLElement>("[data-in]").forEach((x) => x.animate([{ transform: side && x.dataset.in === "side" ? "translateX(100%)" : "translateY(40px)", opacity: x.dataset.in === "side" ? 1 : 0 }, { transform: "none", opacity: 1 }], { duration: 560, delay: x.dataset.in === "side" ? 0 : 180, easing: ease, fill: "backwards" }));
+      el.animate([{ backgroundColor: "rgba(245,245,245,0)" }, { backgroundColor: "rgba(245,245,245,1)" }], { duration: 260, easing: "linear" });
+      el.querySelectorAll<HTMLElement>("[data-in]").forEach((x) => x.animate([{ transform: "translateY(24px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 560, delay: 120, easing: ease, fill: "backwards" }));
     }
     return () => document.documentElement.classList.remove("lock");
   }, [over, from]);
@@ -173,21 +172,18 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
 
   return (
     <div ref={root} className={over ? "en en-over" : "en"} {...(over ? { role: "dialog", "aria-modal": true, "aria-label": d.ja, tabIndex: -1 } : {})}>
-      <div className="en-l" onWheel={(e) => {
-        // 左の余白で回しても、右の文章が進む
-        const l = e.currentTarget, r = l.nextElementSibling as HTMLElement;
-        if (over && l.scrollHeight - l.clientHeight < 40) r.scrollTop += e.deltaY;
-      }} style={{ "--need": d.params.length > 2 ? "320px" : "230px" } as React.CSSProperties}>
         <div className="en-bar">
           <a href={`${BASE}/`} onClick={(e) => { if (over && !e.metaKey && !e.ctrlKey) { e.preventDefault(); onClose?.(); } }}>
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M14 8H2M7 3 2 8l5 5" /></svg>
             一覧へ
           </a>
+          <b className="pc">動きの伝え方辞典</b>
           <span>
-            <a href={entryHref(prev)} onClick={nav(prev)} aria-label="前の動き">前</a>
-            <a href={entryHref(next)} onClick={nav(next)} aria-label="次の動き">次</a>
+            <a href={entryHref(prev)} onClick={nav(prev)} aria-label="前の動き">前へ</a>
+            <a href={entryHref(next)} onClick={nav(next)} aria-label="次の動き">次へ</a>
           </span>
         </div>
+      <div className="en-l">
         <div className="en-s" ref={stage} style={d.dim ? ({ "--lift": d.dim } as React.CSSProperties) : undefined} onPointerEnter={(e) => { if (e.pointerType !== "touch") setLive(true); }}>
           {boot ? <iframe ref={frame} src={`${BASE}/stage/${d.slug}/`} title={`${d.ja}のデモ（触れます）`} /> : null}
           <div className="en-rec" data-off={showLive || undefined}>
@@ -221,14 +217,14 @@ function Sheet({ d, over, from, near, onGo, onClose }: Props) {
       <div className="en-r" data-in="side">
         <header className="en-h">
           <p className="en-k"><a href={`${BASE}/?feel=${d.feel[0]}`}>{feelOf(d.feel[0]).ja}</a><a href={`${BASE}/?cat=${d.cat}`}>{PLACES[d.cat] ?? d.cat}</a></p>
-          <EntryTitle slug={d.slug} nameJa={d.ja} nameEn={d.en} category={d.cat} paramsJson={JSON.stringify(d.params)} titleAct={d.titleAct} />
-          <p className="en-a">{d.alias.map((a) => <span key={a}>{a}</span>)}</p>
+          <EntryTitle slug={d.slug} nameJa={d.ja} nameEn={d.en.split(" / ")[0]} category={d.cat} paramsJson={JSON.stringify(d.params)} titleAct={d.titleAct} />
+          <p className="en-a">{[...d.en.split(" / ").slice(1), ...d.alias].map((a) => <span key={a}>{a}</span>)}</p>
           <p className="en-lede">{plain(d.lede)}</p>
         </header>
         <section className="en-m">
           <div className="en-mh">
             <h2>AIへの指示文</h2>
-            <p><span className="pc">色のついた数字は、つまんで左右に動かせます。</span><span className="sp">色のついた数字は、上のつまみと連動します。</span></p>
+            <p><span className="pc">色のついた数字は、つまんで左右に動かせます。</span><span className="sp">色のついた数字は、下のつまみと連動します。</span></p>
           </div>
           <div className="en-mt" ref={text}>
             {lines.map((l, i) => (

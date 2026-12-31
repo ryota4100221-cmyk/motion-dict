@@ -98,7 +98,7 @@ interface Props {
 
 const MONO =
     '"Geist Mono", ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace'
-const JP = '"LINE Seed JP", "Hiragino Sans", "Yu Gothic", sans-serif'
+const JP = 'Inter, "Noto Sans JP", "Hiragino Sans", "Yu Gothic", sans-serif'
 const EVT = "md:lab"
 
 function split(name: string): [string, string] {
@@ -228,7 +228,7 @@ function fullJpLoaded(): boolean {
     try {
         let ok = false
         ;(document as any).fonts.forEach((f: FontFace) => {
-            if (f.family.replace(/["']/g, "") === "LINE Seed JP" && String(f.weight) === "800" && f.status === "loaded") ok = true
+            if (f.family.replace(/["']/g, "") === "Noto Sans JP" && String(f.weight) === "600" && f.status === "loaded") ok = true
         })
         return ok
     } catch {
@@ -240,7 +240,7 @@ function fullJpLoaded(): boolean {
 // 字を持っている書体があっても文字列ごと透明にする（Chrome で実測。空白抜きだと全体の書体が届くまで見出しが消えていた）
 function headCssUrl(text: string): string {
     const chars = Array.from(new Set(Array.from(" " + text.replace(/\s+/g, "")))).sort().join("")
-    return chars.trim() ? `https://fonts.googleapis.com/css2?family=LINE+Seed+JP:wght@800&text=${encodeURIComponent(chars)}&display=block` : ""
+    return chars.trim() ? `https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@600&text=${encodeURIComponent(chars)}&display=block` : ""
 }
 function loadHeadFont(text: string): Promise<void> {
     if (typeof window === "undefined" || typeof FontFace === "undefined" || !(document as any).fonts) return Promise.resolve()
@@ -258,7 +258,7 @@ function loadHeadFont(text: string): Promise<void> {
                         const u = b.match(/url\(([^)]+)\)/)
                         if (!u) return null
                         const ur = b.match(/unicode-range:\s*([^;]+);/)
-                        const ff = new FontFace(HEAD_FAM, `url(${u[1]}) format("woff2")`, { weight: "800", style: "normal", ...(ur ? { unicodeRange: ur[1].trim() } : {}) } as any)
+                        const ff = new FontFace(HEAD_FAM, `url(${u[1]}) format("woff2")`, { weight: "600", style: "normal", ...(ur ? { unicodeRange: ur[1].trim() } : {}) } as any)
                         return ff.load().then((x) => { (document as any).fonts.add(x) })
                     })
                 )

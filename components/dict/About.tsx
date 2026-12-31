@@ -1,7 +1,6 @@
 export default function About({ count, updated }: { count: number; updated: string }) {
   return (
     <footer className="ft">
-      <p className="ft-t">動きの伝え方辞典</p>
       <div className="ft-b">
         <p>デザイナーとして「あの動き」を言葉で伝えられずに困ったのが、はじまりです。名前と数値のない動きに、名前と数値を付けています。いまは{count}項目。すこしずつ増えています。</p>
         <dl>
@@ -15,6 +14,7 @@ export default function About({ count, updated }: { count: number; updated: stri
           <li><a href="https://monakadesign.com/#contact" target="_blank" rel="noopener">お仕事の相談</a></li>
         </ul>
       </div>
+      <p className="ft-t">動きの伝え方辞典</p>
     </footer>
   );
 }

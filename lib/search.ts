@@ -14,6 +14,17 @@ const SAME: [RegExp, string][] = [
   [/タイプ|打ち込/, "タイプライター カタカタ"], [/1文字|一文字|１文字/, "タイプライター 分割テキスト 1文字ずつ"], [/数字.*(増|上が|パラ|変)|増え/, "カウントアップ オドメーター"], [/もくもく|けむり|煙/, "霧 もやもや"],
   [/読み込み|読込|待ち時間|ローディング|くるくる/, "ローディング スピナー"], [/ページ.*(切|遷移)|画面.*切/, "遷移 ワイプ"], [/拡大|大きく/, "ズーム 拡大"], [/スクロール.*(出|現)/, "スクロールフェードイン"], [/マウス|カーソル/, "カーソル"], [/吸い/, "マグネティック"], [/タブ/, "タブ"], [/へこ|凹/, "プレスフィードバック"],
 ];
+// 英語とカナのどちらで書いても、同じものが出るように（fold した後の形）
+const PAIRS = ([["fade", "フェード"], ["scroll", "スクロール"], ["hover", "ホバー"], ["slide", "スライド"], ["zoom", "ズーム"], ["blur", "ブラー"], ["text", "テキスト"], ["button", "ボタン"], ["card", "カード"], ["loading", "ローディング"], ["parallax", "パララックス"], ["bounce", "バウンド"], ["modal", "モーダル"], ["menu", "メニュー"], ["tab", "タブ"], ["cursor", "カーソル"], ["image", "画像"], ["page", "ページ"], ["glitch", "グリッチ"], ["stagger", "スタッガー"], ["in", "イン"], ["out", "アウト"]] as const).map(([a, b]) => [a, fold(b)] as const);
+/** 言いかえた形。「fade in」→「ふえどいん」、「フェードイン」→「fadein」。全部を言いかえられたときだけ */
+const swap = (q: string): string => {
+  for (const d of [0, 1] as const) {
+    let rest = q, out = "";
+    while (rest) { const p = [...PAIRS].sort((a, b) => b[d].length - a[d].length).find((x) => rest.startsWith(x[d])); if (!p) break; out += p[1 - d]; rest = rest.slice(p[d].length); }
+    if (!rest && out) return out;
+  }
+  return "";
+};
 const grams = (s: string) => { const o = new Set<string>(); for (let i = 0; i < s.length - 1; i++) o.add(s.slice(i, i + 2)); return o; };
 
 export type Index = { r: Row; ja: string; en: string; alias: string[]; lede: string; strong: Set<string>; weak: Set<string> }[];
@@ -41,7 +52,8 @@ export function search({ list, df }: ReturnType<typeof buildIndex>, raw: string)
   const q = fold(raw);
   if (!q) return list.map((k) => k.r);
   const score = new Map<Row, number>();
-  for (const k of list) { const s = word(k, q); if (s) score.set(k.r, 1000 + s); }
+  const other = swap(q);
+  for (const k of list) { const s = Math.max(word(k, q), other ? word(k, other) - 1 : 0); if (s > 0) score.set(k.r, 1000 + s); }
   const parts = raw.trim().split(/[\s、。]+/).map(fold).filter(Boolean);
   // ことばが長い・空白で区切られている・ぴったりが少ない → 近いものも足す
   if (q.length >= 4 && (parts.length > 1 || q.length >= 6 || score.size < 4)) {

@@ -5,18 +5,18 @@ import { BASE, entryHref, PLACES, posterOf, videoOf } from "@/lib/site";
 import { buildIndex, fold, search } from "@/lib/search";
 import type { Full, Row } from "@/lib/siteData";
 import Entry from "./Entry";
-import Pad from "./Pad";
+import Hero, { type Sample } from "./Hero";
 import { wake } from "./wake";
 
 const slugIn = (path: string) => path.match(/\/entries\/([a-z0-9-]+)/)?.[1] ?? "";
 
 const vars = (r: { dim: number; zoom: number }) => ({ ...(r.dim ? { "--lift": r.dim } : {}), ...(r.zoom > 1 ? { "--z": r.zoom } : {}) }) as React.CSSProperties;
 const short = (s: string) => s.replace(/[（(].*$/, "");
-const SHOW = 9; // 仲間ごとに絵で見せる数（大きな1枚＋8枚）。残りは名前の索引
+const SHOW = 6; // 仲間ごとに最初に見せる数。残りはその場で開く
 
-function Tile({ r, first, big }: { r: Row; first?: boolean; big?: boolean }) {
+function Tile({ r, first }: { r: Row; first?: boolean }) {
   return (
-    <a className={big ? "t t-big" : "t"} href={entryHref(r.slug)} data-s={r.slug} data-v={videoOf(r.slug)} data-at={r.at} style={vars(r)}>
+    <a className="t" href={entryHref(r.slug)} data-s={r.slug} data-v={videoOf(r.slug)} data-at={r.at} style={vars(r)}>
       <span className="t-v">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={posterOf(r.slug)} alt="" width={1440} height={810} loading={first ? "eager" : "lazy"} decoding={first ? "sync" : "async"} />
@@ -27,12 +27,13 @@ function Tile({ r, first, big }: { r: Row; first?: boolean; big?: boolean }) {
   );
 }
 
-export default function Dictionary({ rows }: { rows: Row[] }) {
+export default function Dictionary({ rows, samples }: { rows: Row[]; samples: Sample[] }) {
   const [q, setQ] = useState("");
   const [feel, setFeel] = useState("");
   const [place, setPlace] = useState("");
   const [hand, setHand] = useState<Reading | null>(null);
-  const [wide, setWide] = useState(4);
+  const [byHand, setByHand] = useState(false); // トップの面が「手でさがす」になっているか
+  const [more, setMore] = useState<Record<string, boolean>>({});
   const [open, setOpen] = useState<Full | null>(null);
   const dq = useDeferredValue(q);
   const wall = useRef<HTMLDivElement>(null);
@@ -49,20 +50,21 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
     if (!dq.trim() && feel) {
       // 手ぶりで出た言葉（例：ガタガタ）にぴったりのもの → その仲間が主のもの → ほか
       const w = hand ? fold(hand.word).slice(0, 3) : "";
-      const rank = (r: Row) => (w && r.alias.some((a) => fold(a).startsWith(w)) ? 0 : 2) + (r.feel[0] === feel ? 0 : 1);
+      const rank = (r: Row) => (r.feel[0] === feel ? 0 : 2) + (w && r.alias.some((a) => fold(a).startsWith(w)) ? 0 : 1);
       l = [...l].sort((a, b) => rank(a) - rank(b));
     }
     return l;
   }, [rows, index, dq, feel, place, hand]);
   const counts = useMemo(() => {
     const c: Record<string, number> = {};
-    for (const r of rows) if (!place || r.cat === place) for (const f of r.feel) c[f] = (c[f] ?? 0) + 1;
+    for (const r of rows) if (!place || r.cat === place) c[r.feel[0]] = (c[r.feel[0]] ?? 0) + 1;
     return c;
   }, [rows, place]);
   const filtered = !!(dq || feel);
+  const main = feel && !dq ? list.filter((r) => r.feel[0] === feel) : list, side = feel && !dq ? list.filter((r) => r.feel[0] !== feel) : [];
   const groups = useMemo(() => (filtered ? [] : FEELS.map((f) => {
     const l = list.filter((r) => r.feel[0] === f.id).sort((a, b) => Math.min(1, a.alias.indexOf(a.word)) - Math.min(1, b.alias.indexOf(b.word)));
-    // 大きな1枚＝その擬音らしいものの中で、いちばん絵が強いもの
+    // 先頭＝その擬音らしいものの中で、いちばん絵が強いもの
     const face = l.slice(0, 12).sort((a, b) => b.ink * b.zoom ** 2 - a.ink * a.zoom ** 2)[0];
     const all = face ? [face, ...l.filter((r) => r !== face)] : [];
     return { f, all, show: all.slice(0, SHOW), rest: all.slice(SHOW) };
@@ -109,12 +111,12 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
       if (o) el.animate([{ transformOrigin: "0 0", transform: `translate(${o.left - r.left}px,${o.top - r.top}px) scale(${o.width / r.width})` }, { transformOrigin: "0 0", transform: "none" }], opt);
       else el.animate([{ opacity: 0, transform: "translateY(28px)" }, { opacity: 1, transform: "none" }], opt);
     });
-  }, [list, filtered, wide]);
+  }, [list, filtered, more]);
 
   /** 絞り込んだら、一覧の頭が帯のすぐ下に来るように */
   const toTop = useCallback((force = false) => {
     requestAnimationFrame(() => {
-      const b = bar.current!, y = b.parentElement!.offsetTop;
+      const b = bar.current!, y = b.parentElement!.getBoundingClientRect().top + scrollY - (innerWidth < 900 ? 64 : 88);
       if (force || scrollY > y) scrollTo({ top: y, behavior: force && scrollY < y && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "instant" });
     });
   }, []);
@@ -192,22 +194,17 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
   }, [open]);
   const near = open ? (() => { const i = order.indexOf(open.slug); return i < 0 ? null : { prev: order[(i - 1 + order.length) % order.length], next: order[(i + 1) % order.length] }; })() : null;
 
-  const head = dq ? <><b>{dq}</b> <em>の動き</em></> : hand ? <><b>{hand.word}</b> <em>に近い動き</em></> : feel ? feelOf(feel).ja : null;
+  const head = dq ? <><b>{dq}</b><em>の動き</em></> : hand ? <><b>{hand.word}</b><em>に近い動き</em></> : feel ? feelOf(feel).ja : null;
   return (
     <>
-      <div inert={!!open}>
-        <Pad count={rows.length} onFind={found} />
-        <div className="body">
+      <div inert={!!open} onClick={click} onPointerOver={warm} onFocus={warm}>
+        <Hero hand={byHand} setHand={setByHand} count={rows.length} samples={samples} hits={main.length} onSearch={(v) => { type(v); toTop(true); }} onFind={found} onList={() => toTop(true)} />
+        <div className="body" id="list">
           <div className="bar" ref={bar} role="search">
             <label className="bar-q">
-              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5" /><path d="m12 12 4 4" /></svg>
-              <input ref={input} type="search" value={q} onChange={(e) => type(e.target.value)} onKeyDown={submit} placeholder="ふわっと、hover" aria-label="動きを言葉で探す" enterKeyHint="search" autoComplete="off" />
+              <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true"><circle cx="7.5" cy="7.5" r="5.5" /><path d="m12 12 4 4" /></svg>
+              <input ref={input} type="search" value={q} onChange={(e) => type(e.target.value)} onKeyDown={submit} placeholder="言葉でさがす" aria-label="動きを言葉で探す" enterKeyHint="search" autoComplete="off" />
             </label>
-            <div className="bar-f" role="group" aria-label="感じで絞り込む">
-              {FEELS.map((f) => (
-                <button key={f.id} type="button" aria-pressed={feel === f.id} data-here={(!filtered && here === f.id) || undefined} disabled={!counts[f.id]} onClick={() => pickFeel(f.id)}>{f.ja}</button>
-              ))}
-            </div>
             <label className="bar-p" data-on={place ? "" : undefined}>
               <span>{place ? PLACES[place] : "使う場所"}</span>
               <select value={place} onChange={(e) => pickPlace(e.target.value)} aria-label="使う場所で絞り込む">
@@ -215,42 +212,45 @@ export default function Dictionary({ rows }: { rows: Row[] }) {
                 {Object.entries(PLACES).filter(([k]) => rows.some((r) => r.cat === k)).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
             </label>
-            <div className="bar-w" role="group" aria-label="一覧の大きさ">
-              {[3, 4, 6].map((n) => (
-                <button key={n} type="button" aria-pressed={wide === n} aria-label={`${n}列`} onClick={() => { snap(); setWide(n); }}><i style={{ "--c": n } as React.CSSProperties}>{Array.from({ length: n }, (_, i) => <b key={i} />)}</i></button>
+            <div className="bar-f" role="group" aria-label="感じで絞り込む">
+              <button type="button" className="bar-a" aria-pressed={!filtered && !place} onClick={() => { clear(); toTop(true); }}>すべて<span>{rows.length}</span></button>
+              {FEELS.map((f) => (
+                <button key={f.id} type="button" data-feel={f.id} aria-pressed={feel === f.id} data-here={(!filtered && here === f.id) || undefined} disabled={!counts[f.id]} onClick={() => pickFeel(f.id)}>{f.ja}<span>{counts[f.id] ?? 0}</span></button>
               ))}
             </div>
           </div>
-          <div className="wall" ref={wall} style={{ "--cols": wide } as React.CSSProperties} onClick={click} onPointerOver={warm} onFocus={warm}>
+          <div className="wall" ref={wall}>
             {filtered || place ? (
               <div className="wall-h">
-                <p aria-live="polite"><strong>{head || PLACES[place]}</strong><span>{feel && !dq ? list.filter((r) => r.feel[0] === feel).length : list.length}</span>{feel && !dq && list.some((r) => r.feel[0] !== feel) ? <em>＋近い動き{list.filter((r) => r.feel[0] !== feel).length}</em> : null}{head && place ? <em>{PLACES[place]}</em> : null}</p>
+                <p aria-live="polite"><strong>{head || PLACES[place]}</strong><span>{feel && !dq ? list.filter((r) => r.feel[0] === feel).length : list.length}</span>{head && place ? <em>{PLACES[place]}</em> : null}</p>
                 {hand ? <p className="wall-s">{hand.text}。</p> : feel && !dq ? <p className="wall-s">{feelOf(feel).line}</p> : null}
                 <button type="button" className="lnk" onClick={clear}>すべての動きにもどす</button>
               </div>
             ) : null}
             {filtered ? (
-              list.length ? <div className="grid">{list.map((r, i) => <Tile key={r.slug} r={r} first={i < 8} />)}</div> : (
+              list.length ? (
+                <>
+                  <div className="grid">{main.map((r, i) => <Tile key={r.slug} r={r} first={i < 6} />)}</div>
+                  {side.length ? <><h2 className="near">近い動き<span>{side.length}</span></h2><div className="grid">{side.map((r) => <Tile key={r.slug} r={r} />)}</div></> : null}
+                </>
+              ) : (
                 <div className="none">
                   <p>その言葉の動きは、まだありません。</p>
-                  <button type="button" className="btn" onClick={() => { clear(); requestAnimationFrame(() => requestAnimationFrame(() => scrollTo({ top: 0, behavior: "instant" }))); }}>手でやってみせて探す</button>
+                  <button type="button" className="btn" onClick={() => { clear(); setByHand(true); requestAnimationFrame(() => requestAnimationFrame(() => document.querySelector(".demo")?.scrollIntoView({ block: "start", behavior: "instant" }))); }}>手で動かしてさがす</button>
                 </div>
               )
             ) : groups.map(({ f, all, show, rest }, gi) => (
               <section key={f.id} aria-labelledby={`f-${f.id}`}>
                 <div className="gh" data-feel={f.id}>
-                  <h2 id={`f-${f.id}`} style={{ "--n": Array.from(f.ja).length } as React.CSSProperties}>{Array.from(f.ja).map((c, i) => <i key={i} style={{ "--i": i } as React.CSSProperties}>{c}</i>)}</h2>
-                  <p>{f.line}</p>
+                  <h2 id={`f-${f.id}`}>{Array.from(f.ja).map((c, i) => <i key={i} style={{ "--i": i } as React.CSSProperties}>{c}</i>)}</h2>
                   <span>{all.length}</span>
+                  <p>{f.line}</p>
                 </div>
-                <div className={["grid", "grid grid-r", "grid grid-w"][gi % 3]}>{show.map((r, i) => <Tile key={r.slug} r={r} first={!gi && i < 5} big={!i && show.length > 4} />)}</div>
-                {rest.length ? (
-                  <div className="rest">
-                    <p>ほかの「{f.ja}」</p>
-                    <ul>{rest.map((r) => <li key={r.slug}><a href={entryHref(r.slug)} data-s={r.slug} data-v={videoOf(r.slug)} data-p={posterOf(r.slug)}>{short(r.ja)}</a></li>)}</ul>
-                    <button type="button" className="btn btn-d" onClick={() => pickFeel(f.id)}>{all.length}件すべて絵で見る</button>
-                  </div>
-                ) : null}
+                <div className="grid">
+                  {show.map((r, i) => <Tile key={r.slug} r={r} first={!gi && i < 3} />)}
+                  {rest.map((r) => <span key={r.slug} className="t-w" hidden={!more[f.id]}><Tile r={r} /></span>)}
+                </div>
+                {rest.length ? <button type="button" className="btn btn-w" aria-expanded={!!more[f.id]} onClick={() => setMore((m) => ({ ...m, [f.id]: !m[f.id] }))}>{more[f.id] ? "たたむ" : `「${f.ja}」の残り${rest.length}件を見る`}</button> : null}
               </section>
             ))}
           </div>

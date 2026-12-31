@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import About from "@/components/dict/About";
 import Dictionary from "@/components/dict/Dictionary";
+import Top from "@/components/dict/Top";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
-import { builtOn, rows } from "@/lib/siteData";
+import { builtOn, full, rows } from "@/lib/siteData";
 
 const title = "動きの伝え方辞典｜UIモーションをAIに正確に伝える対訳辞典";
 const description =
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
 
 export default function Home() {
   const list = rows();
+  const samples = ["clip-reveal", "scroll-fade-in", "tilt"].map((s) => { const d = full(s); return { slug: s, ja: d.ja.replace(/[（(].*$/, ""), word: d.word, ng: d.ng.say, ok: d.ok.say, at: d.at }; });
   const { iso, dot } = builtOn();
   const ld = {
     "@context": "https://schema.org",
@@ -31,8 +33,8 @@ export default function Home() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <a className="brand" href="https://monakadesign.com" target="_blank" rel="noopener">monaka design.</a>
-      <main><Dictionary rows={list} /></main>
+      <Top />
+      <main><Dictionary rows={list} samples={samples} /></main>
       <About count={list.length} updated={dot} />
     </>
   );

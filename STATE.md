@@ -1,10 +1,10 @@
 # motion-dict v2 ブラッシュアップ（2026-10-24〜）— 再開はここから
 
 <!-- checkpoint:begin -->
-- 状態: 完了
+- 状態: 進行中
 - 更新: 2026-12-31
-- いまここ: 全面刷新＋見本251本の作り直しを 2026-12-31 14時に本番公開（motion-dict.monakadesign.com・main 9a461ae）。1つ前に戻す目印＝タグ pre-renewal-2026-12-31（ローカル）＝4d148fd
-- 次の一手: iPhone 実機で本番を開いて触る（Ryota）／1/3 日曜3:15 の自動追加が新しい見た目で載るかを見る
+- いまここ: シンプル版（studio.design／Studio.Drop を参考にした灰地＋白角丸）をブランチ simple に完成・未公開（本番は手ぶりの版のまま）。確認＝~/projects/motion-dict-site で npx next build → node .work/serve.cjs 8841
+- 次の一手: Ryota の目視→公開の合図で simple を main へ／見本の黒い地を明るくするか（251本の作り直し）は Ryota の判断待ち
 - 所要: 15分
 - 待ち: Ryota
 <!-- checkpoint:end -->

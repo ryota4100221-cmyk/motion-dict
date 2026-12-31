@@ -16,7 +16,7 @@ const at = (p: Pt[], t: number): { x: number; y: number } => {
 };
 const FIRST = readGesture(SAMPLES[0]);
 
-export default function Pad({ count, onFind }: { count: number; onFind: (r: Reading | null) => void }) {
+export default function Pad({ hits, onFind, onList }: { hits: number; onFind: (r: Reading | null) => void; onList: () => void }) {
   const root = useRef<HTMLElement>(null);
   const dot = useRef<HTMLButtonElement>(null);
   const word = useRef<HTMLParagraphElement>(null);
@@ -41,12 +41,12 @@ export default function Pad({ count, onFind }: { count: number; onFind: (r: Read
     const d = dot.current!;
     const cx = d.offsetLeft + d.offsetWidth / 2, cy = d.offsetTop + d.offsetHeight / 2;
     if (path.length < 2 || t <= 0) return;
-    g.lineWidth = 12; g.lineCap = g.lineJoin = "round"; g.strokeStyle = "#a5e02e";
+    g.lineWidth = 8; g.lineCap = g.lineJoin = "round"; g.strokeStyle = "#a5e02e";
     g.beginPath(); g.moveTo(cx + path[0].x, cy + path[0].y);
     for (const p of path) { if (p.t > t) break; g.lineTo(cx + p.x, cy + p.y); }
     const e = at(path, t); g.lineTo(cx + e.x, cy + e.y); g.stroke();
-    g.fillStyle = "#0a0a0a";
-    for (let k = 0; k <= Math.min(t, path[path.length - 1].t); k += 50) { const p = at(path, k); g.beginPath(); g.arc(cx + p.x, cy + p.y, 3, 0, 7); g.fill(); }
+    g.fillStyle = "#141414";
+    for (let k = 0; k <= Math.min(t, path[path.length - 1].t); k += 50) { const p = at(path, k); g.beginPath(); g.arc(cx + p.x, cy + p.y, 2, 0, 7); g.fill(); }
   }, []);
 
   const pose = useCallback((path: Pt[], t: number) => {
@@ -55,7 +55,7 @@ export default function Pad({ count, onFind }: { count: number; onFind: (r: Read
     const o = path[path.length - 1];
     word.current?.querySelectorAll<HTMLElement>("i").forEach((el, i) => {
       const q = at(path, t - i * LAG), z = S.current.mode === "drag" ? path[0] : o;
-      el.style.transform = `translate(${((q.x - z.x) * 0.22).toFixed(1)}px,${(Math.max(-44, Math.min(innerWidth < 900 ? 6 : 18, (q.y - z.y) * 0.32))).toFixed(1)}px)`;
+      el.style.transform = `translate(${((q.x - z.x) * 0.22).toFixed(1)}px,${(Math.max(-14, Math.min(8, (q.y - z.y) * 0.32))).toFixed(1)}px)`;
     });
     draw(path, t);
   }, [draw]);
@@ -84,9 +84,9 @@ export default function Pad({ count, onFind }: { count: number; onFind: (r: Read
     const s = S.current;
     s.calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
     s.t0 = performance.now() + 500;
-    // 画面が狭いときは、お手本も小さく動かす（数値の読みも、その小さい動きから取り直す）
-    if (innerWidth < 900) {
-      const k = innerHeight < 760 ? 0.3 : 0.56;
+    // 面の大きさに合わせて、お手本も小さく動かす（数値の読みも、その小さい動きから取り直す）
+    {
+      const k = innerWidth < 900 ? 0.5 : 0.72;
       s.set = SAMPLES.map((p) => p.map((q) => ({ t: q.t, x: q.x * k, y: q.y * k })));
       s.path = s.set[0];
       // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -164,13 +164,8 @@ export default function Pad({ count, onFind }: { count: number; onFind: (r: Read
   };
 
   return (
-    <section ref={root} className="pad" style={{ "--n": Math.max(3, n) } as React.CSSProperties} data-held={held || undefined} data-mine={mine || undefined} onPointerMove={near} onPointerLeave={() => { S.current.wait = -1; }}>
+    <section ref={root} className="pad" style={{ "--n": Math.max(4, n) } as React.CSSProperties} data-held={held || undefined} data-mine={mine || undefined} onPointerMove={near} onPointerLeave={() => { S.current.wait = -1; }}>
       <canvas ref={cv} aria-hidden="true" />
-      <div className="pad-h">
-        <h1>動きの伝え方辞典</h1>
-        <p className="pad-lead">言葉にできない動きは、<br />手でやってみせてください。</p>
-        <p className="pad-sub">点をつかんで動かすと、言葉と数値に訳して、<br className="pc" />{count}の動きから近いものを探します。</p>
-      </div>
       <p ref={word} className="pad-w" aria-hidden="true">
         {Array.from(read.word).map((c, i) => <i key={i}><span><b key={read.word + i}>{c}</b></span></i>)}
       </p>
@@ -178,8 +173,9 @@ export default function Pad({ count, onFind }: { count: number; onFind: (r: Read
         <p className="pad-k">{mine ? "いまの動きを、言葉にすると" : "この動きを、言葉にすると"}</p>
         <p className="pad-t"><span className="vh">{read.word}。</span>{read.text}。</p>
         <div className="pad-b">
-          <button type="button" className="btn" onClick={copy}>{copied ? "コピーしました" : "この言葉をコピー"}</button>
-          {mine ? <button type="button" className="lnk" onClick={clear}>やり直す</button> : <button type="button" className="lnk" onClick={() => { const s = S.current; s.mode = "mine"; setMine(true); onFind(readGesture(s.path)); }}>「{feelOf(read.feel).ja}」を見る</button>}
+          {mine ? <button type="button" className="btn" onClick={onList}>近い動きを見る（{hits}）</button> : null}
+          <button type="button" className={mine ? "btn btn-w pad-c" : "btn pad-c"} onClick={copy}>{copied ? "コピーしました" : "この言葉をコピー"}</button>
+          {mine ? <button type="button" className="lnk" onClick={clear}>やり直す</button> : <button type="button" className="lnk" onClick={() => { const s = S.current; s.mode = "mine"; setMine(true); onFind(readGesture(s.path)); onList(); }}>「{feelOf(read.feel).ja}」を見る</button>}
         </div>
       </div>
       <button ref={dot} type="button" className="pad-d" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onKeyDown={key}
