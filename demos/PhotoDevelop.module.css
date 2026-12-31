@@ -31,7 +31,7 @@
   position: relative;
 }
 
-/* コマの窓。現像前は白い印画紙 */
+/* コマの窓。現像前は暗い印画紙（白だと現像でなくフラッシュに見える） */
 .frame {
   position: relative;
   display: block;
@@ -41,7 +41,7 @@
   border: 0;
   border-radius: 12px;
   overflow: hidden;
-  background: #fff;
+  background: #1c1c1c;
   cursor: pointer;
   touch-action: manipulation;
 }

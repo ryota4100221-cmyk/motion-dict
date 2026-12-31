@@ -80,7 +80,7 @@ const paintFoil = (ctx: CanvasRenderingContext2D, w: number, h: number) => {
   ctx.fillStyle = g;
   ctx.fillRect(0, 0, w, h);
   ctx.fillStyle = "#4a4a4a";
-  ctx.font = '800 15px "LINE Seed JP", sans-serif';
+  ctx.font = '600 15px Inter, "Noto Sans JP", sans-serif';
   ctx.textAlign = "center";
   ctx.fillText("ここをこすってください", w / 2, h * 0.2);
   ctx.strokeStyle = "#8a8a8a";

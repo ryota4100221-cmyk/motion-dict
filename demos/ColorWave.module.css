@@ -5,7 +5,11 @@
   font-size: clamp(28px, 7.8vw, 56px);
   font-weight: 600;
   letter-spacing: 0.02em;
-  color: #141414;
+  color: #fff;
+  /* ライムに染まる波が読めるよう、字の下だけ黒い面にする */
+  padding: 0.55em 0.8em;
+  border-radius: 20px;
+  background: #141414;
   cursor: default;
   user-select: none;
 }
@@ -14,6 +18,6 @@
   display: inline-block;
   /* 半角スペースも1文字として波に参加させる */
   white-space: pre;
-  opacity: 0.15;
+  opacity: 0.4;
   will-change: color, opacity;
 }

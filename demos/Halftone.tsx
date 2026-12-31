@@ -40,11 +40,11 @@ function drawSource(ctx: CanvasRenderingContext2D, w: number, h: number) {
   ctx.textBaseline = "middle";
   // 幅いっぱいに収まる最大サイズまで詰める(端が切れると網点の粗密が読めない)
   let size = h * 0.56;
-  ctx.font = `800 ${size}px "LINE Seed JP", sans-serif`;
+  ctx.font = `600 ${size}px Inter, "Noto Sans JP", sans-serif`;
   const fit = (w * 0.88) / ctx.measureText("まんが").width;
   if (fit < 1) {
     size *= fit;
-    ctx.font = `800 ${size}px "LINE Seed JP", sans-serif`;
+    ctx.font = `600 ${size}px Inter, "Noto Sans JP", sans-serif`;
   }
   ctx.fillText("まんが", w / 2, h * 0.38);
 
@@ -103,7 +103,7 @@ export default function Halftone({ params }: { params: ParamValues }) {
     resize();
     // 書体は後から届くので、届いたら素材を描き直す
     let alive = true;
-    document.fonts?.load('800 100px "LINE Seed JP"', "まんが").then(() => alive && resize(), () => {});
+    document.fonts?.load('600 100px "Noto Sans JP"', "まんが").then(() => alive && resize(), () => {});
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
 
@@ -215,7 +215,8 @@ export default function Halftone({ params }: { params: ParamValues }) {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const rect = canvas.getBoundingClientRect();
-    pointerRef.current = { x: clientX - rect.left, y: clientY - rect.top };
+    const k = canvas.clientWidth / rect.width; // 録画の拡大(zoom)中も、触った所に合わせる
+    pointerRef.current = { x: (clientX - rect.left) * k, y: (clientY - rect.top) * k };
   };
 
   const leave = () => {

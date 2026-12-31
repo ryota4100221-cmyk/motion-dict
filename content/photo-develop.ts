@@ -51,7 +51,7 @@ export const photoDevelop: MotionEntry = {
 - キーフレーム: 0% { opacity: 0; filter: brightness({{exposure}}) contrast({{contrast}}) } → 45% { opacity: 1 } → 100% { opacity: 1; filter: none }。opacity は45%で出し切り、filter は0→100%の1区間で締める(タイミング関数はキーフレームの区間ごとに掛かる)
 - 時間差: 中央のコマからの列のずれ dc・行のずれ dr を使い、animation-delay = 150ms + {{stagger}}ms × hypot(dc, 1.6 × dr)。行に1.6を掛けて縦方向の波を少し遅らせ、中央から外へ楕円に広がるようにする
 - 焼き上がった写真は opacity 0.8・brightness(0.82) で少し眠らせて並べ、ホバー中のコマだけ 0.5s ease-out で opacity 1・filter none・scale(1.03) にする
-- 写真の後ろ(コマの窓)は暗い印画紙の色 #0f0b09 にしておく。opacity 0 の間に白い背景が透けると現像ではなくフラッシュに見える
+- 写真の後ろ(コマの窓)は暗い印画紙の色 #1c1c1c にしておく。opacity 0 の間に白い背景が透けると現像ではなくフラッシュに見える
 - モノクロ写真に sepia や色を足さない(暖色にしたいときだけ sepia を開始状態に足して0へ戻す)
 - やり直しは要素を作り直す(React なら key を変える)ことでアニメーションを頭から再生する。animation-delay を後から書き換えて再生し直さない
 - 動かすのは opacity と filter だけにし、width / height / 位置は変えない(リフローさせない)
